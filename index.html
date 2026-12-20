@@ -309,6 +309,7 @@
                    font-size: .75rem; display: flex; align-items: center; justify-content: center; }
   .menu .m-titulo { font-weight: 700; color: var(--gris); font-size: .78rem; text-transform: uppercase; letter-spacing: .6px;
                     margin: 16px 10px 6px; padding-top: 12px; border-top: 1px solid var(--borde); }
+  .menu .m-flecha { flex: none; width: 1.2em; text-align: center; color: var(--gris); }
   .menu .m-nivel { font-weight: 700; color: var(--verde); font-size: .88rem; margin: 10px 10px 2px; }
   .menu .m-clase { font-weight: 700; font-size: .8rem; margin: 8px 10px 2px 16px; }
   .menu .m-dia { margin-left: 16px; border-left: 2px solid var(--borde); padding-left: 4px; }
@@ -3081,7 +3082,7 @@ const LECCIONES = [
 const CLASES = [
   { nivel: "Básico 1", dia: 1,
     lecciones: ["alfabeto", "saludos", "presentarse", "serestar", "verbosar", "descripciones", "articulos"] },
-  { nivel: "Básico 1", dia: 2, fecha: "25/10",
+  { nivel: "Básico 1", dia: 2,
     temas: ["Gênero dos substantivos", "Dias da semana e meses do ano", "Minha rotina é assim", "Estudo de verbos 1",
             "Estudo de verbos 2", "Prática", "Compreensão de texto"],
     lecciones: ["genero", "dias", "presente"] },
@@ -3095,7 +3096,7 @@ function clasesDelCurso() {
   const ubicadas = new Set(CLASES.flatMap(c => c.lecciones));
   const grupos = CLASES.map(c => ({
     nivel: c.nivel,
-    dia: `Día ${c.dia}${c.fecha ? " · " + c.fecha : ""}`,
+    dia: `Día ${c.dia}`,
     temas: c.temas,
     lecciones: c.lecciones.map(id => curso.find(l => l.id === id)).filter(Boolean)
   }));
@@ -3576,6 +3577,7 @@ let progreso = JSON.parse(localStorage.getItem(CLAVE) || "{}");
 let velocidadLenta = localStorage.getItem("pt-lento") === "1";
 
 let leccion = null;   // lección abierta
+let plegada = null;   // id de la lección abierta cuya lista del menú está cerrada
 let pestana = "aprender";
 let tarjetaIdx = 0, volteada = false, mazo = [];
 let quiz = null;
@@ -4022,7 +4024,7 @@ function ruta() {
   pintarInicio();
 }
 window.addEventListener("hashchange", ruta);
-window.addEventListener("hashchange", () => { cerrarMenu(); pintarMenu(); });
+window.addEventListener("hashchange", () => { plegada = null; cerrarMenu(); pintarMenu(); });
 
 // ---------- menú lateral ----------
 function pintarMenu() {
@@ -4034,9 +4036,10 @@ function pintarMenu() {
   const item = l => {
     const activa = leccion && leccion.id === l.id;
     const hecha = (progreso[l.id] || 0) >= APROBADO;
-    let html = `<a class="m-item ${activa ? "activo" : ""}" href="#/l/${l.id}">
-      <span class="m-ico">${l.icono}</span><span class="m-txt">${esc(l.titulo)}</span>${hecha ? `<span class="m-check" title="Completada">✓</span>` : ""}</a>`;
-    if (activa && l.id !== "repaso") {
+    const lista = activa && l.id !== "repaso";
+    let html = `<a class="m-item ${activa ? "activo" : ""}" href="#/l/${l.id}"${lista ? ` onclick="return plegarLeccion('${l.id}')"` : ""}>
+      <span class="m-ico">${l.icono}</span><span class="m-txt">${esc(l.titulo)}</span>${hecha ? `<span class="m-check" title="Completada">✓</span>` : ""}${lista ? `<span class="m-flecha">${plegada === l.id ? "▸" : "▾"}</span>` : ""}</a>`;
+    if (lista && plegada !== l.id) {
       html += `<div class="m-sub">` + pestanasDe(l).map(p => {
         let sub = `<a class="${pestana === p.id ? "activo" : ""}" href="#/l/${l.id}/${p.id}">${p.ico} ${p.txt}</a>`;
         if (p.id === "apuntes" && pestana === "apuntes") {
@@ -4064,6 +4067,12 @@ function pintarMenu() {
   if (activo && (activo.offsetTop < menu.scrollTop || activo.offsetTop > menu.scrollTop + menu.clientHeight - 80)) {
     menu.scrollTop = activo.offsetTop - 80;
   }
+}
+// Tocar la lección abierta en el menú solo abre o cierra su lista (no recarga la lección)
+function plegarLeccion(id) {
+  plegada = plegada === id ? null : id;
+  pintarMenu();
+  return false;
 }
 function irBloque(i) {
   cerrarMenu();
