@@ -92,6 +92,8 @@
   .seccion { font-size: 1.05rem; margin: 18px 0 10px; }
   .seccion:first-child { margin-top: 0; }
   .sub-seccion { font-weight: 400; color: var(--gris); font-size: .8rem; }
+  .seccion.clase { font-size: .95rem; color: var(--verde); margin-top: 16px; }
+  .temas-clase { font-size: .8rem; color: var(--gris); margin: -4px 0 10px; line-height: 1.4; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
   .tarjeta-leccion {
     background: var(--tarjeta); border-radius: var(--radio); padding: 16px 14px;
@@ -306,6 +308,7 @@
                    font-size: .75rem; display: flex; align-items: center; justify-content: center; }
   .menu .m-titulo { font-weight: 700; color: var(--gris); font-size: .78rem; text-transform: uppercase; letter-spacing: .6px;
                     margin: 16px 10px 6px; padding-top: 12px; border-top: 1px solid var(--borde); }
+  .menu .m-clase { font-weight: 700; color: var(--verde); font-size: .78rem; margin: 10px 10px 2px; }
   .menu .m-sub { margin: 2px 0 8px 22px; border-left: 2px solid var(--borde); padding-left: 6px; }
   .menu .m-sub a { padding: 6px 8px; font-size: .86rem; }
   .menu .m-sub a.activo { color: var(--verde); font-weight: 700; }
@@ -3068,6 +3071,32 @@ const LECCIONES = [
 ];
 
 // ---------------------------------------------------------------
+// MI CURSO POR CLASES: como en la plataforma, cada nivel se divide en días (Básico 1 = 4 días)
+//   temas:     títulos que trae la plataforma ese día
+//   lecciones: ids de LECCIONES que los explican (las del curso sin día salen al final)
+// ---------------------------------------------------------------
+const CLASES = [
+  { nivel: "Básico 1", dia: 1,
+    lecciones: ["alfabeto", "saludos", "presentarse", "serestar", "verbosar", "descripciones", "articulos"] },
+  { nivel: "Básico 1", dia: 2, fecha: "25/10",
+    temas: ["Gênero dos substantivos", "Dias da semana e meses do ano", "Minha rotina é assim", "Estudo de verbos 1",
+            "Estudo de verbos 2", "Prática", "Compreensão de texto"],
+    lecciones: ["genero", "dias", "presente"] }
+];
+function clasesDelCurso() {
+  const curso = LECCIONES.filter(l => l.grupo === "curso");
+  const ubicadas = new Set(CLASES.flatMap(c => c.lecciones));
+  const grupos = CLASES.map(c => ({
+    titulo: `${c.nivel} · Día ${c.dia}${c.fecha ? " · " + c.fecha : ""}`,
+    temas: c.temas,
+    lecciones: c.lecciones.map(id => curso.find(l => l.id === id)).filter(Boolean)
+  }));
+  const resto = curso.filter(l => !ubicadas.has(l.id));
+  if (resto.length) grupos.push({ titulo: "Sin día asignado todavía", lecciones: resto });
+  return grupos;
+}
+
+// ---------------------------------------------------------------
 // EN PALABRAS SIMPLES: explicación «para un niño» al inicio de cada bloque de teoría
 // Clave: el título exacto del bloque (un bloque también puede traer su propio campo "facil")
 // ---------------------------------------------------------------
@@ -4013,7 +4042,7 @@ function pintarMenu() {
     <a class="m-item ${enPractica ? "activo" : ""}" href="#/practica"><span class="m-ico">🚌</span><span class="m-txt">Práctica sin fin</span></a>
     <a class="m-item ${enGlosario ? "activo" : ""}" href="#/glosario"><span class="m-ico">📖</span><span class="m-txt">Palabras de gramática</span></a>
     <div class="m-titulo">📘 Mi curso</div>
-    ${LECCIONES.filter(l => l.grupo === "curso").map(item).join("")}
+    ${clasesDelCurso().map(c => `<div class="m-clase">${esc(c.titulo)}</div>` + c.lecciones.map(item).join("")).join("")}
     <div class="m-titulo">➕ Práctica extra</div>
     ${LECCIONES.filter(l => l.grupo !== "curso").map(item).join("")}
     <a class="m-item ${leccion && leccion.id === "repaso" ? "activo" : ""}" href="#/l/repaso"><span class="m-ico">🏆</span><span class="m-txt">Repaso general</span></a>`;
@@ -4090,7 +4119,10 @@ function pintarInicio() {
       </div>
     </div>
     <h2 class="seccion">📘 Mi curso</h2>
-    <div class="grid">${LECCIONES.filter(l => l.grupo === "curso").map(tarjetaLeccion).join("")}</div>
+    ${clasesDelCurso().map(c => `
+      <h3 class="seccion clase">${esc(c.titulo)}</h3>
+      ${c.temas ? `<p class="temas-clase">En la plataforma: ${c.temas.map(esc).join(" · ")}</p>` : ""}
+      <div class="grid">${c.lecciones.map(tarjetaLeccion).join("")}</div>`).join("")}
     <h2 class="seccion">➕ Práctica extra</h2>
     <div class="grid">
       ${LECCIONES.filter(l => l.grupo !== "curso").map(tarjetaLeccion).join("")}
