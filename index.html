@@ -92,8 +92,9 @@
   .seccion { font-size: 1.05rem; margin: 18px 0 10px; }
   .seccion:first-child { margin-top: 0; }
   .sub-seccion { font-weight: 400; color: var(--gris); font-size: .8rem; }
-  .seccion.clase { font-size: .95rem; color: var(--verde); margin-top: 16px; }
-  .temas-clase { font-size: .8rem; color: var(--gris); margin: -4px 0 10px; line-height: 1.4; }
+  .seccion.nivel { font-size: 1rem; color: var(--verde); margin-top: 16px; }
+  .seccion.clase { font-size: .9rem; margin: 14px 0 10px; padding-left: 10px; border-left: 3px solid var(--verde); }
+  .temas-clase { font-size: .8rem; color: var(--gris); margin: -4px 0 10px 13px; line-height: 1.4; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
   .tarjeta-leccion {
     background: var(--tarjeta); border-radius: var(--radio); padding: 16px 14px;
@@ -308,7 +309,9 @@
                    font-size: .75rem; display: flex; align-items: center; justify-content: center; }
   .menu .m-titulo { font-weight: 700; color: var(--gris); font-size: .78rem; text-transform: uppercase; letter-spacing: .6px;
                     margin: 16px 10px 6px; padding-top: 12px; border-top: 1px solid var(--borde); }
-  .menu .m-clase { font-weight: 700; color: var(--verde); font-size: .78rem; margin: 10px 10px 2px; }
+  .menu .m-nivel { font-weight: 700; color: var(--verde); font-size: .88rem; margin: 10px 10px 2px; }
+  .menu .m-clase { font-weight: 700; font-size: .8rem; margin: 8px 10px 2px 16px; }
+  .menu .m-dia { margin-left: 16px; border-left: 2px solid var(--borde); padding-left: 4px; }
   .menu .m-sub { margin: 2px 0 8px 22px; border-left: 2px solid var(--borde); padding-left: 6px; }
   .menu .m-sub a { padding: 6px 8px; font-size: .86rem; }
   .menu .m-sub a.activo { color: var(--verde); font-weight: 700; }
@@ -3087,14 +3090,18 @@ function clasesDelCurso() {
   const curso = LECCIONES.filter(l => l.grupo === "curso");
   const ubicadas = new Set(CLASES.flatMap(c => c.lecciones));
   const grupos = CLASES.map(c => ({
-    titulo: `${c.nivel} · Día ${c.dia}${c.fecha ? " · " + c.fecha : ""}`,
+    nivel: c.nivel,
+    dia: `Día ${c.dia}${c.fecha ? " · " + c.fecha : ""}`,
     temas: c.temas,
     lecciones: c.lecciones.map(id => curso.find(l => l.id === id)).filter(Boolean)
   }));
   const resto = curso.filter(l => !ubicadas.has(l.id));
-  if (resto.length) grupos.push({ titulo: "Sin día asignado todavía", lecciones: resto });
+  if (resto.length) grupos.push({ nivel: "Sin día asignado todavía", lecciones: resto });
   return grupos;
 }
+// Pinta el curso como Básico 1 → Día 1, Día 2…: el nivel solo se escribe cuando cambia
+const pintarCurso = (nivel, dia) => clasesDelCurso().map((c, i, todas) =>
+  (i && todas[i - 1].nivel === c.nivel ? "" : nivel(c.nivel)) + dia(c)).join("");
 
 // ---------------------------------------------------------------
 // EN PALABRAS SIMPLES: explicación «para un niño» al inicio de cada bloque de teoría
@@ -4042,7 +4049,9 @@ function pintarMenu() {
     <a class="m-item ${enPractica ? "activo" : ""}" href="#/practica"><span class="m-ico">🚌</span><span class="m-txt">Práctica sin fin</span></a>
     <a class="m-item ${enGlosario ? "activo" : ""}" href="#/glosario"><span class="m-ico">📖</span><span class="m-txt">Palabras de gramática</span></a>
     <div class="m-titulo">📘 Mi curso</div>
-    ${clasesDelCurso().map(c => `<div class="m-clase">${esc(c.titulo)}</div>` + c.lecciones.map(item).join("")).join("")}
+    ${pintarCurso(n => `<div class="m-nivel">${esc(n)}</div>`,
+      c => c.dia ? `<div class="m-clase">${esc(c.dia)}</div><div class="m-dia">${c.lecciones.map(item).join("")}</div>`
+                 : c.lecciones.map(item).join(""))}
     <div class="m-titulo">➕ Práctica extra</div>
     ${LECCIONES.filter(l => l.grupo !== "curso").map(item).join("")}
     <a class="m-item ${leccion && leccion.id === "repaso" ? "activo" : ""}" href="#/l/repaso"><span class="m-ico">🏆</span><span class="m-txt">Repaso general</span></a>`;
@@ -4119,10 +4128,10 @@ function pintarInicio() {
       </div>
     </div>
     <h2 class="seccion">📘 Mi curso</h2>
-    ${clasesDelCurso().map(c => `
-      <h3 class="seccion clase">${esc(c.titulo)}</h3>
+    ${pintarCurso(n => `<h3 class="seccion nivel">${esc(n)}</h3>`, c => `
+      ${c.dia ? `<h4 class="seccion clase">${esc(c.dia)}</h4>` : ""}
       ${c.temas ? `<p class="temas-clase">En la plataforma: ${c.temas.map(esc).join(" · ")}</p>` : ""}
-      <div class="grid">${c.lecciones.map(tarjetaLeccion).join("")}</div>`).join("")}
+      <div class="grid">${c.lecciones.map(tarjetaLeccion).join("")}</div>`)}
     <h2 class="seccion">➕ Práctica extra</h2>
     <div class="grid">
       ${LECCIONES.filter(l => l.grupo !== "curso").map(tarjetaLeccion).join("")}
