@@ -2840,7 +2840,7 @@ const LECCIONES = [
   // ============================== BÁSICO 3 ==============================
   {
     id: "estacoes", grupo: "curso", icono: "🍂", titulo: "As estações do ano (y el clima)",
-    intro: "Brasil y Perú están en el hemisferio sur: el verano es en diciembre y la Navidad se pasa con calor. Aquí aprendes las cuatro estaciones y cómo hablar del clima.",
+    intro: "Brasil y Perú están en el hemisferio sur: el verano es en diciembre y la Navidad se pasa con calor. Aquí aprendes las cuatro estaciones, cómo hablar del clima y de la temperatura, y las fases de la luna.",
     apuntes: [
       { t: "As quatro estações",
         facil: "Una **estación** es una parte del año con su propio clima: calor, frío, lluvia... El año tiene **cuatro**, como cuatro capítulos de un libro. Sus nombres se parecen muchísimo al español.",
@@ -2857,14 +2857,40 @@ const LECCIONES = [
                 "**a** estação → plural **as estações** (-ão → **-ões**, como *a lição → as lições*)"],
         ej: [["no verão", "en verano"], ["no outono", "en otoño"], ["no inverno", "en invierno"], ["na primavera", "en primavera"]],
         porque: "En español decimos «en verano» sin artículo; en portugués se dice **no verão** («en el verano»). Es la misma contracción *em + o = no* de la lección de artículos." },
-      { t: "Como está o tempo? (el clima)",
-        facil: "Para el clima, los brasileños usan **fazer** (hacer) igual que nosotros: «**hace** calor» = *faz calor*. Y para la lluvia, **chove** (llueve).",
+      { t: "Como está o tempo hoje? (el clima)",
+        facil: "Para decir cómo está el clima **ahora mismo**, se usa **está** + una palabra que termina en **-ndo**: *está chov**endo*** = está lloviendo. También sirve **faz** (hace), igual que en español: *faz calor, faz frio*.",
         tabla: { cab: ["Português", "Español"], pron: [0], filas: [
-          ["Faz calor.", "Hace calor."], ["Faz frio.", "Hace frío."], ["Faz sol.", "Hace sol."], ["Está quente.", "Está caluroso."],
-          ["Chove muito.", "Llueve mucho."], ["Está chovendo.", "Está lloviendo."], ["Está ventando.", "Hace viento."],
-          ["Está nublado.", "Está nublado."], ["Neva no sul.", "Nieva en el sur."], ["Faz trinta graus.", "Hace treinta grados."]] },
-        porque: "**faz** es *fazer* (hacer) con *ele*: *faz calor* = hace calor. Para preguntar: *Como está o tempo?* = ¿Cómo está el tiempo? (**o tempo** = el clima).",
-        ojo: "*Estou com frio* = tengo frío (tú sientes frío). *Faz frio* = hace frío (el clima)." },
+          ["Está chovendo!", "¡Está lloviendo!"], ["Está nevando!", "¡Está nevando!"], ["Está nublado!", "¡Está nublado!"],
+          ["Está ventando!", "¡Hace viento! (está ventando)"], ["Está fazendo sol!", "¡Hace sol! (está haciendo sol)"],
+          ["Faz calor.", "Hace calor."], ["Faz frio.", "Hace frío."], ["Está quente.", "Hace calor (está caluroso)."], ["Chove muito.", "Llueve mucho."]] },
+        porque: "*chovendo, nevando, ventando, fazendo* son **gerundios**: quitas la **-r** y pones **-ndo** (chove**r** → chove**ndo**, faze**r** → faze**ndo**). *nublado* no es gerundio: es como en español. Para preguntar: *Como está o tempo hoje?* = ¿Cómo está el clima hoy? (**o tempo** = el clima, no la hora).",
+        ojo: "*Estou com frio* = tengo frío (lo sientes tú). *Faz frio* = hace frío (el clima)." },
+      { t: "Temperatura máxima e mínima",
+        facil: "La **temperatura** dice cuánto calor o frío hace, en **graus** (grados). La **máxima** es lo más caliente del día (al mediodía) y la **mínima**, lo más frío (en la madrugada).",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["a temperatura máxima", "la temperatura máxima"], ["a temperatura mínima", "la temperatura mínima"],
+          ["graus centígrados (°C)", "grados centígrados (°C)"], ["Quantos graus está fazendo?", "¿Cuántos grados hace?"],
+          ["Está fazendo vinte e cinco graus.", "Hace veinticinco grados."]] },
+        ej: [["Hoje, no Rio de Janeiro, o calor chegou a 40 graus.", "Hoy, en Río de Janeiro, el calor llegó a 40 grados."],
+             ["Ontem, a máxima foi de 38 graus e a mínima, de 22.", "Ayer, la máxima fue de 38 grados y la mínima, de 22."],
+             ["Em Lima, no inverno, a mínima é de 14 graus.", "En Lima, en invierno, la mínima es de 14 grados."],
+             ["Em Puno, à noite, a temperatura chega a 3 graus.", "En Puno, de noche, la temperatura llega a 3 grados."]],
+        porque: "Fíjate en el **de**: *a máxima foi **de** 38 graus* = «la máxima fue **de** 38 grados», igual que en español. Y el plural de *grau* es **graus**: «40 °C» se lee *quarenta graus centígrados*." },
+      { t: "Que calor! Que frio! (exclamaciones)",
+        facil: "Para quejarte o sorprenderte del clima, pon **Que** + la palabra: *Que calor!* = ¡Qué calor! Es igualito al español.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["Que calor! Que sol!", "¡Qué calor! ¡Qué sol!"], ["Que frio! Que vento!", "¡Qué frío! ¡Qué viento!"],
+          ["Que chuva!", "¡Qué lluvia!"], ["Que enchente!", "¡Qué inundación!"], ["O rio transbordou!", "¡El río se desbordó!"]] },
+        porque: "**enchente** es cuando el agua de la lluvia o de un río **sube y cubre las calles** (una inundación). **transbordou** es el perfeito de *transbordar* (desbordarse): el río se salió de su cauce.",
+        ojo: "En portugués **no** se usan los signos de apertura ¡ ¿, y *que* va sin tilde: *Que frio!* (no *¡Qué frío!*)." },
+      { t: "As fases da lua",
+        facil: "La **lua** (luna) cambia de forma durante el mes. Son **cuatro fases**, igual que en español. La única palabra rara es **cheia**: quiere decir **llena**.",
+        tabla: { cab: ["Português", "Español", "Cómo se ve"], pron: [0], filas: [
+          ["a lua nova", "la luna nueva", "casi no se ve (oscura)"], ["o quarto crescente", "el cuarto creciente", "media luna que va creciendo"],
+          ["a lua cheia", "la luna llena", "redonda y brillante"], ["o quarto minguante", "el cuarto menguante", "media luna que se va achicando"]] },
+        ej: [["Hoje é lua cheia.", "Hoy es luna llena."], ["Olha que lua linda!", "¡Mira qué luna tan linda!"],
+             ["Na lua nova, o céu fica bem escuro.", "En luna nueva, el cielo se pone bien oscuro."]],
+        porque: "**cheio / cheia** = lleno / llena: *o ônibus está cheio* (el bus está lleno). **minguante** viene de *minguar* (disminuir): es el «menguante» del español." },
       { t: "As estações no Brasil",
         facil: "Lee cada frase y fíjate en dos cosas: la estación lleva **no / na** delante, y el clima se dice con **faz** o **chove**.",
         ej: [["No verão, os brasileiros vão à praia.", "En verano, los brasileños van a la playa."], ["O Carnaval é no verão.", "El Carnaval es en verano."],
@@ -2884,10 +2910,11 @@ const LECCIONES = [
         porque: "*guarda-chuva* = «guarda» + «lluvia»: lo que te guarda de la lluvia. ¡Fácil de recordar!" }
     ],
     resolver: {
-      p: "Los ejercicios de este tema son de tres tipos: **qué estación es**, **el artículo (no / na)** y **el clima**. Así se piensan:",
+      p: "Los ejercicios de este tema son de cuatro tipos: **qué estación es**, **el artículo (no / na)**, **el clima** y **la temperatura o la luna**. Así se piensan:",
       pasos: ["**Estación:** piensa en Perú, que también está en el hemisferio sur: enero = **verão**, abril = **outono**, julio = **inverno**, octubre = **primavera**.",
               "**no / na:** *verão, outono, inverno* son masculinos → **no**; *primavera* es femenina → **na**.",
-              "**Clima:** «hace calor / frío / sol» = **faz** calor / frio / sol · «llueve» = **chove** · «está lloviendo» = **está chovendo**."],
+              "**Clima:** «hace calor / frío» = **faz** calor / frio · ahora mismo: **está** chove**ndo**, neva**ndo**, venta**ndo**, faze**ndo** sol · ¡qué...! = **Que** calor!",
+              "**Temperatura y luna:** **máxima** = lo más caliente del día, **mínima** = lo más frío · **lua cheia** = luna llena, **lua nova** = luna nueva."],
       resueltos: [
         { f: "___ verão faz muito calor no Rio.", r: "No",
           x: "*verão* es masculino (**o** verão) → em + o = **no**.", es: "«**En** verano hace mucho calor en Río» (en portugués: «en **el** verano»)." },
@@ -2898,9 +2925,13 @@ const LECCIONES = [
         { f: "Hoje ___ muito frio.", r: "faz",
           x: "El clima se dice con *fazer* (hacer): ele → **faz**. ¡Igual que en español!", es: "«Hoy **hace** mucho frío.»" },
         { f: "Leve o guarda-chuva: está ___.", r: "chovendo",
-          x: "«está llov**iendo**» → gerundio de *chover*: chove**r** → chove**ndo**.", es: "«Lleva el paraguas: está **lloviendo**.»" }],
-      consejos: ["**El truco final:** el clima se dice igual que en español: *faz calor* (hace calor), *faz frio* (hace frío), *chove* (llueve).",
-                 "**Resumen:** o verão · o outono · o inverno · a primavera · **no** verão / **na** primavera · as estações."]
+          x: "«está llov**iendo**» → gerundio de *chover*: chove**r** → chove**ndo**.", es: "«Lleva el paraguas: está **lloviendo**.»" },
+        { f: "Ontem, a ___ foi de 38 graus e a mínima, de 22.", r: "máxima",
+          x: "38 es más que 22 → lo más caliente del día es la **máxima**.", es: "«Ayer, la **máxima** fue de 38 grados y la mínima, de 22.»" },
+        { f: "Hoje a lua está redonda e brilhante: é lua ___.", r: "cheia",
+          x: "Redonda y completa = llena → **cheia** (*cheio / cheia* = lleno / llena).", es: "«Hoy la luna está redonda y brillante: es luna **llena**.»" }],
+      consejos: ["**El truco final:** el clima se dice igual que en español: *faz calor* (hace calor), *está chovendo* (está lloviendo), *Que frio!* (¡qué frío!).",
+                 "**Resumen:** o verão · o outono · o inverno · a primavera · **no** verão / **na** primavera · está chovendo / nevando / ventando / fazendo sol · máxima e mínima · lua nova, quarto crescente, lua cheia, quarto minguante."]
     },
     items: [
       { pt: "o verão", es: "el verano" }, { pt: "o outono", es: "el otoño" }, { pt: "o inverno", es: "el invierno" }, { pt: "a primavera", es: "la primavera" },
@@ -2909,7 +2940,12 @@ const LECCIONES = [
       { pt: "o vento", es: "el viento" }, { pt: "a neve", es: "la nieve" }, { pt: "a garoa", es: "la garúa, la llovizna" },
       { pt: "nublado", es: "nublado" }, { pt: "quente", es: "caliente, caluroso" }, { pt: "chover", es: "llover" }, { pt: "chove", es: "llueve" },
       { pt: "o guarda-chuva", es: "el paraguas" }, { pt: "o casaco", es: "el abrigo" }, { pt: "a folha", es: "la hoja" },
-      { pt: "a árvore", es: "el árbol", n: "¡Ojo! En portugués es femenino: a árvore." }, { pt: "o grau", es: "el grado (de temperatura)" }
+      { pt: "a árvore", es: "el árbol", n: "¡Ojo! En portugués es femenino: a árvore." }, { pt: "o grau", es: "el grado (de temperatura)" },
+      { pt: "a temperatura", es: "la temperatura" }, { pt: "a máxima", es: "la (temperatura) máxima" }, { pt: "a mínima", es: "la (temperatura) mínima" },
+      { pt: "Está nevando!", es: "¡Está nevando!" }, { pt: "Está ventando!", es: "¡Hace viento!" }, { pt: "Está fazendo sol!", es: "¡Hace sol!" },
+      { pt: "Que calor!", es: "¡Qué calor!" }, { pt: "a enchente", es: "la inundación" }, { pt: "O rio transbordou!", es: "¡El río se desbordó!" },
+      { pt: "a lua", es: "la luna" }, { pt: "a lua nova", es: "la luna nueva" }, { pt: "o quarto crescente", es: "el cuarto creciente" },
+      { pt: "a lua cheia", es: "la luna llena" }, { pt: "o quarto minguante", es: "el cuarto menguante" }
     ],
     ejercicios: [
       { tipo: "completar", frase: "___ inverno faz frio no sul do Brasil.", resp: ["no"], pista: "em + o",
@@ -2951,7 +2987,27 @@ const LECCIONES = [
       { tipo: "marcar", frase: "*Está nublado* significa:", opciones: ["Está nublado.", "Está nevando.", "Hace sol."], resp: 0, oir: "Está nublado.",
         explica: "**nublado** = nublado, igual que en español.", espanol: "«Está nublado» → *Está nublado*." },
       { tipo: "marcar", frase: "*Estou com frio* significa:", opciones: ["Tengo frío.", "Hace frío.", "Estoy resfriado."], resp: 0, oir: "Estou com frio.",
-        explica: "*estar com frio* = **tener frío** (lo sientes tú). *Faz frio* = hace frío (el clima).", espanol: "«Tengo frío» → *Estou com frio* (literal: «estoy con frío»)." }
+        explica: "*estar com frio* = **tener frío** (lo sientes tú). *Faz frio* = hace frío (el clima).", espanol: "«Tengo frío» → *Estou com frio* (literal: «estoy con frío»)." },
+      { tipo: "completar", frase: "Está ___ sol: vamos à praia!", resp: ["fazendo"], pista: "fazer",
+        explica: "*Está fazendo sol* = «está haciendo sol» (hace sol). Gerundio de *fazer*: faze**r** → faze**ndo**.", espanol: "«¡**Hace** sol: vamos a la playa!»" },
+      { tipo: "completar", frase: "Está ___ na serra: tudo está branco.", resp: ["nevando"], pista: "nevar",
+        explica: "Todo blanco → nieve. Ahora mismo → *estar* + gerundio: neva**r** → neva**ndo**.", espanol: "«Está **nevando** en la sierra: todo está blanco.»" },
+      { tipo: "completar", frase: "Ontem, a ___ foi de 38 graus e a mínima, de 22.", resp: ["máxima"], pista: "la más alta",
+        explica: "38 es más que 22 → lo más caliente del día es la **máxima**.", espanol: "«Ayer, la **máxima** fue de 38 grados y la mínima, de 22.»" },
+      { tipo: "completar", frase: "Que ___! Vou tomar um sorvete.", resp: ["calor"], pista: "¡qué...!",
+        explica: "Te vas a tomar un helado → hace calor → **Que calor!** (*que* sin tilde, igual que «¡qué calor!»).", espanol: "«¡Qué **calor**! Voy a tomar un helado.»" },
+      { tipo: "completar", frase: "Hoje a lua está redonda e brilhante: é lua ___.", resp: ["cheia"], pista: "llena",
+        explica: "Redonda y completa = llena → **cheia** (*cheio / cheia* = lleno / llena).", espanol: "«Hoy la luna está redonda y brillante: es luna **llena**.»" },
+      { tipo: "marcar", frase: "*Que enchente!* significa:", opciones: ["¡Qué inundación!", "¡Qué calor!", "¡Qué nieve!"], resp: 0, oir: "Que enchente!",
+        explica: "**enchente** = inundación: el agua sube y cubre las calles.", espanol: "«¡Qué inundación!» → *Que enchente!*" },
+      { tipo: "marcar", frase: "*O rio transbordou!* significa:", opciones: ["¡El río se desbordó!", "¡El río se secó!", "¡El río está frío!"], resp: 0, oir: "O rio transbordou!",
+        explica: "**transbordou** = se desbordó (perfeito de *transbordar*): el agua se salió del río.", espanol: "«¡El río se desbordó!» → *O rio transbordou!*" },
+      { tipo: "marcar", frase: "«Luna llena» se dice:", opciones: ["lua cheia", "lua nova", "lua chea"], resp: 0, oir: "lua cheia",
+        explica: "**cheia** = llena. *lua nova* = luna nueva. *chea* no existe.", espanol: "«luna llena» → *lua cheia*." },
+      { tipo: "marcar", frase: "«Cuarto menguante» se dice:", opciones: ["quarto minguante", "quarto crescente", "quarto menguante"], resp: 0, oir: "quarto minguante",
+        explica: "«menguante» → **minguante** (con *i*). *crescente* = creciente.", espanol: "«cuarto menguante» → *quarto minguante*." },
+      { tipo: "marcar", frase: "En portugués, «¡Qué frío!» se escribe:", opciones: ["Que frio!", "¡Que frio!", "¡Qué frío!"], resp: 0, oir: "Que frio!",
+        explica: "El portugués **no** usa ¡ ni ¿ al comienzo, y aquí *que* va sin tilde: **Que frio!**", espanol: "«¡Qué frío!» → *Que frio!*" }
     ]
   },
 
@@ -2960,41 +3016,62 @@ const LECCIONES = [
     intro: "El pretérito imperfeito es el pasado de lo que pasaba siempre, de cómo eran las cosas y de lo que estaba pasando. ¡Es casi igual al español: hablaba → falava, comía → comia!",
     apuntes: [
       { t: "¿Para qué sirve el imperfeito?",
-        facil: "Es el pasado para **contar cómo era tu vida antes**: «cuando era niño, **jugaba** en el parque». No es algo que pasó una vez: es algo que **pasaba muchas veces** o que **estaba pasando**.",
-        lista: ["**Costumbres del pasado** (lo que hacías siempre): *Quando eu era criança, brincava na rua.*",
-                "**Descripciones en el pasado** (cómo era algo o alguien): *A casa era grande e tinha um jardim.*",
-                "**Una acción que estaba pasando** cuando ocurrió otra: *Eu dormia quando o telefone tocou.*",
-                "**La hora y la edad en el pasado**: *Eram dez horas.* · *Eu tinha oito anos.*"],
-        porque: "En español usamos este tiempo igualito: «jugaba», «era», «tenía», «dormía». Si en español dirías **-aba** o **-ía**, en portugués va el imperfeito." },
+        facil: "Es el pasado para **contar cómo era tu vida antes**: «cuando era niño, **jugaba** en el parque». No es algo que pasó una vez y ya: es algo que **pasaba muchas veces**, que **estaba pasando**, o **cómo era** algo.",
+        p: "En la clase se define así: *O pretérito imperfeito indica ações que não foram concluídas, descrições do passado, hábitos e costumes* (acciones que no terminaron, descripciones del pasado, hábitos y costumbres). Y se ven **7 usos**:",
+        lista: ["**1. Um hábito do passado** (una costumbre, lo que hacías siempre): *Quando eu era criança, brincava na rua todos os dias.*",
+                "**2. Um fato interrompido** (algo que estaba pasando y otra cosa lo cortó): *Eu tomava banho quando a luz acabou.*",
+                "**3. Fatos simultâneos** (dos cosas al mismo tiempo, con *enquanto* = mientras): *Enquanto eu cozinhava, meu filho fazia a lição.*",
+                "**4. Um fato não concretizado** (un plan que no se cumplió): *Eu ia viajar, mas fiquei doente.*",
+                "**5. Um evento repetitivo** (algo que se repetía una y otra vez en una época): *Naquele mês, chovia todos os dias.*",
+                "**6. Descrever fatos, pessoas ou coisas** (cómo era algo o alguien, la hora, la edad): *Minha avó era baixinha e tinha olhos verdes.*",
+                "**7. Período no passado** (dónde o cómo estabas, aunque no sea costumbre): *Onde você estava na semana passada?*"],
+        porque: "En español usamos este tiempo igualito: «jugaba», «era», «tenía», «estaba». Si en español dirías **-aba** o **-ía**, en portugués va el imperfeito." },
       { t: "Verbos en -AR: -ava",
         facil: "Quita el *-ar* y pon **-ava**. Es el «-aba» del español, pero con **v**: habl**aba** → fal**ava**.",
-        tabla: { cab: ["", "FALAR", "Español"], filas: [
-          ["eu", "falava", "hablaba"], ["você / ele / ela", "falava", "hablaba"], ["nós", "falávamos", "hablábamos"], ["vocês / eles / elas", "falavam", "hablaban"]] },
+        tabla: { cab: ["", "MORAR", "FALAR", "Español"], filas: [
+          ["eu", "morava", "falava", "vivía / hablaba"], ["você / ele / ela", "morava", "falava", "vivía / hablaba"],
+          ["nós", "morávamos", "falávamos", "vivíamos / hablábamos"], ["vocês / eles / elas", "moravam", "falavam", "vivían / hablaban"]] },
         ej: [["Eu morava em Arequipa.", "Yo vivía en Arequipa."], ["Ela trabalhava num banco.", "Ella trabajaba en un banco."],
              ["Nós estudávamos juntos.", "Estudiábamos juntos."], ["Eles jogavam futebol todo sábado.", "Ellos jugaban fútbol todos los sábados."]],
         porque: "*nós* lleva tilde: fal**á**vamos, igual que en español habl**á**bamos. Y **eu** y **ele** son iguales: *eu falava / ele falava* (como «yo hablaba / él hablaba»)." },
       { t: "Verbos en -ER e -IR: -ia",
         facil: "Quita el *-er* o *-ir* y pon **-ia**. ¡Igual que en español! com**ía** → com**ia**, viv**ía** → viv**ia**. Solo que en portugués la *i* no lleva tilde.",
-        tabla: { cab: ["", "COMER", "PARTIR", "Español"], filas: [
-          ["eu", "comia", "partia", "comía / partía"], ["você / ele / ela", "comia", "partia", "comía / partía"],
-          ["nós", "comíamos", "partíamos", "comíamos / partíamos"], ["vocês / eles / elas", "comiam", "partiam", "comían / partían"]] },
+        tabla: { cab: ["", "VENDER", "PARTIR", "Español"], filas: [
+          ["eu", "vendia", "partia", "vendía / partía"], ["você / ele / ela", "vendia", "partia", "vendía / partía"],
+          ["nós", "vendíamos", "partíamos", "vendíamos / partíamos"], ["vocês / eles / elas", "vendiam", "partiam", "vendían / partían"]] },
         ej: [["Eu comia muito doce.", "Yo comía muchos dulces."], ["Você bebia café de manhã?", "¿Tomabas café en la mañana?"],
              ["Nós vivíamos perto da praia.", "Vivíamos cerca de la playa."], ["Elas abriam a loja às oito.", "Ellas abrían la tienda a las ocho."]],
-        porque: "*comia* no lleva tilde porque en portugués la fuerza ya cae sola en la **i** (co-**mi**-a). Solo *nós* lleva tilde: com**í**amos." },
+        porque: "*vendia* no lleva tilde porque en portugués la fuerza ya cae sola en la **i** (ven-**di**-a). Solo *nós* lleva tilde: vend**í**amos.",
+        ojo: "Si en algún material ves *vendiamos* o *partiamos* sin tilde, es un error de tipeo: con **nós** siempre va tilde → vend**í**amos, part**í**amos." },
       { t: "Solo 4 irregulares: SER, TER, VIR, PÔR",
         facil: "Casi todos los verbos siguen las reglas. Solo **cuatro** se portan diferente, y hay que aprendérselos de memoria. El más usado es **ser → era**, ¡igual que en español!",
         tabla: { cab: ["", "SER", "TER", "VIR", "PÔR"], filas: [
           ["eu", "era", "tinha", "vinha", "punha"], ["você / ele / ela", "era", "tinha", "vinha", "punha"],
           ["nós", "éramos", "tínhamos", "vínhamos", "púnhamos"], ["vocês / eles / elas", "eram", "tinham", "vinham", "punham"]] },
+        lista: ["**SER → era**: características, nacionalidad, estado civil, de qué material era algo, religión: *A casa era de madeira.* · *Eles eram namorados.*",
+                "**TER → tinha**: lo que tenías, la familia, la edad, cómo eran las cosas: *Eu tinha um cachorro.* · *Ela tinha vinte anos.*",
+                "**VIR → vinha**: cómo venías o llegabas a un lugar (*locomoção*): *Eu vinha a pé para a escola.*",
+                "**PÔR → punha**: poner o colocar, sobre todo ropa y objetos: *Ela sempre punha o casaco antes de sair.*"],
         ej: [["Eu era muito tímido.", "Yo era muy tímido."], ["Ela tinha cabelo comprido.", "Ella tenía el cabello largo."],
-             ["Nós vínhamos de ônibus.", "Veníamos en bus."], ["Eles eram vizinhos.", "Ellos eran vecinos."]],
+             ["Nós vínhamos de ônibus.", "Veníamos en bus."], ["Minha mãe punha a mesa às sete.", "Mi mamá ponía la mesa a las siete."]],
         porque: "Compara con el español: *era, tenía, venía, ponía*. **ser** es idéntico (*era, éramos, eran*). En *tinha* el **nh** suena como ñ: *tíña*.",
-        ojo: "**estar** e **ir** son regulares en el imperfeito: *estava* (estaba), *ia* (iba). ¡Igual que en español!" },
+        ojo: "**estar** e **ir** son regulares en el imperfeito: *estava* (estaba), *ia* (iba). Y con **nós** siempre hay tilde: *éramos, tínhamos, vínhamos, púnhamos*." },
+      { t: "Dos fórmulas muy usadas: ESTAVA + -NDO e IA + VERBO",
+        facil: "Son dos «combos» que usas en español todos los días: «**estaba** limpi**ando**» y «**iba a** viajar». En portugués son casi iguales: *estava limpa**ndo*** e *ia viajar*.",
+        tabla: { cab: ["Fórmula", "Para qué sirve", "Ejemplo"], filas: [
+          ["**estava + gerundio (-ndo)**", "algo que **estaba pasando** (y otra cosa lo interrumpió)", "*Eu estava limpando a casa quando ela chegou.*"],
+          ["**ia + infinitivo**", "un **plan que no se cumplió**", "*Eu ia dar um discurso, mas não tive oportunidade.*"]] },
+        ej: [["Nós estávamos jantando quando a luz acabou.", "Estábamos cenando cuando se fue la luz."],
+             ["Eu estava dormindo quando você ligou.", "Estaba durmiendo cuando llamaste."],
+             ["Eu ia te ligar, mas esqueci.", "Te iba a llamar, pero me olvidé."],
+             ["Nós íamos comer aqui, mas está muito caro.", "Íbamos a comer aquí, pero está muy caro."]],
+        porque: "Gerundio: quita la **-r** y pon **-ndo**: limpa**r** → limpa**ndo**, come**r** → come**ndo**, dormi**r** → dormi**ndo**. Y *estar* es regular: eu / ele **estava**, nós **estávamos**, eles **estavam**.",
+        ojo: "En portugués **no va la «a»**: «iba **a** viajar» = *ia viajar* (no *ia a viajar*)." },
       { t: "Palabras que piden imperfeito",
         facil: "Hay palabras que son como una **alarma**: cuando las ves, casi seguro va el imperfeito. Por ejemplo «antes», «cuando era niño», «siempre».",
         tabla: { cab: ["Português", "Español"], pron: [0], filas: [
           ["antigamente", "antiguamente, antes"], ["quando eu era criança", "cuando era niño"], ["naquela época", "en esa época"],
-          ["sempre", "siempre"], ["todos os dias", "todos los días"], ["geralmente", "generalmente"], ["enquanto", "mientras"]] },
+          ["sempre", "siempre"], ["todos os dias", "todos los días"], ["toda hora", "a cada rato"], ["geralmente", "generalmente"], ["enquanto", "mientras"]] },
         ej: [["Antigamente as pessoas escreviam cartas.", "Antiguamente la gente escribía cartas."],
              ["Quando eu era criança, morava no interior.", "Cuando era niño, vivía en el interior."],
              ["Naquela época não existia internet.", "En esa época no existía internet."],
@@ -3026,16 +3103,22 @@ const LECCIONES = [
         { f: "Eu ___ dez anos. (ter)", r: "tinha",
           x: "La edad en el pasado → imperfeito de *ter* (irregular) → **tinha**.", es: "«Yo **tenía** diez años.»" },
         { f: "Enquanto ela ___, eu lia. (dormir)", r: "dormia",
-          x: "*enquanto* (mientras) → una acción que estaba pasando → imperfeito. *dormir* es -ir → ela **dormia**.", es: "«Mientras ella **dormía**, yo leía.»" }],
+          x: "*enquanto* (mientras) → una acción que estaba pasando → imperfeito. *dormir* es -ir → ela **dormia**.", es: "«Mientras ella **dormía**, yo leía.»" },
+        { f: "Nós ___ jantando quando a luz acabou. (estar)", r: "estávamos",
+          x: "Estaba pasando y algo lo cortó (*a luz acabou*) → **estava + -ndo**. *estar* es -ar → nós **-ávamos** → **estávamos**.", es: "«**Estábamos** cenando cuando se fue la luz.»" },
+        { f: "Eu ___ te ligar, mas esqueci. (ir)", r: "ia",
+          x: "*mas esqueci* → el plan **no se cumplió** → *ir* en imperfeito + infinitivo: **ia** ligar («iba a llamar»), sin la *a*.", es: "«Te **iba** a llamar, pero me olvidé.»" }],
       consejos: ["**El truco final:** si en español terminas en **-aba** o **-ía**, en portugués terminas en **-ava** o **-ia**. ¡Cambia la b por la v y listo!",
-                 "**Resumen:** -ar → -ava, -ava, -ávamos, -avam · -er / -ir → -ia, -ia, -íamos, -iam · ser → era · ter → tinha · vir → vinha · pôr → punha."]
+                 "**Resumen:** -ar → -ava, -ava, -ávamos, -avam · -er / -ir → -ia, -ia, -íamos, -iam · ser → era · ter → tinha · vir → vinha · pôr → punha · estava + -ndo (estaba pasando) · ia + verbo (plan que no se cumplió)."]
     },
     items: [
       { pt: "antigamente", es: "antiguamente, antes" }, { pt: "naquela época", es: "en esa época" }, { pt: "enquanto", es: "mientras" },
       { pt: "a infância", es: "la infancia" }, { pt: "quando eu era criança", es: "cuando era niño" }, { pt: "geralmente", es: "generalmente" },
       { pt: "era", es: "era (ser)" }, { pt: "tinha", es: "tenía (ter)" }, { pt: "vinha", es: "venía (vir)" }, { pt: "punha", es: "ponía (pôr)" },
       { pt: "estava", es: "estaba (estar)" }, { pt: "ia", es: "iba (ir)" }, { pt: "fazia", es: "hacía (fazer)" }, { pt: "falava", es: "hablaba (falar)" },
-      { pt: "comia", es: "comía (comer)" }, { pt: "brincar", es: "jugar (los niños)" }, { pt: "os vizinhos", es: "los vecinos" }, { pt: "a louça", es: "los platos, la vajilla" }
+      { pt: "comia", es: "comía (comer)" }, { pt: "brincar", es: "jugar (los niños)" }, { pt: "os vizinhos", es: "los vecinos" }, { pt: "a louça", es: "los platos, la vajilla" },
+      { pt: "púnhamos", es: "poníamos (pôr)" }, { pt: "toda hora", es: "a cada rato" }, { pt: "estava limpando", es: "estaba limpiando" },
+      { pt: "Eu ia te ligar.", es: "Te iba a llamar." }, { pt: "a luz acabou", es: "se fue la luz" }
     ],
     ejercicios: [
       { tipo: "completar", frase: "Quando eu era criança, eu ___ na rua.", resp: ["brincava"], pista: "brincar",
@@ -3079,7 +3162,27 @@ const LECCIONES = [
       { tipo: "marcar", frase: "¿Para qué sirve el imperfeito?", opciones: ["Costumbres y descripciones del pasado", "Acciones del futuro", "Lo que pasa ahora mismo"], resp: 0,
         explica: "El imperfeito cuenta **cómo era** algo y **qué pasaba siempre**: *Eu brincava na rua*.", espanol: "como «jugaba», «era», «tenía» en español." },
       { tipo: "marcar", frase: "«Tenía ocho años» se dice:", opciones: ["Eu tinha oito anos.", "Eu tive oito anos.", "Eu tenho oito anos."], resp: 0, oir: "Eu tinha oito anos.",
-        explica: "La edad en el pasado → imperfeito: **tinha** (*tive* = tuve · *tenho* = tengo).", espanol: "«tenía» → *tinha*." }
+        explica: "La edad en el pasado → imperfeito: **tinha** (*tive* = tuve · *tenho* = tengo).", espanol: "«tenía» → *tinha*." },
+      { tipo: "completar", frase: "Eu ___ te ligar, mas esqueci.", resp: ["ia"], pista: "ir",
+        explica: "Un plan que **no se cumplió** (*mas esqueci*) → *ir* en imperfeito + infinitivo: **ia** ligar. ¡Sin la «a» del español!", espanol: "«Te **iba** a llamar, pero me olvidé.»" },
+      { tipo: "completar", frase: "Nós ___ jantando quando a luz acabou.", resp: ["estávamos"], pista: "estar",
+        explica: "Estaba pasando y algo lo cortó → **estava + -ndo**. nós → **estávamos** (con tilde).", espanol: "«**Estábamos** cenando cuando se fue la luz.»" },
+      { tipo: "completar", frase: "Eu estava ___ a casa quando ela chegou.", resp: ["limpando"], pista: "limpar (gerundio)",
+        explica: "Después de *estava* va el gerundio: quita la **-r** y pon **-ndo** → limpa**ndo**.", espanol: "«Estaba **limpiando** la casa cuando ella llegó.»" },
+      { tipo: "completar", frase: "Enquanto eu ___, meu filho fazia a lição.", resp: ["cozinhava"], pista: "cozinhar",
+        explica: "*enquanto* (mientras) → dos cosas al mismo tiempo → imperfeito. *cozinhar* -ar → eu **cozinhava**.", espanol: "«Mientras yo **cocinaba**, mi hijo hacía la tarea.»" },
+      { tipo: "completar", frase: "Naquele mês, ___ todos os dias.", resp: ["chovia"], pista: "chover",
+        explica: "Algo que se repetía en una época (*todos os dias*) → imperfeito. *chover* -er → **chovia** («llovía»).", espanol: "«En ese mes **llovía** todos los días.»" },
+      { tipo: "completar", frase: "Nós ___ a mesa às sete.", resp: ["púnhamos"], pista: "pôr",
+        explica: "*pôr* es irregular: nós → **púnhamos** («poníamos»), con tilde en la *ú*.", espanol: "«**Poníamos** la mesa a las siete.»" },
+      { tipo: "marcar", frase: "«Iba a viajar» se dice:", opciones: ["Eu ia viajar.", "Eu ia a viajar.", "Eu fui viajar."], resp: 0, oir: "Eu ia viajar.",
+        explica: "«iba a + verbo» = **ia + verbo**, sin la *a*. (*fui viajar* = fui a viajar, y sí viajé).", espanol: "«Iba a viajar» → *Eu ia viajar*." },
+      { tipo: "marcar", frase: "*Eu ia dar um discurso, mas não tive oportunidade* es un ejemplo de:", opciones: ["un plan que no se cumplió", "una costumbre", "una descripción"], resp: 0,
+        oir: "Eu ia dar um discurso, mas não tive oportunidade.", explica: "*ia dar* = iba a dar... *mas não tive oportunidade* → el plan **no se cumplió** (*fato não concretizado*).",
+        espanol: "«Iba a dar un discurso, pero no tuve oportunidad.»" },
+      { tipo: "marcar", frase: "*Onde você estava na semana passada?* va en imperfeito porque:", opciones: ["pregunta dónde estabas en un período", "es una costumbre", "es una acción que interrumpe"], resp: 0,
+        oir: "Onde você estava na semana passada?", explica: "Es el uso **período no passado**: dónde o cómo estabas durante un tiempo → **estava**.",
+        espanol: "«¿Dónde **estabas** la semana pasada?»" }
     ]
   },
 
@@ -3106,7 +3209,19 @@ const LECCIONES = [
           ["ontem (ayer)", "antigamente (antiguamente)"], ["anteontem (anteayer)", "quando eu era criança (cuando era niño)"],
           ["na semana passada (la semana pasada)", "todos os dias (todos los días)"], ["no ano passado (el año pasado)", "sempre (siempre)"],
           ["uma vez, duas vezes (una vez, dos veces)", "geralmente (generalmente)"], ["de repente (de repente)", "enquanto (mientras)"]] },
-        ojo: "*sempre* puede ir con los dos (*sempre fui feliz*), pero para costumbres casi siempre va con imperfeito." },
+        ojo: "Son **pistas**, no reglas fijas. *sempre* puede ir con los dos (*sempre fui feliz*), y *ontem* también va con imperfeito cuando describes o algo estaba pasando: mira el bloque siguiente." },
+      { t: "¡Ojo! «Ontem» también va con imperfeito",
+        facil: "Palabras como *ontem* solo dicen **cuándo** pasó. Lo que decide el tiempo es **qué tipo de acción** es: si es una **foto** (pasó y terminó) → perfeito. Si es el **fondo** (cómo estaba todo, qué estaba pasando, un plan que no salió) → imperfeito, aunque diga *ontem*.",
+        lista: ["**Acción terminada** → perfeito: *Ontem eu comi pizza.*",
+                "**Cómo estaba algo** (descripción) → imperfeito: *Ontem o dia estava ótimo para a praia.*",
+                "**Lo que estaba pasando** en ese momento → imperfeito: *Ontem às oito eu estava jantando.*",
+                "**Un plan que no salió** → imperfeito: *Ontem eu ia para a praia, mas estava chovendo.*",
+                "**Dónde o cómo estabas** (un período) → imperfeito: *Onde você estava na semana passada?*"],
+        ej: [["Ontem o dia estava ótimo para a praia.", "Ayer el día estaba buenísimo para la playa."],
+             ["Ontem às oito eu estava jantando.", "Ayer a las ocho estaba cenando."],
+             ["Ontem eu ia para a praia, mas estava chovendo.", "Ayer iba a ir a la playa, pero estaba lloviendo."],
+             ["Como você estava ontem?", "¿Cómo estabas ayer?"]],
+        porque: "En español pasa lo mismo: «ayer **estaba** cansado», «ayer **iba** a salir, pero llovió». Si en español te sale **-aba / -ía**, en portugués también va el imperfeito." },
       { t: "Los irregulares en perfeito",
         facil: "En el perfeito hay más verbos rebeldes. Los más usados son **ser / ir** (¡iguales: *fui*!), **ter**, **estar** y **fazer**. Compáralos con el español: *fui, tuve, estuve, hice*.",
         tabla: { cab: ["", "SER / IR", "TER", "ESTAR", "FAZER"], filas: [
@@ -3125,7 +3240,7 @@ const LECCIONES = [
     resolver: {
       p: "En los ejercicios eliges **perfeito o imperfeito** y conjugas. Tres pasos:",
       pasos: ["**Paso 1: dilo en español.** ¿Dirías «comí» o «comía»? ¿«fui» o «iba»? Tu oído de hispanohablante acierta casi siempre.",
-              "**Paso 2: busca la pista.** *ontem, semana passada, de repente* → perfeito · *antigamente, sempre, todos os dias, enquanto* → imperfeito.",
+              "**Paso 2: busca la pista.** *ontem, semana passada, de repente* → casi siempre perfeito · *antigamente, sempre, todos os dias, enquanto* → imperfeito. Ojo: si describes cómo estaba algo, algo estaba pasando o un plan no salió, va imperfeito aunque diga *ontem*.",
               "**Paso 3: conjuga.** Perfeito (-ar): *-ei, -ou, -amos, -aram* · (-er / -ir): *-i, -eu / -iu, -emos / -imos, -eram / -iram*. Imperfeito: *-ava* / *-ia*."],
       resueltos: [
         { f: "Ontem eu ___ pizza. (comer)", r: "comi",
@@ -3139,7 +3254,9 @@ const LECCIONES = [
         { f: "A casa dos meus avós ___ enorme. (ser)", r: "era",
           x: "Descripción (cómo era la casa) → imperfeito → **era**.", es: "«La casa de mis abuelos **era** enorme.»" },
         { f: "De repente, ela ___ a porta. (abrir)", r: "abriu",
-          x: "*de repente* → acción puntual → perfeito. *abrir* -ir, ela → **abriu**.", es: "«De repente, ella **abrió** la puerta.»" }],
+          x: "*de repente* → acción puntual → perfeito. *abrir* -ir, ela → **abriu**.", es: "«De repente, ella **abrió** la puerta.»" },
+        { f: "Ontem eu ___ para a praia, mas estava chovendo. (ir)", r: "ia",
+          x: "Paso 1: «ayer **iba** a ir a la playa, pero...» → el plan **no se cumplió**. Aunque diga *ontem*, va **imperfeito**: eu **ia**.", es: "«Ayer **iba** a ir a la playa, pero estaba lloviendo.»" }],
       consejos: ["**El truco final:** dilo en español. Si suena **-é, -í, -ó** (hablé, comí, abrió) → perfeito. Si suena **-aba, -ía** (hablaba, comía) → imperfeito.",
                  "**Resumen:** perfeito = una foto de una acción terminada · imperfeito = el fondo de la película: costumbres, descripciones y lo que estaba pasando."]
     },
@@ -3164,8 +3281,8 @@ const LECCIONES = [
         explica: "Descripción → imperfeito de *ser* → **era**.", espanol: "«La casa de mis abuelos **era** enorme.»" },
       { tipo: "completar", frase: "De repente, ela ___ a porta.", resp: ["abriu"], pista: "abrir",
         explica: "*de repente* → acción puntual → perfeito: abrir, ela → **abriu**.", espanol: "«De repente, ella **abrió** la puerta.»" },
-      { tipo: "completar", frase: "Na semana passada eles ___ muito.", resp: ["trabalharam"], pista: "trabalhar",
-        explica: "*na semana passada* → periodo terminado → perfeito. trabalhar, eles → **-aram** → **trabalharam**.", espanol: "«La semana pasada ellos **trabajaron** mucho.»" },
+      { tipo: "completar", frase: "Na semana passada eles ___ para Cusco.", resp: ["viajaram"], pista: "viajar",
+        explica: "*na semana passada* + un viaje que ya terminó → perfeito. viajar, eles → **-aram** → **viajaram**.", espanol: "«La semana pasada ellos **viajaron** a Cusco.»" },
       { tipo: "completar", frase: "Antigamente eu ___ em Cusco.", resp: ["morava"], pista: "morar",
         explica: "*antigamente* → imperfeito: morar, eu → **morava**.", espanol: "«Antes **vivía** en Cusco.»" },
       { tipo: "completar", frase: "Ontem eu ___ um bolo de chocolate.", resp: ["fiz"], pista: "fazer",
@@ -3194,7 +3311,16 @@ const LECCIONES = [
         explica: "Como en español: «fui» es el pasado de **ser** y de **ir**.", espanol: "«Fui feliz» (ser) · «Fui a Lima» (ir)." },
       { tipo: "marcar", frase: "En *Eu lia quando ela chegou*, la acción que interrumpe es:", opciones: ["chegou (perfeito)", "lia (imperfeito)"], resp: 0,
         oir: "Eu lia quando ela chegou.", explica: "*lia* (leía) es el fondo; **chegou** (llegó) es lo que pasó de golpe → perfeito.",
-        espanol: "«Yo leía cuando ella **llegó**.»" }
+        espanol: "«Yo leía cuando ella **llegó**.»" },
+      { tipo: "completar", frase: "Ontem eu ___ para a praia, mas estava chovendo.", resp: ["ia"], pista: "ir",
+        explica: "El plan **no se cumplió** (*mas estava chovendo*) → imperfeito, aunque diga *ontem*: eu **ia**.", espanol: "«Ayer **iba** a ir a la playa, pero estaba lloviendo.»" },
+      { tipo: "completar", frase: "Ontem, quando eu acordei, o céu ___ cinza.", resp: ["estava"], pista: "estar",
+        explica: "Describe **cómo estaba** el cielo en ese momento → imperfeito, aunque diga *ontem*: **estava**.", espanol: "«Ayer, cuando me desperté, el cielo **estaba** gris.»" },
+      { tipo: "completar", frase: "Ontem às oito nós ___ jantando.", resp: ["estávamos"], pista: "estar",
+        explica: "Algo que **estaba pasando** a esa hora → *estar* en imperfeito + gerundio: nós → **estávamos**.", espanol: "«Ayer a las ocho **estábamos** cenando.»" },
+      { tipo: "marcar", frase: "*Ontem o dia estava ótimo*: ¿por qué va imperfeito si dice *ontem*?", opciones: ["Porque describe cómo estaba el día", "Porque es una acción que interrumpe", "Es un error: debería ser perfeito"], resp: 0,
+        oir: "Ontem o dia estava ótimo.", explica: "*ontem* solo dice cuándo. Aquí se **describe** cómo estaba el día (el fondo) → **imperfeito**.",
+        espanol: "«Ayer el día **estaba** buenísimo», igual que en español." }
     ]
   },
 
@@ -5914,7 +6040,7 @@ const CATEGORIAS = [
   { id: "clima", t: "🍂 Estaciones y clima", g: [() => genEstacao(), () => genBanco(BANCO_ESTACOES), () => genBanco(BANCO_ESTACOES),
                                                 () => genVocab(["estacoes"]), () => genCurso(["estacoes"])] },
   { id: "pasado", t: "🕰️ Pasado: perfeito e imperfeito", g: [() => genImperfeito(), () => genImperfeito(), () => genPerfImperf(), () => genPerfImperf(),
-                                                            () => genBanco(BANCO_PERFEITO), () => genCurso(["imperfeito", "perfimperf"])] },
+                                                            () => genEstavaIa(), () => genBanco(BANCO_PERFEITO), () => genCurso(["imperfeito", "perfimperf"])] },
   { id: "comparar", t: "📊 Comparar", g: [() => genComparativo(), () => genComparativo(), () => genIssimo(), () => genBanco(BANCO_COMPARATIVO),
                                          () => genCurso(["comparativo"])] },
   { id: "errores", t: "🔁 Mis errores", g: [genError] }
@@ -6022,7 +6148,12 @@ acidente=accidente|passado=pasado|passada=pasada|ganhou=ganó|videogame=videojue
 ligou=llamó por teléfono (verbo ligar)|tantos=tantos|tanta=tanta|trânsito=tráfico|volume=volumen|paciente=paciente|habitantes=habitantes|
 ceviche=ceviche|prato=plato|pratos=platos|famoso=famoso|conhecidos=conocidos|serviço=servicio|volto=vuelvo|paciência=paciencia|
 celulares=celulares|custam=cuestan|reais=reales (moneda de Brasil)|cara=cara (de precio)|lima=Lima|começou=empezó|corremos=corremos, corrimos|
-chegamos=llegamos|banho=baño, ducha|luz=luz|menino=niño|copa=copa|horrível=horrible|adorei=me encantó|nunca mais=nunca más|turma=clase, grupo`;
+chegamos=llegamos|banho=baño, ducha|luz=luz|menino=niño|copa=copa|horrível=horrible|adorei=me encantó|nunca mais=nunca más|turma=clase, grupo|
+escuro=oscuro|fazendo=haciendo (verbo fazer)|nevando=nevando (verbo nevar)|ventando=haciendo viento (verbo ventar)|serra=sierra|redonda=redonda|
+brilhante=brillante|transbordou=se desbordó (verbo transbordar)|segure=sujeta (orden, verbo segurar)|chapéu=sombrero|choveu=llovió|
+dá=da (verbo dar; não dá: no se puede)|crescendo=creciendo|dormindo=durmiendo|esqueci=me olvidé (verbo esquecer)|lição=lección, tarea|
+naquele=en aquel (em + aquele)|chovia=llovía|discurso=discurso|oportunidade=oportunidad|deu=dio (verbo dar; não deu: no alcanzó)|
+aconteceu=pasó, sucedió|acordei=me desperté (verbo acordar)|vi=vi (verbo ver)`;
 let DICC = null;
 function dicc() {
   if (DICC) return DICC;
@@ -6084,6 +6215,7 @@ function dicc() {
     poner(inf, `«${es}» (infinitivo)`);
     ["presente", "pasado", "imperfeito"].forEach(t => [0, 1, 2, 3].forEach(p =>
       poner(conjugar(inf, t, p), `«${conjugarEs(es, t, p)}» (verbo *${inf}*${t === "presente" ? "" : ", " + t})`)));
+    poner(gerPt(inf), `«${gerEs(es)}» (verbo *${inf}*, gerundio)`);
   });
   VERBOS_IMPERF.forEach(([inf, es]) => [0, 1, 2, 3].forEach(p => poner(imperf(inf, p), `«${imperfEs(inf, es, p)}» (verbo *${inf}*, imperfeito)`)));
   Object.entries(PERF_IRREG).forEach(([inf, f]) => f.forEach((x, p) => poner(x, `«${ES_PERF[inf][p]}» (verbo *${inf}*, perfeito)`)));
@@ -6487,7 +6619,21 @@ const BANCO_ESTACOES = [
   { f: "En Brasil, la Navidad es en:", o: ["o verão", "o inverno", "a primavera"], r: 0, x: "25 de diciembre → **verão** (hemisferio sur, como en Perú).", es: "«en verano» → *no verão*." },
   { f: "Na primavera as árvores ficam ___.", o: ["floridas", "florida", "floridos"], r: 0, x: "*as árvores* es femenino plural (**a** árvore) → florid**as**.", es: "«En primavera los árboles se llenan de flores» (en portugués *árvore* es femenino)." },
   { f: "Eu adoro o calor, por isso prefiro o ___.", o: ["verão", "inverno", "outono"], r: 0, x: "Te encanta el calor → **verão**.", es: "«Me encanta el calor, por eso prefiero el **verano**.»" },
-  { f: "Ela usa luvas porque está muito ___.", o: ["frio", "quente", "calor"], r: 0, x: "Guantes → **frío**: *está frio*.", es: "«Ella usa guantes porque hace mucho **frío**.»" }
+  { f: "Ela usa luvas porque está muito ___.", o: ["frio", "quente", "calor"], r: 0, x: "Guantes → **frío**: *está frio*.", es: "«Ella usa guantes porque hace mucho **frío**.»" },
+  { f: "Está ___: segure o chapéu!", o: ["ventando", "nevando", "nublado"], r: 0, x: "Sujetar el sombrero → hay viento → **está ventando**.", es: "«¡**Hace viento**: sujeta el sombrero!»" },
+  { f: "Está ___ sol. Vamos à praia!", o: ["fazendo", "fazer", "faz"], r: 0, x: "*estar* + gerundio: faze**r** → faze**ndo** → *está fazendo sol* (hace sol).", es: "«**Hace** sol. ¡Vamos a la playa!»" },
+  { f: "Tudo está branco: está ___!", o: ["nevando", "chovendo", "ventando"], r: 0, x: "Todo blanco → nieve → **está nevando**.", es: "«Todo está blanco: ¡está **nevando**!»" },
+  { f: "A temperatura ___ é a mais alta do dia.", o: ["máxima", "mínima", "quente"], r: 0, x: "La más alta → **máxima**.", es: "«La temperatura **máxima** es la más alta del día.»" },
+  { f: "A temperatura ___ é a mais baixa do dia.", o: ["mínima", "máxima", "fria"], r: 0, x: "La más baja → **mínima**.", es: "«La temperatura **mínima** es la más baja del día.»" },
+  { f: "Ontem a máxima foi ___ 38 graus.", o: ["de", "em", "a"], r: 0, x: "*a máxima foi **de** 38 graus*, igual que «fue **de** 38 grados».", es: "«Ayer la máxima fue **de** 38 grados.»" },
+  { f: "Que ___! Preciso do guarda-chuva.", o: ["chuva", "calor", "sol"], r: 0, x: "Paraguas → lluvia → **Que chuva!**", es: "«¡Qué **lluvia**! Necesito el paraguas.»" },
+  { f: "Choveu muito e o rio ___.", o: ["transbordou", "transbordava", "transborda"], r: 0, x: "Pasó una vez y terminó → perfeito: **transbordou** (se desbordó).", es: "«Llovió mucho y el río **se desbordó**.»" },
+  { f: "*Que enchente!* significa:", o: ["¡Qué inundación!", "¡Qué viento!", "¡Qué frío!"], r: 0, x: "**enchente** = inundación: el agua sube y cubre las calles.", es: "«¡Qué inundación!» → *Que enchente!*" },
+  { f: "A lua está redonda e brilhante: é lua ___.", o: ["cheia", "nova", "minguante"], r: 0, x: "Redonda y completa → **cheia** (llena).", es: "«La luna está redonda y brillante: es luna **llena**.»" },
+  { f: "Não dá para ver a lua: é lua ___.", o: ["nova", "cheia", "crescente"], r: 0, x: "Casi no se ve → **lua nova** (luna nueva).", es: "«No se puede ver la luna: es luna **nueva**.»" },
+  { f: "A lua que vai crescendo é o quarto ___.", o: ["crescente", "minguante", "cheio"], r: 0, x: "Que crece → **crescente** (creciente).", es: "«La luna que va creciendo es el cuarto **creciente**.»" },
+  { f: "*cheio / cheia* significa:", o: ["lleno / llena", "nuevo / nueva", "oscuro / oscura"], r: 0, x: "**cheio** = lleno: *lua cheia* (luna llena), *ônibus cheio* (bus lleno).", es: "«lleno» → *cheio* · «llena» → *cheia*." },
+  { f: "«Hace 30 grados» también se dice:", o: ["Está fazendo 30 graus.", "Está fazendo 30 grados.", "É 30 graus."], r: 0, x: "*está fazendo* (está haciendo) + *graus* (grados, con *u*).", es: "«Hace 30 grados» → *Está fazendo 30 graus*." }
 ];
 
 // Sujetos para los pasados: [portugués, persona del verbo, español, persona en español]
@@ -6576,7 +6722,8 @@ function genPerfImperf() {
   const [inf, es, comp] = azar(VERBOS_PASADO);
   const [suj, p, sujEs, pEs] = azar(SUJ_PASADO);
   const esPerf = Math.random() < 0.5;
-  const [cue, cueEs] = azar(esPerf ? PISTAS_PERF : PISTAS_IMPERF);
+  // «Ontem eu morei...» suena raro: con morar solo va «no ano passado»
+  const [cue, cueEs] = azar(esPerf ? (inf === "morar" ? [["No ano passado", "El año pasado"]] : PISTAS_PERF) : PISTAS_IMPERF);
   const fP = conjugar(inf, "pasado", p), fI = conjugar(inf, "imperfeito", p);
   const forma = esPerf ? fP : fI;
   const esForma = conjugarEs(es, esPerf ? "pasado" : "imperfeito", pEs);
@@ -6611,8 +6758,60 @@ const BANCO_PERFEITO = [
   { f: "O Brasil ___ a Copa do Mundo de 1958.", o: ["ganhou", "ganhava", "ganha"], r: 0, x: "Un hecho concreto y terminado → perfeito: **ganhou**.", es: "«Brasil **ganó** el Mundial de 1958.»" },
   { f: "Eu ___ quando o telefone tocou.", o: ["dormia", "dormi", "durmo"], r: 0, x: "Estaba pasando y otra acción la interrumpe → imperfeito: **dormia**.", es: "«Yo **dormía** cuando sonó el teléfono.»" },
   { f: "O telefone ___ quando eu dormia.", o: ["tocou", "tocava", "toca"], r: 0, x: "La acción que **interrumpe** → perfeito: **tocou**.", es: "«El teléfono **sonó** cuando yo dormía.»" },
-  { f: "Ela ___ a porta e entrou.", o: ["abriu", "abria", "abre"], r: 0, x: "Dos acciones seguidas y terminadas → perfeito: **abriu** … entrou.", es: "«Ella **abrió** la puerta y entró.»" }
+  { f: "Ela ___ a porta e entrou.", o: ["abriu", "abria", "abre"], r: 0, x: "Dos acciones seguidas y terminadas → perfeito: **abriu** … entrou.", es: "«Ella **abrió** la puerta y entró.»" },
+  { f: "Ontem eu ___ para a praia, mas estava chovendo.", o: ["ia", "fui", "vou"], r: 0, x: "El plan **no se cumplió** → imperfeito, aunque diga *ontem*: **ia**.", es: "«Ayer **iba** a ir a la playa, pero estaba lloviendo.»" },
+  { f: "Ontem, quando eu acordei, o céu ___ cinza.", o: ["estava", "esteve", "está"], r: 0, x: "Describe cómo estaba el cielo en ese momento → imperfeito: **estava**.", es: "«Ayer, cuando me desperté, el cielo **estaba** gris.»" },
+  { f: "Quando ela chegou, eu ___ limpando a casa.", o: ["estava", "estive", "estou"], r: 0, x: "Estaba pasando cuando ella llegó → **estava** + gerundio.", es: "«Cuando ella llegó, yo **estaba** limpiando la casa.»" },
+  { f: "Nós ___ comer aqui, mas está muito caro.", o: ["íamos", "fomos", "vamos"], r: 0, x: "Un plan que no se cumplió → **íamos** + infinitivo (sin «a»).", es: "«**Íbamos** a comer aquí, pero está muy caro.»" },
+  { f: "Onde você ___ na semana passada? Não te vi.", o: ["estava", "era", "ia"], r: 0, x: "Dónde estabas durante un período → *estar* en imperfeito: **estava**.", es: "«¿Dónde **estabas** la semana pasada? No te vi.»" }
 ];
+// Imperfeito en fórmulas: estava + gerundio (acción interrumpida) e ia + infinitivo (plan que no se cumplió)
+const gerPt = inf => inf === "pôr" ? "pondo" : inf.slice(0, -1) + "ndo";
+const gerEs = es => ({ leer: "leyendo", "oír": "oyendo", dormir: "durmiendo", ir: "yendo", venir: "viniendo", poder: "pudiendo" })[es]
+  || es.slice(0, -2) + (es.endsWith("ar") ? "ando" : "iendo");
+const EN_CURSO = VERBOS_PASADO.filter(v => !["morar", "viajar", "abrir", "vender", "aprender", "visitar", "receber", "usar"].includes(v[0]));
+const PLANES = VERBOS_PASADO.filter(v => !["usar", "receber", "tomar", "beber", "morar"].includes(v[0]));
+const INTERRUPCIONES = [["quando você chegou", "cuando llegaste"], ["quando o telefone tocou", "cuando sonó el teléfono"],
+                        ["quando começou a chover", "cuando empezó a llover"], ["quando a luz acabou", "cuando se fue la luz"]];
+const PLANES_FALLIDOS = [["mas começou a chover", "pero empezó a llover"], ["mas não deu tempo", "pero no hubo tiempo"],
+                         ["mas aconteceu um problema", "pero pasó algo"], ["mas o dinheiro não deu", "pero no alcanzó la plata"]];
+const VAI = ["vou", "vai", "vamos", "vão"];
+function genEstavaIa() {
+  const [suj, p, sujEs, pEs] = azar(SUJ_PASADO);
+  const r = Math.random();
+  if (r < 0.6) {
+    const [inf, es, comp] = azar(EN_CURSO);
+    const [quando, quandoEs] = azar(INTERRUPCIONES);
+    const estava = imperf("estar", p), ger = gerPt(inf);
+    const oir = `${cap(suj)} ${estava} ${ger} ${comp} ${quando}.`;
+    const espanol = `«${cap(sujEs)} ${imperfEs("estar", "estar", pEs)} ${gerEs(es)}… ${quandoEs}» → *${suj} ${estava} ${ger}*.`;
+    if (r < 0.3)
+      return { clave: `estv-${suj}-${inf}`, sub: "estava + gerundio: ¿qué forma de estar va?", pregunta: `${cap(suj)} ___ ${ger} ${comp} ${quando}.`,
+               ...armar(estava, [perf("estar", p), pres("estar", p), ...[0, 2, 3].map(k => imperf("estar", k))]), oir, escribible: true,
+               explica: `Algo que **estaba pasando** cuando otra cosa lo interrumpió (*${quando}*) → *estar* en **imperfeito** + gerundio. ${cap(suj)} → **${estava}**.`,
+               espanol };
+    const errores = [inf, imperf(inf, p), inf.slice(0, -2) + (inf.endsWith("ar") ? "ado" : "ido")];
+    if (!inf.endsWith("ar")) errores.push(inf.slice(0, -2) + "iendo");
+    return { clave: `ger-${suj}-${inf}`, sub: `${inf} = ${es} · gerundio (-ndo)`, pregunta: `${cap(suj)} ${estava} ___ ${comp} ${quando}.`,
+             ...armar(ger, errores), oir, escribible: true,
+             explica: `Después de *${estava}* va el **gerundio**: quita la **-r** y pon **-ndo** → ${inf.slice(0, -1)}**ndo**.${inf.endsWith("ar") ? "" : " ¡En portugués no existe «-iendo»!"}`,
+             espanol };
+  }
+  const [inf, es, comp] = azar(PLANES);
+  const [mas, masEs] = azar(PLANES_FALLIDOS);
+  const ia = imperf("ir", p), iba = imperfEs("ir", "ir", pEs);
+  const espanol = `«${cap(sujEs)} ${iba} a ${es}…, ${masEs}» → *${suj} ${ia} ${inf}* (sin la «a»).`;
+  if (r < 0.85)
+    return { clave: `ia-${suj}-${inf}`, sub: "Un plan que no se cumplió: ia + verbo", pregunta: `${cap(suj)} ___ ${inf} ${comp}, ${mas}.`,
+             ...armar(ia, [perf("ir", p), VAI[p], ...[0, 2, 3].map(k => imperf("ir", k))]), oir: `${cap(suj)} ${ia} ${inf} ${comp}, ${mas}.`, escribible: true,
+             explica: `*${mas}* → el plan **no se cumplió** → *ir* en **imperfeito** + infinitivo: ${suj} → **${ia}** ${inf} («${iba} a ${es}»).`,
+             espanol };
+  return { clave: `iaes-${suj}-${inf}`, sub: "¿Cómo se dice en portugués?", pregunta: `«${cap(sujEs)} ${iba} a ${es}…»`,
+           ...armar(`${cap(suj)} ${ia} ${inf}`, [`${cap(suj)} ${ia} a ${inf}`, `${cap(suj)} ${perf("ir", p)} ${inf}`, `${cap(suj)} ${VAI[p]} ${inf}`]),
+           oir: `${cap(suj)} ${ia} ${inf} ${comp}.`,
+           explica: `«iba a + verbo» = **ia + verbo**. En portugués **no va la «a»**: *${ia} ${inf}*, no *${ia} a ${inf}*.`,
+           espanol: `«${cap(sujEs)} ${iba} a ${es}» → *${suj} ${ia} ${inf}* (sin la «a»).` };
+}
 
 // Comparativos: personas y transportes con adjetivos [masc., fem., español masc., español fem.]
 const PESSOAS_COMP = [["o Pedro", "Pedro", "m"], ["a Ana", "Ana", "f"], ["o meu irmão", "mi hermano", "m"], ["a minha mãe", "mi mamá", "f"],
@@ -6729,8 +6928,8 @@ const ENTRENAR = {
   verbosreg: [enCurso("verbosreg"), genTiempo, genTiempo, genTiempo, enVocab("verbosreg"), enFrases("verbosreg")],
   posesivos: [enCurso("posesivos"), genPosesivo, genPosesivo, genPosesivo, enFrases("posesivos")],
   estacoes: [enCurso("estacoes"), genEstacao, genEstacao, () => genBanco(BANCO_ESTACOES), () => genBanco(BANCO_ESTACOES), enVocab("estacoes"), enFrases("estacoes")],
-  imperfeito: [enCurso("imperfeito"), genImperfeito, genImperfeito, genImperfeito, enFrases("imperfeito"), enVocab("imperfeito")],
-  perfimperf: [enCurso("perfimperf"), genPerfImperf, genPerfImperf, genPerfImperf, () => genBanco(BANCO_PERFEITO), () => genBanco(BANCO_PERFEITO),
+  imperfeito: [enCurso("imperfeito"), genImperfeito, genImperfeito, genImperfeito, genEstavaIa, genEstavaIa, enFrases("imperfeito"), enVocab("imperfeito")],
+  perfimperf: [enCurso("perfimperf"), genPerfImperf, genPerfImperf, genPerfImperf, genEstavaIa, () => genBanco(BANCO_PERFEITO), () => genBanco(BANCO_PERFEITO),
                enFrases("perfimperf"), enVocab("perfimperf")],
   comparativo: [enCurso("comparativo"), genComparativo, genComparativo, genComparativo, genIssimo, () => genBanco(BANCO_COMPARATIVO),
                 () => genBanco(BANCO_COMPARATIVO), enFrases("comparativo")],
