@@ -2843,6 +2843,483 @@ const LECCIONES = [
     ]
   },
 
+  // ============================== BÁSICO 2 ==============================
+  // ---------------------------- Básico 2 · Día 1 ----------------------------
+  {
+    id: "numeros", grupo: "curso", icono: "🔢", titulo: "Os números: de zero a um bilhão",
+    intro: "Los números en portugués: del 0 al 20, las decenas, las centenas, mil, milhão y bilhão. Con el femenino (uma, duas, duzentas) y cómo dictar un número de teléfono.",
+    apuntes: [
+      { t: "Del 0 al 20",
+        facil: "Casi todos se parecen al español. Los que más cambian son **dois** (dos), **oito** (ocho), **nove** (nueve) y del 16 al 19, que se arman como «diez y seis»: **dezesseis**.",
+        tabla: { cab: ["Número", "Português", "Español"], pron: [1], filas: [
+          ["0", "zero", "cero"], ["1", "um / uma", "uno / una"], ["2", "dois / duas", "dos"], ["3", "três", "tres"], ["4", "quatro", "cuatro"],
+          ["5", "cinco", "cinco"], ["6", "seis", "seis"], ["7", "sete", "siete"], ["8", "oito", "ocho"], ["9", "nove", "nueve"], ["10", "dez", "diez"],
+          ["11", "onze", "once"], ["12", "doze", "doce"], ["13", "treze", "trece"], ["14", "catorze / quatorze", "catorce"], ["15", "quinze", "quince"],
+          ["16", "dezesseis", "dieciséis"], ["17", "dezessete", "diecisiete"], ["18", "dezoito", "dieciocho"], ["19", "dezenove", "diecinueve"], ["20", "vinte", "veinte"]] },
+        porque: "Del 16 al 19 es **dez + e + número**, todo junto: *dez-e-seis* → **dezesseis** (con *ss* para que suene *s*), *dez-e-oito* → **dezoito**.",
+        ojo: "El 14 tiene dos formas y las dos están bien: **catorze** y **quatorze**." },
+      { t: "Las decenas: siempre con «e»",
+        facil: "Del 21 al 99: decena + **e** + unidad. Es como el español «treinta **y** cinco», pero en portugués va **siempre separado**: el español dice *veintiuno* (junto) y el portugués **vinte e um** (separado).",
+        tabla: { cab: ["Número", "Português", "Español"], pron: [1], filas: [
+          ["21", "vinte e um", "veintiuno"], ["30", "trinta", "treinta"], ["40", "quarenta", "cuarenta"], ["50", "cinquenta", "cincuenta"], ["60", "sessenta", "sesenta"],
+          ["70", "setenta", "setenta"], ["80", "oitenta", "ochenta"], ["90", "noventa", "noventa"], ["99", "noventa e nove", "noventa y nueve"]] },
+        ej: [["Eu tenho trinta e sete anos.", "Tengo treinta y siete años."], ["A minha avó tem noventa e um anos.", "Mi abuela tiene noventa y un años."],
+             ["Uma hora tem sessenta minutos.", "Una hora tiene sesenta minutos."]],
+        porque: "Ojo con **sessenta** (60, con *ss*) y **setenta** (70). Suenan parecido: *sesénta* y *seténta*. Piensa en español: sesenta / setenta, igual.",
+        ojo: "**cinquenta** se escribe con **qu**, como «cuarenta» con *qu*: *quarenta*, *cinquenta*." },
+      { t: "Cem, cento y las centenas",
+        facil: "**100** solo es **cem**. Si sigue algo, se dice **cento**: *cento e um* (101). Igual que en español: *cien* / *ciento uno*.",
+        tabla: { cab: ["Número", "Português", "Español"], pron: [1], filas: [
+          ["100", "cem", "cien"], ["101", "cento e um", "ciento uno"], ["200", "duzentos", "doscientos"], ["300", "trezentos", "trescientos"],
+          ["400", "quatrocentos", "cuatrocientos"], ["500", "quinhentos", "quinientos"], ["600", "seiscentos", "seiscientos"], ["700", "setecentos", "setecientos"],
+          ["800", "oitocentos", "ochocientos"], ["900", "novecentos", "novecientos"], ["991", "novecentos e noventa e um", "novecientos noventa y uno"]] },
+        porque: "En portugués se pone **e** también **después de la centena**: *trezentos **e** quarenta*. En español no: «trescientos cuarenta». Piensa: **entre cada parte, una e**.",
+        ojo: "Los que más se alejan del español: **duzentos** (no *doscentos*), **trezentos** y **quinhentos** (con *nh*)." },
+      { t: "Mil, milhão y bilhão",
+        facil: "**mil** nunca lleva *um* delante: 1.000 = **mil**, como en español. Para los millones: **um milhão**, **dois milhões**. ¡Y cuidado con **bilhão**: son **mil millones**!",
+        tabla: { cab: ["Número", "Português", "Español"], filas: [
+          ["1.000", "mil", "mil"], ["1.001", "mil e um", "mil uno"], ["1.500", "mil e quinhentos", "mil quinientos"], ["1.250", "mil duzentos e cinquenta", "mil doscientos cincuenta"],
+          ["2.000", "dois mil", "dos mil"], ["100.000", "cem mil", "cien mil"], ["121.000", "cento e vinte e um mil", "ciento veintiún mil"],
+          ["1.000.000", "um milhão", "un millón"], ["10.000.000", "dez milhões", "diez millones"], ["1.000.000.000", "um bilhão", "mil millones"], ["2.000.000.000", "dois bilhões", "dos mil millones"]] },
+        porque: "Después de **mil**, la *e* va solo si lo que sigue es **menor que 100** o una **centena redonda**: *mil **e** um*, *mil **e** quinhentos*, pero *mil duzentos **e** cinquenta*.",
+        ojo: "**um bilhão** (en Brasil) = **mil millones**, NO un billón. El «billón» del español (un millón de millones) en Brasil es **um trilhão**." },
+      { t: "Femenino: uma, duas... y también duzentas",
+        facil: "Si lo que cuentas es **femenino** (*horas, pessoas, casas*), cambian el **1**, el **2** y las **centenas**: *uma*, *duas*, *duzentas*. Pasa en **cualquier** número que termine así: *vinte e **duas** cadeiras*.",
+        tabla: { cab: ["Masculino", "Femenino"], filas: [
+          ["um livro", "uma caneta"], ["dois livros", "duas canetas"], ["vinte e um anos", "vinte e uma semanas"], ["trinta e dois alunos", "trinta e duas cadeiras"],
+          ["duzentos reais", "duzentas pessoas"], ["dois mil carros", "duas mil casas"]] },
+        ej: [["Uma hora de aula de português.", "Una hora de clase de portugués."], ["Eu tenho duas provas amanhã.", "Tengo dos exámenes mañana."],
+             ["Na sala há vinte e duas cadeiras.", "En el aula hay veintidós sillas."], ["Duzentas pessoas foram à festa.", "Doscientas personas fueron a la fiesta."]],
+        porque: "En español pasa lo mismo con *una* y con las centenas (*doscient**as** personas*). La diferencia: en portugués **también el 2** cambia (*duas*); en español, *dos* no cambia.",
+        ojo: "**mil** no cambia (*duas mil casas*: lo que cambia es el *duas*), y **milhão** es un sustantivo: lleva **de**, como en español: *um milhão **de** pessoas*." },
+      { t: "El teléfono: el 6 se dice «meia»",
+        facil: "Los teléfonos se dictan **número por número**. Y casi todos los brasileños dicen **meia** en vez de *seis*, para no confundirlo con *três* (por teléfono suenan parecido). *Meia* viene de **meia dúzia**: media docena = 6.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["Qual é o seu número de telefone?", "¿Cuál es tu número de teléfono?"], ["É nove, oito, meia, três...", "Es nueve, ocho, seis, tres..."],
+          ["Você poderia repetir?", "¿Podrías repetir?"], ["Só para ter certeza.", "Solo para estar seguro."], ["Claro! / Com certeza! / Lógico!", "¡Claro! / ¡Por supuesto!"],
+          ["Vou salvar o seu número.", "Voy a guardar tu número."]] },
+        dialogo: [["Ana", "Qual é o seu número de telefone?", "¿Cuál es tu número de teléfono?"],
+                  ["Pedro", "É nove, nove, meia, um, dois, oito, meia, sete.", "Es nueve, nueve, seis, uno, dos, ocho, seis, siete."],
+                  ["Ana", "Você poderia repetir, só para ter certeza?", "¿Podrías repetirlo, solo para estar segura?"],
+                  ["Pedro", "Claro! Nove, nove, meia, um, dois, oito, meia, sete.", "¡Claro! Nueve, nueve, seis, uno, dos, ocho, seis, siete."],
+                  ["Ana", "Obrigada! Vou salvar agora.", "¡Gracias! Lo guardo ahora."]],
+        porque: "**salvar** el número = **guardarlo** (en el celular). Y **ter certeza** = estar seguro.",
+        ojo: "En el diálogo de tu clase, Tom dice *Por supuesto*: eso es **español**. En portugués se dice **Claro!**, **Com certeza!** o **Lógico!**" },
+      { t: "Conhecê-lo, salvá-lo: el «lo» pegado al verbo", extra: true,
+        facil: "En tu diálogo aparecen *conhecê-lo* y *salvá-lo*. Es el verbo + **lo / la**. Como el verbo termina en **r**, la r se cae, se pone **-lo / -la** con guion y la vocal lleva tilde.",
+        tabla: { cab: ["Verbo", "+ lo / la", "Español"], filas: [["conhecer", "conhecê-lo / conhecê-la", "conocerlo / conocerla"], ["salvar", "salvá-lo", "guardarlo"],
+                                                             ["ver", "vê-la", "verla"], ["abrir", "abri-lo", "abrirlo"]] },
+        ej: [["Prazer em conhecê-la!", "¡Encantado de conocerla!"], ["Eu gostaria de salvá-lo.", "Me gustaría guardarlo."]],
+        porque: "-ar → **-á-lo**, -er → **-ê-lo**, -ir → **-i-lo** (sin tilde). Es lenguaje cuidado; al hablar, en Brasil se oye más *conhecer você* o *salvar ele*." }
+    ],
+    resolver: {
+      p: "Para escribir cualquier número, tres pasos:",
+      pasos: ["**Paso 1: sepáralo en partes**, como en español: 345 = 300 + 40 + 5 → *trezentos · quarenta · cinco*.",
+              "**Paso 2: une las partes con e**: *trezentos **e** quarenta **e** cinco*. (Después de *mil*, la *e* solo va si sigue algo menor que 100 o una centena redonda.)",
+              "**Paso 3: ¿lo que cuentas es femenino?** Cambia el 1, el 2 y las centenas: *uma, duas, duzentas, trezentas*..."],
+      resueltos: [
+        { f: "Eu paguei ___ reais. (345)", r: "trezentos e quarenta e cinco", x: "Paso 1: 300 + 40 + 5. Paso 2: **e** entre cada parte.", es: "«Pagué trescientos cuarenta y cinco reales.»" },
+        { f: "Na festa havia ___ pessoas. (200)", r: "duzentas", x: "Paso 3: *pessoas* es femenino → **duzentas** (no *duzentos*).", es: "«En la fiesta había doscientas personas.»" },
+        { f: "A sala tem ___ cadeiras. (22)", r: "vinte e duas", x: "Paso 3: *cadeiras* es femenino → el 2 cambia: vinte e **duas**.", es: "«El aula tiene veintidós sillas.»" },
+        { f: "O Brasil tem mais de duzentos ___ de habitantes. (millones)", r: "milhões", x: "Uno → *milhão*; varios → **milhões** (*ão → ões*).", es: "«Brasil tiene más de doscientos millones de habitantes.»" }],
+      consejos: ["**El truco final:** di el número en español y pon **e** entre cada parte: «trescientos cuarenta y cinco» → *trezentos **e** quarenta **e** cinco*.",
+                 "**Resumen:** cem / cento e... · duzentos, trezentos, quinhentos · mil (sin *um*) · um milhão, dois milhões · um bilhão = mil millones · teléfono: 6 = **meia**."]
+    },
+    items: [
+      { pt: "zero", es: "0" }, { pt: "um", es: "1" }, { pt: "dois", es: "2" }, { pt: "três", es: "3" }, { pt: "quatro", es: "4" },
+      { pt: "cinco", es: "5" }, { pt: "seis", es: "6" }, { pt: "sete", es: "7" }, { pt: "oito", es: "8" }, { pt: "nove", es: "9" },
+      { pt: "dez", es: "10" }, { pt: "onze", es: "11" }, { pt: "doze", es: "12" }, { pt: "treze", es: "13" }, { pt: "catorze", es: "14" },
+      { pt: "quinze", es: "15" }, { pt: "dezesseis", es: "16" }, { pt: "dezessete", es: "17" }, { pt: "dezoito", es: "18" },
+      { pt: "dezenove", es: "19" }, { pt: "vinte", es: "20" }, { pt: "trinta", es: "30" }, { pt: "cinquenta", es: "50" }, { pt: "sessenta", es: "60" },
+      { pt: "cem", es: "100" }, { pt: "duzentos", es: "200" }, { pt: "quinhentos", es: "500" }, { pt: "mil", es: "1.000" },
+      { pt: "um milhão", es: "un millón" }, { pt: "um bilhão", es: "mil millones" }, { pt: "duas", es: "dos (femenino)" }, { pt: "meia", es: "seis (al dictar un teléfono)" },
+      { pt: "ter certeza", es: "estar seguro" }, { pt: "salvar o número", es: "guardar el número" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "Eu tenho ___ anos.", resp: ["trinta e sete"], pista: "37",
+        explica: "37 = 30 + 7 → *trinta* **e** *sete*.", espanol: "«Tengo treinta y siete años.»" },
+      { tipo: "completar", frase: "O ano tem ___ dias.", resp: ["trezentos e sessenta e cinco"], pista: "365",
+        explica: "300 + 60 + 5 → *trezentos* **e** *sessenta* **e** *cinco*: una **e** entre cada parte.", espanol: "«El año tiene trescientos sesenta y cinco días.»" },
+      { tipo: "completar", frase: "A sala tem ___ cadeiras.", resp: ["vinte e duas"], pista: "22 (cadeiras es femenino)",
+        explica: "*cadeiras* es femenino → vinte e **duas**.", espanol: "«El aula tiene veintidós sillas.»" },
+      { tipo: "completar", frase: "O livro custa ___ reais.", resp: ["cem"], pista: "100",
+        explica: "100 exacto = **cem**.", espanol: "«El libro cuesta cien reales.»" },
+      { tipo: "completar", frase: "A minha avó tem ___ anos.", resp: ["noventa e um"], pista: "91",
+        explica: "*anos* es masculino → noventa e **um**.", espanol: "«Mi abuela tiene noventa y un años.»" },
+      { tipo: "completar", frase: "O carro custou ___ reais.", resp: ["cinquenta mil"], pista: "50.000",
+        explica: "50.000 = *cinquenta* + **mil**.", espanol: "«El auto costó cincuenta mil reales.»" },
+      { tipo: "completar", frase: "Na cidade moram ___ mil pessoas.", resp: ["duzentas"], pista: "200.000 (pessoas es femenino)",
+        explica: "*pessoas* es femenino → **duzentas** mil pessoas.", espanol: "«En la ciudad viven doscientas mil personas.»" },
+      { tipo: "completar", frase: "Ao dizer o telefone, o 6 vira ___.", resp: ["meia"], pista: "media docena",
+        explica: "El 6 se dicta **meia** (de *meia dúzia*).", espanol: "«Al dictar el teléfono, el 6 se vuelve **meia**.»" },
+      { tipo: "completar", frase: "Eu nasci em mil ___ e noventa e oito.", resp: ["novecentos"], pista: "1998",
+        explica: "1998 = mil + **novecentos** + e noventa e oito.", espanol: "«Nací en mil novecientos noventa y ocho.»" },
+      { tipo: "completar", frase: "São Paulo tem mais de onze ___ de habitantes.", resp: ["milhões"], pista: "millones",
+        explica: "Varios millones → **milhões**.", espanol: "«São Paulo tiene más de once millones de habitantes.»" },
+      { tipo: "completar", frase: "Você poderia repetir, só para ter ___?", resp: ["certeza"], pista: "estar seguro",
+        explica: "«estar seguro» = **ter certeza**.", espanol: "«¿Podrías repetir, solo para estar seguro?»" },
+      { tipo: "marcar", frase: "*um bilhão* son:", opciones: ["mil millones", "un billón", "cien millones"], resp: 0, oir: "um bilhão",
+        explica: "**bilhão** = mil millones. ¡Falso amigo!", espanol: "«mil millones» → *um bilhão*." },
+      { tipo: "marcar", frase: "200 se escribe:", opciones: ["duzentos", "doscentos", "dois centos"], resp: 0, oir: "duzentos",
+        explica: "200 = **duzentos**.", espanol: "«doscientos» → *duzentos*." },
+      { tipo: "marcar", frase: "500 se escribe:", opciones: ["quinhentos", "quinientos", "cinco centos"], resp: 0, oir: "quinhentos",
+        explica: "500 = **quinhentos** (con *nh*).", espanol: "«quinientos» → *quinhentos*." },
+      { tipo: "marcar", frase: "Na festa havia ___ pessoas. (300)", opciones: ["trezentas", "trezentos", "três centas"], resp: 0, oir: "Na festa havia trezentas pessoas.",
+        explica: "*pessoas* es femenino → **trezentas**.", espanol: "«En la fiesta había trescientas personas.»" },
+      { tipo: "marcar", frase: "1.000 se dice:", opciones: ["mil", "um mil", "mili"], resp: 0, oir: "mil",
+        explica: "**mil**, sin *um* delante (como en español).", espanol: "«mil» → *mil*." },
+      { tipo: "marcar", frase: "1.250 se dice:", opciones: ["mil duzentos e cinquenta", "mil e duzentos e cinquenta", "um mil duzentos e cinquenta"], resp: 0,
+        oir: "mil duzentos e cinquenta", explica: "Después de *mil* no va *e* (lo que sigue no es menor que 100 ni redondo). Sí va entre *duzentos* y *cinquenta*.",
+        espanol: "«mil doscientos cincuenta» → *mil duzentos e cinquenta*." },
+      { tipo: "marcar", frase: "2.025 se dice:", opciones: ["dois mil e vinte e cinco", "dois mil vinte e cinco", "duas mil e vinte e cinco"], resp: 0,
+        oir: "dois mil e vinte e cinco", explica: "Lo que sigue a *mil* es menor que 100 → **e**: *dois mil **e** vinte e cinco*.", espanol: "«dos mil veinticinco» → *dois mil e vinte e cinco*." },
+      { tipo: "marcar", frase: "16 se escribe:", opciones: ["dezesseis", "dezeseis", "dieciseis"], resp: 0, oir: "dezesseis",
+        explica: "*dez + e + seis* → **dezesseis**, con *ss*.", espanol: "«dieciséis» → *dezesseis*." },
+      { tipo: "marcar", frase: "«Por supuesto» en portugués es:", opciones: ["Com certeza!", "Por supuesto!", "Por suposto!"], resp: 0, oir: "Com certeza!",
+        explica: "*Por supuesto* es español. En portugués: **Com certeza!**, **Claro!**, **Lógico!**", espanol: "«¡Por supuesto!» → *Com certeza!*" }
+    ]
+  },
+  {
+    id: "ordinais", grupo: "curso", icono: "🥇", titulo: "Números ordinais (primeiro, segundo, vigésimo)",
+    intro: "Los ordinales dicen el orden: primero, segundo, tercero... Son casi iguales al español, con algunas trampas: nono, terceiro y las centenas.",
+    apuntes: [
+      { t: "Del 1º al 10º",
+        facil: "Los ordinales dicen **en qué lugar** está algo: el **primero**, el **segundo**... Casi todos se parecen al español. Mira bien **terceiro**, **sétimo**, **oitavo** y **nono** (¡noveno!).",
+        tabla: { cab: ["", "Português", "Español"], pron: [1], filas: [
+          ["1º", "primeiro", "primero"], ["2º", "segundo", "segundo"], ["3º", "terceiro", "tercero"], ["4º", "quarto", "cuarto"], ["5º", "quinto", "quinto"],
+          ["6º", "sexto", "sexto"], ["7º", "sétimo", "séptimo"], ["8º", "oitavo", "octavo"], ["9º", "nono", "noveno"], ["10º", "décimo", "décimo"]] },
+        ej: [["Moro no quarto andar.", "Vivo en el cuarto piso."], ["É a primeira vez que venho ao Brasil.", "Es la primera vez que vengo a Brasil."],
+             ["Ele chegou em terceiro lugar.", "Él llegó en tercer lugar."]],
+        porque: "En portugués no se acortan: «el **primer** día» = *o **primeiro** dia*, «el **tercer** lugar» = *o **terceiro** lugar*.",
+        ojo: "**nono** = noveno. Parece un error, ¡pero es así!" },
+      { t: "Masculino, femenino y plural: º y ª",
+        facil: "El ordinal **cambia** según la palabra que acompaña, igual que en español: *o primeir**o** dia*, *a primeir**a** vez*, *os primeir**os** alunos*. Con números se escribe **º** (masculino) o **ª** (femenino).",
+        tabla: { cab: ["Escrito", "Se dice", "Ejemplo"], filas: [
+          ["1º", "primeiro", "o primeiro andar"], ["1ª", "primeira", "a primeira vez"], ["plural", "primeiros / primeiras", "os primeiros alunos · as primeiras semanas"]] },
+        ej: [["As primeiras semanas foram difíceis.", "Las primeras semanas fueron difíciles."], ["Ela foi a primeira da turma.", "Ella fue la primera de la clase."]],
+        porque: "La **bolita** de arriba (º, ª) es la última letra del ordinal: primeir**o** → 1**º**, primeir**a** → 1**ª**. En español igual: 1.º, 1.ª." },
+      { t: "Del 11º al 100º: décimo primeiro, vigésimo...",
+        facil: "Se arman **por partes**, como en español: 11º = **décimo primeiro** (décimo + primero), 25º = **vigésimo quinto**. Las decenas son casi iguales al español.",
+        tabla: { cab: ["", "Português", "Español"], pron: [1], filas: [
+          ["11º", "décimo primeiro", "undécimo / decimoprimero"], ["12º", "décimo segundo", "duodécimo / decimosegundo"], ["20º", "vigésimo", "vigésimo"],
+          ["30º", "trigésimo", "trigésimo"], ["40º", "quadragésimo", "cuadragésimo"], ["50º", "quinquagésimo", "quincuagésimo"], ["60º", "sexagésimo", "sexagésimo"],
+          ["70º", "septuagésimo", "septuagésimo"], ["80º", "octogésimo", "octogésimo"], ["90º", "nonagésimo", "nonagésimo"], ["100º", "centésimo", "centésimo"]] },
+        ej: [["O escritório fica no vigésimo sétimo andar.", "La oficina queda en el piso veintisiete."], ["Hoje é o meu trigésimo aniversário.", "Hoy es mi trigésimo cumpleaños."]],
+        porque: "**Todas** las partes concuerdan con la palabra: *a vigésim**a** quint**a** vez* (las dos en femenino).",
+        ojo: "Al hablar, a partir del 11º los brasileños suelen usar el número normal: *o andar 27*, *a festa de quinze anos*. Los ordinales largos son más de textos formales." },
+      { t: "Las centenas y los números grandes",
+        facil: "Para 200º, 300º... hay palabras especiales, parecidas al español. Un número grande se arma **parte por parte**: 568º = **quingentésimo sexagésimo oitavo** (500º + 60º + 8º).",
+        tabla: { cab: ["", "Português", "Español"], filas: [
+          ["200º", "ducentésimo", "ducentésimo"], ["300º", "tricentésimo", "tricentésimo"], ["400º", "quadringentésimo", "cuadringentésimo"], ["500º", "quingentésimo", "quingentésimo"],
+          ["600º", "seiscentésimo", "sexcentésimo"], ["700º", "septingentésimo", "septingentésimo"], ["800º", "octingentésimo", "octingentésimo"], ["900º", "nongentésimo", "noningentésimo"],
+          ["1.000º", "milésimo", "milésimo"], ["10.000º", "décimo milésimo", "diezmilésimo"], ["1.000.000º", "milionésimo", "millonésimo"]] },
+        ej: [["Ele ficou em centésimo décimo lugar.", "Quedó en el puesto ciento diez."]],
+        porque: "No confundas: **tri**gésimo = 30º, pero **tri**centésimo = 300º; **quadra**gésimo = 40º, pero **quadrin**gentésimo = 400º. Mira si la palabra tiene **-centésimo / -gentésimo** (centenas) o solo **-gésimo** (decenas).",
+        ojo: "En las respuestas de tu clase hay dos errores por esto: 302º es **tricentésimo segundo** (*trigésimo segundo* es 32º) y 465ª es **quadringentésima sexagésima quinta** (*quadragésima* es 40ª). Y 400º se escribe con **n**: quadri**n**gentésimo." },
+      { t: "Cuándo se usan (y cuándo no)",
+        facil: "Igual que en español: para reyes, papas y siglos se usa el **ordinal hasta el 10** y después el número normal. Y en las fechas, **solo el día 1** es ordinal: *primeiro de maio*, pero *dois de maio*.",
+        tabla: { cab: ["Escrito", "Se lee", "Español"], filas: [
+          ["Dom Pedro II", "Dom Pedro segundo", "Pedro segundo"], ["o século XXI", "o século vinte e um", "el siglo veintiuno"], ["1º de janeiro", "primeiro de janeiro", "primero de enero"],
+          ["2 de janeiro", "dois de janeiro", "dos de enero"], ["pela enésima vez", "pela enésima vez", "por enésima vez"]] },
+        ej: [["O meu aniversário é no dia primeiro de abril.", "Mi cumpleaños es el primero de abril."], ["Pela enésima vez: não quero ir!", "Por enésima vez: ¡no quiero ir!"]],
+        porque: "**enésimo** = un número que no se sabe, «muchísimas veces». Igual que en español." }
+    ],
+    resolver: {
+      p: "Para decir un ordinal, tres pasos:",
+      pasos: ["**Paso 1: sepáralo en partes:** 568 = 500 + 60 + 8.",
+              "**Paso 2: cambia cada parte por su ordinal**, sin «e»: *quingentésimo* + *sexagésimo* + *oitavo*.",
+              "**Paso 3: ¿º (masculino) o ª (femenino)?** Cambia **todas** las partes: 25ª = vigésim**a** quint**a**."],
+      resueltos: [
+        { f: "Moro no ___ andar. (3º)", r: "terceiro", x: "3º = **terceiro** (*andar* es masculino).", es: "«Vivo en el **tercer** piso.»" },
+        { f: "Esta é a minha ___ quinta aula. (25ª)", r: "vigésima", x: "Paso 1: 20 + 5. Paso 3: *aula* es femenino → **vigésima** quinta.", es: "«Esta es mi **vigésima** quinta clase.»" },
+        { f: "Ele ficou em ___ segundo lugar. (302º)", r: "tricentésimo", x: "Paso 1: 300 + 2. 300º = **tricentésimo** (¡no *trigésimo*, que es 30º!).", es: "«Quedó en el puesto **tricentésimo** segundo.»" },
+        { f: "O dia ___ de maio é feriado. (1º)", r: "primeiro", x: "En las fechas, el día 1 es ordinal: **primeiro** de maio.", es: "«El **primero** de mayo es feriado.»" }],
+      consejos: ["**El truco final:** el ordinal tiene las mismas partes que el número, cada una con su forma en *-ésimo*, y sin «e».",
+                 "**Resumen:** primeiro · segundo · terceiro · quarto · quinto · sexto · sétimo · oitavo · nono · décimo · vigésimo · trigésimo · centésimo · milésimo."]
+    },
+    items: [
+      { pt: "primeiro", es: "primero" }, { pt: "segundo", es: "segundo" }, { pt: "terceiro", es: "tercero" }, { pt: "quarto", es: "cuarto" }, { pt: "quinto", es: "quinto" },
+      { pt: "sexto", es: "sexto" }, { pt: "sétimo", es: "séptimo" }, { pt: "oitavo", es: "octavo" }, { pt: "nono", es: "noveno" }, { pt: "décimo", es: "décimo" },
+      { pt: "vigésimo", es: "vigésimo" }, { pt: "trigésimo", es: "trigésimo" }, { pt: "quadragésimo", es: "cuadragésimo" }, { pt: "quinquagésimo", es: "quincuagésimo" },
+      { pt: "centésimo", es: "centésimo" }, { pt: "tricentésimo", es: "tricentésimo" }, { pt: "milésimo", es: "milésimo" }, { pt: "a primeira vez", es: "la primera vez" },
+      { pt: "o andar", es: "el piso" }, { pt: "o lugar", es: "el lugar, el puesto" }, { pt: "enésimo", es: "enésimo" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "Janeiro é o ___ mês do ano.", resp: ["primeiro"], pista: "1º",
+        explica: "1º = **primeiro**.", espanol: "«Enero es el **primer** mes del año.»" },
+      { tipo: "completar", frase: "Março é o ___ mês do ano.", resp: ["terceiro"], pista: "3º",
+        explica: "3º = **terceiro** (no se acorta como «tercer»).", espanol: "«Marzo es el **tercer** mes del año.»" },
+      { tipo: "completar", frase: "Julho é o ___ mês do ano.", resp: ["sétimo"], pista: "7º",
+        explica: "7º = **sétimo** (sin la *p* del español «séptimo»).", espanol: "«Julio es el **séptimo** mes del año.»" },
+      { tipo: "completar", frase: "Setembro é o ___ mês do ano.", resp: ["nono"], pista: "9º",
+        explica: "9º = **nono** (noveno).", espanol: "«Septiembre es el **noveno** mes del año.»" },
+      { tipo: "completar", frase: "Dezembro é o décimo ___ mês do ano.", resp: ["segundo"], pista: "12º",
+        explica: "12º = décimo **segundo**.", espanol: "«Diciembre es el **duodécimo** mes del año.»" },
+      { tipo: "completar", frase: "É a ___ vez que eu venho aqui.", resp: ["primeira"], pista: "1ª",
+        explica: "*vez* es femenino → **primeira**.", espanol: "«Es la **primera** vez que vengo aquí.»" },
+      { tipo: "completar", frase: "Moro no ___ andar.", resp: ["oitavo"], pista: "8º",
+        explica: "8º = **oitavo** (octavo).", espanol: "«Vivo en el **octavo** piso.»" },
+      { tipo: "completar", frase: "Ela chegou em ___ lugar.", resp: ["segundo"], pista: "2º",
+        explica: "2º = **segundo**.", espanol: "«Ella llegó en **segundo** lugar.»" },
+      { tipo: "completar", frase: "Os ___ alunos já chegaram.", resp: ["primeiros"], pista: "1ºs (plural)",
+        explica: "Masculino plural → **primeiros**.", espanol: "«Los **primeros** alumnos ya llegaron.»" },
+      { tipo: "completar", frase: "Hoje é o meu ___ aniversário.", resp: ["trigésimo"], pista: "30º",
+        explica: "30º = **trigésimo**.", espanol: "«Hoy es mi **trigésimo** cumpleaños.»" },
+      { tipo: "completar", frase: "O dia ___ de janeiro é feriado.", resp: ["primeiro"], pista: "1º",
+        explica: "El día 1 de una fecha es ordinal: **primeiro** de janeiro.", espanol: "«El **primero** de enero es feriado.»" },
+      { tipo: "marcar", frase: "*nono* significa:", opciones: ["noveno", "nuevo", "nonagésimo"], resp: 0, oir: "nono",
+        explica: "**nono** = noveno (9º).", espanol: "«noveno» → *nono*." },
+      { tipo: "marcar", frase: "40º se dice:", opciones: ["quadragésimo", "quadringentésimo", "quarentésimo"], resp: 0, oir: "quadragésimo",
+        explica: "40º = **quadragésimo**. *quadringentésimo* es 400º.", espanol: "«cuadragésimo» → *quadragésimo*." },
+      { tipo: "marcar", frase: "400º se dice:", opciones: ["quadringentésimo", "quadragésimo", "quatrocentésimo"], resp: 0, oir: "quadringentésimo",
+        explica: "400º = **quadringentésimo** (con *n*).", espanol: "«cuadringentésimo» → *quadringentésimo*." },
+      { tipo: "marcar", frase: "300º se dice:", opciones: ["tricentésimo", "trigésimo", "terceiro centésimo"], resp: 0, oir: "tricentésimo",
+        explica: "300º = **tricentésimo**. *trigésimo* es 30º.", espanol: "«tricentésimo» → *tricentésimo*." },
+      { tipo: "marcar", frase: "25ª se dice:", opciones: ["vigésima quinta", "vigésimo quinto", "vigésima quinto"], resp: 0, oir: "vigésima quinta",
+        explica: "ª = femenino → **las dos partes** en femenino: vigésim**a** quint**a**.", espanol: "«vigésima quinta» → *vigésima quinta*." },
+      { tipo: "marcar", frase: "«el 2 de mayo» se dice:", opciones: ["dois de maio", "segundo de maio", "duas de maio"], resp: 0, oir: "dois de maio",
+        explica: "En las fechas, solo el día 1 es ordinal. Del 2 en adelante: número normal → **dois de maio**.", espanol: "«el dos de mayo» → *dois de maio*." },
+      { tipo: "marcar", frase: "«el tercer piso» se dice:", opciones: ["o terceiro andar", "o tercer andar", "o terceiro piso"], resp: 0, oir: "o terceiro andar",
+        explica: "No se acorta (*terceiro*) y «piso» de un edificio es **andar** (*o piso* es el suelo).", espanol: "«el tercer piso» → *o terceiro andar*." },
+      { tipo: "marcar", frase: "*o século XXI* se lee:", opciones: ["o século vinte e um", "o século vinte e primeiro", "o século dois um"], resp: 0, oir: "o século vinte e um",
+        explica: "Después del 10, número normal: **século vinte e um**.", espanol: "«el siglo veintiuno» → *o século vinte e um*." }
+    ]
+  },
+  {
+    id: "horas", grupo: "curso", icono: "🕐", titulo: "As horas: Que horas são?",
+    intro: "Preguntar y decir la hora: São duas e quinze, É meio-dia, quinze para as três. Con la mañana, la tarde, la noche, el formato de 24 horas y «a que horas?».",
+    apuntes: [
+      { t: "Que horas são? — São duas.",
+        facil: "Para la hora se usa el verbo **ser**: **São** para casi todas (*São duas*, *São dez*) y **É** solo con **una** (*É uma hora*), **mediodía** y **medianoche**. ¡Y sin «las»!: el español dice «son **las** dos»; el portugués, **São duas**.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["Que horas são?", "¿Qué hora es?"], ["Você tem horas?", "¿Tienes hora?"], ["É uma hora.", "Es la una."], ["São duas horas.", "Son las dos."],
+          ["São dez e vinte.", "Son las diez y veinte."], ["É meio-dia.", "Es mediodía."], ["É meia-noite.", "Es medianoche."]] },
+        dialogo: [["Turista", "Com licença! Você tem horas?", "¡Disculpe! ¿Tiene hora?"], ["Moça", "Tenho, sim. São três e meia.", "Sí. Son las tres y media."],
+                  ["Turista", "Obrigado!", "¡Gracias!"]],
+        porque: "Se pregunta en **plural**: *Que hora**s** são?* (en español, «¿Qué hora es?», en singular).",
+        ojo: "**É** uma · **É** meio-dia · **É** meia-noite. Todo lo demás: **São**." },
+      { t: "Los minutos: e quinze, e meia, quinze para as...",
+        facil: "Los minutos van después de **e** (y): *uma **e** dez*. La media hora es **e meia**. Y cuando falta poco para la hora siguiente se dice **quinze para as duas**, como nuestro «un cuarto **para** las dos».",
+        tabla: { cab: ["Hora", "Português", "Español"], filas: [
+          ["1:00", "uma hora (em ponto)", "la una (en punto)"], ["1:10", "uma e dez", "la una y diez"], ["1:15", "uma e quinze", "la una y cuarto"], ["1:30", "uma e meia", "la una y media"],
+          ["1:45", "uma e quarenta e cinco / quinze para as duas", "la una y cuarenta y cinco / un cuarto para las dos"], ["1:50", "dez para as duas", "diez para las dos"],
+          ["12:30", "meio-dia e meia", "las doce y media"]] },
+        porque: "**meia** = media (hora): *três e **meia***. Por eso a las 12:30 se dice *meio-dia e **meia*** (no *e meio*): lo que es «media» es la **hora**, que es femenina.",
+        ojo: "Para el cuarto, en Brasil casi siempre se dice **e quinze** (no *e um quarto*). Y «menos cuarto» no se usa: se dice **quinze para as...**" },
+      { t: "Da manhã, da tarde, da noite (y el formato 24 horas)",
+        facil: "En Brasil no se usa a.m. ni p.m. Hay dos maneras: decir **da manhã / da tarde / da noite** (*três da tarde*) o usar el **formato de 24 horas** (*quinze horas*), que se oye en aeropuertos, terminales, la tele y el trabajo.",
+        tabla: { cab: ["Hora", "Con el período", "Formato 24 h"], filas: [
+          ["01:00", "uma da manhã (o da madrugada)", "uma hora"], ["07:00", "sete da manhã", "sete horas"], ["12:00", "meio-dia", "doze horas"], ["13:00", "uma da tarde", "treze horas"],
+          ["14:00", "duas da tarde", "catorze horas"], ["18:00", "seis da tarde", "dezoito horas"], ["19:00", "sete da noite", "dezenove horas"],
+          ["21:00", "nove da noite", "vinte e uma horas"], ["22:00", "dez da noite", "vinte e duas horas"], ["00:00", "meia-noite", "zero hora"]] },
+        porque: "**hora** es femenina: por eso *uma hora*, *duas horas*, *vinte e **uma** horas*, *vinte e **duas** horas* (no *vinte e um*).",
+        ojo: "De 1 a 5 de la mañana muchos brasileños dicen **da madrugada**: *três da madrugada*." },
+      { t: "A que horas? — Às oito.",
+        facil: "Para decir **a qué hora** pasa algo: **às** + la hora (*às oito* = a las ocho). *às* es **a + as** juntos. Con la una, el mediodía y la medianoche cambia: **à uma**, **ao meio-dia**, **à meia-noite**.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["A que horas começa a aula?", "¿A qué hora empieza la clase?"], ["Às oito da manhã.", "A las ocho de la mañana."], ["À uma da tarde.", "A la una de la tarde."],
+          ["Ao meio-dia.", "Al mediodía."], ["À meia-noite.", "A la medianoche."], ["Das nove às cinco.", "De nueve a cinco."]] },
+        ej: [["O ônibus sai às vinte e três horas.", "El bus sale a las veintitrés horas."], ["A sessão começa às quinze para as três.", "La sesión empieza a un cuarto para las tres."],
+             ["Eu trabalho das nove às seis.", "Trabajo de nueve a seis."]],
+        porque: "Pregunta con hora → respuesta con **às**, como «a las» del español. **das ... às** = «de ... a»: *das nove às cinco*.",
+        ojo: "**Que horas são?** pregunta qué hora es **ahora**. **A que horas...?** pregunta **cuándo** pasa algo." },
+      { t: "Expresiones con la hora",
+        facil: "Frases muy usadas para hablar de la hora y la puntualidad.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["em ponto", "en punto"], ["mais ou menos às oito", "más o menos a las ocho"], ["Está na hora de ir!", "¡Es hora de irse!"], ["Estou atrasado.", "Estoy atrasado, llego tarde."],
+          ["Estou adiantado.", "Estoy adelantado, llego temprano."], ["Ele chegou na hora.", "Él llegó a tiempo."], ["o horário", "el horario"]] },
+        ej: [["A reunião começa às dez em ponto.", "La reunión empieza a las diez en punto."], ["Está na hora de dormir!", "¡Es hora de dormir!"]] },
+      { t: "Fuso horário (y el horario de verano)", extra: true,
+        facil: "El **fuso horário** es el **huso horario**: la diferencia de hora entre países. Cuando en **Brasília** es mediodía, en **Lima** son las **diez de la mañana** (2 horas menos).",
+        tabla: { cab: ["Cidade", "Hora", "Español"], filas: [["Brasília", "meio-dia", "mediodía"], ["Lima", "dez da manhã", "diez de la mañana"],
+                                                         ["Cidade do México", "nove da manhã", "nueve de la mañana"], ["Tóquio", "meia-noite", "medianoche"]] },
+        porque: "**horário de verão** = horario de verano: adelantar el reloj una hora en verano. Brasil lo usó durante años, pero lo **eliminó en 2019**.",
+        ojo: "**enquanto** = mientras: *Enquanto em Brasília é meio-dia, em Lima são dez da manhã.*" }
+    ],
+    resolver: {
+      p: "Para decir la hora, tres pasos:",
+      pasos: ["**Paso 1: ¿É o São?** Una, mediodía o medianoche → **É**. Todas las demás → **São**. ¡Sin «las»!",
+              "**Paso 2: los minutos.** Hora + **e** + minutos (*duas e dez*). 30 → **e meia**. Si faltan pocos minutos → **quinze / dez para as** + la hora siguiente.",
+              "**Paso 3: ¿pregunta «a qué hora»?** Responde con **às** (*às oito*), **à uma**, **ao meio-dia** o **à meia-noite**."],
+      resueltos: [
+        { f: "___ uma e meia.", r: "É", x: "Paso 1: es **una** → **É**.", es: "«**Es** la una y media.»" },
+        { f: "São três e ___. (3:30)", r: "meia", x: "Paso 2: 30 minutos = **e meia**.", es: "«Son las tres y **media**.»" },
+        { f: "São dez para ___ sete. (6:50)", r: "as", x: "Paso 2: faltan 10 para las 7 → *dez para **as** sete*.", es: "«Son diez para **las** siete.»" },
+        { f: "A aula começa ___ oito.", r: "às", x: "Paso 3: «a las» = **às** (a + as).", es: "«La clase empieza **a las** ocho.»" }],
+      consejos: ["**El truco final:** di la hora en español, quita «las» y cambia «y» por **e**: «son las dos y diez» → *São duas **e** dez*.",
+                 "**Resumen:** É uma / São duas · e quinze · e meia · quinze para as... · às oito · à uma · ao meio-dia · à meia-noite."]
+    },
+    items: [
+      { pt: "Que horas são?", es: "¿Qué hora es?" }, { pt: "Você tem horas?", es: "¿Tienes hora?" }, { pt: "a hora", es: "la hora" }, { pt: "o minuto", es: "el minuto" },
+      { pt: "o meio-dia", es: "el mediodía" }, { pt: "a meia-noite", es: "la medianoche" }, { pt: "e meia", es: "y media" }, { pt: "e quinze", es: "y cuarto" },
+      { pt: "em ponto", es: "en punto" }, { pt: "da manhã", es: "de la mañana" }, { pt: "da tarde", es: "de la tarde" }, { pt: "da noite", es: "de la noche" },
+      { pt: "da madrugada", es: "de la madrugada" }, { pt: "às oito", es: "a las ocho" }, { pt: "A que horas?", es: "¿A qué hora?" }, { pt: "o horário", es: "el horario" },
+      { pt: "atrasado", es: "atrasado" }, { pt: "adiantado", es: "adelantado" }, { pt: "o relógio", es: "el reloj" }, { pt: "o fuso horário", es: "el huso horario" },
+      { pt: "enquanto", es: "mientras" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "Que horas ___?", resp: ["são"], pista: "¿qué hora es?",
+        explica: "Se pregunta en plural: *Que horas **são**?*", espanol: "«¿Qué hora **es**?»" },
+      { tipo: "completar", frase: "___ duas e dez.", resp: ["São"], pista: "son",
+        explica: "Más de una → **São**.", espanol: "«**Son** las dos y diez.»" },
+      { tipo: "completar", frase: "___ meio-dia.", resp: ["É"], pista: "es",
+        explica: "Mediodía → **É**.", espanol: "«**Es** mediodía.»" },
+      { tipo: "completar", frase: "São quatro e ___.", resp: ["meia"], pista: "4:30",
+        explica: "30 minutos = **e meia**.", espanol: "«Son las cuatro y **media**.»" },
+      { tipo: "completar", frase: "São quinze ___ as nove.", resp: ["para"], pista: "8:45",
+        explica: "Faltan 15 para las 9 → *quinze **para** as nove*.", espanol: "«Son quince **para** las nueve.»" },
+      { tipo: "completar", frase: "O filme começa ___ nove da noite.", resp: ["às"], pista: "a las",
+        explica: "«a las» = **às** (a + as).", espanol: "«La película empieza **a las** nueve de la noche.»" },
+      { tipo: "completar", frase: "Eu almoço ___ meio-dia.", resp: ["ao"], pista: "al",
+        explica: "*meio-dia* es masculino → a + o = **ao**.", espanol: "«Almuerzo **al** mediodía.»" },
+      { tipo: "completar", frase: "A festa termina ___ meia-noite.", resp: ["à"], pista: "a la",
+        explica: "*meia-noite* es femenino y singular → **à**.", espanol: "«La fiesta termina **a la** medianoche.»" },
+      { tipo: "completar", frase: "Trabalho das oito ___ cinco.", resp: ["às"], pista: "de ocho a cinco",
+        explica: "«de ... a» = **das ... às**.", espanol: "«Trabajo de ocho **a** cinco.»" },
+      { tipo: "completar", frase: "O ônibus sai às vinte e ___ horas.", resp: ["duas"], pista: "22:00",
+        explica: "*horas* es femenino → vinte e **duas**.", espanol: "«El bus sale a las veintidós horas.»" },
+      { tipo: "completar", frase: "A reunião é às dez em ___.", resp: ["ponto"], pista: "en punto",
+        explica: "«en punto» = **em ponto**.", espanol: "«La reunión es a las diez en **punto**.»" },
+      { tipo: "completar", frase: "É meio-dia e ___.", resp: ["meia"], pista: "12:30",
+        explica: "La media **hora** es femenina → *meio-dia e **meia***.", espanol: "«Son las doce y **media**.»" },
+      { tipo: "marcar", frase: "«Son las tres» se dice:", opciones: ["São três.", "É três.", "Estão três."], resp: 0, oir: "São três.",
+        explica: "Verbo **ser** en plural y sin «las»: **São três**.", espanol: "«Son las tres» → *São três*." },
+      { tipo: "marcar", frase: "*Você tem horas?* significa:", opciones: ["¿Tienes hora?", "¿Tienes tiempo?", "¿Cuántas horas tienes?"], resp: 0, oir: "Você tem horas?",
+        explica: "*Você tem horas?* = ¿Tienes hora? (para preguntar la hora).", espanol: "«¿Tienes hora?» → *Você tem horas?*" },
+      { tipo: "marcar", frase: "14:00 en formato 24 h:", opciones: ["catorze horas", "quatorze hora", "duas horas da noite"], resp: 0, oir: "catorze horas",
+        explica: "14:00 = **catorze** (o *quatorze*) **horas**, en plural.", espanol: "«las catorce horas» → *catorze horas*." },
+      { tipo: "marcar", frase: "21:00 en formato 24 h:", opciones: ["vinte e uma horas", "vinte e um horas", "vinte uma horas"], resp: 0, oir: "vinte e uma horas",
+        explica: "*horas* es femenino → vinte e **uma**, con **e**.", espanol: "«las veintiuna horas» → *vinte e uma horas*." },
+      { tipo: "marcar", frase: "1:45 también se dice:", opciones: ["quinze para as duas", "quinze para a uma", "quinze depois da uma"], resp: 0, oir: "quinze para as duas",
+        explica: "Faltan 15 para las **2** → *quinze para as **duas***.", espanol: "«un cuarto para las dos» → *quinze para as duas*." },
+      { tipo: "marcar", frase: "*da madrugada* se usa para:", opciones: ["las horas entre la 1 y las 5 de la mañana", "la tarde", "el mediodía"], resp: 0, oir: "três da madrugada",
+        explica: "**madrugada** = de la 1 a las 5 de la mañana, más o menos.", espanol: "«de la madrugada» → *da madrugada*." },
+      { tipo: "marcar", frase: "Cuando en Brasília es mediodía, en Lima son:", opciones: ["las diez de la mañana", "las dos de la tarde", "las doce"], resp: 0,
+        oir: "dez da manhã", explica: "Lima tiene **2 horas menos** que Brasília.", espanol: "«las diez de la mañana» → *dez da manhã*." },
+      { tipo: "marcar", frase: "*Estou atrasado* significa:", opciones: ["Llego tarde.", "Estoy adelantado.", "Estoy cansado."], resp: 0, oir: "Estou atrasado.",
+        explica: "**atrasado** = tarde, con retraso. Lo contrario: *adiantado*.", espanol: "«Llego tarde» → *Estou atrasado*." }
+    ]
+  },
+  {
+    id: "reflexivos", grupo: "curso", icono: "🪞", titulo: "Pronomes reflexivos (eu me levanto, ela se veste)",
+    intro: "Los pronombres reflexivos (me, se, nos) dicen que la acción vuelve a quien la hace: me levanto, se viste. Son casi como en español, con dos sorpresas: você y a gente van con se.",
+    apuntes: [
+      { t: "Me, se, nos: los pronombres reflexivos",
+        facil: "Un verbo **reflexivo** es cuando alguien se hace la acción **a sí mismo**: «yo **me** peino» (me peino a mí). En portugués es igual, pero ojo: con **você** se usa **se** (no *te*) y con **a gente** también **se**.",
+        tabla: { cab: ["Pessoa", "Pronome", "Exemplo", "Español"], filas: [
+          ["eu", "**me**", "Eu me levanto cedo.", "Yo me levanto temprano."], ["você", "**se**", "Você se levanta cedo.", "Tú te levantas temprano."],
+          ["ele / ela", "**se**", "Ela se levanta cedo.", "Ella se levanta temprano."], ["a gente", "**se**", "A gente se levanta cedo.", "Nosotros nos levantamos temprano."],
+          ["nós", "**nos**", "Nós nos levantamos cedo.", "Nosotros nos levantamos temprano."], ["vocês / eles / elas", "**se**", "Eles se levantam cedo.", "Ellos se levantan temprano."],
+          ["tu", "**te**", "Tu te levantas cedo.", "Tú te levantas temprano."]] },
+        porque: "**você** se conjuga como *ele*, por eso lleva **se**: *você **se** levanta* = «tú **te** levantas». Lo mismo *a gente*: *a gente **se** vê* = «**nos** vemos».",
+        ojo: "Solo cambian **eu** (me) y **nós** (nos). Todo lo demás es **se**." },
+      { t: "¿Antes o después del verbo?",
+        facil: "En **Brasil**, al hablar, el pronombre va **antes** del verbo: *Eu **me** levanto*, ***Me** levantei às seis*. En textos formales (y en Portugal) va **después**, con guion: *Levantei**-me** às seis*.",
+        tabla: { cab: ["Cuándo", "Ejemplo", "Español"], filas: [
+          ["Brasil, al hablar", "Eu me levantei às seis.", "Me levanté a las seis."], ["Texto formal / Portugal", "Levantei-me às seis.", "Me levanté a las seis."],
+          ["Con não, nunca, já, também...", "Eu não me sinto bem.", "No me siento bien."], ["Con dos verbos", "Vou me deitar cedo.", "Me voy a acostar temprano."],
+          ["Con dos verbos", "Precisamos nos despedir.", "Tenemos que despedirnos."]] },
+        ej: [["Olhei-me no espelho e vi que estava pálida.", "Me miré en el espejo y vi que estaba pálida."], ["Ela se penteou e saiu.", "Ella se peinó y salió."],
+             ["Elas vão se encontrar no calçadão.", "Ellas se van a encontrar en el malecón."]],
+        porque: "Las palabras **não, nunca, já, também** «atraen» el pronombre hacia adelante, siempre: *Eu **não me** sinto bem* (nunca *não sinto-me*).",
+        ojo: "Con dos verbos, en Brasil el pronombre va **en el medio, sin guion**: *vou **me** deitar*, *precisamos **nos** despedir*." },
+      { t: "Verbos reflexivos de todos los días",
+        facil: "Muchos son iguales al español (*levantar-se* = levantarse). Mira la **preposición** que llevan algunos: *lembrar-se **de***, *preocupar-se **com***.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["levantar-se", "levantarse"], ["deitar-se", "acostarse"], ["vestir-se", "vestirse"], ["trocar-se", "cambiarse (de ropa)"], ["pentear-se", "peinarse"],
+          ["maquiar-se", "maquillarse"], ["sentar-se", "sentarse"], ["sentir-se", "sentirse"], ["lembrar-se de", "acordarse de"], ["esquecer-se de", "olvidarse de"],
+          ["preocupar-se com", "preocuparse por"], ["arrepender-se de", "arrepentirse de"], ["queixar-se de", "quejarse de"], ["machucar-se", "lastimarse, hacerse daño"],
+          ["ferir-se", "herirse"], ["queimar-se", "quemarse"], ["sujar-se", "ensuciarse"], ["divertir-se", "divertirse"], ["enganar-se", "equivocarse"], ["dedicar-se a", "dedicarse a"]] },
+        ej: [["Eu me visto com roupa social para trabalhar.", "Me visto con ropa formal para trabajar."], ["Você se lembra de mim?", "¿Te acuerdas de mí?"],
+             ["Ela se preocupa com tudo.", "Ella se preocupa por todo."], ["Nós nos divertimos muito na festa.", "Nos divertimos mucho en la fiesta."]],
+        porque: "**vestir** y **sentir** cambian con eu: *eu me **visto***, *eu me **sinto***, igual que en español (*me visto*, *me siento*). Y **pentear**: *eu me **penteio***.",
+        ojo: "**esquecer** y **lembrar** también se usan **sin** pronombre: *Esqueci a chave* = Olvidé la llave · *Não lembro* = No me acuerdo." },
+      { t: "Recíprocos: se ajudam, se abraçaram («el uno al otro»)",
+        facil: "Con **nos** y **se** también se dice que dos o más personas se hacen algo **entre ellas**: *Os estudantes **se ajudam*** = se ayudan (unos a otros). Igual que en español.",
+        ej: [["Os estudantes se ajudam durante a aula.", "Los estudiantes se ayudan durante la clase."], ["Eles se abraçaram porque são amigos.", "Ellos se abrazaron porque son amigos."],
+             ["Nós nos falamos ontem.", "Hablamos ayer (el uno con el otro)."], ["A gente se vê amanhã!", "¡Nos vemos mañana!"],
+             ["Elas se cumprimentaram no início da reunião.", "Ellas se saludaron al inicio de la reunión."]],
+        porque: "**A gente se vê!** = ¡Nos vemos! Es la despedida más común en Brasil. Fíjate: *a gente* va con **se**." },
+      { t: "Piensa en español: no siempre coinciden",
+        facil: "Algunos verbos son reflexivos en español pero **no** en portugués. Si los traduces palabra por palabra, suena raro.",
+        tabla: { cab: ["Español", "Português", "Ejemplo"], filas: [
+          ["despertarse", "**acordar**", "*Acordei às seis.*"], ["quedarse", "**ficar**", "*Fiquei em casa.*"], ["irse", "**ir embora**", "*Vou embora.*"],
+          ["ducharse", "**tomar banho**", "*Tomo banho de manhã.*"], ["enamorarse de", "**apaixonar-se por**", "*Ela se apaixonou por ele.*"],
+          ["casarse con", "**casar com** (o casar-se com)", "*Vou casar com a Ana.*"], ["llamarse", "**chamar-se**", "*Eu me chamo Pedro.*"]] },
+        porque: "Nunca digas *me fiquei* ni *me vou*: en portugués es **fiquei** y **vou embora**.",
+        ojo: "*enamorarse **de*** → *apaixonar-se **por***: cambia la preposición." },
+      { t: "Una mañana con reflexivos", extra: true,
+        facil: "Este texto de tu clase tiene muchos reflexivos. Fíjate que el pronombre va a veces antes (*me penteei*) y a veces después (*Levantei-me*): las dos formas existen.",
+        ej: [["Levantei-me às cinco, atrasado.", "Me levanté a las cinco, atrasado."], ["Me penteei e me vesti para ir trabalhar.", "Me peiné y me vestí para ir a trabajar."],
+             ["Aí me lembrei de que era domingo.", "Ahí me acordé de que era domingo."], ["Troquei-me e me deitei outra vez.", "Me cambié y me acosté otra vez."],
+             ["Então me sentei no sofá para assistir à televisão.", "Entonces me senté en el sofá para ver televisión."]],
+        porque: "**trocar-se** = cambiarse de ropa. **assistir à televisão** = ver televisión (*assistir* lleva **a**)." }
+    ],
+    resolver: {
+      p: "Para elegir el pronombre reflexivo, tres pasos:",
+      pasos: ["**Paso 1: ¿quién hace la acción?** eu → **me** · nós → **nos** · todos los demás (você, ele, ela, a gente, vocês, eles) → **se**.",
+              "**Paso 2: ¿dónde lo pongo?** En Brasil, **antes del verbo**: *eu me levanto*. Con *não, nunca, já*, siempre antes. Con dos verbos, en el medio: *vou me deitar*.",
+              "**Paso 3: ¿el verbo es reflexivo en portugués?** Ojo con *acordar, ficar, ir embora, tomar banho*: van sin pronombre."],
+      resueltos: [
+        { f: "Você ___ lembra de mim?", r: "se", x: "Paso 1: *você* → **se** (aunque en español sea «**te** acuerdas»).", es: "«¿**Te** acuerdas de mí?»" },
+        { f: "Nós ___ divertimos muito.", r: "nos", x: "Paso 1: *nós* → **nos**.", es: "«**Nos** divertimos mucho.»" },
+        { f: "A gente ___ vê amanhã!", r: "se", x: "Paso 1: *a gente* va como *ele* → **se**.", es: "«¡**Nos** vemos mañana!»" },
+        { f: "Eu não ___ sinto bem.", r: "me", x: "Paso 1: eu → **me**. Paso 2: con *não*, el pronombre va antes del verbo.", es: "«No **me** siento bien.»" }],
+      consejos: ["**El truco final:** solo dos cambian: **eu → me** y **nós → nos**. Todo lo demás es **se**.",
+                 "**Resumen:** eu me · você / ele / ela / a gente se · nós nos · vocês / eles se · tu te · en Brasil, antes del verbo."]
+    },
+    items: [
+      { pt: "levantar-se", es: "levantarse" }, { pt: "deitar-se", es: "acostarse" }, { pt: "vestir-se", es: "vestirse" }, { pt: "trocar-se", es: "cambiarse de ropa" },
+      { pt: "pentear-se", es: "peinarse" }, { pt: "maquiar-se", es: "maquillarse" }, { pt: "sentir-se", es: "sentirse" }, { pt: "lembrar-se de", es: "acordarse de" },
+      { pt: "esquecer-se de", es: "olvidarse de" }, { pt: "preocupar-se com", es: "preocuparse por" }, { pt: "arrepender-se de", es: "arrepentirse de" },
+      { pt: "queixar-se de", es: "quejarse de" }, { pt: "machucar-se", es: "lastimarse" }, { pt: "sujar-se", es: "ensuciarse" }, { pt: "enganar-se", es: "equivocarse" },
+      { pt: "despedir-se", es: "despedirse" }, { pt: "divertir-se", es: "divertirse" }, { pt: "A gente se vê!", es: "¡Nos vemos!" }, { pt: "o espelho", es: "el espejo" },
+      { pt: "acordar", es: "despertarse" }, { pt: "ir embora", es: "irse" }, { pt: "tomar banho", es: "ducharse, bañarse" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "Eu ___ levanto às seis.", resp: ["me"], pista: "eu",
+        explica: "eu → **me**.", espanol: "«Yo **me** levanto a las seis.»" },
+      { tipo: "completar", frase: "Ela ___ maquia todos os dias.", resp: ["se"], pista: "ela",
+        explica: "ela → **se**.", espanol: "«Ella **se** maquilla todos los días.»" },
+      { tipo: "completar", frase: "Nós ___ encontramos no shopping.", resp: ["nos"], pista: "nós",
+        explica: "nós → **nos**.", espanol: "«**Nos** encontramos en el centro comercial.»" },
+      { tipo: "completar", frase: "Vocês ___ preocupam demais.", resp: ["se"], pista: "vocês",
+        explica: "vocês → **se**.", espanol: "«Ustedes **se** preocupan demasiado.»" },
+      { tipo: "completar", frase: "A gente ___ fala depois!", resp: ["se"], pista: "a gente",
+        explica: "*a gente* va como *ele* → **se**.", espanol: "«¡**Nos** hablamos después!»" },
+      { tipo: "completar", frase: "Você ___ sente melhor hoje?", resp: ["se"], pista: "você",
+        explica: "*você* → **se** (en español sería «**te** sientes»).", espanol: "«¿**Te** sientes mejor hoy?»" },
+      { tipo: "completar", frase: "Eles ___ abraçaram no aeroporto.", resp: ["se"], pista: "el uno al otro",
+        explica: "Recíproco: eles → **se**.", espanol: "«Ellos **se** abrazaron en el aeropuerto.»" },
+      { tipo: "completar", frase: "Eu nunca ___ esqueço do seu aniversário.", resp: ["me"], pista: "eu",
+        explica: "eu → **me**, y con *nunca* va antes del verbo.", espanol: "«Nunca **me** olvido de tu cumpleaños.»" },
+      { tipo: "completar", frase: "Precisamos ___ despedir agora.", resp: ["nos"], pista: "nosotros",
+        explica: "Dos verbos: el pronombre va en el medio → precisamos **nos** despedir.", espanol: "«Tenemos que despedir**nos** ahora.»" },
+      { tipo: "completar", frase: "Eu ___ visto rápido de manhã.", resp: ["me"], pista: "eu",
+        explica: "eu → **me**, y *vestir* con eu es **visto**.", espanol: "«**Me** visto rápido en la mañana.»" },
+      { tipo: "completar", frase: "Ontem eu ___ em casa.", resp: ["fiquei"], pista: "me quedé",
+        explica: "«quedarse» = **ficar**, sin pronombre: **fiquei**.", espanol: "«Ayer **me quedé** en casa.»" },
+      { tipo: "completar", frase: "Já é tarde, vou ___.", resp: ["embora"], pista: "me voy",
+        explica: "«irse» = **ir embora**.", espanol: "«Ya es tarde, **me voy**.»" },
+      { tipo: "marcar", frase: "«¿Te acuerdas?» se dice:", opciones: ["Você se lembra?", "Você te lembra?", "Você me lembra?"], resp: 0, oir: "Você se lembra?",
+        explica: "Con *você* → **se**.", espanol: "«¿Te acuerdas?» → *Você se lembra?*" },
+      { tipo: "marcar", frase: "«¡Nos vemos mañana!» se dice:", opciones: ["A gente se vê amanhã!", "A gente nos vê amanhã!", "A gente vemos amanhã!"], resp: 0,
+        oir: "A gente se vê amanhã!", explica: "*a gente* + **se** + verbo como *ele* (*vê*).", espanol: "«¡Nos vemos mañana!» → *A gente se vê amanhã!*" },
+      { tipo: "marcar", frase: "¿Cuál está bien?", opciones: ["Eu não me sinto bem.", "Eu não sinto-me bem.", "Eu não sinto me bem."], resp: 0, oir: "Eu não me sinto bem.",
+        explica: "Con **não**, el pronombre siempre va **antes** del verbo.", espanol: "«No me siento bien» → *Eu não me sinto bem*." },
+      { tipo: "marcar", frase: "«Me quedé en casa» se dice:", opciones: ["Fiquei em casa.", "Me fiquei em casa.", "Me quedei em casa."], resp: 0, oir: "Fiquei em casa.",
+        explica: "«quedarse» = **ficar**, sin pronombre.", espanol: "«Me quedé en casa» → *Fiquei em casa*." },
+      { tipo: "marcar", frase: "«Ella se enamoró de él» se dice:", opciones: ["Ela se apaixonou por ele.", "Ela se apaixonou de ele.", "Ela se enamorou dele."], resp: 0,
+        oir: "Ela se apaixonou por ele.", explica: "«enamorarse **de**» = apaixonar-se **por**.", espanol: "«Ella se enamoró de él» → *Ela se apaixonou por ele*." },
+      { tipo: "marcar", frase: "*Elas se queixaram com o gerente* significa:", opciones: ["Ellas se quejaron con el gerente.", "Ellas se quedaron con el gerente.", "Ellas se casaron con el gerente."], resp: 0,
+        oir: "Elas se queixaram com o gerente.", explica: "**queixar-se** = quejarse.", espanol: "«Se quejaron» → *se queixaram*." },
+      { tipo: "marcar", frase: "*machucar-se* significa:", opciones: ["lastimarse, hacerse daño", "machacar", "marcharse"], resp: 0, oir: "machucar-se",
+        explica: "**machucar-se** = lastimarse. *Você se machucou?* = ¿Te lastimaste?", espanol: "«lastimarse» → *machucar-se*." },
+      { tipo: "marcar", frase: "*trocar-se* significa:", opciones: ["cambiarse de ropa", "equivocarse", "tocarse"], resp: 0, oir: "trocar-se",
+        explica: "**trocar-se** = cambiarse de ropa (*trocar* = cambiar).", espanol: "«cambiarse» → *trocar-se*." }
+    ]
+  },
+
   // ============================== BÁSICO 3 ==============================
   {
     id: "estacoes", grupo: "curso", icono: "🍂", titulo: "As estações do ano (y el clima)",
@@ -4793,63 +5270,6 @@ const LECCIONES = [
 
   // ============================ PRÁCTICA EXTRA ============================
   {
-    id: "numeros", grupo: "extra", icono: "🔢", titulo: "Números",
-    intro: "Los vas a necesitar para la edad, el teléfono y la dirección. Ojo: 'dois' tiene femenino ('duas').",
-    apuntes: [
-      { t: "Uno y dos tienen femenino",
-        lista: ["**um** livro / **uma** casa", "**dois** livros / **duas** casas"],
-        ej: [["dois carros", "dos autos"], ["duas casas", "dos casas"]] },
-      { t: "Cómo se forman",
-        p: "Las decenas y las unidades se unen con **e**:",
-        ej: [["vinte e um", "21"], ["trinta e cinco", "35"], ["cento e dez", "110"]] },
-      { t: "Cem o cento",
-        p: "**cem** = 100 exacto. **cento** cuando sigue algo: cento e um (101)." },
-      { t: "La edad y el teléfono",
-        ej: [["Eu tenho vinte anos.", "Tengo veinte años."], ["Quantos anos você tem?", "¿Cuántos años tienes?"], ["Qual é o seu telefone?", "¿Cuál es tu teléfono?"]],
-        porque: "Al dictar teléfonos, el 6 se dice **meia** para no confundir *seis* con *três*." }
-    ],
-    items: [
-      { pt: "zero", es: "0" }, { pt: "um", es: "1" }, { pt: "dois", es: "2" }, { pt: "três", es: "3" }, { pt: "quatro", es: "4" },
-      { pt: "cinco", es: "5" }, { pt: "seis", es: "6" }, { pt: "sete", es: "7" }, { pt: "oito", es: "8" }, { pt: "nove", es: "9" },
-      { pt: "dez", es: "10" }, { pt: "onze", es: "11" }, { pt: "doze", es: "12" }, { pt: "treze", es: "13" }, { pt: "catorze", es: "14" },
-      { pt: "quinze", es: "15" }, { pt: "dezesseis", es: "16" }, { pt: "dezessete", es: "17" }, { pt: "dezoito", es: "18" },
-      { pt: "dezenove", es: "19" }, { pt: "vinte", es: "20" }, { pt: "trinta", es: "30" }, { pt: "cem", es: "100" }, { pt: "mil", es: "1000" }
-    ],
-    resolver: {
-      p: "Para escribir cualquier número del 21 al 99 hay una sola fórmula, y dos detalles de género:",
-      pasos: ["**Paso 1:** separa el número en **decena + unidad** (37 = 30 + 7).",
-              "**Paso 2:** únelos con **e**: *trinta **e** sete* (como en español «treinta **y** siete»).",
-              "**Paso 3:** si lo que cuentas es **femenino**, el 1 y el 2 cambian: **uma**, **duas** (*duas casas*)."],
-      resueltos: [
-        { f: "Eu tenho ___ anos. (25)", r: "vinte e cinco",
-          x: "Paso 1: 25 = 20 + 5. Paso 2: *vinte* **e** *cinco* → **vinte e cinco**. (*anos* es masculino, así que no cambia nada)." },
-        { f: "Eu tenho ___ irmãs. (2)", r: "duas",
-          x: "Paso 3: *irmãs* (hermanas) es **femenino** → el 2 cambia: **duas**. Con *irmãos* sería *dois*." },
-        { f: "100 exacto se dice: ___", r: "cem",
-          x: "100 solo = **cem**. Si sigue otro número, se usa *cento*: *cento e um* (101)." }],
-      consejos: ["**El truco final:** di el número en español y cambia «y» por **e**: «treinta y cinco» → *trinta **e** cinco*.",
-                 "**Resumen:** decena + **e** + unidad · um / **uma** · dois / **duas** · **cem** (100) / **cento e...** (101-199)."]
-    },
-    ejercicios: [
-      { tipo: "completar", frase: "Eu tenho ___ anos.", resp: ["vinte e cinco"], pista: "25",
-        explica: "25 = 20 + 5 → *vinte* **e** *cinco* → **vinte e cinco**." },
-      { tipo: "completar", frase: "Dois mais dois são ___.", resp: ["quatro"],
-        explica: "2 + 2 = 4 → **quatro** (como «cuatro», con *q*)." },
-      { tipo: "completar", frase: "Eu tenho ___ irmãs.", resp: ["duas"], pista: "2 (irmãs es femenino)",
-        explica: "*irmãs* es **femenino** → el 2 en femenino: **duas**." },
-      { tipo: "completar", frase: "A semana tem ___ dias.", resp: ["sete"],
-        explica: "La semana tiene 7 días → **sete** (suena *séchi*)." },
-      { tipo: "completar", frase: "O ano tem ___ meses.", resp: ["doze"],
-        explica: "El año tiene 12 meses → **doze** (como «doce», con *z*)." },
-      { tipo: "marcar", frase: "¿Cómo se escribe 16?", opciones: ["dezesseis", "dezessete", "sessenta"], resp: 0,
-        explica: "16 = 10 + 6 → *dez* + *e* + *seis* → **dezesseis**. (*dezessete* es 17 y *sessenta* es 60)." },
-      { tipo: "marcar", frase: "Eu comprei ___ camisas.", opciones: ["dois", "duas", "doze"], resp: 1,
-        explica: "*camisas* es **femenino** → el 2 cambia a **duas**." },
-      { tipo: "marcar", frase: "100 exacto se dice:", opciones: ["cento", "cem", "mil"], resp: 1,
-        explica: "100 solo = **cem**. *cento* se usa cuando sigue otro número: *cento e um* (101)." }
-    ]
-  },
-  {
     id: "colores", grupo: "extra", icono: "🎨", titulo: "Colores",
     intro: "Sirven para las descripciones (olhos castanhos, cabelo preto). Varios cambian bastante: preto (negro), roxo (morado), cinza (gris).",
     apuntes: [
@@ -5045,6 +5465,10 @@ const CLASES = [
     temas: ["Projeto comida típica brasileira", "Pronomes possessivos", "Estudo de verbos", "Estudo de verbos 2",
             "Palavras interrogativas", "Atividade – filme Minhocas"],
     lecciones: ["verbosreg", "posesivos"] },
+  { nivel: "Básico 2", dia: 1,
+    temas: ["A Fábula da Corrupção", "Os números em português", "Diálogo em dupla – Vamos praticar os números", "As horas",
+            "Pronomes reflexivos", "Pronomes reflexivos / Desafio em duplas"],
+    lecciones: ["numeros", "ordinais", "horas", "reflexivos"] },
   { nivel: "Básico 3", dia: 1,
     temas: ["As estações do ano", "Pretérito imperfeito do indicativo", "Pretérito perfeito e imperfeito", "Atividade com pretérito imperfeito do indicativo",
             "Desafio", "Comparativo e superlativo", "Desafio para a próxima sessão"],
@@ -5754,6 +6178,15 @@ const GLOSARIO = [
   { id: "interrogativo", t: "Interrogativo (palabra para preguntar)", f: "pronombres? interrogativos?|interrogativos?",
     d: "Palabras para **preguntar**: ¿qué?, ¿quién?, ¿dónde?, ¿cuándo?, ¿cómo? En portugués: *o que, quem, onde, quando, como*. Van al inicio de la pregunta.",
     ej: "*Onde você mora?* = ¿Dónde vives?" },
+  { id: "reflexivo", t: "Reflexivo (pronombre o verbo)", f: "(?:pronombres?|pronomes?|verbos?) reflexivos?|reflexiv[oa]s?",
+    d: "Cuando alguien se hace la acción **a sí mismo**: «yo **me** peino» (me peino a mí, no a otro). Los pronombres reflexivos son *me, se, nos* (y *te* con *tu*). En Brasil, *você* y *a gente* van con **se**.",
+    ej: "*Eu me levanto.* · *Ela se veste.* · *Nós nos divertimos.*" },
+  { id: "reciproco", t: "Recíproco", f: "rec[ií]proc[oa]s?",
+    d: "Cuando dos o más personas se hacen algo **una a la otra**: «se abrazaron» (él a ella y ella a él). Se usa *nos* o *se*, igual que en español.",
+    ej: "*Eles se abraçaram.* · *A gente se vê!*" },
+  { id: "ordinal", t: "Número ordinal", f: "(?:números? )?ordina(?:l|les|is)",
+    d: "El número que dice **el orden** o el lugar: *primero, segundo, tercero*. Al escribirlo con cifras lleva una bolita: **º** (masculino) o **ª** (femenino).",
+    ej: "*o primeiro dia* (1º) · *a segunda vez* (2ª)" },
   { id: "pronombre", t: "Pronombre", f: "pronombres?",
     d: "Palabra que usamos **en lugar de un nombre**, para no repetirlo. En vez de «Ana come, Ana duerme», decimos «Ana come, **ella** duerme». Los pronombres personales dicen **quién**: *eu* (yo), *você* (tú), *ele / ela* (él / ella), *nós* (nosotros), *eles* (ellos)...",
     ej: "*Ela é brasileira.* = Ella es brasileña." },
@@ -7300,7 +7733,11 @@ function genNumero() {
   const cercanos = [n + 1, n - 1, n + 10, n - 10, n + 2, ({ 16: 17, 17: 16, 60: 70, 70: 60, 13: 3, 3: 13, 12: 2, 2: 12 })[n]]
     .filter(x => x !== undefined && x >= 0 && x <= 100);
   const palabra = numeroPt(n);
-  const explica = n > 20 && n % 10 ? "Decenas + **e** + unidades: " + palabra : null;
+  const explica = n > 20 && n % 10 ? "Decenas + **e** + unidades: " + palabra
+    : n >= 16 && n <= 19 ? `Del 16 al 19 se arma «diez y...» todo junto: **${palabra}**.${n === 18 ? " Ojo: el 18 no lleva *e*: *dez + oito*." : n === 16 ? " Ojo: con doble **ss**." : ""}`
+    : n === 14 ? "**14** = *catorze* (también se escribe *quatorze*)."
+    : n === 100 ? "**100** exacto = *cem*. Si sigue algo, *cento*: *cento e um*."
+    : `**${n}** = *${palabra}*.`;
   const tipo = Math.floor(Math.random() * 3);
   const espanol = espanolNumero(n);
   if (tipo === 0) return { clave: `num-${n}-a`, sub: "¿Cómo se dice?", pregunta: `**${n}**`, ...armar(palabra, cercanos.map(numeroPt)),
@@ -7406,7 +7843,12 @@ const CATEGORIAS = [
   { id: "frases", t: "💬 Frases", g: [genFrase] },
   { id: "escucha", t: "🎧 Escucha", g: [genEscucha] },
   { id: "numeros", t: "🔢 Números y semana", g: [genNumero, genNumero, genDiaMes, () => genBanco(BANCO_SEMANA), () => genBanco(BANCO_SEMANA),
-                                                () => genVocab(["numeros", "dias"]), () => genCurso(["dias"])] },
+                                                () => genVocab(["numeros", "dias"]), () => genCurso(["dias"]), () => genNumeroGrande(), () => genNumeroGrande(),
+                                                () => genOrdinal(), () => genOrdinal(), () => genBanco(BANCO_NUMEROS), () => genBanco(BANCO_ORDINAIS),
+                                                () => genCurso(["numeros", "ordinais"])] },
+  { id: "horas", t: "🕐 As horas", g: [() => genHora(), () => genHora(), () => genHora(), () => genBanco(BANCO_HORAS), () => genVocab(["horas"]), () => genCurso(["horas"])] },
+  { id: "reflexivos", t: "🪞 Reflexivos (me, se, nos)", g: [() => genReflexivo(), () => genReflexivo(), () => genReflexivo(), () => genBanco(BANCO_REFLEXIVOS),
+                                                           () => genVocab(["reflexivos"]), () => genCurso(["reflexivos"])] },
   { id: "clima", t: "🍂 Estaciones y clima", g: [() => genEstacao(), () => genBanco(BANCO_ESTACOES), () => genBanco(BANCO_ESTACOES),
                                                 () => genVocab(["estacoes"]), () => genCurso(["estacoes"])] },
   { id: "pasado", t: "🕰️ Pasado: perfeito e imperfeito", g: [() => genImperfeito(), () => genImperfeito(), () => genPerfImperf(), () => genPerfImperf(),
@@ -7439,7 +7881,8 @@ const CATEGORIA_DE_LECCION = {
   presente: "verbos", ir: "verbos", passatempos: "gustos", verbosreg: "tiempos", posesivos: "posesivos",
   estacoes: "clima", imperfeito: "pasado", perfimperf: "pasado", comparativo: "comparar",
   tratamento: "trato", direcoes: "trato", contracoes: "contracoes", contrespanol: "contracoes", adverbios: "adverbios",
-  gerundio: "gerundio", terque: "saude", restaurante: "mesa", supermercado: "mesa", perfeito: "pasado", escritorio: "escritorio"
+  gerundio: "gerundio", terque: "saude", restaurante: "mesa", supermercado: "mesa", perfeito: "pasado", escritorio: "escritorio",
+  ordinais: "numeros", horas: "horas", reflexivos: "reflexivos"
 };
 
 // =====================================================================
@@ -7576,7 +8019,20 @@ dei=di (verbo dar)|disse=dijo, dije (verbo dizer)|trouxe=trajo, traje (verbo tra
 guardei=guardé|clipes=clips|liga=prende (verbo ligar)|dentro=dentro|carregador=cargador|armário=armario|empresta=presta (verbo emprestar)|
 errei=me equivoqué (verbo errar)|medir=medir|embaixo=debajo|advocacia=abogacía|calculadora=calculadora|apontar=sacar punta; también: apuntar|
 contas=cuentas|velhos=viejos|carregar=cargar|guardar=guardar|envelope=sobre (de carta)|linha=línea|erro=error|teclado=teclado|tela=pantalla|
-grampear=engrapar|coloquei=puse (verbo colocar)|novos=nuevos|acabou=se acabó (verbo acabar)|notebook=laptop|bateria=batería`;
+grampear=engrapar|coloquei=puse (verbo colocar)|novos=nuevos|acabou=se acabó (verbo acabar)|notebook=laptop|bateria=batería|
+minutos=minutos|provas=pruebas, exámenes|poderia=podría (verbo poder)|salvar=guardar (un número, un archivo); también: salvar|salvá-lo=guardarlo|
+custou=costó (verbo custar)|dizer=decir|nasci=nací (verbo nascer)|milhão=millón|milhões=millones|bilhão=mil millones (¡no es billón!)|
+bilhões=miles de millones|trilhão=billón (un millón de millones)|havia=había|certeza=seguridad (ter certeza: estar seguro)|semanas=semanas|
+páginas=páginas|metros=metros|alunas=alumnas|difíceis=difíciles|ficou=quedó (verbo ficar)|enésima=enésima|enésimo=enésimo|chegaram=llegaron|
+feriado=feriado|século=siglo|curso=curso|fila=fila, cola|sessão=sesión|termina=termina|atrasa=se atrasa (verbo atrasar)|voo=vuelo|
+olhei-me=me miré (verbo olhar-se)|pálida=pálida|penteou=peinó (verbo pentear)|saiu=salió (verbo sair)|calçadão=malecón, paseo peatonal|
+social=social|divertimos=divertimos (nos divertimos: verbo divertir-se)|ajudam=ayudan|início=inicio|levantei-me=me levanté|penteei=peiné|
+vesti=vestí (me vesti: me vestí)|troquei-me=me cambié (de ropa)|shopping=centro comercial|demais=demasiado; también: ¡genial!|
+sente=siente (verbo sentir)|sinto=siento (verbo sentir: sentir algo)|despedir=despedir|embora=ir embora: irse|apaixonou=se enamoró (verbo apaixonar-se)|
+gerente=gerente|dedico=dedico|estudos=estudios|enganamos=equivocamos (nos enganamos: nos equivocamos)|caminho=camino|
+machucou=lastimó (se machucou: se lastimó)|arrependeu=arrepintió (se arrependeu: se arrepintió)|meia=media (e meia: y media); al dictar un teléfono: seis|
+meio-dia=mediodía|meia-noite=medianoche|madrugada=madrugada|fuso=huso (fuso horário: huso horario)|
+horário=horario|enquanto=mientras|adiantado=adelantado|dúzia=docena|barulho=ruido`;
 let DICC = null;
 function dicc() {
   if (DICC) return DICC;
@@ -7649,6 +8105,22 @@ function dicc() {
     poner(inf.slice(0, -2) + { ar: "aste", er: "este", ir: "iste" }[inf.slice(-2)], `«${es.slice(0, -2) + (es.endsWith("ar") ? "aste" : "iste")}» (verbo *${inf}*, perfeito con tu)`);
   });
   Object.entries(TU_IRREG).forEach(([inf, [f, e]]) => poner(f, `«${e}» (verbo *${inf}*, perfeito con tu)`));
+  // Básico 2 · Día 1: centenas y ordinales (masculino, femenino y plural)
+  CENTENAS.forEach((c, i) => { if (!c) return; poner(c, `«${CENTENAS_ES[i]}»`); if (i > 1) poner(c.replace("entos", "entas"), `«${CENTENAS_ES[i].replace("ientos", "ientas")}»`); });
+  [[ORD_U, ORD_U_ES], [ORD_D, ORD_D_ES], [ORD_C, ORD_C_ES]].forEach(([P, E]) => P.forEach((w, i) => {
+    if (!w) return;
+    const n = P === ORD_U ? i : P === ORD_D ? i * 10 : i * 100;
+    poner(w, `«${E[i]}» (${n}º)`); poner(aFem(w), `«${aFem(E[i])}» (${n}ª)`);
+    poner(w + "s", `«${E[i]}s» (${n}ºs)`); poner(aFem(w) + "s", `«${aFem(E[i])}s» (${n}ªs)`);
+  }));
+  VERBOS_REF.forEach(([inf, es]) => {
+    poner(inf, `«${es}» (con pronombre: ${inf}-se)`);
+    [0, 1, 2, 3].forEach(p => {
+      poner(conjugar(inf, "presente", p), `«${refEs(es, "presente", p)}» (verbo *${inf}*, presente)`);
+      poner(conjugar(inf, "pasado", p), `«${refEs(es, "pasado", p)}» (verbo *${inf}*, perfeito)`);
+    });
+  });
+  RECIPROCOS.forEach(([inf, es]) => [0, 1, 2, 3].forEach(p => poner(conjugar(inf, "pasado", p), `«${conjugarEs(es, "pasado", p)}» (verbo *${inf}*, perfeito)`)));
   ISSIMO.forEach(([, sup, , esSup]) => { poner(sup, `«${esSup}»`); poner(sup.replace(/o$/, "a"), `«${esSup.replace(/o$/, "a")}»`); });
   ADJ_PESSOA.concat(ADJ_TRANSPORTE).forEach(([m, f, em, ef]) => { poner(m, `«${em}»`); poner(f, `«${ef}»`); });
   return d;
@@ -9098,6 +9570,339 @@ const BANCO_ESCRITORIO = [
   { f: "O meu ___ está na mesa, ao lado do computador. (celular)", o: ["celular", "celulares", "telemóvel"], r: 0, x: "En Brasil: **o celular**. *telemóvel* es de Portugal.", es: "«Mi **celular** está en la mesa, al lado de la computadora.»" }
 ];
 
+// ---------- Básico 2 · Día 1 ----------
+// Números grandes (centenas, mil, milhão) en los dos idiomas, con femenino
+const CENTENAS = ["", "cento", "duzentos", "trezentos", "quatrocentos", "quinhentos", "seiscentos", "setecentos", "oitocentos", "novecentos"];
+const CENTENAS_ES = ["", "ciento", "doscientos", "trescientos", "cuatrocientos", "quinientos", "seiscientos", "setecientos", "ochocientos", "novecientos"];
+const femPt = s => s.replace(/(^| )um$/, "$1uma").replace(/(^| )dois$/, "$1duas");
+function ate999(x, fem) {
+  if (x === 100) return "cem";
+  const c = Math.floor(x / 100), r = x % 100;
+  const dez = r ? (fem ? femPt(numeroPt(r)) : numeroPt(r)) : "";
+  const cen = fem ? CENTENAS[c].replace("entos", "entas") : CENTENAS[c];
+  return c ? cen + (r ? " e " + dez : "") : dez;
+}
+function numeroLongo(n, fem = false) {
+  if (n < 1000) return n === 0 ? "zero" : ate999(n, fem);
+  if (n < 1e6) {
+    const m = Math.floor(n / 1000), r = n % 1000;
+    const mil = m === 1 ? "mil" : ate999(m, fem) + " mil";
+    return r ? mil + (r < 100 || r % 100 === 0 ? " e " : " ") + ate999(r, fem) : mil;
+  }
+  const mi = Math.floor(n / 1e6), r = n % 1e6;
+  const milhao = mi === 1 ? "um milhão" : ate999(mi, false) + " milhões";
+  // «e» solo antes del último grupo si es menor que 100 o redondo (1.000.500 = um milhão e quinhentos)
+  const redondo = x => x < 100 || x % 100 === 0;
+  const conE = r < 1000 ? redondo(r) : r % 1000 === 0 && redondo(r / 1000);
+  return r ? milhao + (conE ? " e " : " ") + numeroLongo(r, fem) : milhao;
+}
+const apocope = s => s.replace(/veintiuno$/, "veintiún").replace(/uno$/, "un");
+function esAte999(x, fem) {
+  if (x === 100) return "cien";
+  const c = Math.floor(x / 100), r = x % 100;
+  const s = (c ? CENTENAS_ES[c] : "") + (c && r ? " " : "") + (r ? numeroEs(r) : "");
+  return fem ? s.replace(/ientos\b/g, "ientas").replace(/uno$/, "una") : s;
+}
+function numeroEsLargo(n, fem = false) {
+  if (n < 1000) return n === 0 ? "cero" : esAte999(n, fem);
+  if (n < 1e6) {
+    const m = Math.floor(n / 1000), r = n % 1000;
+    const mil = m === 1 ? "mil" : (fem ? esAte999(m, true) : apocope(esAte999(m))) + " mil";
+    return r ? mil + " " + esAte999(r, fem) : mil;
+  }
+  const mi = Math.floor(n / 1e6), r = n % 1e6;
+  const millon = mi === 1 ? "un millón" : apocope(esAte999(mi)) + " millones";
+  return r ? millon + " " + numeroEsLargo(r, fem) : millon;
+}
+const conPuntos = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const NOMES_NUM = [["livros", "libros", 0], ["alunos", "alumnos", 0], ["reais", "reales", 0], ["carros", "autos", 0], ["anos", "años", 0], ["metros", "metros", 0],
+                   ["pessoas", "personas", 1], ["cadeiras", "sillas", 1], ["casas", "casas", 1], ["páginas", "páginas", 1], ["semanas", "semanas", 1], ["cidades", "ciudades", 1]];
+const GRANDES = [["um milhão", "un millón"], ["dez milhões", "diez millones"], ["um bilhão", "mil millones"], ["dois bilhões", "dos mil millones"], ["um trilhão", "un billón"],
+                 ["cem mil", "cien mil"], ["mil", "mil"]];
+const azarEntre = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function genNumeroGrande() {
+  const r = Math.random();
+  if (r < 0.45) {
+    const n = Math.random() < 0.55 ? azarEntre(101, 999) : azarEntre(1001, 9999);
+    const bien = numeroLongo(n);
+    const malos = [bien.replace(/(entos|cento) e /, "$1 "), numeroLongo(n + 100), numeroLongo(n + 10 < 10000 ? n + 10 : n - 10)];
+    if (n >= 1000) malos.push(bien.startsWith("mil") ? "um " + bien : bien.includes(" mil e ") ? bien.replace(" mil e ", " mil ") : bien.replace(" mil ", " mil e "));
+    malos.push(bien.replace("duzentos", "doscentos").replace("quinhentos", "quinientos").replace("setecentos", "setecientos"));
+    if (Math.random() < 0.6)
+      return { clave: `ngr-${n}`, sub: "¿Cómo se dice?", pregunta: `**${conPuntos(n)}**`, ...armar(bien, malos), oir: bien,
+               explica: `Separa en partes y pon **e** entre ellas: **${bien}**.${n >= 1000 && n % 1000 ? (n % 1000 < 100 || n % 100 === 0 ? " Después de *mil* va **e** porque lo que sigue es menor que 100 o redondo." : " Después de *mil* no va *e*: lo que sigue tiene centenas y decenas.") : ""}`,
+               espanol: `«${numeroEsLargo(n)}» → *${bien}*. En español no hay «y» después de las centenas; en portugués sí hay **e**.` };
+    const nums = [n, n + 100, n > 200 ? n - 100 : n + 200, n + 10, n + 1].map(conPuntos);
+    return { clave: `ngrn-${n}`, sub: "¿Qué número es?", pregunta: `*${bien}*`, ...armar(conPuntos(n), nums), oir: bien,
+             explica: `*${bien}* = **${conPuntos(n)}**.`, espanol: `«${numeroEsLargo(n)}» = ${conPuntos(n)}` };
+  }
+  if (r < 0.78) {
+    const k = Math.random();
+    const n = k < 0.35 ? 10 * azarEntre(2, 9) + azarEntre(1, 2) : k < 0.8 ? 100 * azarEntre(2, 9) + azar([0, 0, 1, 2, 21, 32, 51, 62]) : azar([2000, 2500, 21000, 32000, 200000, 500000]);
+    const [nome, nomeEs, fem] = azar(NOMES_NUM);
+    const bien = numeroLongo(n, !!fem), otro = numeroLongo(n, !fem);
+    const mezcla = fem ? otro.replace(/(^| )um$/, "$1uma").replace(/(^| )dois$/, "$1duas") : otro.replace(/entas/, "entos");
+    const pregunta = `São ___ ${nome}. (${conPuntos(n)})`;
+    return { clave: `nfem-${n}-${nome}`, sub: `${fem ? "Femenino" : "Masculino"}: ¿cómo se dice el número?`, pregunta,
+             ...armar(bien, [otro, mezcla, numeroLongo(n + (n < 100 ? 10 : 100), !!fem)]), oir: `São ${bien} ${nome}.`,
+             explica: fem ? `*${nome}* es **femenino** → cambian el 1, el 2 y las centenas: **${bien}**.` : `*${nome}* es **masculino** → **${bien}** (um, dois, -entos).`,
+             espanol: `«Son ${fem ? numeroEsLargo(n, true) : apocope(numeroEsLargo(n))} ${nomeEs}.»` };
+  }
+  if (r < 0.9) {
+    const [pt, es] = azar(GRANDES);
+    return { clave: `ngran-${pt}`, sub: "Números grandes", pregunta: `«${es}»`, ...armar(pt, GRANDES.map(g => g[0])), oir: pt,
+             explica: `«${es}» = **${pt}**.${pt.includes("bilh") ? " ¡Ojo! *bilhão* son **mil millones**, no un billón." : pt.includes("trilh") ? " El «billón» del español (un millón de millones) en Brasil es *trilhão*." : ""}`,
+             espanol: `«${es}» → *${pt}*` };
+  }
+  // Teléfono: el 6 se dicta «meia»
+  const digs = Array.from({ length: 4 }, () => azarEntre(0, 9));
+  digs[azarEntre(0, 3)] = 6;
+  const dicho = digs.map(d => d === 6 ? "meia" : numeroPt(d)).join(", ");
+  const num = digs.join("");
+  return { clave: `tel-${num}`, sub: "📞 Te dictan un teléfono: ¿qué número es?", pregunta: `*${dicho}*`,
+           ...armar(num, [num.replace(/6/g, "3"), num.replace(/6/g, "5"), num.replace(/6/g, "7")]), oir: dicho,
+           explica: "Al dictar teléfonos, **meia** = **6** (de *meia dúzia*, media docena).", espanol: `«${digs.map(d => numeroEs(d)).join(", ")}» → *${dicho}*` };
+}
+const BANCO_NUMEROS = [
+  { f: "*um bilhão* son:", o: ["mil millones", "un billón", "cien millones"], r: 0, x: "**bilhão** = mil millones. ¡Falso amigo!", es: "«mil millones» → *um bilhão*." },
+  { f: "«Un billón» (un millón de millones) en Brasil es:", o: ["um trilhão", "um bilhão", "um milhão"], r: 0, x: "El billón del español = **um trilhão** en Brasil.", es: "«un billón» → *um trilhão*." },
+  { f: "Dez ___ de pessoas. (10.000.000)", o: ["milhões", "milhão", "milhãos"], r: 0, x: "Plural de *milhão* → **milhões** (*ão → ões*).", es: "«Diez **millones** de personas.»" },
+  { f: "Na sala há trinta e ___ alunas. (32)", o: ["duas", "dois", "doze"], r: 0, x: "*alunas* es femenino → trinta e **duas**.", es: "«En el aula hay treinta y dos alumnas.»" },
+  { f: "Ela tem vinte e ___ anos. (21)", o: ["um", "uma", "uno"], r: 0, x: "*anos* es masculino → vinte e **um**.", es: "«Ella tiene veintiún años.»" },
+  { f: "___ e dez reais. (110)", o: ["Cento", "Cem", "Centos"], r: 0, x: "Si sigue algo después del 100 → **cento**: *cento e dez*.", es: "«**Ciento** diez reales.»" },
+  { f: "O livro tem ___ páginas. (100)", o: ["cem", "cento", "centas"], r: 0, x: "100 exacto → **cem** (no cambia con femenino).", es: "«El libro tiene **cien** páginas.»" },
+  { f: "*meia dúzia* son:", o: ["6", "12", "0,5"], r: 0, x: "**meia dúzia** = media docena = 6. Por eso el 6 se dicta *meia*.", es: "«media docena» → *meia dúzia*." },
+  { f: "1998 se dice:", o: ["mil novecentos e noventa e oito", "mil e novecentos e noventa e oito", "um mil novecentos e noventa e oito"], r: 0,
+    x: "Después de *mil* no va *e* (lo que sigue no es menor que 100 ni redondo), y nunca *um mil*.", es: "«mil novecientos noventa y ocho»" },
+  { f: "2.000 pessoas:", o: ["duas mil pessoas", "dois mil pessoas", "duas mils pessoas"], r: 0, x: "*pessoas* es femenino → **duas** mil. *mil* no cambia.", es: "«dos mil personas»" },
+  { f: "Você poderia ___, só para ter certeza?", o: ["repetir", "repetiu", "repito"], r: 0, x: "Después de *poderia* va el verbo sin conjugar: **repetir**.", es: "«¿Podrías **repetir**, solo para estar seguro?»" },
+  { f: "*ter certeza* significa:", o: ["estar seguro", "tener cierto", "tener cerezas"], r: 0, x: "**certeza** = seguridad: *ter certeza* = estar seguro.", es: "«estar seguro» → *ter certeza*." },
+  { f: "Vou ___ o seu número agora.", o: ["salvar", "salvo", "salvei"], r: 0, x: "*vou* + verbo sin conjugar: **salvar** (guardar).", es: "«Voy a **guardar** tu número ahora.»" },
+  { f: "Seiscentos ___ quarenta.", o: ["e", "y", "com"], r: 0, x: "Entre la centena y la decena va **e**: *seiscentos **e** quarenta*.", es: "«seiscientos cuarenta»" }
+];
+
+// Ordinales
+const ORD_U = ["", "primeiro", "segundo", "terceiro", "quarto", "quinto", "sexto", "sétimo", "oitavo", "nono"];
+const ORD_D = ["", "décimo", "vigésimo", "trigésimo", "quadragésimo", "quinquagésimo", "sexagésimo", "septuagésimo", "octogésimo", "nonagésimo"];
+const ORD_C = ["", "centésimo", "ducentésimo", "tricentésimo", "quadringentésimo", "quingentésimo", "seiscentésimo", "septingentésimo", "octingentésimo", "nongentésimo"];
+const ORD_U_ES = ["", "primero", "segundo", "tercero", "cuarto", "quinto", "sexto", "séptimo", "octavo", "noveno"];
+const ORD_D_ES = ["", "décimo", "vigésimo", "trigésimo", "cuadragésimo", "quincuagésimo", "sexagésimo", "septuagésimo", "octogésimo", "nonagésimo"];
+const ORD_C_ES = ["", "centésimo", "ducentésimo", "tricentésimo", "cuadringentésimo", "quingentésimo", "sexcentésimo", "septingentésimo", "octingentésimo", "noningentésimo"];
+const partesOrd = (n, U, D, C) => [C[Math.floor(n / 100) % 10], D[Math.floor(n / 10) % 10], U[n % 10]].filter(Boolean);
+const aFem = w => w.slice(0, -1) + "a";
+const ordinal = (n, fem) => partesOrd(n, ORD_U, ORD_D, ORD_C).map(w => fem ? aFem(w) : w).join(" ");
+const ordinalEs = (n, fem) => partesOrd(n, ORD_U_ES, ORD_D_ES, ORD_C_ES).map(w => fem ? aFem(w) : w).join(" ");
+// [frase, español, femenino, máximo]
+const MARCOS_ORD = [["Moro no ___ andar.", "Vivo en el ___ piso.", 0, 60], ["Ele ficou em ___ lugar.", "Él quedó en ___ lugar.", 0, 999], ["É a ___ vez que eu ligo!", "¡Es la ___ vez que llamo!", 1, 99],
+                    ["Hoje é o ___ dia do curso.", "Hoy es el ___ día del curso.", 0, 200], ["Estamos na ___ semana do ano.", "Estamos en la ___ semana del año.", 1, 52],
+                    ["Ela é a ___ da fila.", "Ella es la ___ de la fila.", 1, 999], ["Hoje é o meu ___ aniversário.", "Hoy es mi ___ cumpleaños.", 0, 100]];
+function genOrdinal() {
+  const r = Math.random();
+  if (r < 0.2) {
+    const d = Math.random() < 0.4 ? 1 : azarEntre(2, 31), m = azarEntre(0, 11);
+    const bien = `${d === 1 ? "primeiro" : numeroPt(d)} de ${MESES[m]}`;
+    const malos = d === 1 ? [`um de ${MESES[m]}`, `primeira de ${MESES[m]}`, `primer de ${MESES[m]}`] : [`${ordinal(d)} de ${MESES[m]}`, `${numeroPt(d)} do ${MESES[m]}`, `${femPt(numeroPt(d))} de ${MESES[m]}`];
+    return { clave: `ordd-${d}-${m}`, sub: "Fechas: ¿ordinal o número normal?", pregunta: `«el ${d === 1 ? "1" : d} de ${MESES_ES[m]}»`, ...armar(bien, malos), oir: bien,
+             explica: d === 1 ? "En las fechas, **solo el día 1** es ordinal: **primeiro** de..." : `En las fechas, del 2 en adelante se usa el número normal: **${bien}**.`,
+             espanol: `«el ${d === 1 ? "primero" : numeroEs(d)} de ${MESES_ES[m]}» → *${bien}*` };
+  }
+  const [marco, marcoEs, fem, max] = azar(MARCOS_ORD);
+  const n = Math.random() < 0.45 ? azarEntre(1, Math.min(10, max)) : azarEntre(11, max);
+  const bien = ordinal(n, fem);
+  const marca = `${n}${fem ? "ª" : "º"}`;
+  if (r < 0.75) {
+    const malos = [ordinal(n, !fem), femPt(numeroLongo(n, !!fem))];
+    const partes = partesOrd(n, ORD_U, ORD_D, ORD_C);
+    if (partes.length > 1) malos.push([fem ? aFem(partes[0]) : partes[0], ...partes.slice(1).map(w => fem ? w : aFem(w))].join(" "));
+    const t = Math.floor(n / 10) % 10, c = Math.floor(n / 100);
+    if (!c && (t === 3 || t === 4)) malos.push(ordinal(t * 100 + n % 10, fem));            // trigésimo ↔ tricentésimo
+    if (c === 3 || c === 4) malos.push(ordinal(c * 10 + n % 10, fem));                        // tricentésimo ↔ trigésimo
+    if (n === 9) malos.push(fem ? "novena" : "noveno");
+    if (n === 7) malos.push(fem ? "séptima" : "séptimo");
+    const pregunta = `${marco} (${marca})`;
+    return { clave: `ord-${n}-${marco}`, sub: "Ordinales: ¿cómo se dice?", pregunta, ...armar(bien, malos), oir: marco.replace("___", bien),
+             explica: `${marca} → ${partes.length > 1 ? "por partes: " + partes.map(w => fem ? aFem(w) : w).join(" + ") + " → " : ""}**${bien}**.${fem ? " Con **ª**, todas las partes en femenino." : ""}`,
+             espanol: `«${marcoEs.replace("___", fem ? ordinalEs(n, true) : ordinalEs(n).replace(/primero$/, "primer").replace(/tercero$/, "tercer"))}» → *${bien}*` };
+  }
+  const t = Math.floor(n / 10) % 10, c = Math.floor(n / 100);
+  const confuso = !c && t >= 3 ? t * 100 + n % 10 : c >= 3 ? c * 10 + n % 10 : n + 100;
+  const opciones = [n, confuso, n + 1, n > 1 ? n - 1 : n + 2, n + 10].map(x => `${x}${fem ? "ª" : "º"}`);
+  return { clave: `ordn-${n}-${fem}`, sub: "¿Qué ordinal es?", pregunta: `*${bien}*`, ...armar(marca, opciones), oir: bien,
+           explica: `*${bien}* = **${marca}**. Recuerda: **-gésimo** son decenas (trigésimo = 30º) y **-centésimo / -gentésimo** son centenas (tricentésimo = 300º).`,
+           espanol: `«${ordinalEs(n, fem)}» = ${marca}` };
+}
+const BANCO_ORDINAIS = [
+  { f: "Hoje é o ___ dia de aula. (9º)", o: ["nono", "noveno", "nove"], r: 0, x: "9º = **nono**.", es: "«Hoy es el **noveno** día de clase.»" },
+  { f: "Ela mora no ___ andar. (7º)", o: ["sétimo", "séptimo", "sete"], r: 0, x: "7º = **sétimo** (sin *p*).", es: "«Ella vive en el **séptimo** piso.»" },
+  { f: "Esta é a ___ vez que eu ligo! (3ª)", o: ["terceira", "terceiro", "tercera"], r: 0, x: "*vez* es femenino → **terceira**.", es: "«¡Es la **tercera** vez que llamo!»" },
+  { f: "Ele ganhou o ___ lugar. (1º)", o: ["primeiro", "primero", "primer"], r: 0, x: "1º = **primeiro** (no se acorta).", es: "«Él ganó el **primer** lugar.»" },
+  { f: "11º se dice:", o: ["décimo primeiro", "onzésimo", "décimo e primeiro"], r: 0, x: "11º = décimo + primeiro, **sin e**.", es: "«undécimo / decimoprimero» → *décimo primeiro*." },
+  { f: "*trigésimo* es:", o: ["30º", "300º", "3º"], r: 0, x: "**-gésimo** = decenas: *trigésimo* = 30º.", es: "«trigésimo» = 30º." },
+  { f: "*tricentésimo* es:", o: ["300º", "30º", "3.000º"], r: 0, x: "**-centésimo** = centenas: *tricentésimo* = 300º.", es: "«tricentésimo» = 300º." },
+  { f: "*quadragésima* es:", o: ["40ª", "400ª", "4ª"], r: 0, x: "*quadragésima* = 40ª. 400ª es *quadringentésima*.", es: "«cuadragésima» = 40ª." },
+  { f: "1.000º se dice:", o: ["milésimo", "milionésimo", "mílimo"], r: 0, x: "1.000º = **milésimo**. *milionésimo* es 1.000.000º.", es: "«milésimo» → *milésimo*." },
+  { f: "O dia ___ de maio é o Dia do Trabalhador.", o: ["primeiro", "um", "primeira"], r: 0, x: "El día 1 de una fecha → **primeiro** (*o dia* es masculino).", es: "«El **primero** de mayo es el Día del Trabajador.»" },
+  { f: "*Dom Pedro II* se lee:", o: ["Dom Pedro segundo", "Dom Pedro dois", "Dom Pedro dezenove"], r: 0, x: "Reyes: ordinal hasta el 10 → **segundo**.", es: "«Pedro segundo»" },
+  { f: "Para los siglos, después del X se usa:", o: ["el número normal: *século vinte*", "siempre el ordinal", "solo números romanos, sin leerlos"], r: 0,
+    x: "Igual que en español: ordinal hasta el 10, después el número normal: *século XXI = século vinte e um*.", es: "«siglo veinte»" },
+  { f: "Os ___ alunos chegaram cedo. (1ºs)", o: ["primeiros", "primeiras", "primeiro"], r: 0, x: "Masculino plural → **primeiros**.", es: "«Los **primeros** alumnos llegaron temprano.»" },
+  { f: "Pela ___ vez, não! (enésima)", o: ["enésima", "enésimo", "enésimas"], r: 0, x: "*vez* es femenino singular → **enésima**.", es: "«¡Por **enésima** vez, no!»" }
+];
+
+// Las horas
+const nomeHora = h => h === 0 || h === 24 ? "meia-noite" : h === 12 ? "meio-dia" : femPt(numeroPt(h > 12 ? h - 12 : h));
+const periodo = h => h % 12 === 0 ? "" : h < 6 ? " da madrugada" : h < 12 ? " da manhã" : h < 19 ? " da tarde" : " da noite";
+const artHora = h => h % 12 === 1 || h % 24 === 0 ? "a" : h === 12 ? "o" : "as";
+function horaPt(h, m) {
+  if (m === 0) return nomeHora(h) + periodo(h);
+  if (m === 30) return `${nomeHora(h)} e meia${periodo(h)}`;
+  if (m >= 40) { const s = (h + 1) % 24; return `${numeroPt(60 - m)} para ${artHora(s)} ${nomeHora(s)}${periodo(s)}`; }
+  return `${nomeHora(h)} e ${numeroPt(m)}${periodo(h)}`;
+}
+const nomeHoraEs = h => h % 24 === 0 ? "medianoche" : h === 12 ? "mediodía" : h % 12 === 1 ? "la una" : "las " + numeroEs(h > 12 ? h - 12 : h);
+const periodoEs = h => h % 12 === 0 ? "" : h < 6 ? " de la madrugada" : h < 12 ? " de la mañana" : h < 19 ? " de la tarde" : " de la noche";
+function horaEs(h, m) {
+  const base = h % 12 === 0 ? "las doce" : nomeHoraEs(h);
+  if (m === 0) return nomeHoraEs(h) + periodoEs(h);
+  if (m === 30) return `${base} y media${periodoEs(h)}`;
+  if (m >= 40) { const s = (h + 1) % 24; return `${numeroEs(60 - m)} para ${s === 12 ? "el mediodía" : s === 0 ? "la medianoche" : nomeHoraEs(s)}${periodoEs(s)}`; }
+  return `${base} y ${numeroEs(m)}${periodoEs(h)}`;
+}
+const relogio = (h, m) => `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+const MINUTOS = [0, 0, 5, 10, 15, 20, 30, 30, 40, 45, 50];
+const EVENTOS_HORA = [["A aula começa", "La clase empieza"], ["O filme começa", "La película empieza"], ["O ônibus sai", "El bus sale"], ["A loja abre", "La tienda abre"],
+                      ["O jantar é", "La cena es"], ["A reunião termina", "La reunión termina"], ["Eu acordo", "Me despierto"]];
+function genHora() {
+  const r = Math.random();
+  const h = azar([0, 12, 12, ...Array.from({ length: 18 }, (_, i) => i + 6)]), m = azar(MINUTOS);
+  if (r < 0.32) {
+    const bien = horaPt(h, m);
+    const otraH = h >= 6 && h <= 11 ? h + 12 : h >= 13 ? h - 12 : (h + 1) % 24;
+    const malos = [horaPt(otraH, m), horaPt((h + 1) % 24, m), horaPt(h, m === 15 ? 45 : m === 45 ? 15 : m === 30 ? 0 : m === 0 ? 30 : (m + 30) % 60), horaPt((h + 23) % 24, m)];
+    return { clave: `hler-${h}-${m}`, sub: "Que horas são? ¿Cómo se dice?", pregunta: `🕐 **${relogio(h, m)}**`, ...armar(bien, malos), oir: bien,
+             explica: m >= 40 ? `Faltan ${60 - m} minutos para la hora siguiente → **${bien}**.` : m === 30 ? `30 minutos = **e meia** → **${bien}**.` : `Hora + **e** + minutos → **${bien}**.`,
+             espanol: `«${cap(horaEs(h, m))}» → *${bien}*` };
+  }
+  if (r < 0.52) {
+    const bien = horaPt(h, m);
+    const otraH = h >= 6 && h <= 11 ? h + 12 : h >= 13 ? h - 12 : (h + 12) % 24;
+    const opciones = [relogio(h, m), relogio((h + 1) % 24, m), relogio(h, (60 - m) % 60), relogio(otraH, m), relogio((h + 23) % 24, m)];
+    return { clave: `hrev-${h}-${m}`, sub: "¿Qué hora es?", pregunta: `*${bien}*`, ...armar(relogio(h, m), opciones), oir: bien,
+             explica: `*${bien}* = **${relogio(h, m)}**.${m >= 40 ? ` *${numeroPt(60 - m)} para...* = faltan ${60 - m} minutos para la hora siguiente.` : ""}`,
+             espanol: `«${cap(horaEs(h, m))}» = ${relogio(h, m)}` };
+  }
+  if (r < 0.68) {
+    const mm = azar([0, 10, 15, 20, 30]);
+    const singular = h % 12 === 1 || h % 12 === 0;
+    const ok = singular ? "É" : "São";
+    const resto = horaPt(h, mm).replace(/ da (manhã|tarde|noite)$/, "");
+    return { clave: `hser-${h}-${mm}`, sub: "¿É o São?", pregunta: `Que horas são? — ___ ${resto}.`, ...armar(ok, ["É", "São", "Está"]), oir: `${ok} ${resto}.`, escribible: true,
+             explica: singular ? `*${resto.split(" e ")[0]}* → **É** (una, mediodía y medianoche van en singular).` : `Más de una hora → **São**.`,
+             espanol: `«${singular ? "Es" : "Son"} ${horaEs(h, mm).replace(/ de la (mañana|tarde|noche)$/, "")}.»` };
+  }
+  if (r < 0.86) {
+    const [ev, evEs] = azar(EVENTOS_HORA);
+    const mm = azar([0, 0, 15, 30]);
+    const ok = h % 12 === 1 || h % 24 === 0 ? "à" : h === 12 ? "ao" : "às";
+    const hora = horaPt(h, mm), horaE = horaEs(h, mm);
+    const aEs = horaE.startsWith("mediodía") ? "al " + horaE : horaE.startsWith("medianoche") ? "a la " + horaE : "a " + horaE;
+    const pregunta = `${ev} ___ ${hora}.`;
+    return { clave: `has-${ev}-${h}-${mm}`, sub: "A que horas? → às, à, ao", pregunta, ...armar(ok, ["às", "à", "ao", "as"]), oir: rellenar(pregunta, ok), escribible: true,
+             explica: ok === "às" ? "«a las» = **às** (a + as)." : ok === "ao" ? "*meio-dia* es masculino → a + o = **ao**." : `*${nomeHora(h)}* es femenino y singular → **à**.`,
+             espanol: `«${evEs} ${aEs}.»` };
+  }
+  const h24 = azarEntre(13, 23);
+  const bien = `${femPt(numeroPt(h24))} horas`;
+  const malos = [`${numeroPt(h24)} horas`, `${femPt(numeroPt(h24 - 12))} horas`, `${femPt(numeroPt(h24 + 1 > 23 ? h24 - 1 : h24 + 1))} horas`, `${femPt(numeroPt(h24))} hora`];
+  return { clave: `h24-${h24}`, sub: "Formato 24 horas (aeropuertos, terminales, TV)", pregunta: `🕐 **${h24}:00**`, ...armar(bien, malos), oir: bien,
+           explica: `${h24}:00 = **${bien}**.${h24 === 21 || h24 === 22 ? " *hora* es femenino → vinte e **" + (h24 === 21 ? "uma" : "duas") + "**." : ""} Con el período sería *${horaPt(h24, 0)}*.`,
+           espanol: `«las ${numeroEs(h24).replace(/uno$/, "una")} horas» → *${bien}*` };
+}
+const BANCO_HORAS = [
+  { f: "Que horas são? — ___ uma e vinte.", o: ["É", "São", "Está"], r: 0, x: "Con **uma** → **É**.", es: "«**Es** la una y veinte.»" },
+  { f: "Que horas são? — ___ cinco em ponto.", o: ["São", "É", "Está"], r: 0, x: "Más de una → **São**.", es: "«**Son** las cinco en punto.»" },
+  { f: "Eu almoço ___ meio-dia.", o: ["ao", "à", "às"], r: 0, x: "*meio-dia* es masculino → **ao**.", es: "«Almuerzo **al** mediodía.»" },
+  { f: "O jogo começa ___ uma da tarde.", o: ["à", "às", "ao"], r: 0, x: "*uma* es singular → **à** uma.", es: "«El partido empieza **a la** una de la tarde.»" },
+  { f: "A loja abre das nove ___ seis.", o: ["às", "as", "a"], r: 0, x: "«de ... a» = **das ... às**.", es: "«La tienda abre de nueve **a** seis.»" },
+  { f: "12:30 se dice:", o: ["meio-dia e meia", "meio-dia e meio", "doze e meio"], r: 0, x: "Lo que es «media» es la **hora** (femenina) → *e **meia***.", es: "«las doce y media»" },
+  { f: "23:50 se dice:", o: ["dez para a meia-noite", "dez para as meia-noite", "dez para o meia-noite"], r: 0, x: "*meia-noite* es femenino singular → para **a** meia-noite.", es: "«diez para la medianoche»" },
+  { f: "En Brasil, *a.m.* y *p.m.*:", o: ["casi no se usan", "se usan siempre", "solo en la tele"], r: 0, x: "Se dice *da manhã / da tarde / da noite* o el formato de 24 horas.", es: "«no se usan»" },
+  { f: "*o fuso horário* es:", o: ["el huso horario", "el horario de verano", "el reloj de pared"], r: 0, x: "**fuso horário** = huso horario.", es: "«el huso horario» → *o fuso horário*." },
+  { f: "*enquanto* significa:", o: ["mientras", "en cuanto", "entonces"], r: 0, x: "**enquanto** = mientras: *Enquanto em Brasília é meio-dia...*", es: "«mientras» → *enquanto*." },
+  { f: "Está na ___ de dormir!", o: ["hora", "horas", "horário"], r: 0, x: "«Es hora de...» = **Está na hora de...**", es: "«¡Es **hora** de dormir!»" },
+  { f: "Ele nunca se atrasa: sempre chega ___.", o: ["na hora", "em hora", "da hora"], r: 0, x: "«a tiempo» = **na hora**.", es: "«Nunca se atrasa: siempre llega **a tiempo**.»" },
+  { f: "O voo sai às ___ horas. (22:00)", o: ["vinte e duas", "vinte e dois", "duas e vinte"], r: 0, x: "*horas* es femenino → vinte e **duas**.", es: "«El vuelo sale a las veintidós horas.»" },
+  { f: "*Que horas são?* se pregunta en:", o: ["plural (horas, são)", "singular, como en español", "futuro"], r: 0, x: "En portugués se pregunta en **plural**: *Que hora**s** **são**?*", es: "«¿Qué hora es?»" }
+];
+
+// Pronombres reflexivos
+const PRON_REF = ["me", "se", "nos", "se"], PRON_REF_ES = ["me", "se", "nos", "se"];
+// [infinitivo, español (reflexivo), complemento, complemento en español]
+const VERBOS_REF = [["levantar", "levantarse", "cedo", "temprano"], ["deitar", "acostarse", "tarde", "tarde"], ["lembrar", "acordarse", "do aniversário dela", "de su cumpleaños"],
+                    ["preocupar", "preocuparse", "com o exame", "por el examen"], ["queimar", "quemarse", "no sol da praia", "con el sol de la playa"],
+                    ["sujar", "ensuciarse", "no parque", "en el parque"], ["queixar", "quejarse", "do barulho", "del ruido"], ["olhar", "mirarse", "no espelho", "en el espejo"],
+                    ["cortar", "cortarse", "com a faca", "con el cuchillo"], ["arrumar", "arreglarse", "para a festa", "para la fiesta"], ["sentar", "sentarse", "no sofá", "en el sofá"],
+                    ["maquiar", "maquillarse", "para o trabalho", "para el trabajo"], ["cansar", "cansarse", "rápido", "rápido"]];
+const RECIPROCOS = [["abraçar", "abrazar"], ["beijar", "besar"], ["ajudar", "ayudar"], ["encontrar", "encontrar"], ["cumprimentar", "saludar"], ["conhecer", "conocer"]];
+const LUGAR_REC = [["no aeroporto", "en el aeropuerto"], ["na festa", "en la fiesta"], ["no centro da cidade", "en el centro de la ciudad"], ["na escola", "en el colegio"]];
+const notaPron = suj => suj === "você" ? " Ojo: *você* va con **se** (aunque en español digas «tú **te**...»)." : suj === "a gente" ? " Ojo: *a gente* = nosotros, pero va con **se** (como *ele*)." : "";
+// Verbos del español que cambian la raíz en presente (yo acuesto, me siento...)
+const ES_RAIZ = { acostar: ["acuesto", "acuesta", "acostamos", "acuestan"], acordar: ["acuerdo", "acuerda", "acordamos", "acuerdan"],
+                  sentar: ["siento", "sienta", "sentamos", "sientan"] };
+const refEs = (es, t, p) => { const inf = es.replace(/se$/, ""); return t === "presente" && ES_RAIZ[inf] ? ES_RAIZ[inf][p] : conjugarEs(inf, t, p); };
+function genReflexivo() {
+  const r = Math.random();
+  const [suj, p, sujEs, pEs] = azar(SUJ_PASADO);
+  const pron = PRON_REF[p];
+  if (r < 0.55) {
+    const [inf, es, comp, compEs] = azar(VERBOS_REF);
+    const pasado = Math.random() < 0.4;
+    const t = pasado ? "pasado" : "presente";
+    const forma = conjugar(inf, t, p);
+    const pregunta = `${pasado ? "Ontem " + suj : cap(suj)} ___ ${forma} ${comp}.`;
+    const fraseEs = `${pasado ? "Ayer " + sujEs : cap(sujEs)} **${PRON_REF_ES[pEs]}** ${refEs(es, t, pEs)} ${compEs}.`;
+    return { clave: `ref-${suj}-${inf}-${pasado}`, sub: `${inf}-se = ${es}`, pregunta, ...armar(pron, ["me", "se", "nos", "te"]), oir: rellenar(pregunta, pron), escribible: true,
+             explica: `${cap(suj)} → **${pron}**.${notaPron(suj)}`, espanol: `«${fraseEs}»` };
+  }
+  if (r < 0.75) {
+    const [inf, es, comp, compEs] = azar(VERBOS_REF);
+    const forma = conjugar(inf, "presente", p);
+    const bien = `${cap(suj)} não ${pron} ${forma} ${comp}.`;
+    return { clave: `refneg-${suj}-${inf}`, sub: "Con «não»: ¿dónde va el pronombre?", pregunta: `«${cap(sujEs)} no ${PRON_REF_ES[pEs]} ${refEs(es, "presente", pEs)} ${compEs}.»`,
+             ...armar(bien, [`${cap(suj)} não ${forma}-${pron} ${comp}.`, `${cap(suj)} não ${forma} ${pron} ${comp}.`, `${cap(suj)} ${pron} não ${forma} ${comp}.`]), oir: bien,
+             explica: `**não** atrae el pronombre: va **entre *não* y el verbo** → *não ${pron} ${forma}*.${notaPron(suj)}`, espanol: `Igual que en español: «no **${PRON_REF_ES[pEs]}** ${refEs(es, "presente", pEs)}» → *não ${pron} ${forma}*.` };
+  }
+  const plurales = SUJ_PASADO.filter(s => s[1] >= 1 && !["você", "ele", "ela"].includes(s[0]));
+  const [sR, pR, sREs, pREs] = azar(plurales);
+  const [inf, es] = azar(RECIPROCOS);
+  const [lug, lugEs] = azar(LUGAR_REC);
+  const forma = conjugar(inf, "pasado", pR), pr = PRON_REF[pR];
+  const bien = `${cap(sR)} ${pr} ${forma} ${lug}.`;
+  return { clave: `refrec-${sR}-${inf}-${lug}`, sub: "Recíprocos: «el uno al otro»", pregunta: `«${cap(sREs)} ${PRON_REF_ES[pREs]} ${conjugarEs(es, "pasado", pREs)} ${lugEs}.»`,
+           ...armar(bien, [`${cap(sR)} ${forma} ${lug}.`, `${cap(sR)} ${pr === "se" ? "nos" : "se"} ${forma} ${lug}.`, `${cap(sR)} ${pr === "se" ? "te" : "me"} ${forma} ${lug}.`]), oir: bien,
+           explica: `Se hicieron algo **el uno al otro** → recíproco: ${sR} → **${pr}**.${notaPron(sR)}`, espanol: `→ *${bien}*` };
+}
+const BANCO_REFLEXIVOS = [
+  { f: "«Me enamoré de Brasil» se dice:", o: ["Eu me apaixonei pelo Brasil.", "Eu me apaixonei do Brasil.", "Eu me enamorei do Brasil."], r: 0,
+    x: "«enamorarse **de**» = *apaixonar-se **por*** (por + o = **pelo**).", es: "«Me enamoré de Brasil.»" },
+  { f: "«Ya me voy» se dice:", o: ["Já vou embora.", "Já me vou.", "Já me ir."], r: 0, x: "«irse» = **ir embora**, sin pronombre.", es: "«Ya me voy.»" },
+  { f: "«Me ducho en la mañana» se dice:", o: ["Tomo banho de manhã.", "Me ducho de manhã.", "Me tomo banho de manhã."], r: 0, x: "«ducharse» = **tomar banho**, sin pronombre.", es: "«Me ducho en la mañana.»" },
+  { f: "Eu ___ chamo Lucas.", o: ["me", "se", "te"], r: 0, x: "eu → **me**: *Eu me chamo...* = Me llamo...", es: "«**Me** llamo Lucas.»" },
+  { f: "Como você ___ sujou tanto?", o: ["se", "te", "me"], r: 0, x: "*você* → **se**.", es: "«¿Cómo **te** ensuciaste tanto?»" },
+  { f: "Ela ___ arrependeu do que disse.", o: ["se", "me", "nos"], r: 0, x: "ela → **se**. *arrepender-se de* = arrepentirse de.", es: "«Ella **se** arrepintió de lo que dijo.»" },
+  { f: "Nós ___ enganamos de caminho.", o: ["nos", "se", "me"], r: 0, x: "nós → **nos**. *enganar-se* = equivocarse.", es: "«**Nos** equivocamos de camino.»" },
+  { f: "Você já ___ machucou no trabalho?", o: ["se", "te", "me"], r: 0, x: "*você* → **se**. Con *já*, el pronombre va antes del verbo.", es: "«¿Ya **te** lastimaste en el trabajo?»" },
+  { f: "Eu ___ dedico aos estudos.", o: ["me", "se", "nos"], r: 0, x: "eu → **me**. *dedicar-se a* = dedicarse a.", es: "«**Me** dedico a los estudios.»" },
+  { f: "*A gente se vê!* significa:", o: ["¡Nos vemos!", "¡La gente lo ve!", "¡Mírate!"], r: 0, x: "*a gente* = nosotros, con **se**: *a gente se vê* = nos vemos.", es: "«¡Nos vemos!»" },
+  { f: "*Eles se beijaram* significa:", o: ["Ellos se besaron.", "Ellos los besaron.", "Ellos besaron solos."], r: 0, x: "Recíproco: **se** = el uno al otro.", es: "«Ellos se besaron.»" },
+  { f: "*Não se preocupe!* significa:", o: ["¡No te preocupes!", "¡No te ocupes!", "¡No lo pienses!"], r: 0, x: "*preocupar-se* = preocuparse. Con *não*, el *se* va antes.", es: "«¡No te preocupes!»" },
+  { f: "Eu não ___ lembro do nome dele.", o: ["me", "se", "te"], r: 0, x: "eu → **me**, y con *não* va antes del verbo.", es: "«No **me** acuerdo de su nombre.»" },
+  { f: "Vou ___ deitar cedo hoje.", o: ["me", "se", "nos"], r: 0, x: "Con dos verbos, el pronombre va en el medio: *vou **me** deitar*.", es: "«**Me** voy a acostar temprano hoy.»" },
+  { f: "*sentir-se* con eu, en presente:", o: ["eu me sinto", "eu me sento", "eu me sentio"], r: 0, x: "*sentir* → eu **sinto**. ¡Ojo! *eu me sento* es de *sentar-se* (me siento en una silla).", es: "«yo me siento (bien / mal)»" },
+  { f: "*Olhei-me no espelho* es lo mismo que:", o: ["Me olhei no espelho.", "Olhei no espelho.", "Me olhou no espelho."], r: 0,
+    x: "Las dos son correctas: **Olhei-me** (formal) y **Me olhei** (Brasil, al hablar).", es: "«Me miré en el espejo.»" }
+];
+
 // Qué generadores usa cada tema (cada ronda: 100 preguntas distintas)
 const enCurso = (...ids) => Object.assign(() => genCurso(ids, true), { curso: true });   // repite los ejercicios del curso
 const enVocab = (...ids) => () => genVocab(ids);
@@ -9146,7 +9951,12 @@ const ENTRENAR = {
              enVocab("perfeito"), enFrases("perfeito")],
   escritorio: [enCurso("escritorio"), genEscritorio, genEscritorio, genEscritorio, () => genBanco(BANCO_ESCRITORIO), () => genBanco(BANCO_ESCRITORIO),
                enVocab("escritorio"), enFrases("escritorio")],
-  numeros: [enCurso("numeros"), genNumero, genNumero, genNumero, enVocab("numeros")],
+  numeros: [enCurso("numeros"), genNumero, genNumero, genNumeroGrande, genNumeroGrande, genNumeroGrande, () => genBanco(BANCO_NUMEROS), () => genBanco(BANCO_NUMEROS),
+            enVocab("numeros"), enFrases("numeros")],
+  ordinais: [enCurso("ordinais"), genOrdinal, genOrdinal, genOrdinal, () => genBanco(BANCO_ORDINAIS), () => genBanco(BANCO_ORDINAIS), enVocab("ordinais"), enFrases("ordinais")],
+  horas: [enCurso("horas"), genHora, genHora, genHora, () => genBanco(BANCO_HORAS), () => genBanco(BANCO_HORAS), enVocab("horas"), enFrases("horas")],
+  reflexivos: [enCurso("reflexivos"), genReflexivo, genReflexivo, genReflexivo, () => genBanco(BANCO_REFLEXIVOS), () => genBanco(BANCO_REFLEXIVOS),
+               enVocab("reflexivos"), enFrases("reflexivos")],
   colores: [enCurso("colores"), genColor, genColor, genColor, enVocab("colores")],
   familia: [enCurso("familia"), genFamilia, genFamilia, genFamilia, enVocab("familia")],
   comida: [enCurso("comida"), genComida, genComida, genComida, enVocab("comida"), enFrases("comida")],
