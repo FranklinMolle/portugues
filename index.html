@@ -4276,6 +4276,521 @@ const LECCIONES = [
     ]
   },
 
+  // ---------------------------- Básico 3 · Día 4 ----------------------------
+  {
+    id: "restaurante", grupo: "curso", icono: "🍽️", titulo: "No restaurante: fazer um pedido (me vê, me traz, pra mim)",
+    intro: "Cómo pedir en un restaurante o una lanchonete de Brasil: llamar al mozo, pedir, entender lo que te pregunta y pedir la cuenta. Con la comida y las cosas de la mesa.",
+    apuntes: [
+      { t: "Para pedir: me vê, me traz, pra mim",
+        facil: "En Brasil casi nunca se pide con «quiero». Lo más común es **me vê** o **me traz** (= «deme», «tráigame») y **pra mim** (= «para mí»). Primero llamas al mozo: **Garçom!**",
+        tabla: { cab: ["Português", "Español", "Cuándo"], filas: [
+          ["**Garçom!**", "¡Mozo!", "para llamar al mozo"],
+          ["**Me vê** uma cerveja.", "Deme una cerveza.", "muy usado, informal"],
+          ["**Me traz** uma coca, por favor.", "Tráigame una coca, por favor.", "muy usado, informal"],
+          ["**Pra mim**, um misto-quente.", "Para mí, un mixto caliente.", "cuando cada uno pide lo suyo"],
+          ["**Vou querer** / **Vou pedir** um suco.", "Voy a pedir un jugo.", "neutro"],
+          ["**Vou tomar** uma taça de vinho.", "Voy a tomar una copa de vino.", "para bebidas"],
+          ["**Eu gostaria de** um café.", "Quisiera un café.", "más formal y educado"]] },
+        ej: [["Garçom! Me vê uma cerveja e uma salada, por favor.", "¡Mozo! Deme una cerveza y una ensalada, por favor."],
+             ["Pra mim, merluza à milanesa. Para beber, refrigerante.", "Para mí, merluza apanada. Para tomar, gaseosa."],
+             ["Me traz uma coca e mais um copo, por favor.", "Tráigame una coca y un vaso más, por favor."],
+             ["Eu vou tomar uma taça de vinho.", "Yo voy a tomar una copa de vino."]],
+        porque: "**me vê** viene de *ver*, pero en un pedido significa «**deme**». Suena raro, pero en Brasil es lo más normal. Y **mais um copo** = «un vaso **más**» (el *mais* va antes).",
+        ojo: "**pra** es la forma hablada de **para**: *pra mim* = para mí, *pra viagem* = para llevar." },
+      { t: "Lo que dice el garçom",
+        facil: "El mozo también tiene sus frases. Si las reconoces, no te pierdes.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["O que vai querer?", "¿Qué va a pedir?"], ["E pra você?", "¿Y para ti?"], ["Mais alguma coisa?", "¿Algo más?"],
+          ["Já trago!", "¡Ya le traigo!"], ["Pois não.", "Sí, claro. / Dígame."], ["Hoje não temos, mas temos...", "Hoy no tenemos, pero tenemos..."],
+          ["Para comer aqui ou pra viagem?", "¿Para comer aquí o para llevar?"]] },
+        dialogo: [["Garçom", "Boa noite! O que vai querer?", "¡Buenas noches! ¿Qué va a pedir?"],
+                  ["Cliente", "Vocês têm suco de maracujá?", "¿Tienen jugo de maracuyá?"],
+                  ["Garçom", "Hoje não temos, mas temos suco de abacaxi.", "Hoy no tenemos, pero tenemos jugo de piña."],
+                  ["Cliente", "Então me vê um de abacaxi e um misto-quente.", "Entonces deme uno de piña y un mixto caliente."],
+                  ["Garçom", "Pois não. Já trago!", "Claro. ¡Ya le traigo!"]],
+        porque: "**Pois não** parece «pues no», ¡pero significa **sí**! Es la forma amable de decir «claro, enseguida» o «dígame, ¿en qué le ayudo?».",
+        ojo: "**Já trago** = «ya le traigo» (verbo *trazer*: eu **trago**, como «traigo»)." },
+      { t: "À mesa: talheres, copo, xícara e taça",
+        facil: "Ojo con los recipientes: **copo** es «vaso», **taça** es «copa» y **xícara** es «taza». ¡Parecen cambiados!",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["o garfo", "el tenedor"], ["a faca", "el cuchillo"], ["a colher", "la cuchara"], ["os talheres", "los cubiertos"],
+          ["o prato", "el plato"], ["o copo", "el vaso"], ["a taça", "la copa"], ["a xícara", "la taza"], ["o guardanapo", "la servilleta"],
+          ["a bandeja", "la bandeja"], ["o canudo", "la cañita, el sorbete"]] },
+        ej: [["Um copo de água, por favor.", "Un vaso de agua, por favor."], ["Uma xícara de café.", "Una taza de café."],
+             ["Uma taça de vinho tinto.", "Una copa de vino tinto."], ["Pode me trazer garfo e faca? Não tem na mesa.", "¿Me puede traer tenedor y cuchillo? No hay en la mesa."],
+             ["Me vê uma colher de plástico, por favor.", "Deme una cuchara de plástico, por favor."]],
+        porque: "Truco: **taça** suena a «taza», pero es la **copa** (de vino, de champán). Para el café la palabra es **xícara** (*shícara*).",
+        ojo: "**Não tem na mesa** = «no hay en la mesa»: en Brasil se usa *ter* para decir «hay»." },
+      { t: "Comida de lanchonete y de restaurante",
+        facil: "Algunos nombres te van a sorprender: una **vitamina** no es una pastilla, ¡es un batido de fruta! Y el **bife a cavalo** es como nuestro bistec **a lo pobre**: con un huevo frito encima.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["o cachorro-quente", "el hot dog"], ["o misto-quente", "el sándwich caliente de jamón y queso"],
+          ["o x-búrguer / o x-bacon", "la hamburguesa con queso / con tocino"], ["a porção de batata frita", "la porción de papas fritas"],
+          ["o bife a cavalo", "el bistec con huevo frito encima (a lo pobre)"], ["a vitamina", "el batido de frutas con leche"],
+          ["a batida de coco", "el cóctel de coco (con cachaça)"], ["o suco", "el jugo"], ["o refrigerante", "la gaseosa"],
+          ["o pudim de leite condensado", "el flan de leche condensada"], ["o pavê", "postre frío en capas, con galletas y crema"], ["o sorvete", "el helado"]] },
+        ej: [["Um cachorro-quente e uma porção de batata frita bem caprichada.", "Un hot dog y una porción de papas fritas bien servida."],
+             ["Pra mim, uma vitamina de banana, mamão e abacaxi.", "Para mí, un batido de plátano, papaya y piña."],
+             ["O que você acha de bife a cavalo com arroz?", "¿Qué te parece un bistec a lo pobre con arroz?"]],
+        porque: "En **x-búrguer** la **x** se lee *shis*, como *cheese* (queso) en inglés: *x-búrguer* = *cheeseburger*. Y **caprichada** = hecha con cariño, bien servida.",
+        ojo: "Frutas que cambian: **mamão** = papaya · **abacaxi** = piña · **melancia** = sandía (¡no melón!) · **melão** = melón." },
+      { t: "La cuenta y para llevar",
+        facil: "Al final pides **a conta** (la cuenta). Y si quieres llevarte la comida se dice **pra viagem** (literal «para viaje»), ¡aunque solo vayas a tu casa!",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["A conta, por favor.", "La cuenta, por favor."], ["Me vê a conta, por favor.", "Tráigame la cuenta, por favor."],
+          ["É pra viagem.", "Es para llevar."], ["É pra comer aqui.", "Es para comer aquí."], ["Vamos dividir a conta?", "¿Dividimos la cuenta?"],
+          ["O serviço está incluído?", "¿Está incluido el servicio (la propina)?"]] },
+        ej: [["Uma salada de frutas numa bandejinha pra viagem, por favor.", "Una ensalada de frutas en una bandejita para llevar, por favor."],
+             ["Me vê a conta, por favor.", "Tráigame la cuenta, por favor."]],
+        porque: "En muchos restaurantes de Brasil la cuenta trae un **10 % de serviço** (la propina); por eso se pregunta si está incluido.",
+        ojo: "**bandejinha** = *bandeja* + **-inha** (bandejita). El diminutivo *-inho / -inha* se usa muchísimo en Brasil." },
+      { t: "Hablar como brasileño: tô morrendo de fome!", extra: true,
+        facil: "Al hablar, los brasileños acortan las palabras: **tô** = estou, **tá** = está, **pra** = para. Y cuando tienen mucha hambre dicen **Tô morrendo de fome!** (¡me muero de hambre!).",
+        tabla: { cab: ["Hablado", "Completo", "Español"], filas: [["tô", "estou", "estoy"], ["tá", "está", "está"], ["pra", "para", "para"], ["pro", "para o", "para el"], ["cê", "você", "tú"]] },
+        ej: [["Vamos passar na lanchonete? Tô morrendo de fome!", "¿Pasamos por la lanchonete? ¡Me muero de hambre!"], ["Tá bom!", "¡Está bien!"],
+             ["Eu também estou com fome!", "¡Yo también tengo hambre!"]],
+        porque: "**morrendo de fome** = muriendo de hambre: es *estar* + gerúndio (Día 3). Y *estar com fome* = tener hambre." }
+    ],
+    resolver: {
+      p: "Para los ejercicios del restaurante piensa en tres cosas:",
+      pasos: ["**Paso 1: ¿quién habla?** El cliente pide (*me vê, me traz, pra mim, vou querer*). El mozo ofrece (*o que vai querer?, mais alguma coisa?, já trago, pois não*).",
+              "**Paso 2: ¿qué recipiente o cubierto?** agua → **copo** · café → **xícara** · vino → **taça** · sopa → **colher** · cortar → **faca** · pinchar → **garfo**.",
+              "**Paso 3: cuidado con los falsos amigos:** *vitamina* = batido · *pois não* = sí · *pra viagem* = para llevar · *taça* = copa · *melancia* = sandía."],
+      resueltos: [
+        { f: "Garçom, me ___ uma cerveja, por favor.", r: "vê", x: "Paso 1: el cliente pide → **me vê** (= deme). También valdría *me traz*.", es: "«Mozo, **deme** una cerveza, por favor.»" },
+        { f: "Uma ___ de café, por favor.", r: "xícara", x: "Paso 2: el café va en **xícara** (taza). *taça* es copa, para vino.", es: "«Una **taza** de café, por favor.»" },
+        { f: "Para comer aqui ou pra ___?", r: "viagem", x: "Paso 3: «para llevar» = **pra viagem**.", es: "«¿Para comer aquí o para **llevar**?»" },
+        { f: "— Me traz a conta? — ___ não.", r: "Pois", x: "Paso 3: **pois não** = «sí, claro». ¡No es una negación!", es: "«—¿Me trae la cuenta? —**Sí**, claro.»" }],
+      consejos: ["**El truco final:** *me vê / me traz* = deme / tráigame · *pra mim* = para mí · *pois não* = ¡claro! · *pra viagem* = para llevar.",
+                 "**Resumen:** copo = vaso · taça = copa · xícara = taza · garfo = tenedor · faca = cuchillo · colher = cuchara · guardanapo = servilleta."]
+    },
+    items: [
+      { pt: "o garçom", es: "el mozo" }, { pt: "a conta", es: "la cuenta" }, { pt: "o cardápio", es: "la carta, el menú" }, { pt: "me vê", es: "deme" },
+      { pt: "me traz", es: "tráigame" }, { pt: "pra mim", es: "para mí" }, { pt: "pois não", es: "sí, claro" }, { pt: "Já trago!", es: "¡Ya le traigo!" },
+      { pt: "pra viagem", es: "para llevar" }, { pt: "o garfo", es: "el tenedor" }, { pt: "a faca", es: "el cuchillo" }, { pt: "a colher", es: "la cuchara" },
+      { pt: "o copo", es: "el vaso" }, { pt: "a taça", es: "la copa" }, { pt: "a xícara", es: "la taza" }, { pt: "o guardanapo", es: "la servilleta" },
+      { pt: "o misto-quente", es: "el sándwich de jamón y queso" }, { pt: "o cachorro-quente", es: "el hot dog" }, { pt: "a vitamina", es: "el batido de frutas" },
+      { pt: "o refrigerante", es: "la gaseosa" }, { pt: "a melancia", es: "la sandía" }, { pt: "o mamão", es: "la papaya" }, { pt: "caprichada", es: "bien servida" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "Garçom! Me ___ um suco de laranja, por favor.", resp: [["vê", "traz"]], pista: "deme / tráigame",
+        explica: "Para pedir: **me vê** o **me traz** (= deme, tráigame).", espanol: "«¡Mozo! **Deme** un jugo de naranja, por favor.»" },
+      { tipo: "completar", frase: "___ mim, um misto-quente.", resp: [["Pra", "Para"]], pista: "para mí",
+        explica: "«para mí» = **pra mim** (hablado) o *para mim*.", espanol: "«**Para** mí, un mixto caliente.»" },
+      { tipo: "completar", frase: "Um ___ de água, por favor.", resp: ["copo"], pista: "vaso",
+        explica: "«vaso» = **copo**.", espanol: "«Un **vaso** de agua, por favor.»" },
+      { tipo: "completar", frase: "Uma ___ de vinho tinto.", resp: ["taça"], pista: "copa",
+        explica: "«copa» = **taça**. ¡No es «taza»!", espanol: "«Una **copa** de vino tinto.»" },
+      { tipo: "completar", frase: "Uma ___ de café com leite.", resp: ["xícara"], pista: "taza",
+        explica: "«taza» = **xícara**.", espanol: "«Una **taza** de café con leche.»" },
+      { tipo: "completar", frase: "Não tem ___ para cortar a carne.", resp: ["faca"], pista: "cuchillo",
+        explica: "Para cortar → **faca** (cuchillo).", espanol: "«No hay **cuchillo** para cortar la carne.»" },
+      { tipo: "completar", frase: "Me vê uma ___ para a sopa.", resp: ["colher"], pista: "cuchara",
+        explica: "Para la sopa → **colher** (cuchara).", espanol: "«Deme una **cuchara** para la sopa.»" },
+      { tipo: "completar", frase: "A ___, por favor.", resp: ["conta"], pista: "la cuenta",
+        explica: "«la cuenta» = **a conta**.", espanol: "«La **cuenta**, por favor.»" },
+      { tipo: "completar", frase: "É pra ___.", resp: ["viagem"], pista: "para llevar",
+        explica: "«para llevar» = **pra viagem**.", espanol: "«Es para **llevar**.»" },
+      { tipo: "completar", frase: "Mais alguma ___?", resp: ["coisa"], pista: "¿algo más?",
+        explica: "«¿Algo más?» = *Mais alguma **coisa**?*", espanol: "«¿Algo **más**?»" },
+      { tipo: "completar", frase: "Tô morrendo de ___!", resp: ["fome"], pista: "hambre",
+        explica: "«hambre» = **fome**: *morrendo de fome* = muriendo de hambre.", espanol: "«¡Me muero de **hambre**!»" },
+      { tipo: "completar", frase: "Já ___!", resp: ["trago"], pista: "ya le traigo (trazer)",
+        explica: "*trazer* con eu → **trago** (como «traigo»).", espanol: "«¡Ya le **traigo**!»" },
+      { tipo: "marcar", frase: "*Pois não* significa:", opciones: ["Sí, claro.", "No, gracias.", "Pues no."], resp: 0, oir: "Pois não.",
+        explica: "**Pois não** = sí, claro / dígame. ¡Falso amigo!", espanol: "«Sí, claro» → *Pois não*." },
+      { tipo: "marcar", frase: "Una *vitamina* en una lanchonete es:", opciones: ["un batido de frutas con leche", "una pastilla", "una ensalada"], resp: 0, oir: "vitamina",
+        explica: "**vitamina** = batido de frutas con leche.", espanol: "«batido de frutas» → *vitamina*." },
+      { tipo: "marcar", frase: "*a melancia* es:", opciones: ["la sandía", "el melón", "la mandarina"], resp: 0, oir: "a melancia",
+        explica: "**melancia** = sandía. El melón es *melão*.", espanol: "«la sandía» → *a melancia*." },
+      { tipo: "marcar", frase: "«Para llevar» se dice:", opciones: ["pra viagem", "de viagem", "em viagem"], resp: 0, oir: "pra viagem",
+        explica: "«para llevar» = **pra viagem**.", espanol: "«para llevar» → *pra viagem*." },
+      { tipo: "marcar", frase: "El *bife a cavalo* es:", opciones: ["un bistec con huevo frito encima", "carne de caballo", "un bistec para llevar"], resp: 0, oir: "bife a cavalo",
+        explica: "**bife a cavalo** = bistec con un huevo frito «montado» encima, como nuestro *a lo pobre*.", espanol: "«bistec a lo pobre» → *bife a cavalo*." },
+      { tipo: "marcar", frase: "*o garfo* es:", opciones: ["el tenedor", "el cuchillo", "la cuchara"], resp: 0, oir: "o garfo",
+        explica: "**garfo** = tenedor · *faca* = cuchillo · *colher* = cuchara.", espanol: "«el tenedor» → *o garfo*." },
+      { tipo: "marcar", frase: "El mozo pregunta *O que vai querer?*. Significa:", opciones: ["¿Qué va a pedir?", "¿Qué quiere ver?", "¿A qué hora va a venir?"], resp: 0,
+        oir: "O que vai querer?", explica: "*O que vai querer?* = ¿Qué va a querer?, ¿qué va a pedir?", espanol: "«¿Qué va a pedir?» → *O que vai querer?*" },
+      { tipo: "marcar", frase: "En *x-búrguer*, la *x* significa:", opciones: ["queso (cheese)", "grande", "doble"], resp: 0, oir: "x-búrguer",
+        explica: "La **x** se lee *shis*, como *cheese* (queso).", espanol: "«hamburguesa con queso» → *x-búrguer*." }
+    ]
+  },
+  {
+    id: "supermercado", grupo: "curso", icono: "🛒", titulo: "No supermercado: embalagens e preços (Quanto custa?)",
+    intro: "Para hacer compras en Brasil: los envases (garrafa, lata, pacote...), las cantidades, cómo se dicen los precios en reales y los productos del súper, con sus falsos amigos.",
+    apuntes: [
+      { t: "As embalagens (los envases)",
+        facil: "Al comprar dices el **envase** + **de** + el producto: *uma **garrafa de** Coca-Cola*, *uma **lata de** atum*. Igual que en español: «una botella de...».",
+        tabla: { cab: ["Embalagem", "Español", "Ejemplo"], pron: [0], filas: [
+          ["a garrafa", "la botella", "uma garrafa de vinho"], ["a lata", "la lata", "uma lata de atum"], ["o pacote", "el paquete", "um pacote de macarrão"],
+          ["a caixa", "la caja", "uma caixa de leite"], ["o pote", "el pote, el envase", "um pote de requeijão"], ["o saco", "la bolsa", "um saco de feijão"],
+          ["o frasco", "el frasco", "um frasco de molho de pimenta"], ["a malha", "la malla (bolsa de red)", "uma malha de laranjas"]] },
+        ej: [["Uma garrafa de Coca-Cola de dois litros, por favor.", "Una botella de Coca-Cola de dos litros, por favor."],
+             ["Comprei duas latas de atum e um pacote de biscoito.", "Compré dos latas de atún y un paquete de galletas."],
+             ["A caixa de leite custa quatro reais.", "La caja de leche cuesta cuatro reales."]],
+        porque: "Es la misma estructura del español: **envase + de + producto**, sin artículo: *uma lata **de** atum* (no *do atum*).",
+        ojo: "**o saco** = la bolsa (de arroz, de feijão). La bolsa de plástico del súper es **a sacola**." },
+      { t: "Quantidades: quilo, litro, dúzia",
+        facil: "Las medidas son casi iguales: **quilo**, **grama**, **litro**, **mililitro**. Para los huevos se usa **dúzia** (docena) o **unidades**.",
+        tabla: { cab: ["Escrito", "Se dice", "Español"], filas: [
+          ["1 kg", "um quilo", "un kilo"], ["500 g", "quinhentos gramas / meio quilo", "500 gramos / medio kilo"], ["1 L", "um litro", "un litro"],
+          ["750 ml", "setecentos e cinquenta mililitros", "750 mililitros"], ["20 unidades", "vinte unidades", "20 unidades"], ["12 ovos", "uma dúzia de ovos", "una docena de huevos"]] },
+        ej: [["Me vê meio quilo de queijo mussarela, por favor.", "Deme medio kilo de queso mozzarella, por favor."], ["Quero uma dúzia de ovos.", "Quiero una docena de huevos."],
+             ["Um quilo de feijão preto.", "Un kilo de frijol negro."]],
+        porque: "**grama** termina en -a pero es **masculino** (como «el gramo»): *quinhentos gramas*, *duzentos gramas* (¡no *duzentas*!). *A grama*, en femenino, es el césped.",
+        ojo: "Para el queso o el jamón en tajadas se dice **fatiado**: *presunto fatiado* = jamón en tajadas." },
+      { t: "Quanto custa? Os preços em reais",
+        facil: "La moneda de Brasil es el **real** (plural **reais**) y se escribe **R$**. El precio se lee: reales + **e** + centavos. *R$ 3,99* = **três reais e noventa e nove** (la palabra *centavos* casi siempre se calla).",
+        tabla: { cab: ["Preço", "Se dice"], filas: [
+          ["R$ 1,00", "um real"], ["R$ 2,25", "dois reais e vinte e cinco"], ["R$ 3,99", "três reais e noventa e nove"], ["R$ 13,00", "treze reais"],
+          ["R$ 24,75", "vinte e quatro reais e setenta e cinco"], ["R$ 0,50", "cinquenta centavos"]] },
+        ej: [["Quanto custa o queijo? — Vinte e quatro reais e setenta e cinco.", "¿Cuánto cuesta el queso? — Veinticuatro reales con setenta y cinco."],
+             ["Quanto custam os ovos? — Nove reais e oitenta e cinco.", "¿Cuánto cuestan los huevos? — Nueve reales con ochenta y cinco."], ["Quanto é tudo?", "¿Cuánto es todo?"]],
+        porque: "Una cosa → **custa**; varias → **custam**: *quanto custa o pão?* · *quanto custam as maçãs?*. Los centavos van **después de una coma**: *R$ 3,99*.",
+        ojo: "**um real** (singular) pero **dois reais** (plural: -al → -ais, como *animal → animais*)." },
+      { t: "Formas de pagar",
+        facil: "En los precios verás palabras como **à vista** y **no cartão**: son las formas de pago.",
+        tabla: { cab: ["Português", "Español"], filas: [
+          ["à vista", "al contado (todo de una vez)"], ["no cartão", "con tarjeta"], ["em 1x no cartão", "en una cuota con tarjeta"],
+          ["em 3x sem juros", "en 3 cuotas sin intereses"], ["o boleto", "el recibo para pagar en el banco"], ["Por: R$ 9,85", "precio de oferta: R$ 9,85"]] },
+        ej: [["Vou pagar à vista.", "Voy a pagar al contado."], ["Posso pagar no cartão?", "¿Puedo pagar con tarjeta?"],
+             ["Dá para parcelar em três vezes?", "¿Se puede pagar en tres cuotas?"]],
+        porque: "**3x** se lee *três vezes* (tres veces = tres cuotas). **parcelar** = pagar en cuotas (*as parcelas*)." },
+      { t: "No supermercado: os produtos",
+        facil: "Muchos productos se parecen al español; otros no se parecen en nada. Estos son los de tu clase.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["o frango / o peito de frango", "el pollo / la pechuga de pollo"], ["o feijão preto", "el frijol negro"], ["o molho de tomate", "la salsa de tomate"],
+          ["o pão de forma", "el pan de molde"], ["a bolacha / o biscoito", "la galleta"], ["o biscoito recheado", "la galleta rellena"],
+          ["os ovos", "los huevos"], ["o queijo mussarela", "el queso mozzarella"], ["o presunto", "el jamón"], ["o atum", "el atún"],
+          ["o café em pó", "el café molido"], ["o leite integral", "la leche entera"], ["o iogurte", "el yogur"], ["o requeijão", "el queso crema"],
+          ["o macarrão", "los fideos, la pasta"], ["a farinha de mandioca", "la harina de yuca"], ["o azeite", "el aceite de oliva"],
+          ["a alface", "la lechuga"], ["a maçã", "la manzana"], ["a manga", "el mango"], ["o mamão", "la papaya"],
+          ["o sabão líquido", "el detergente líquido (para ropa)"], ["o sabonete", "el jabón (de tocador)"], ["o vinho tinto", "el vino tinto"]] },
+        porque: "Muchos se reconocen por el sonido: *atum*, *iogurte*, *macarrão*. Los difíciles hay que memorizarlos: *presunto, requeijão, mandioca, bolacha*." },
+      { t: "Falsos amigos do supermercado",
+        facil: "Estas palabras parecen español pero significan otra cosa. ¡Te pueden hacer comprar lo que no querías!",
+        tabla: { cab: ["Português", "Significa", "Ojo"], filas: [
+          ["**o presunto**", "el jamón", "no es «presunto» (sospechoso)"], ["**o azeite**", "el aceite **de oliva**", "el aceite de cocinar es **o óleo**"],
+          ["**a salsa**", "el perejil", "la salsa es **o molho**"], ["**o polvo**", "el pulpo", "el polvo es **o pó** (*café em pó*)"],
+          ["**o sabão**", "el jabón para ropa", "el jabón de baño es **o sabonete**"]] },
+        ej: [["Me vê duzentos gramas de presunto fatiado.", "Deme doscientos gramos de jamón en tajadas."], ["Comprei azeite de oliva e óleo de soja.", "Compré aceite de oliva y aceite de soya."],
+             ["O polvo está fresquinho hoje.", "El pulpo está fresquito hoy."]],
+        ojo: "Una excepción famosa: **azeite de dendê** es el aceite de palma de la comida bahiana (el del acarajé)." },
+      { t: "La mesa del brasileño hoy", extra: true,
+        facil: "El texto de tu clase cuenta que el brasileño come **menos arroz con frijoles** y más galletas y gaseosa. Estas expresiones te sirven para hablar de comida.",
+        tabla: { cab: ["Português", "Español"], filas: [
+          ["em compensação", "en cambio, por otro lado"], ["vender como água", "venderse como pan caliente"], ["o prato básico", "el plato de todos los días"],
+          ["a comida caseira", "la comida casera"], ["farta", "abundante"], ["nada nutritivo", "nada nutritivo"], ["a embalagem", "el envase, el empaque"]] },
+        ej: [["O brasileiro está comendo menos arroz e feijão.", "El brasileño está comiendo menos arroz y frijoles."],
+             ["Em compensação, o refrigerante vende como água.", "En cambio, la gaseosa se vende como pan caliente."]],
+        porque: "**vender como água** (literal «venderse como agua») es nuestro «**venderse como pan caliente**»." }
+    ],
+    resolver: {
+      p: "Para los ejercicios del súper:",
+      pasos: ["**Paso 1: ¿en qué viene?** líquido → **garrafa** o **caixa** · conservas → **lata** · cosas secas → **pacote** o **saco** · cremas → **pote**. Después: envase + **de** + producto.",
+              "**Paso 2: el precio:** reales + **e** + centavos: *R$ 5,20* = *cinco reais e vinte*. *um real*, pero *dois reais*.",
+              "**Paso 3: ¿una cosa o varias?** una → **custa** · varias → **custam**. Y ojo con los falsos amigos: *presunto* = jamón, *azeite* = aceite de oliva."],
+      resueltos: [
+        { f: "Uma ___ de atum.", r: "lata", x: "Paso 1: el atún viene en **lata**.", es: "«Una **lata** de atún.»" },
+        { f: "Custa seis reais e quarenta e ___. (R$ 6,45)", r: "cinco", x: "Paso 2: 45 = *quarenta **e** cinco*: decenas y unidades se unen con **e**.", es: "«Cuesta seis reales con cuarenta y cinco.»" },
+        { f: "Quanto ___ as maçãs?", r: "custam", x: "Paso 3: *as maçãs* son varias → **custam**.", es: "«¿Cuánto **cuestan** las manzanas?»" },
+        { f: "Me vê duzentos gramas de ___. (jamón)", r: "presunto", x: "Paso 3: falso amigo: «jamón» = **presunto**.", es: "«Deme doscientos gramos de **jamón**.»" }],
+      consejos: ["**El truco final:** envase + **de** + producto · reales **e** centavos · *custa* (una) / *custam* (varias).",
+                 "**Resumen:** garrafa · lata · pacote · caixa · pote · saco · frasco · presunto = jamón · azeite = aceite de oliva · óleo = aceite · sabonete = jabón de baño."]
+    },
+    items: [
+      { pt: "a garrafa", es: "la botella" }, { pt: "a lata", es: "la lata" }, { pt: "o pacote", es: "el paquete" }, { pt: "a caixa", es: "la caja" },
+      { pt: "o pote", es: "el pote, el envase" }, { pt: "o saco", es: "la bolsa" }, { pt: "o frasco", es: "el frasco" }, { pt: "a dúzia", es: "la docena" },
+      { pt: "meio quilo", es: "medio kilo" }, { pt: "dois reais", es: "dos reales" }, { pt: "à vista", es: "al contado" }, { pt: "o cartão", es: "la tarjeta" },
+      { pt: "o presunto", es: "el jamón" }, { pt: "o azeite", es: "el aceite de oliva" }, { pt: "o óleo", es: "el aceite (de cocinar)" }, { pt: "o requeijão", es: "el queso crema" },
+      { pt: "o macarrão", es: "los fideos" }, { pt: "a bolacha", es: "la galleta" }, { pt: "o sabonete", es: "el jabón de tocador" }, { pt: "a sacola", es: "la bolsa del súper" },
+      { pt: "Quanto custa?", es: "¿Cuánto cuesta?" }, { pt: "Quanto é tudo?", es: "¿Cuánto es todo?" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "Uma ___ de vinho.", resp: ["garrafa"], pista: "botella",
+        explica: "«botella» = **garrafa**.", espanol: "«Una **botella** de vino.»" },
+      { tipo: "completar", frase: "Um ___ de macarrão.", resp: ["pacote"], pista: "paquete",
+        explica: "«paquete» = **pacote**.", espanol: "«Un **paquete** de fideos.»" },
+      { tipo: "completar", frase: "Uma ___ de leite.", resp: ["caixa"], pista: "caja",
+        explica: "«caja» = **caixa** (la *x* suena *sh*: *cáisha*).", espanol: "«Una **caja** de leche.»" },
+      { tipo: "completar", frase: "Quanto ___ o pão de forma?", resp: ["custa"], pista: "una cosa",
+        explica: "Una sola cosa (*o pão*) → **custa**.", espanol: "«¿Cuánto **cuesta** el pan de molde?»" },
+      { tipo: "completar", frase: "Quanto ___ os ovos?", resp: ["custam"], pista: "varias cosas",
+        explica: "Varias cosas (*os ovos*) → **custam**.", espanol: "«¿Cuánto **cuestan** los huevos?»" },
+      { tipo: "completar", frase: "Uma ___ de ovos.", resp: ["dúzia"], pista: "docena",
+        explica: "«docena» = **dúzia**.", espanol: "«Una **docena** de huevos.»" },
+      { tipo: "completar", frase: "Me vê meio ___ de queijo.", resp: ["quilo"], pista: "medio kilo",
+        explica: "«medio kilo» = **meio quilo**.", espanol: "«Deme medio **kilo** de queso.»" },
+      { tipo: "completar", frase: "Custa um ___. (R$ 1,00)", resp: ["real"], pista: "la moneda, en singular",
+        explica: "Uno → singular: **um real**.", espanol: "«Cuesta un real.»" },
+      { tipo: "completar", frase: "Custa dois ___. (R$ 2,00)", resp: ["reais"], pista: "la moneda, en plural",
+        explica: "Plural de *real* → **reais** (-al → -ais).", espanol: "«Cuesta dos reales.»" },
+      { tipo: "completar", frase: "Vou pagar à ___.", resp: ["vista"], pista: "al contado",
+        explica: "«al contado» = **à vista**.", espanol: "«Voy a pagar **al contado**.»" },
+      { tipo: "completar", frase: "Me vê duzentos gramas de ___ fatiado.", resp: ["presunto"], pista: "jamón",
+        explica: "«jamón» = **presunto**. ¡Falso amigo!", espanol: "«Deme doscientos gramos de **jamón** en tajadas.»" },
+      { tipo: "completar", frase: "Para tomar banho, compro um ___.", resp: ["sabonete"], pista: "jabón de baño",
+        explica: "Jabón de baño = **sabonete**. *sabão* es para lavar ropa.", espanol: "«Para bañarme, compro un **jabón**.»" },
+      { tipo: "marcar", frase: "*R$ 3,99* se lee:", opciones: ["três reais e noventa e nove", "trezentos e noventa e nove reais", "três real e noventa e nove"], resp: 0,
+        oir: "três reais e noventa e nove", explica: "Reales + **e** + centavos, y *reais* en plural.", espanol: "«tres reales con noventa y nueve»" },
+      { tipo: "marcar", frase: "*o presunto* es:", opciones: ["el jamón", "el sospechoso", "la salchicha"], resp: 0, oir: "o presunto",
+        explica: "**presunto** = jamón.", espanol: "«el jamón» → *o presunto*." },
+      { tipo: "marcar", frase: "*o azeite* es:", opciones: ["el aceite de oliva", "la aceituna", "el azúcar"], resp: 0, oir: "o azeite",
+        explica: "**azeite** = aceite de oliva. La aceituna es *azeitona*.", espanol: "«aceite de oliva» → *azeite*." },
+      { tipo: "marcar", frase: "«Una lata de atún» se dice:", opciones: ["uma lata de atum", "uma lata do atum", "uma lata com atum"], resp: 0, oir: "uma lata de atum",
+        explica: "envase + **de** + producto, sin artículo.", espanol: "«una lata de atún» → *uma lata de atum*." },
+      { tipo: "marcar", frase: "*à vista* significa:", opciones: ["al contado, en un solo pago", "en la vitrina", "en cuotas"], resp: 0, oir: "à vista",
+        explica: "**à vista** = al contado, todo de una vez.", espanol: "«al contado» → *à vista*." },
+      { tipo: "marcar", frase: "En portugués, *a salsa* es:", opciones: ["el perejil", "la salsa de tomate", "el pulpo"], resp: 0, oir: "a salsa",
+        explica: "**salsa** = perejil. La salsa es *molho*.", espanol: "«el perejil» → *a salsa*." },
+      { tipo: "marcar", frase: "La bolsa de plástico del supermercado es:", opciones: ["a sacola", "a sala", "a saia"], resp: 0, oir: "a sacola",
+        explica: "**sacola** = la bolsa de las compras.", espanol: "«la bolsa» → *a sacola*." },
+      { tipo: "marcar", frase: "*o requeijão* es:", opciones: ["el queso crema (para untar)", "la mantequilla", "el yogur"], resp: 0, oir: "o requeijão",
+        explica: "**requeijão** = queso crema para untar, muy brasileño.", espanol: "«queso crema» → *requeijão*." }
+    ]
+  },
+  {
+    id: "perfeito", grupo: "curso", icono: "🧳", titulo: "Pretérito perfeito: viajei, bebi, dividi, fui, estive, tive",
+    intro: "El pretérito perfeito es el pasado de lo que pasó y terminó: viajé, bebí, fui. Aquí está la conjugación completa (regulares y auxiliares) con el vocabulario de viaje de «Descobrindo o mundo».",
+    apuntes: [
+      { t: "Verbos regulares: TIRAR, BEBER, DIVIDIR",
+        facil: "Quita **-ar, -er, -ir** y pon la terminación de cada persona. Compara con el español: *tom**é** → tir**ei***, *beb**ió** → beb**eu***, *divid**ió** → divid**iu***.",
+        tabla: { cab: ["", "TIRAR", "BEBER", "DIVIDIR"], filas: [
+          ["eu", "tirei", "bebi", "dividi"], ["você / ele / ela / a gente", "tirou", "bebeu", "dividiu"],
+          ["nós", "tiramos", "bebemos", "dividimos"], ["vocês / eles / elas", "tiraram", "beberam", "dividiram"]] },
+        ej: [["Eu tirei muitas fotos no Rio.", "Tomé muchas fotos en Río."], ["Ela bebeu água de coco na praia.", "Ella tomó agua de coco en la playa."],
+             ["Nós dividimos a conta do restaurante.", "Dividimos la cuenta del restaurante."], ["Vocês conheceram Salvador?", "¿Ustedes conocieron Salvador?"],
+             ["Ele viajou sozinho para o Chile.", "Él viajó solo a Chile."]],
+        porque: "Las terminaciones de **ele** se reconocen fácil: **-ou** (-ar), **-eu** (-er), **-iu** (-ir). En español serían *-ó, -ió, -ió*.",
+        ojo: "Con **nós**, el perfeito es **igual al presente**: *nós tiramos* (hoy) = *nós tiramos* (ayer). El contexto (*ontem, no ano passado*) dice cuál es. En español pasa igual con «tomamos»." },
+      { t: "Verbos auxiliares: IR / SER, ESTAR, TER",
+        facil: "Estos son irregulares, pero se parecen al español: **fui** (fui), **estive** (estuve), **tive** (tuve). ¡Y **ir** y **ser** son iguales, como en español!",
+        tabla: { cab: ["", "IR / SER", "ESTAR", "TER"], filas: [
+          ["eu", "fui", "estive", "tive"], ["você / ele / ela / a gente", "foi", "esteve", "teve"],
+          ["nós", "fomos", "estivemos", "tivemos"], ["vocês / eles / elas", "foram", "estiveram", "tiveram"]] },
+        ej: [["Fui a Cusco nas férias.", "Fui a Cusco en las vacaciones."], ["A viagem foi maravilhosa!", "¡El viaje fue maravilloso!"],
+             ["Estive no Brasil em 2019.", "Estuve en Brasil en 2019."], ["Tivemos um problema no aeroporto.", "Tuvimos un problema en el aeropuerto."],
+             ["Eles foram de ônibus.", "Ellos fueron en bus."]],
+        porque: "Truco: donde el español tiene **u**, el portugués tiene **i**: *est**u**ve → est**i**ve*, *t**u**ve → t**i**ve*.",
+        ojo: "¡Cuidado! **foi** es «fue» (él) y **fui** es «fui» (yo). Se confunden porque en español *fue* lleva **e** y en portugués *foi* lleva **o**." },
+      { t: "Tu: falaste, bebeste, foste", extra: true,
+        facil: "En tu tabla aparece **tu**. Se usa en el Sur de Brasil y en Portugal. ¡Es casi igual que en español!: *hablaste, bebiste, fuiste*.",
+        tabla: { cab: ["Verbo", "Tu", "Español"], filas: [
+          ["falar", "falaste", "hablaste"], ["beber", "bebeste", "bebiste"], ["dividir", "dividiste", "dividiste"],
+          ["ir / ser", "foste", "fuiste"], ["estar", "estiveste", "estuviste"], ["ter", "tiveste", "tuviste"]] },
+        ej: [["Tu foste à praia ontem?", "¿Fuiste a la playa ayer?"], ["Tu tiraste muitas fotos!", "¡Tomaste muchas fotos!"]],
+        porque: "La terminación de *tu* es **-aste, -este, -iste**: casi la misma del español (*-aste, -iste*)." },
+      { t: "Cambios de escritura con EU: fiquei, cheguei, comecei",
+        facil: "Con **eu**, algunos verbos cambian una letra para **no cambiar el sonido**: *ficar → fi**qu**ei*, *chegar → che**gu**ei*, *começar → come**c**ei*. ¡En español pasa lo mismo!: *tocar → to**qu**é*, *pagar → pa**gu**é*.",
+        tabla: { cab: ["Termina en", "Cambio con eu", "Ejemplo"], filas: [
+          ["-car", "c → **qu**", "ficar → fiquei · tocar → toquei"], ["-gar", "g → **gu**", "chegar → cheguei · pagar → paguei"],
+          ["-çar", "ç → **c**", "começar → comecei · almoçar → almocei"]] },
+        ej: [["Eu fiquei uma semana no Rio.", "Me quedé una semana en Río."], ["Cheguei ao hotel às dez.", "Llegué al hotel a las diez."],
+             ["Comecei a viagem em Lima.", "Empecé el viaje en Lima."], ["Eu paguei a conta.", "Yo pagué la cuenta."]],
+        porque: "*ficei* se leería «fisei» (la c antes de e suena s). Por eso se escribe **fiquei**. Solo cambia con **eu**: *ele ficou, nós ficamos*." },
+      { t: "Otros irregulares muy usados", extra: true,
+        facil: "Para contar un viaje también necesitas estos. Mira el español: casi siempre se parecen.",
+        tabla: { cab: ["Verbo", "eu", "ele / ela", "Español"], filas: [
+          ["fazer", "fiz", "fez", "hice / hizo"], ["ver", "vi", "viu", "vi / vio"], ["vir", "vim", "veio", "vine / vino"], ["dar", "dei", "deu", "di / dio"],
+          ["dizer", "disse", "disse", "dije / dijo"], ["querer", "quis", "quis", "quise / quiso"], ["trazer", "trouxe", "trouxe", "traje / trajo"],
+          ["poder", "pude", "pôde", "pude / pudo"]] },
+        ej: [["Fiz as malas ontem à noite.", "Hice las maletas anoche."], ["Vi o Cristo Redentor de perto.", "Vi el Cristo Redentor de cerca."],
+             ["Ele trouxe lembranças para todos.", "Él trajo recuerdos para todos."]],
+        porque: "**trouxe** se lee *tróusi* (la x suena s). Es el pasado de *trazer* (traer), el mismo verbo de *Já trago!*." },
+      { t: "Descobrindo o mundo: palabras de viaje",
+        facil: "Tu clase empieza con una frase de Aldous Huxley: *«Viajar é descobrir que todo mundo está errado sobre os outros países.»* = «Viajar es descubrir que todo el mundo está equivocado sobre los otros países».",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["a viagem", "el viaje"], ["descobrir", "descubrir"], ["conhecer", "conocer"], ["a mala", "la maleta"], ["o passaporte", "el pasaporte"],
+          ["a passagem", "el pasaje"], ["o aeroporto", "el aeropuerto"], ["o carimbo", "el sello (del pasaporte)"], ["o cartão-postal", "la postal"],
+          ["as lembranças", "los recuerdos, los souvenirs"], ["o estereótipo", "el estereotipo"], ["o exterior", "el extranjero"], ["estar errado", "estar equivocado"]] },
+        ej: [["Viajar é descobrir que todo mundo está errado sobre os outros países.", "Viajar es descubrir que todo el mundo está equivocado sobre los otros países."],
+             ["Você já viajou para o exterior?", "¿Ya viajaste al extranjero?"], ["Comprei a passagem pela internet.", "Compré el pasaje por internet."]],
+        porque: "**todo mundo** (sin artículo) = **todo el mundo**, todos. Y **errado** = equivocado: *Você está errado* = Estás equivocado.",
+        ojo: "**a viagem** es **femenina**: *uma viagem incrível*. Es un heterogenérico, como *a ponte* o *a dor*." }
+    ],
+    resolver: {
+      p: "Para conjugar en perfeito, tres pasos:",
+      pasos: ["**Paso 1: ¿regular o irregular?** *ir, ser, estar, ter* (y *fazer, ver, vir*...) son irregulares: memorízalos (*fui, estive, tive*). Los demás siguen el modelo.",
+              "**Paso 2: ¿-ar, -er o -ir?** eu: **-ei / -i / -i** · ele: **-ou / -eu / -iu** · nós: **-amos / -emos / -imos** · eles: **-aram / -eram / -iram**.",
+              "**Paso 3: ¿es eu con -car, -gar o -çar?** Cambia la letra: *fiquei, cheguei, comecei*."],
+      resueltos: [
+        { f: "Ontem eu ___ muitas fotos. (tirar)", r: "tirei", x: "Paso 2: -ar con eu → **-ei**: tir**ei**.", es: "«Ayer **tomé** muchas fotos.»" },
+        { f: "Ela ___ o suco todo. (beber)", r: "bebeu", x: "Paso 2: -er con ela → **-eu**: beb**eu** (como «bebió»).", es: "«Ella **se tomó** todo el jugo.»" },
+        { f: "No ano passado, nós ___ no Brasil. (estar)", r: "estivemos", x: "Paso 1: *estar* es irregular → nós **estivemos** (como «estuvimos»).", es: "«El año pasado **estuvimos** en Brasil.»" },
+        { f: "Eu ___ ao aeroporto às seis. (chegar)", r: "cheguei", x: "Paso 3: -gar con eu → **gu**: che**gu**ei (como «llegué»).", es: "«**Llegué** al aeropuerto a las seis.»" }],
+      consejos: ["**El truco final:** -ei / -ou / -amos / -aram · -i / -eu / -emos / -eram · -i / -iu / -imos / -iram.",
+                 "**Resumen:** fui / foi / fomos / foram · estive / esteve · tive / teve · eu fiquei, cheguei, comecei."]
+    },
+    items: [
+      { pt: "tirar fotos", es: "tomar fotos" }, { pt: "bebeu", es: "bebió, tomó" }, { pt: "dividiram", es: "dividieron" }, { pt: "fui", es: "fui" },
+      { pt: "foi", es: "fue" }, { pt: "estive", es: "estuve" }, { pt: "tive", es: "tuve" }, { pt: "fomos", es: "fuimos" }, { pt: "fiquei", es: "me quedé" },
+      { pt: "cheguei", es: "llegué" }, { pt: "comecei", es: "empecé" }, { pt: "trouxe", es: "traje, trajo" }, { pt: "a viagem", es: "el viaje" },
+      { pt: "a mala", es: "la maleta" }, { pt: "a passagem", es: "el pasaje" }, { pt: "o carimbo", es: "el sello" }, { pt: "o cartão-postal", es: "la postal" },
+      { pt: "todo mundo", es: "todo el mundo" }, { pt: "estar errado", es: "estar equivocado" }, { pt: "descobrir", es: "descubrir" },
+      { pt: "o exterior", es: "el extranjero" }, { pt: "as lembranças", es: "los recuerdos" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "Ontem eu ___ com a minha mãe.", resp: ["falei"], pista: "falar",
+        explica: "-ar con eu → **-ei**: fal**ei**.", espanol: "«Ayer **hablé** con mi mamá.»" },
+      { tipo: "completar", frase: "Ela ___ muitas fotos na viagem.", resp: ["tirou"], pista: "tirar",
+        explica: "-ar con ela → **-ou**: tir**ou**.", espanol: "«Ella **tomó** muchas fotos en el viaje.»" },
+      { tipo: "completar", frase: "Eles ___ um suco de manga.", resp: ["beberam"], pista: "beber",
+        explica: "-er con eles → **-eram**: beb**eram**.", espanol: "«Ellos **tomaron** un jugo de mango.»" },
+      { tipo: "completar", frase: "Ontem nós ___ a conta.", resp: ["dividimos"], pista: "dividir",
+        explica: "-ir con nós → **-imos** (igual que el presente; *ontem* dice que es pasado).", espanol: "«Ayer **dividimos** la cuenta.»" },
+      { tipo: "completar", frase: "Você ___ a janela?", resp: ["abriu"], pista: "abrir",
+        explica: "-ir con você → **-iu**: abr**iu**.", espanol: "«¿**Abriste** la ventana?»" },
+      { tipo: "completar", frase: "Eu ___ a Salvador no ano passado.", resp: ["fui"], pista: "ir",
+        explica: "*ir* es irregular: eu → **fui**.", espanol: "«**Fui** a Salvador el año pasado.»" },
+      { tipo: "completar", frase: "A festa ___ incrível!", resp: ["foi"], pista: "ser",
+        explica: "*ser* en perfeito = igual que *ir*: ela → **foi** (fue).", espanol: "«¡La fiesta **fue** increíble!»" },
+      { tipo: "completar", frase: "Nós ___ no Rio em 2020.", resp: ["estivemos"], pista: "estar",
+        explica: "*estar* irregular: nós → **estivemos** (estuvimos).", espanol: "«**Estuvimos** en Río en 2020.»" },
+      { tipo: "completar", frase: "Eles ___ um problema com a mala.", resp: ["tiveram"], pista: "ter",
+        explica: "*ter* irregular: eles → **tiveram** (tuvieron).", espanol: "«Ellos **tuvieron** un problema con la maleta.»" },
+      { tipo: "completar", frase: "Ontem eu ___ em casa.", resp: ["fiquei"], pista: "ficar",
+        explica: "-car con eu → **qu**: fi**qu**ei.", espanol: "«Ayer **me quedé** en casa.»" },
+      { tipo: "completar", frase: "Eu ___ tarde ao trabalho.", resp: ["cheguei"], pista: "chegar",
+        explica: "-gar con eu → **gu**: che**gu**ei.", espanol: "«**Llegué** tarde al trabajo.»" },
+      { tipo: "completar", frase: "Eu ___ a estudar português em março.", resp: ["comecei"], pista: "começar",
+        explica: "-çar con eu → **c**: come**c**ei.", espanol: "«**Empecé** a estudiar portugués en marzo.»" },
+      { tipo: "completar", frase: "Tu ___ à praia ontem?", resp: ["foste"], pista: "ir (tu)",
+        explica: "*ir* con tu → **foste** (fuiste).", espanol: "«¿**Fuiste** a la playa ayer?»" },
+      { tipo: "marcar", frase: "*foi* significa:", opciones: ["fue", "fui", "va"], resp: 0, oir: "foi",
+        explica: "**foi** = fue (él, ella, você). *fui* = fui (yo).", espanol: "«fue» → *foi*." },
+      { tipo: "marcar", frase: "«Estuve en Brasil» se dice:", opciones: ["Estive no Brasil.", "Estuve no Brasil.", "Esteve no Brasil."], resp: 0, oir: "Estive no Brasil.",
+        explica: "eu → **estive** (la *u* del español es *i*). *esteve* es de *ele*.", espanol: "«Estuve en Brasil» → *Estive no Brasil*." },
+      { tipo: "marcar", frase: "*Nós viajamos* puede ser:", opciones: ["presente o pasado (depende del contexto)", "solo presente", "solo futuro"], resp: 0, oir: "Nós viajamos",
+        explica: "Con **nós**, presente y perfeito son iguales: el contexto decide.", espanol: "«viajamos» (hoy o ayer)" },
+      { tipo: "marcar", frase: "El pasado de *eu pagar* es:", opciones: ["paguei", "pagei", "pagou"], resp: 0, oir: "paguei",
+        explica: "-gar con eu → **gu**: pa**gu**ei (como «pagué»).", espanol: "«pagué» → *paguei*." },
+      { tipo: "marcar", frase: "*a viagem* es:", opciones: ["femenino (uma viagem)", "masculino (um viagem)"], resp: 0, oir: "uma viagem",
+        explica: "**a viagem** es femenina, al revés que «el viaje».", espanol: "«un viaje» → *uma viagem*." },
+      { tipo: "marcar", frase: "*todo mundo* significa:", opciones: ["todo el mundo, todos", "el planeta entero", "nadie"], resp: 0, oir: "todo mundo",
+        explica: "**todo mundo** = todos, todo el mundo.", espanol: "«todo el mundo» → *todo mundo*." },
+      { tipo: "marcar", frase: "*Você está errado* significa:", opciones: ["Estás equivocado.", "Estás errante.", "Estás perdido."], resp: 0, oir: "Você está errado.",
+        explica: "**errado** = equivocado.", espanol: "«Estás equivocado» → *Você está errado*." },
+      { tipo: "marcar", frase: "«Él trajo regalos» se dice:", opciones: ["Ele trouxe presentes.", "Ele trazeu presentes.", "Ele trouxo presentes."], resp: 0,
+        oir: "Ele trouxe presentes.", explica: "*trazer* es irregular: ele → **trouxe**.", espanol: "«Él trajo regalos» → *Ele trouxe presentes*." }
+    ]
+  },
+  {
+    id: "escritorio", grupo: "curso", icono: "🖇️", titulo: "Coisas de escritório (caneta, grampeador, gaveta)",
+    intro: "Los objetos de la oficina y del colegio, dónde están (em cima, embaixo, dentro) y cómo pedirlos prestados. Con un falso amigo enorme: escritório es «oficina».",
+    apuntes: [
+      { t: "Material de escritório",
+        facil: "Las cosas que usas para escribir, cortar y ordenar papeles. Varias se parecen al español; otras hay que memorizarlas.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["a caneta", "el lapicero, el bolígrafo"], ["o lápis", "el lápiz"], ["a borracha", "el borrador"], ["o apontador", "el tajador"],
+          ["a régua", "la regla"], ["a tesoura", "la tijera"], ["o grampeador", "la engrapadora"], ["o grampo", "la grapa"], ["o clipe", "el clip"],
+          ["a cola", "la goma, el pegamento"], ["a fita adesiva", "la cinta adhesiva"], ["o caderno", "el cuaderno"], ["a folha", "la hoja"],
+          ["a pasta", "el fólder, la carpeta"], ["o envelope", "el sobre"], ["a calculadora", "la calculadora"], ["a agenda", "la agenda"]] },
+        ej: [["Você tem uma caneta azul?", "¿Tienes un lapicero azul?"], ["Preciso de uma tesoura para cortar o papel.", "Necesito una tijera para cortar el papel."],
+             ["Os documentos estão na pasta vermelha.", "Los documentos están en el fólder rojo."]],
+        porque: "**o lápis** es igual en singular y en plural: *um lápis, dois lápis*. Y **a tesoura** va en singular (en español a veces decimos «las tijeras»).",
+        ojo: "**a borracha** = el borrador (para borrar). La «borracha» del español (la que tomó mucho) en portugués es **bêbada**." },
+      { t: "Móveis e aparelhos (muebles y aparatos)",
+        facil: "Los muebles y aparatos de la oficina. Ojo: el **escritorio** (el mueble) en portugués es **a mesa** (o *a escrivaninha*).",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["a mesa", "la mesa, el escritorio"], ["a cadeira", "la silla"], ["a gaveta", "el cajón"], ["o armário", "el armario"], ["a estante", "el estante"],
+          ["o computador", "la computadora"], ["o notebook", "la laptop"], ["a impressora", "la impresora"], ["o teclado", "el teclado"], ["a tela", "la pantalla"],
+          ["o carregador", "el cargador"], ["a lixeira", "el tacho de basura"]] },
+        ej: [["A impressora está sem papel.", "La impresora no tiene papel."], ["Guardei os clipes na gaveta.", "Guardé los clips en el cajón."],
+             ["Meu computador não liga.", "Mi computadora no prende."]],
+        porque: "**computador** es masculino: *o computador* (en Perú decimos «la computadora»). Y **ligar** el aparato = prenderlo." },
+      { t: "Onde está? Em cima, embaixo, dentro...",
+        facil: "Para decir **dónde** está algo, usa estas palabras + **de**, que se junta con el artículo: *da mesa, do computador*.",
+        tabla: { cab: ["Português", "Español", "Ejemplo"], filas: [
+          ["em cima de", "encima de", "*A caneta está em cima da mesa.*"], ["embaixo de", "debajo de", "*A lixeira está embaixo da mesa.*"],
+          ["dentro de", "dentro de", "*O grampeador está dentro da gaveta.*"], ["ao lado de", "al lado de", "*A impressora está ao lado do computador.*"],
+          ["atrás de", "detrás de", "*A cadeira está atrás da porta.*"], ["na frente de", "delante de", "*O carro está na frente do prédio.*"],
+          ["entre", "entre", "*O lápis está entre os livros.*"]] },
+        ej: [["Cadê a tesoura? — Está dentro da gaveta.", "¿Dónde está la tijera? — Está dentro del cajón."],
+             ["O carregador está em cima do armário.", "El cargador está encima del armario."]],
+        porque: "Son las contracciones del Día 2: *de + a mesa* = **da** mesa · *de + o computador* = **do** computador.",
+        ojo: "**Cadê...?** = ¿Dónde está...? Se usa muchísimo al hablar: *Cadê minha caneta?*" },
+      { t: "Falsos amigos de la oficina",
+        facil: "Estas palabras parecen español pero significan otra cosa. La más importante: **escritório** es la **oficina**.",
+        tabla: { cab: ["Português", "Significa", "Para decir lo otro se usa..."], filas: [
+          ["**o escritório**", "la oficina", "el escritorio (mueble) → **a mesa / a escrivaninha**"], ["**a oficina**", "el taller (mecánico)", "la oficina → **o escritório**"],
+          ["**a borracha**", "el borrador", "borracha (ebria) → **bêbada**"], ["**a pasta**", "el fólder, la carpeta", "la pasta (comida) → **o macarrão / a massa**"],
+          ["**a cola**", "la goma, el pegamento", "la cola (para esperar) → **a fila**"]] },
+        ej: [["Eu trabalho num escritório no centro.", "Trabajo en una oficina en el centro."], ["Levei o carro na oficina.", "Llevé el auto al taller."]],
+        porque: "Piensa en el origen: en el **escritório** se *escribe* (por eso es la oficina). En la **oficina** se fabrica o se arregla algo: el taller." },
+      { t: "Pedir prestado y pedir ayuda",
+        facil: "Frases para el día a día en la oficina o en clase: pedir algo prestado, pedir que te pasen algo y avisar que algo se acabó.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["Você me empresta uma caneta?", "¿Me prestas un lapicero?"], ["Pode me passar o grampeador?", "¿Me pasas la engrapadora?"],
+          ["Cadê a fita adesiva?", "¿Dónde está la cinta adhesiva?"], ["Acabou o papel da impressora.", "Se acabó el papel de la impresora."],
+          ["Pode imprimir este documento?", "¿Puedes imprimir este documento?"]] },
+        ej: [["Você me empresta a sua régua? — Claro, pode pegar.", "¿Me prestas tu regla? — Claro, tómala."]],
+        porque: "**emprestar** = prestar: *Você me empresta?* = ¿Me prestas?" }
+    ],
+    resolver: {
+      p: "Para los ejercicios de la oficina:",
+      pasos: ["**Paso 1: ¿qué haces con él?** escribir → **caneta / lápis** · borrar → **borracha** · cortar → **tesoura** · engrapar → **grampeador** · pegar → **cola** · medir → **régua**.",
+              "**Paso 2: ¿dónde está?** **em cima de** (encima) · **embaixo de** (debajo) · **dentro de** (dentro) · **ao lado de** (al lado). Junta *de* con el artículo: *da gaveta, do armário*.",
+              "**Paso 3: cuidado con los falsos amigos:** *escritório* = oficina · *oficina* = taller · *borracha* = borrador · *pasta* = fólder."],
+      resueltos: [
+        { f: "Para cortar o papel, uso a ___.", r: "tesoura", x: "Paso 1: cortar → **tesoura** (tijera).", es: "«Para cortar el papel, uso la **tijera**.»" },
+        { f: "O grampeador está dentro ___ gaveta.", r: "da", x: "Paso 2: *dentro de* + *a gaveta* → de + a = **da**.", es: "«La engrapadora está dentro **del** cajón.»" },
+        { f: "Eu trabalho num ___ de advocacia.", r: "escritório", x: "Paso 3: «oficina» = **escritório**. *oficina* en portugués es el taller.", es: "«Trabajo en una **oficina** de abogados.»" },
+        { f: "Errei! Você me empresta a ___?", r: "borracha", x: "Paso 1: para borrar un error → **borracha** (borrador).", es: "«¡Me equivoqué! ¿Me prestas el **borrador**?»" }],
+      consejos: ["**El truco final:** *escritório* = oficina · *borracha* = borrador · *caneta* = lapicero · *grampeador* = engrapadora · *gaveta* = cajón.",
+                 "**Resumen:** em cima da / embaixo da / dentro da / ao lado do · Cadê...? = ¿dónde está...? · Você me empresta...? = ¿me prestas...?"]
+    },
+    items: [
+      { pt: "a caneta", es: "el lapicero" }, { pt: "o lápis", es: "el lápiz" }, { pt: "a borracha", es: "el borrador" }, { pt: "o apontador", es: "el tajador" },
+      { pt: "a régua", es: "la regla" }, { pt: "a tesoura", es: "la tijera" }, { pt: "o grampeador", es: "la engrapadora" }, { pt: "o clipe", es: "el clip" },
+      { pt: "a cola", es: "la goma" }, { pt: "a fita adesiva", es: "la cinta adhesiva" }, { pt: "a pasta", es: "el fólder" }, { pt: "a gaveta", es: "el cajón" },
+      { pt: "a cadeira", es: "la silla" }, { pt: "a impressora", es: "la impresora" }, { pt: "o computador", es: "la computadora" }, { pt: "a lixeira", es: "el tacho de basura" },
+      { pt: "o escritório", es: "la oficina" }, { pt: "a oficina", es: "el taller" }, { pt: "em cima de", es: "encima de" }, { pt: "embaixo de", es: "debajo de" },
+      { pt: "dentro de", es: "dentro de" }, { pt: "Cadê...?", es: "¿Dónde está...?" }, { pt: "emprestar", es: "prestar" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "Para escrever, uso a ___.", resp: ["caneta"], pista: "lapicero",
+        explica: "«lapicero» = **caneta**.", espanol: "«Para escribir, uso el **lapicero**.»" },
+      { tipo: "completar", frase: "Errei. Cadê a ___?", resp: ["borracha"], pista: "borrador",
+        explica: "«borrador» = **borracha**. ¡Falso amigo!", espanol: "«Me equivoqué. ¿Dónde está el **borrador**?»" },
+      { tipo: "completar", frase: "Para cortar, preciso da ___.", resp: ["tesoura"], pista: "tijera",
+        explica: "«tijera» = **tesoura**.", espanol: "«Para cortar, necesito la **tijera**.»" },
+      { tipo: "completar", frase: "Para medir a folha, uso a ___.", resp: ["régua"], pista: "regla",
+        explica: "«regla» = **régua**.", espanol: "«Para medir la hoja, uso la **regla**.»" },
+      { tipo: "completar", frase: "Guardei os documentos na ___ vermelha.", resp: ["pasta"], pista: "fólder",
+        explica: "«fólder, carpeta» = **pasta**.", espanol: "«Guardé los documentos en el **fólder** rojo.»" },
+      { tipo: "completar", frase: "O grampeador está dentro da ___.", resp: ["gaveta"], pista: "cajón",
+        explica: "«cajón» = **gaveta**.", espanol: "«La engrapadora está dentro del **cajón**.»" },
+      { tipo: "completar", frase: "A caneta está em ___ da mesa.", resp: ["cima"], pista: "encima",
+        explica: "«encima de» = **em cima de**.", espanol: "«El lapicero está **encima** de la mesa.»" },
+      { tipo: "completar", frase: "A lixeira está ___ da mesa.", resp: ["embaixo"], pista: "debajo",
+        explica: "«debajo de» = **embaixo de**.", espanol: "«El tacho está **debajo** de la mesa.»" },
+      { tipo: "completar", frase: "A impressora está ao lado ___ computador.", resp: ["do"], pista: "de + o",
+        explica: "*ao lado de* + *o computador* → de + o = **do**.", espanol: "«La impresora está al lado **de la** computadora.»" },
+      { tipo: "completar", frase: "Eu trabalho num ___ no centro.", resp: ["escritório"], pista: "oficina",
+        explica: "«oficina» = **escritório**.", espanol: "«Trabajo en una **oficina** en el centro.»" },
+      { tipo: "completar", frase: "Você me ___ uma caneta?", resp: ["empresta"], pista: "prestar",
+        explica: "«prestar» = **emprestar**: *você me empresta?*", espanol: "«¿Me **prestas** un lapicero?»" },
+      { tipo: "completar", frase: "___ meu carregador? Não acho!", resp: ["Cadê"], pista: "¿dónde está?",
+        explica: "«¿Dónde está...?» al hablar = **Cadê...?**", espanol: "«¿**Dónde está** mi cargador? ¡No lo encuentro!»" },
+      { tipo: "marcar", frase: "*a oficina* en portugués es:", opciones: ["el taller", "la oficina", "la cocina"], resp: 0, oir: "a oficina",
+        explica: "**oficina** = taller. La oficina es *escritório*.", espanol: "«el taller» → *a oficina*." },
+      { tipo: "marcar", frase: "*a borracha* es:", opciones: ["el borrador", "una mujer ebria", "el chicle"], resp: 0, oir: "a borracha",
+        explica: "**borracha** = borrador. Ebria = *bêbada*.", espanol: "«el borrador» → *a borracha*." },
+      { tipo: "marcar", frase: "«engrapadora» se dice:", opciones: ["o grampeador", "o clipe", "o apontador"], resp: 0, oir: "o grampeador",
+        explica: "**grampeador** = engrapadora (*grampo* = grapa).", espanol: "«la engrapadora» → *o grampeador*." },
+      { tipo: "marcar", frase: "*a gaveta* es:", opciones: ["el cajón", "la galleta", "la cartera"], resp: 0, oir: "a gaveta",
+        explica: "**gaveta** = cajón.", espanol: "«el cajón» → *a gaveta*." },
+      { tipo: "marcar", frase: "En la oficina, *a pasta* es:", opciones: ["el fólder, la carpeta", "los fideos", "la pasta de dientes"], resp: 0, oir: "a pasta",
+        explica: "**pasta** = fólder. Los fideos son *macarrão*.", espanol: "«el fólder» → *a pasta*." },
+      { tipo: "marcar", frase: "«Dos lápices» se dice:", opciones: ["dois lápis", "dois lápises", "duas lápis"], resp: 0, oir: "dois lápis",
+        explica: "**lápis** no cambia en plural: *um lápis, dois lápis*.", espanol: "«dos lápices» → *dois lápis*." },
+      { tipo: "marcar", frase: "*Cadê a tesoura?* significa:", opciones: ["¿Dónde está la tijera?", "¿Qué es la tijera?", "¿De quién es la tijera?"], resp: 0, oir: "Cadê a tesoura?",
+        explica: "**Cadê...?** = ¿Dónde está...?", espanol: "«¿Dónde está la tijera?» → *Cadê a tesoura?*" },
+      { tipo: "marcar", frase: "*o apontador* es:", opciones: ["el tajador", "el puntero", "el apuntador"], resp: 0, oir: "o apontador",
+        explica: "**apontador** = tajador (de *apontar*, sacar punta).", espanol: "«el tajador» → *o apontador*." }
+    ]
+  },
+
   // ============================ PRÁCTICA EXTRA ============================
   {
     id: "numeros", grupo: "extra", icono: "🔢", titulo: "Números",
@@ -4544,7 +5059,7 @@ const CLASES = [
     lecciones: ["gerundio", "terque"] },
   { nivel: "Básico 3", dia: 4,
     temas: ["Mesa do brasileiro", "Descobrindo o mundo", "Coisas de escritório", "Cultura", "Exame final"],
-    lecciones: [] }
+    lecciones: ["restaurante", "supermercado", "perfeito", "escritorio"] }
 ];
 function clasesDelCurso() {
   const curso = LECCIONES.filter(l => l.grupo === "curso");
@@ -5263,6 +5778,9 @@ const GLOSARIO = [
   { id: "regular", t: "Verbo regular", f: "regular(?:es)?",
     d: "Un verbo «obediente»: **sigue el modelo de su grupo** (-ar, -er, -ir) sin cambiar la raíz. Si sabes conjugar uno, sabes conjugarlos todos.",
     ej: "*falar → falo* · *morar → moro* · *estudar → estudo*" },
+  { id: "auxiliar", t: "Verbo auxiliar", f: "verbos? auxiliar(?:es)?|auxiliar(?:es)?",
+    d: "Un verbo «ayudante»: además de su significado, **acompaña a otro verbo** para formar otros tiempos. Los más usados son *ser, estar, ter* e *ir*. En español pasa igual: «**estoy** comiendo», «**voy a** comer», «**tengo que** comer».",
+    ej: "*Estou falando.* · *Vou viajar.* · *Tenho que sair.*" },
   { id: "verbo", t: "Verbo", f: "verbos?",
     d: "La palabra que dice **la acción** (o cómo está algo): *comer, hablar, ser, estar*. Truco: es lo que puedes poner después de «yo»: yo **como**, yo **hablo**, yo **soy**.",
     ej: "*Eu falo português.* · *Ela é alta.*" },
@@ -6892,7 +7410,8 @@ const CATEGORIAS = [
   { id: "clima", t: "🍂 Estaciones y clima", g: [() => genEstacao(), () => genBanco(BANCO_ESTACOES), () => genBanco(BANCO_ESTACOES),
                                                 () => genVocab(["estacoes"]), () => genCurso(["estacoes"])] },
   { id: "pasado", t: "🕰️ Pasado: perfeito e imperfeito", g: [() => genImperfeito(), () => genImperfeito(), () => genPerfImperf(), () => genPerfImperf(),
-                                                            () => genEstavaIa(), () => genBanco(BANCO_PERFEITO), () => genCurso(["imperfeito", "perfimperf"])] },
+                                                            () => genEstavaIa(), () => genBanco(BANCO_PERFEITO), () => genPerfeito(), () => genPerfeito(),
+                                                            () => genBanco(BANCO_VIAGEM), () => genCurso(["imperfeito", "perfimperf", "perfeito"])] },
   { id: "comparar", t: "📊 Comparar", g: [() => genComparativo(), () => genComparativo(), () => genIssimo(), () => genBanco(BANCO_COMPARATIVO),
                                          () => genCurso(["comparativo"])] },
   { id: "trato", t: "🤝 Trato y direcciones", g: [() => genTratamento(), () => genTratamento(), () => genVirDar(), () => genDirecao(), () => genDirecao(),
@@ -6906,6 +7425,11 @@ const CATEGORIAS = [
                                                          () => genBanco(BANCO_GERUNDIO), () => genCurso(["gerundio"])] },
   { id: "saude", t: "🩺 Ter que y salud", g: [() => genTerQue(), () => genTerQue(), () => genTerQue(), () => genBanco(BANCO_TERQUE),
                                              () => genVocab(["terque"]), () => genCurso(["terque"])] },
+  { id: "mesa", t: "🍽️ Restaurante y súper", g: [() => genPedido(), () => genPedido(), () => genMercado(), () => genMercado(), () => genBanco(BANCO_RESTAURANTE),
+                                               () => genBanco(BANCO_MERCADO), () => genVocab(["restaurante", "supermercado", "comida"]),
+                                               () => genCurso(["restaurante", "supermercado"])] },
+  { id: "escritorio", t: "🖇️ Oficina (escritório)", g: [() => genEscritorio(), () => genEscritorio(), () => genEscritorio(), () => genBanco(BANCO_ESCRITORIO),
+                                                       () => genVocab(["escritorio"]), () => genCurso(["escritorio"])] },
   { id: "errores", t: "🔁 Mis errores", g: [genError] }
 ];
 CATEGORIAS[0].g = CATEGORIAS.slice(1, -1).flatMap(c => c.g).concat([() => genCurso(null), genError]);
@@ -6915,7 +7439,7 @@ const CATEGORIA_DE_LECCION = {
   presente: "verbos", ir: "verbos", passatempos: "gustos", verbosreg: "tiempos", posesivos: "posesivos",
   estacoes: "clima", imperfeito: "pasado", perfimperf: "pasado", comparativo: "comparar",
   tratamento: "trato", direcoes: "trato", contracoes: "contracoes", contrespanol: "contracoes", adverbios: "adverbios",
-  gerundio: "gerundio", terque: "saude"
+  gerundio: "gerundio", terque: "saude", restaurante: "mesa", supermercado: "mesa", perfeito: "pasado", escritorio: "escritorio"
 };
 
 // =====================================================================
@@ -7037,7 +7561,22 @@ juntando=juntando|quintal=patio, jardín de la casa|palavras=palabras|novas=nuev
 chegando=llegando|silêncio=silencio|almoçando=almorzando|espera=espera (verbo esperar)|durante=durante|ei=¡oye!|momento=momento|cá=acá|
 sofá=sofá|arrumando=ordenando, arreglando|melhorando=mejorando|conhecendo=conociendo|guardando=guardando|malas=maletas|cuidar=cuidar|
 alimentação=alimentación|almoçar=almorzar|sono=sueño (ganas de dormir)|sente-se=siéntese (verbo sentar-se)|atrasado=tarde, atrasado|
-provar=probar|braço=brazo|perna=pierna|medo=miedo|ortopedista=traumatólogo|dentista=dentista|grátis=gratis|sair=salir`;
+provar=probar|braço=brazo|perna=pierna|medo=miedo|ortopedista=traumatólogo|dentista=dentista|grátis=gratis|sair=salir|
+merluza=merluza|milanesa=apanado (à milanesa)|coca=coca (Coca-Cola)|maracujá=maracuyá|trago=traigo (verbo trazer)|tinto=tinto|trazer=traer|
+plástico=plástico|porção=porción|frita=frita|frito=frito|bife=bistec|bandejinha=bandejita|lanchonete=cafetería de comida rápida|morrendo=muriendo|
+cortar=cortar|tô=estoy (hablado: estou)|tá=está (hablado: está)|x-búrguer=hamburguesa con queso|x-bacon=hamburguesa con queso y tocino|boca=boca|
+servir=servir|pudim=flan|melão=melón|picado=picado|tipo=tipo|pedir=pedir|incluído=incluido|litros=litros|latas=latas|atum=atún|biscoito=galleta|
+custa=cuesta|mussarela=mozzarella|quilo=kilo|parcelar=pagar en cuotas|duzentos=doscientos|gramas=gramos|fatiado=en tajadas|oliva=oliva|soja=soya|
+fresquinho=fresquito|compensação=compensación (em compensação: en cambio)|forma=forma (pão de forma: pan de molde)|real=real (moneda de Brasil)|
+azeitona=aceituna|azeitonas=aceitunas|manga=mango; también: manga de camisa|bombons=bombones|iogurte=yogur|iogurtes=yogures|bolachas=galletas|
+farinha=harina|mandioca=yuca|sabão=jabón para ropa|tomates=tomates|malha=malla|laranjas=naranjas|quinhentos=quinientos|fritar=freír|cremoso=cremoso|
+coco=coco|aeroporto=aeropuerto|errado=equivocado|outros=otros|países=países|passeio=paseo|passaporte=pasaporte|carimbaram=sellaron (verbo carimbar)|
+paguei=pagué|toquei=toqué|almocei=almorcé|busquei=recogí, busqué (verbo buscar)|expliquei=expliqué|joguei=jugué|dancei=bailé|
+dei=di (verbo dar)|disse=dijo, dije (verbo dizer)|trouxe=trajo, traje (verbo trazer)|trouxeram=trajeron (verbo trazer)|
+guardei=guardé|clipes=clips|liga=prende (verbo ligar)|dentro=dentro|carregador=cargador|armário=armario|empresta=presta (verbo emprestar)|
+errei=me equivoqué (verbo errar)|medir=medir|embaixo=debajo|advocacia=abogacía|calculadora=calculadora|apontar=sacar punta; también: apuntar|
+contas=cuentas|velhos=viejos|carregar=cargar|guardar=guardar|envelope=sobre (de carta)|linha=línea|erro=error|teclado=teclado|tela=pantalla|
+grampear=engrapar|coloquei=puse (verbo colocar)|novos=nuevos|acabou=se acabó (verbo acabar)|notebook=laptop|bateria=batería`;
 let DICC = null;
 function dicc() {
   if (DICC) return DICC;
@@ -7103,6 +7642,13 @@ function dicc() {
   });
   VERBOS_IMPERF.forEach(([inf, es]) => [0, 1, 2, 3].forEach(p => poner(imperf(inf, p), `«${imperfEs(inf, es, p)}» (verbo *${inf}*, imperfeito)`)));
   Object.entries(PERF_IRREG).forEach(([inf, f]) => f.forEach((x, p) => poner(x, `«${ES_PERF[inf][p]}» (verbo *${inf}*, perfeito)`)));
+  // Básico 3 · Día 4: perfeito de los verbos de viaje (también con tu)
+  VERBOS_PERF.forEach(([inf, es]) => {
+    poner(inf, `«${es}» (infinitivo)`);
+    [0, 1, 2, 3].forEach(p => poner(conjugar(inf, "pasado", p), `«${conjugarEs(es, "pasado", p)}» (verbo *${inf}*, perfeito)`));
+    poner(inf.slice(0, -2) + { ar: "aste", er: "este", ir: "iste" }[inf.slice(-2)], `«${es.slice(0, -2) + (es.endsWith("ar") ? "aste" : "iste")}» (verbo *${inf}*, perfeito con tu)`);
+  });
+  Object.entries(TU_IRREG).forEach(([inf, [f, e]]) => poner(f, `«${e}» (verbo *${inf}*, perfeito con tu)`));
   ISSIMO.forEach(([, sup, , esSup]) => { poner(sup, `«${esSup}»`); poner(sup.replace(/o$/, "a"), `«${esSup.replace(/o$/, "a")}»`); });
   ADJ_PESSOA.concat(ADJ_TRANSPORTE).forEach(([m, f, em, ef]) => { poner(m, `«${em}»`); poner(f, `«${ef}»`); });
   return d;
@@ -8230,6 +8776,328 @@ const BANCO_TERQUE = [
   { f: "*deitar-se* significa:", o: ["echarse, acostarse", "dejarse", "decirse"], r: 0, x: "**deitar-se** = echarse, acostarse: *O senhor pode deitar-se ali.*", es: "«echarse» → *deitar-se*." }
 ];
 
+// ---------- Básico 3 · Día 4 ----------
+// No restaurante: para qué sirve cada cosa, la comida y las frases del pedido
+const PARA_QUE_MESA = [["tomar sopa", "tomar sopa", "uma colher", "una cuchara"], ["cortar a carne", "cortar la carne", "uma faca", "un cuchillo"],
+                       ["comer o macarrão", "comer los fideos", "um garfo", "un tenedor"], ["tomar café", "tomar café", "uma xícara", "una taza"],
+                       ["tomar vinho", "tomar vino", "uma taça", "una copa"], ["tomar água", "tomar agua", "um copo", "un vaso"],
+                       ["limpar a boca", "limpiarme la boca", "um guardanapo", "una servilleta"], ["servir a comida", "servir la comida", "um prato", "un plato"]];
+const NA_LANCHONETE = [["o cachorro-quente", "el hot dog"], ["o misto-quente", "el sándwich de jamón y queso"], ["a vitamina", "el batido de frutas"],
+                       ["o refrigerante", "la gaseosa"], ["o suco", "el jugo"], ["o sorvete", "el helado"], ["o pudim", "el flan"], ["a melancia", "la sandía"],
+                       ["o melão", "el melón"], ["o abacaxi", "la piña"], ["o mamão", "la papaya"], ["a batata frita", "las papas fritas"], ["o garfo", "el tenedor"],
+                       ["a faca", "el cuchillo"], ["a colher", "la cuchara"], ["o copo", "el vaso"], ["a taça", "la copa"], ["a xícara", "la taza"],
+                       ["o guardanapo", "la servilleta"], ["a conta", "la cuenta"], ["o garçom", "el mozo"], ["o cardápio", "la carta, el menú"]];
+// [frase, español, quién la dice]
+const FRASES_MESA = [["Me vê uma cerveja, por favor.", "Deme una cerveza, por favor.", "el cliente"], ["Me traz a conta, por favor.", "Tráigame la cuenta, por favor.", "el cliente"],
+                     ["Pra mim, um suco de laranja.", "Para mí, un jugo de naranja.", "el cliente"], ["Já trago!", "¡Ya le traigo!", "el garçom"],
+                     ["Pois não.", "Sí, claro.", "el garçom"], ["O que vai querer?", "¿Qué va a pedir?", "el garçom"], ["Mais alguma coisa?", "¿Algo más?", "el garçom"],
+                     ["É pra viagem.", "Es para llevar.", "el cliente"], ["Vamos dividir a conta?", "¿Dividimos la cuenta?", "el cliente"],
+                     ["Tô morrendo de fome!", "¡Me muero de hambre!", "el cliente"], ["Hoje não temos, mas temos pudim.", "Hoy no tenemos, pero tenemos flan.", "el garçom"],
+                     ["Para comer aqui ou pra viagem?", "¿Para comer aquí o para llevar?", "el garçom"], ["Boa noite!", "¡Buenas noches!", "los dos"],
+                     ["Muito obrigado!", "¡Muchas gracias!", "los dos"]];
+function genPedido() {
+  const r = Math.random();
+  if (r < 0.25) {
+    const [acao, acaoEs, obj, objEs] = azar(PARA_QUE_MESA);
+    const pregunta = `Para ${acao}, preciso de ___.`;
+    // agua y vino pueden ir en copo o en taça: no se ponen uno como error del otro
+    const bebida = ["um copo", "uma taça"];
+    const otros = PARA_QUE_MESA.map(x => x[2]).filter(x => !(bebida.includes(obj) && bebida.includes(x)));
+    return { clave: `mesa-${acao}`, sub: "¿Qué necesitas en la mesa?", pregunta, ...armar(obj, otros), oir: rellenar(pregunta, obj),
+             explica: `Para ${acaoEs} → **${obj}** (${objEs}).${obj.endsWith("taça") ? " ¡Ojo! *taça* es copa, no taza." : obj.endsWith("xícara") ? " La taza es *xícara*; *taça* es copa." : obj.endsWith("copo") ? " *copo* es vaso; la copa es *taça*." : ""}`,
+             espanol: `«Para ${acaoEs}, necesito ${objEs}.»` };
+  }
+  if (r < 0.55) {
+    const [pt, es] = azar(NA_LANCHONETE);
+    if (Math.random() < 0.5)
+      return { clave: `lanpt-${pt}`, sub: "¿Qué significa?", pregunta: `*${pt}*`, ...armar(es, NA_LANCHONETE.map(x => x[1])), oir: pt,
+               explica: `**${pt}** = ${es}.${pt === "a vitamina" ? " ¡No es una pastilla!" : pt === "a melancia" ? " El melón es *melão*." : ""}`, espanol: `*${pt}* → «${es}»` };
+    return { clave: `lanes-${pt}`, sub: "¿Cómo se dice en portugués?", pregunta: `«${es}»`, ...armar(pt, NA_LANCHONETE.map(x => x[0])), oir: pt,
+             explica: `«${es}» = **${pt}**.`, espanol: `«${es}» → *${pt}*` };
+  }
+  const [pt, es, quem] = azar(FRASES_MESA);
+  if (r < 0.75)
+    return { clave: `mfes-${pt}`, sub: "¿Cómo se dice en portugués?", pregunta: `«${es}»`, ...armar(pt, FRASES_MESA.map(x => x[0])), oir: pt,
+             explica: `«${es}» = **${pt}**`, espanol: `«${es}» → *${pt}*` };
+  if (r < 0.88)
+    return { clave: `mfpt-${pt}`, sub: "¿Qué significa?", pregunta: `*${pt}*`, ...armar(es, FRASES_MESA.map(x => x[1])), oir: pt,
+             explica: `*${pt}* = «${es}».${pt === "Pois não." ? " ¡Parece «pues no», pero es un **sí**!" : ""}`, espanol: `*${pt}* → «${es}»` };
+  return { clave: `mfquem-${pt}`, sub: "¿Quién lo dice: el cliente o el garçom?", pregunta: `*${pt}*`, ...armar(quem, ["el cliente", "el garçom", "los dos"]), oir: pt,
+           explica: quem === "los dos" ? `*${pt}* lo puede decir **cualquiera**: es un saludo o una frase amable.`
+                  : quem === "el cliente" ? `*${pt}* = «${es}»: es alguien que **pide** → **el cliente**.` : `*${pt}* = «${es}»: es alguien que **atiende** → **el garçom** (el mozo).`,
+           espanol: `«${es}»` };
+}
+const BANCO_RESTAURANTE = [
+  { f: "Garçom, ___ uma coca e um x-bacon, por favor.", o: ["me traz", "me trago", "me trazer"], r: 0, x: "Para pedir: **me traz** (tráigame). *trago* es «traigo» (lo dice el mozo).", es: "«Mozo, **tráigame** una coca y un x-bacon, por favor.»" },
+  { f: "Para beber, ___.", o: ["refrigerante", "refrigerador", "gaseosa"], r: 0, x: "«gaseosa» = **refrigerante**. La refrigeradora es *geladeira*.", es: "«Para tomar, **gaseosa**.»" },
+  { f: "Me traz mais ___ copo, por favor.", o: ["um", "uma", "o"], r: 0, x: "*copo* es masculino → **mais um copo** (un vaso más).", es: "«Tráigame **un** vaso más, por favor.»" },
+  { f: "Vou tomar uma ___ de vinho.", o: ["taça", "xícara", "colher"], r: 0, x: "El vino va en **taça** (copa).", es: "«Voy a tomar una **copa** de vino.»" },
+  { f: "*Estou morrendo de fome* significa:", o: ["Me muero de hambre.", "Estoy muriendo de frío.", "No tengo hambre."], r: 0, x: "**fome** = hambre. *frio* = frío.", es: "«Me muero de hambre.»" },
+  { f: "Vocês têm algum tipo de ___? (postre)", o: ["sobremesa", "sopa", "entrada"], r: 0, x: "«postre» = **sobremesa**. ¡Ojo! En español la *sobremesa* es la conversación después de comer.", es: "«¿Tienen algún tipo de **postre**?»" },
+  { f: "Um cachorro-quente e uma porção de batata frita bem ___.", o: ["caprichada", "capricho", "caprichoso"], r: 0, x: "**caprichada** = bien servida, hecha con cariño (concuerda con *porção*).", es: "«Un hot dog y una porción de papas fritas bien **servida**.»" },
+  { f: "Me vê melão picado em uma ___ pra viagem.", o: ["bandejinha", "bandeirinha", "bandinha"], r: 0, x: "**bandejinha** = bandejita (*bandeja* + *-inha*). *bandeirinha* es una banderita.", es: "«Deme melón picado en una **bandejita** para llevar.»" },
+  { f: "O garçom diz *Pois não*. Quiere decir:", o: ["que sí, que te atiende", "que no puede", "que no hay"], r: 0, x: "**Pois não** = sí, claro, dígame.", es: "«Sí, claro.»" },
+  { f: "*O bife a cavalo* tem:", o: ["um ovo frito em cima", "carne de cavalo", "molho de tomate"], r: 0, x: "**a cavalo** = con un huevo frito «montado» encima, como el *a lo pobre*.", es: "«un bistec con huevo frito encima»" },
+  { f: "*uma batida de coco* es:", o: ["un cóctel de coco", "un golpe con un coco", "un coco partido"], r: 0, x: "**batida** = bebida batida (con cachaça). *Bater* = batir.", es: "«un cóctel de coco»" },
+  { f: "O ___ está incluído na conta?", o: ["serviço", "servicio", "servido"], r: 0, x: "«el servicio» (la propina) = **o serviço**, con ç.", es: "«¿El **servicio** está incluido en la cuenta?»" },
+  { f: "O que você ___ de bife com arroz?", o: ["acha", "pensa que", "crê"], r: 0, x: "«¿Qué te parece...?» = **O que você acha de...?**", es: "«¿Qué te **parece** un bistec con arroz?»" },
+  { f: "Não quero pedir peixe frito ___ vez.", o: ["outra", "otra", "outro"], r: 0, x: "«otra vez» = **outra vez** (con *u*).", es: "«No quiero pedir pescado frito **otra** vez.»" },
+  { f: "Uma vitamina de banana, mamão e ___.", o: ["abacaxi", "abacate", "abacaxis"], r: 0, x: "«piña» = **abacaxi**. *abacate* es la palta.", es: "«Un batido de plátano, papaya y **piña**.»" },
+  { f: "Me vê a ___, por favor. Quero pagar.", o: ["conta", "cota", "cuenta"], r: 0, x: "«la cuenta» = **a conta**.", es: "«Tráigame la **cuenta**, por favor. Quiero pagar.»" }
+];
+
+// No supermercado: envases, precios en reales, custa / custam y productos
+const ENVASES = { garrafa: ["a", "una botella"], lata: ["a", "una lata"], pacote: ["o", "un paquete"], caixa: ["a", "una caja"], pote: ["o", "un pote"],
+                  saco: ["o", "una bolsa"], frasco: ["o", "un frasco"], malha: ["a", "una malla"] };
+// [envase, producto, español, «de» + artículo (el error típico)]
+const COMPRAS = [["garrafa", "vinho", "vino", "do"], ["garrafa", "azeite", "aceite de oliva", "do"], ["lata", "atum", "atún", "do"], ["lata", "milho", "maíz", "do"],
+                 ["pacote", "macarrão", "fideos", "do"], ["pacote", "biscoito", "galletas", "do"], ["pacote", "café", "café", "do"], ["caixa", "leite", "leche", "do"],
+                 ["caixa", "bombons", "bombones", "dos"], ["pote", "requeijão", "queso crema", "do"], ["pote", "iogurte", "yogur", "do"], ["saco", "feijão", "frijoles", "do"],
+                 ["saco", "arroz", "arroz", "do"], ["frasco", "molho de pimenta", "salsa de ají", "do"], ["malha", "laranjas", "naranjas", "das"]];
+const umUma = env => ENVASES[env][0] === "a" ? "uma" : "um";
+const PRODUTOS_PRECO = [["o pão de forma", "el pan de molde", 0], ["os ovos", "los huevos", 1], ["o queijo", "el queso", 0], ["as maçãs", "las manzanas", 1],
+                        ["a manga", "el mango", 0], ["os tomates", "los tomates", 1], ["o café em pó", "el café molido", 0], ["as bolachas", "las galletas", 1],
+                        ["o azeite", "el aceite de oliva", 0], ["os bombons", "los bombones", 1], ["a alface", "la lechuga", 0], ["as azeitonas", "las aceitunas", 1],
+                        ["o leite", "la leche", 0], ["os iogurtes", "los yogures", 1]];
+const NO_MERCADO = [["o presunto", "el jamón"], ["o azeite", "el aceite de oliva"], ["o óleo", "el aceite (de cocinar)"], ["o requeijão", "el queso crema"],
+                    ["a bolacha", "la galleta"], ["o macarrão", "los fideos"], ["o feijão", "el frijol"], ["a alface", "la lechuga"], ["o frango", "el pollo"],
+                    ["os ovos", "los huevos"], ["a farinha de mandioca", "la harina de yuca"], ["o sabonete", "el jabón de tocador"], ["o sabão", "el jabón para ropa"],
+                    ["a salsa", "el perejil"], ["o molho", "la salsa"], ["o polvo", "el pulpo"], ["a sacola", "la bolsa del súper"], ["a manteiga", "la mantequilla"],
+                    ["o pão de forma", "el pan de molde"], ["a azeitona", "la aceituna"]];
+const CENTAVOS = [0, 5, 10, 15, 20, 25, 30, 35, 39, 45, 49, 50, 60, 69, 75, 85, 88, 90, 95, 99];
+const lerPreco = (r, c) => r === 0 ? `${numeroPt(c)} centavos` : `${numeroPt(r)} ${r === 1 ? "real" : "reais"}${c ? " e " + numeroPt(c) : ""}`;
+const unEs = s => s.replace(/veintiuno$/, "veintiún").replace(/uno$/, "un");
+const precoEs = (r, c) => `${unEs(numeroEs(r))} ${r === 1 ? "real" : "reales"}${c ? " con " + numeroEs(c) : ""}`;
+const escPreco = (r, c) => `R$ ${r},${String(c).padStart(2, "0")}`;
+function genMercado() {
+  const r = Math.random();
+  if (r < 0.25) {
+    const [env, prod, prodEs, contr] = azar(COMPRAS);
+    const [, envEs] = ENVASES[env];
+    const bien = `${umUma(env)} ${env} de ${prod}`;
+    const otro = azar(Object.keys(ENVASES).filter(e => e !== env));
+    if (Math.random() < 0.55)
+      return { clave: `emb-${env}-${prod}`, sub: "¿Cómo se dice en portugués?", pregunta: `«${envEs} de ${prodEs}»`,
+               ...armar(bien, [`${umUma(env) === "um" ? "uma" : "um"} ${env} de ${prod}`, `${umUma(env)} ${env} ${contr} ${prod}`, `${umUma(otro)} ${otro} de ${prod}`]), oir: bien,
+               explica: `Envase + **de** + producto, sin artículo: **${bien}**. *${env}* es ${ENVASES[env][0] === "a" ? "femenino → **uma**" : "masculino → **um**"}.`,
+               espanol: `«${envEs} de ${prodEs}» → *${bien}*` };
+    const pregunta = `${cap(umUma(env))} ___ de ${prod}. (${envEs.split(" ")[1]})`;
+    return { clave: `embc-${env}-${prod}`, sub: "Embalagens: ¿en qué viene?", pregunta, ...armar(env, Object.keys(ENVASES)), oir: cap(bien) + ".", escribible: true,
+             explica: `«${envEs.split(" ")[1]}» = **${env}**.${env === "saco" ? " La bolsa del súper (de plástico) es *sacola*." : ""}`,
+             espanol: `«${cap(envEs)} de ${prodEs}.»` };
+  }
+  if (r < 0.55) {
+    const re = 1 + Math.floor(Math.random() * 40), c = azar(CENTAVOS);
+    const bien = lerPreco(re, c);
+    if (Math.random() < 0.6) {
+      const malos = [lerPreco(re + 1, c), lerPreco(re, c === 0 ? 50 : c >= 90 ? c - 20 : c + 10)];
+      if (c > 0 && c !== re && c < 41) malos.push(lerPreco(c, re));
+      if (re > 1) malos.push(`${numeroPt(re)} real${c ? " e " + numeroPt(c) : ""}`);
+      return { clave: `preco-${re}-${c}`, sub: "Quanto custa? ¿Cómo se lee el precio?", pregunta: escPreco(re, c), ...armar(bien, malos), oir: bien,
+               explica: `Reales + **e** + centavos: *${escPreco(re, c)}* = **${bien}**.${re === 1 ? " Uno → *real* (singular)." : " Más de uno → **reais** (plural)."}${c ? " La palabra *centavos* casi siempre se calla." : ""}`,
+               espanol: `«${precoEs(re, c)}»` };
+    }
+    const malos = [escPreco(re + 1, c), escPreco(re, (c + 10) % 100)];
+    if (c > 0 && c !== re && c < 41) malos.push(escPreco(c, re));
+    malos.push(escPreco(re, c === 0 ? 50 : 0));
+    return { clave: `precoes-${re}-${c}`, sub: "¿Qué precio es?", pregunta: `*${bien}*`, ...armar(escPreco(re, c), malos), oir: bien,
+             explica: `*${bien}* → reales: **${re}**${c ? `, centavos: **${c}**` : ""} → **${escPreco(re, c)}** (con coma antes de los centavos).`,
+             espanol: `«${precoEs(re, c)}» → *${escPreco(re, c)}*` };
+  }
+  if (r < 0.75) {
+    const [prod, prodEs, pl] = azar(PRODUTOS_PRECO);
+    const ok = pl ? "custam" : "custa";
+    const pregunta = `Quanto ___ ${prod}?`;
+    return { clave: `custa-${prod}`, sub: "custa (una cosa) o custam (varias)", pregunta, ...armar(ok, ["custa", "custam", "custo"]), oir: rellenar(pregunta, ok), escribible: true,
+             explica: pl ? `*${prod}* son **varias** cosas → **custam** (cuestan).` : `*${prod}* es **una** cosa → **custa** (cuesta).`,
+             espanol: `«¿Cuánto ${pl ? "cuestan" : "cuesta"} ${prodEs}?»` };
+  }
+  const [pt, es] = azar(NO_MERCADO);
+  const falso = ["o presunto", "o azeite", "a salsa", "o polvo", "o sabão"].includes(pt) ? " ¡Falso amigo!" : "";
+  if (Math.random() < 0.5)
+    return { clave: `merpt-${pt}`, sub: "¿Qué significa?", pregunta: `*${pt}*`, ...armar(es, NO_MERCADO.map(x => x[1])), oir: pt,
+             explica: `**${pt}** = ${es}.${falso}`, espanol: `*${pt}* → «${es}»` };
+  return { clave: `meres-${pt}`, sub: "¿Cómo se dice en portugués?", pregunta: `«${es}»`, ...armar(pt, NO_MERCADO.map(x => x[0])), oir: pt,
+           explica: `«${es}» = **${pt}**.${falso}`, espanol: `«${es}» → *${pt}*` };
+}
+const BANCO_MERCADO = [
+  { f: "Quinhentos ___ de queijo.", o: ["gramas", "gramos", "grama"], r: 0, x: "«gramos» = **gramas** (y es masculino: *quinhentos*, *duzentos gramas*).", es: "«Quinientos **gramos** de queso.»" },
+  { f: "*meio quilo* son:", o: ["500 gramas", "50 gramas", "250 gramas"], r: 0, x: "Un kilo = 1000 g → **meio quilo** (medio kilo) = **500 gramas**.", es: "«medio kilo» → *meio quilo*." },
+  { f: "Eu quero uma ___ de ovos.", o: ["dúzia", "dúzea", "docena"], r: 0, x: "«docena» = **dúzia** (con tilde en la *ú*).", es: "«Quiero una **docena** de huevos.»" },
+  { f: "*Por: R$ 13,00* en una etiqueta significa:", o: ["precio de oferta: 13 reales", "13 reales por kilo", "13 reales por persona"], r: 0, x: "**Por:** marca el **precio nuevo** (de oferta).", es: "«precio de oferta: trece reales»" },
+  { f: "*em 3x sem juros* significa:", o: ["en 3 cuotas sin intereses", "tres por el precio de uno", "tres veces más caro"], r: 0, x: "**3x** = *três vezes* = tres cuotas. **juros** = intereses.", es: "«en tres cuotas sin intereses»" },
+  { f: "Para fritar, compro ___.", o: ["óleo", "salsa", "sabão"], r: 0, x: "El aceite para freír = **óleo**. *azeite* es el de oliva.", es: "«Para freír, compro **aceite**.»" },
+  { f: "Um ___ de requeijão cremoso.", o: ["pote", "saco", "frasco"], r: 0, x: "El requeijão viene en **pote**.", es: "«Un **pote** de queso crema.»" },
+  { f: "Uma ___ de Coca-Cola de dois litros.", o: ["garrafa", "caixa", "lata"], r: 0, x: "La gaseosa de 2 litros viene en **garrafa** (botella).", es: "«Una **botella** de Coca-Cola de dos litros.»" },
+  { f: "Quanto é ___?", o: ["tudo", "todo", "toda"], r: 0, x: "«¿Cuánto es todo?» = **Quanto é tudo?** (*tudo* = todo, las cosas).", es: "«¿Cuánto es **todo**?»" },
+  { f: "Vou pagar ___ cartão.", o: ["no", "na", "em o"], r: 0, x: "«con tarjeta» = **no cartão** (*em* + *o* = *no*).", es: "«Voy a pagar **con** tarjeta.»" },
+  { f: "*R$ 0,50* se lee:", o: ["cinquenta centavos", "zero reais e cinquenta", "meio real"], r: 0, x: "Menos de un real → solo **centavos**.", es: "«cincuenta centavos»" },
+  { f: "*R$ 21,00* se lee:", o: ["vinte e um reais", "vinte e uma reais", "vinte um reais"], r: 0, x: "*real* es masculino → vinte e **um**, con **e** en el medio.", es: "«veintiún reales»" },
+  { f: "*o polvo* es:", o: ["el pulpo", "el polvo", "el pollo"], r: 0, x: "**polvo** = pulpo. El polvo es *pó*. El pollo es *frango*.", es: "«el pulpo» → *o polvo*." },
+  { f: "*vender como água* quiere decir:", o: ["venderse como pan caliente", "vender agua", "venderse barato"], r: 0, x: "Algo que **se vende muchísimo**.", es: "«venderse como pan caliente»" },
+  { f: "*Em compensação* significa:", o: ["en cambio, por otro lado", "en pago, como premio", "por compensar"], r: 0, x: "**em compensação** = en cambio, por otro lado.", es: "«en cambio»" },
+  { f: "*a comida caseira e farta* es:", o: ["comida casera y abundante", "comida de casa y aburrida", "comida cara y harta"], r: 0, x: "**caseira** = casera · **farta** = abundante.", es: "«comida casera y abundante»" }
+];
+
+// Pretérito perfeito: regulares, auxiliares (ir, estar, ter, fazer), tu y cambios de escritura
+const VERBOS_PERF = VERBOS_PASADO.filter(v => !["morar", "usar"].includes(v[0])).concat([
+  ["tirar", "tomar", "muitas fotos"], ["dividir", "dividir", "a conta"], ["conhecer", "conocer", "Salvador"], ["descobrir", "descubrir", "um restaurante ótimo"],
+  ["subir", "subir", "o Pão de Açúcar"], ["andar", "caminar", "pela praia"], ["voltar", "volver", "para casa"]]);
+const ES_PERF_ESP = { ar: ["é", "ó", "amos", "aron"], er: ["í", "ió", "imos", "ieron"], ir: ["í", "ió", "imos", "ieron"] };
+const FRASES_AUX = {
+  ir: [["a Cusco nas férias", "a Cusco en las vacaciones"], ["ao aeroporto de táxi", "al aeropuerto en taxi"], ["à praia no domingo passado", "a la playa el domingo pasado"]],
+  estar: [["no Brasil em 2019", "en Brasil en 2019"], ["em Salvador no ano passado", "en Salvador el año pasado"], ["no museu ontem à tarde", "en el museo ayer en la tarde"]],
+  ter: [["um problema com a mala ontem", "un problema con la maleta ayer"], ["uma reunião importante na segunda", "una reunión importante el lunes"], ["aula de português no sábado", "clase de portugués el sábado"]],
+  fazer: [["as malas ontem à noite", "las maletas anoche"], ["um passeio de barco no domingo", "un paseo en bote el domingo"], ["uma viagem incrível no ano passado", "un viaje increíble el año pasado"]]
+};
+const TU_IRREG = { ir: ["foste", "fuiste"], estar: ["estiveste", "estuviste"], ter: ["tiveste", "tuviste"], fazer: ["fizeste", "hiciste"] };
+const MUDA_EU = [["ficar", "em casa", "me quedé en casa"], ["chegar", "tarde", "llegué tarde"], ["começar", "a trabalhar cedo", "empecé a trabajar temprano"],
+                 ["pagar", "a conta", "pagué la cuenta"], ["tocar", "violão na festa", "toqué guitarra en la fiesta"], ["almoçar", "com meus pais", "almorcé con mis padres"],
+                 ["buscar", "meu filho na escola", "recogí a mi hijo en el colegio"], ["explicar", "o problema", "expliqué el problema"],
+                 ["jogar", "futebol com os amigos", "jugué fútbol con los amigos"], ["dançar", "muito na festa", "bailé mucho en la fiesta"]];
+const perfEu = inf => inf.slice(0, -3) + ({ c: "qu", g: "gu", "ç": "c" })[inf.slice(-3, -2)] + "ei";
+function genPerfeito() {
+  const r = Math.random();
+  if (r < 0.4) {
+    const [inf, es, comp] = azar(VERBOS_PERF);
+    const [suj, p, sujEs, pEs] = azar(SUJ_PASADO);
+    const [cue, cueEs] = azar(PISTAS_PERF);
+    const grp = inf.slice(-2), forma = conjugar(inf, "pasado", p);
+    const pregunta = `${cue}, ${suj} ___ ${comp}.`;
+    const malos = [inf.slice(0, -2) + ES_PERF_ESP[grp][p], conjugar(inf, "pasado", (p + 1) % 4), conjugar(inf, "pasado", (p + 3) % 4), conjugar(inf, "presente", p)];
+    return { clave: `perf-${inf}-${suj}-${cue}`, sub: `${inf} = ${es} · pretérito perfeito`, pregunta, ...armar(forma, malos), oir: rellenar(pregunta, forma), escribible: true,
+             explica: `*${inf}* termina en **-${grp}**. ${cap(suj)} → **-${TERMINACIONES.pasado[grp][p]}** → **${forma}**.${p === 2 ? " Con *nós* es igual que el presente: *" + cue.toLowerCase() + "* dice que es pasado." : ""}${suj === "a gente" ? " (*a gente* = nosotros, pero el verbo va como con *ele*.)" : ""}`,
+             espanol: `«${cueEs}, ${sujEs} ${conjugarEs(es, "pasado", pEs)}…» → *${forma}*.` };
+  }
+  if (r < 0.7) {
+    const inf = azar(Object.keys(FRASES_AUX));
+    const [comp, compEs] = azar(FRASES_AUX[inf]);
+    const [suj, p, sujEs, pEs] = azar(SUJ_PASADO);
+    const forma = PERF_IRREG[inf][p];
+    const pregunta = `${cap(suj)} ___ ${comp}.`;
+    return { clave: `perfaux-${inf}-${suj}-${comp}`, sub: `${inf} · pretérito perfeito (irregular)`, pregunta,
+             ...armar(forma, [...PERF_IRREG[inf].filter((f, k) => k !== p), ES_PERF[inf][pEs]]), oir: rellenar(pregunta, forma), escribible: true,
+             explica: `*${inf}* es irregular: ${PERF_IRREG[inf].join(" · ")}. ${cap(suj)} → **${forma}**.${inf === "ir" && p < 2 ? " Ojo: **fui** = yo · **foi** = él / ella / você." : ""}`,
+             espanol: `«${cap(sujEs)} ${ES_PERF[inf][pEs]} ${compEs}.» → *${forma}*` };
+  }
+  if (r < 0.85) {
+    const [inf, comp, esFrase] = azar(MUDA_EU);
+    const forma = perfEu(inf);
+    const pregunta = `Ontem eu ___ ${comp}.`;
+    return { clave: `perfeu-${inf}`, sub: `${inf} · cambio de escritura con eu`, pregunta,
+             ...armar(forma, [inf.slice(0, -2) + "ei", inf.slice(0, -2) + "ou", inf.slice(0, -2) + "o"]), oir: rellenar(pregunta, forma), escribible: true,
+             explica: `*${inf}* termina en **-${inf.slice(-3)}**: con eu, ${inf.slice(-3, -2)} → **${({ c: "qu", g: "gu", "ç": "c" })[inf.slice(-3, -2)]}** para que suene igual: **${forma}**. Con ele no cambia: *${inf.slice(0, -2)}ou*.`,
+             espanol: `«Ayer ${esFrase}.» → *${forma}*` };
+  }
+  // Tu (sur de Brasil y Portugal)
+  const usarIrreg = Math.random() < 0.4;
+  let inf, es, comp, compEs, forma, formaEs;
+  if (usarIrreg) {
+    inf = azar(Object.keys(TU_IRREG));
+    [comp, compEs] = azar(FRASES_AUX[inf]);
+    [forma, formaEs] = TU_IRREG[inf];
+  } else {
+    [inf, es, comp] = azar(VERBOS_PERF);
+    forma = inf.slice(0, -2) + { ar: "aste", er: "este", ir: "iste" }[inf.slice(-2)];
+    formaEs = es.slice(0, -2) + (es.endsWith("ar") ? "aste" : "iste");
+  }
+  const pregunta = `Tu ___ ${comp}?`;
+  const ele = usarIrreg ? PERF_IRREG[inf][1] : conjugar(inf, "pasado", 1), eu = usarIrreg ? PERF_IRREG[inf][0] : conjugar(inf, "pasado", 0);
+  return { clave: `perftu-${inf}-${comp}`, sub: `${inf} · con tu (sur de Brasil y Portugal)`, pregunta, ...armar(forma, [forma + "s", ele, eu]), oir: rellenar(pregunta, forma), escribible: true,
+           explica: `Con **tu** la terminación es **-aste / -este / -iste**, casi como en español: **${forma}** (${formaEs}). *${ele}* es de *você / ele*.`,
+           espanol: `«¿${cap(formaEs)}${usarIrreg ? " " + compEs : ""}…?» → *Tu ${forma}*` };
+}
+const BANCO_VIAGEM = [
+  { f: "*foi* es:", o: ["fue (él, ella, você)", "fui (yo)", "va (él, ella)"], r: 0, x: "**foi** = fue · **fui** = fui (yo).", es: "«fue» → *foi*." },
+  { f: "A viagem ___ maravilhosa!", o: ["foi", "fui", "estive"], r: 0, x: "*ser* en perfeito, con *a viagem* (ella) → **foi**.", es: "«¡El viaje **fue** maravilloso!»" },
+  { f: "Eu ___ a Cusco nas férias.", o: ["fui", "foi", "fue"], r: 0, x: "*ir* con eu → **fui**.", es: "«**Fui** a Cusco en las vacaciones.»" },
+  { f: "Ontem eu ___ as malas.", o: ["fiz", "fazi", "hice"], r: 0, x: "*fazer* es irregular: eu → **fiz** (hice).", es: "«Ayer **hice** las maletas.»" },
+  { f: "Eu ___ o Cristo Redentor de perto!", o: ["vi", "vei", "veu"], r: 0, x: "*ver* con eu → **vi**, igual que en español.", es: "«¡**Vi** el Cristo Redentor de cerca!»" },
+  { f: "Ontem ela ___ de ônibus.", o: ["veio", "vino", "viu"], r: 0, x: "*vir* (venir) con ela → **veio** (vino). *viu* es «vio» (de *ver*).", es: "«Ayer ella **vino** en bus.»" },
+  { f: "Eles ___ lembranças para todos.", o: ["trouxeram", "trazeram", "trajeron"], r: 0, x: "*trazer* es irregular: eles → **trouxeram** (trajeron).", es: "«Ellos **trajeron** recuerdos para todos.»" },
+  { f: "Eu não ___ ir à festa.", o: ["pude", "pôde", "podi"], r: 0, x: "*poder* con eu → **pude** (pude). *pôde* es de *ele*.", es: "«No **pude** ir a la fiesta.»" },
+  { f: "O que ele ___?", o: ["disse", "dizeu", "dijo"], r: 0, x: "*dizer* es irregular: ele → **disse** (dijo).", es: "«¿Qué **dijo** él?»" },
+  { f: "Ontem eu ___ um presente para a minha mãe.", o: ["dei", "di", "dou"], r: 0, x: "*ontem* → pasado de *dar*: eu **dei** (di). *dou* es presente.", es: "«Ayer le **di** un regalo a mi mamá.»" },
+  { f: "Nós ___ problemas no aeroporto.", o: ["tivemos", "tuvimos", "tevemos"], r: 0, x: "*ter* con nós → **tivemos** (la *u* del español es *i*).", es: "«**Tuvimos** problemas en el aeropuerto.»" },
+  { f: "Você já ___ para o exterior?", o: ["viajou", "viajó", "viajau"], r: 0, x: "-ar con você → **-ou**: viaj**ou**.", es: "«¿Ya **viajaste** al extranjero?»" },
+  { f: "Carimbaram o meu ___ no aeroporto.", o: ["passaporte", "pasaporte", "passagem"], r: 0, x: "«pasaporte» = **passaporte** (con *ss*). *passagem* es el pasaje.", es: "«Sellaron mi **pasaporte** en el aeropuerto.»" },
+  { f: "*Todo mundo está errado* significa:", o: ["Todos están equivocados.", "Todo el mundo está errante.", "El mundo está mal."], r: 0,
+    x: "**todo mundo** = todos · **errado** = equivocado.", es: "«Todo el mundo está equivocado.»" },
+  { f: "Eu ___ uma semana no Rio.", o: ["fiquei", "ficei", "fiqué"], r: 0, x: "*ficar* con eu → c → **qu**: **fiquei** (me quedé).", es: "«**Me quedé** una semana en Río.»" },
+  { f: "Comprei a ___ de avião pela internet.", o: ["passagem", "passaporte", "pasaje"], r: 0, x: "«el pasaje» = **a passagem** (femenina, como *a viagem*).", es: "«Compré el **pasaje** de avión por internet.»" }
+];
+
+// Coisas de escritório: objetos, para qué sirven y dónde están
+const OBJ_ESCRITORIO = [["a caneta", "el lapicero"], ["o lápis", "el lápiz"], ["a borracha", "el borrador"], ["o apontador", "el tajador"], ["a régua", "la regla"],
+                        ["a tesoura", "la tijera"], ["o grampeador", "la engrapadora"], ["o clipe", "el clip"], ["a cola", "la goma"], ["a fita adesiva", "la cinta adhesiva"],
+                        ["o caderno", "el cuaderno"], ["a pasta", "el fólder"], ["o envelope", "el sobre"], ["a gaveta", "el cajón"], ["a cadeira", "la silla"],
+                        ["a impressora", "la impresora"], ["o computador", "la computadora"], ["a lixeira", "el tacho de basura"], ["o carregador", "el cargador"],
+                        ["o escritório", "la oficina"], ["a oficina", "el taller"], ["a tela", "la pantalla"], ["o teclado", "el teclado"]];
+const USOS_ESC = [["escrever uma carta", "escribir una carta", "a caneta", "el lapicero"], ["apagar o erro", "borrar el error", "a borracha", "el borrador"],
+                  ["cortar o papel", "cortar el papel", "a tesoura", "la tijera"], ["grampear as folhas", "engrapar las hojas", "o grampeador", "la engrapadora"],
+                  ["medir a linha", "medir la línea", "a régua", "la regla"], ["apontar o lápis", "sacarle punta al lápiz", "o apontador", "el tajador"],
+                  ["colar a foto", "pegar la foto", "a cola", "la goma"], ["imprimir o documento", "imprimir el documento", "a impressora", "la impresora"],
+                  ["fazer as contas", "hacer las cuentas", "a calculadora", "la calculadora"], ["guardar os documentos", "guardar los documentos", "a pasta", "el fólder"],
+                  ["jogar fora os papéis velhos", "botar los papeles viejos", "a lixeira", "el tacho de basura"], ["carregar o celular", "cargar el celular", "o carregador", "el cargador"]];
+const POSICOES = { "em cima": "encima", embaixo: "debajo", dentro: "dentro", "ao lado": "al lado", "atrás": "detrás" };
+// [lugar, género, español, posiciones que tienen sentido]
+const LUGARES_ESC = [["mesa", "a", "la mesa", ["em cima", "embaixo", "ao lado"]], ["gaveta", "a", "el cajón", ["dentro"]],
+                     ["armário", "o", "el armario", ["em cima", "dentro", "atrás", "ao lado"]], ["cadeira", "a", "la silla", ["em cima", "embaixo", "ao lado"]],
+                     ["computador", "o", "la computadora", ["ao lado", "atrás"]], ["impressora", "a", "la impresora", ["em cima", "ao lado"]],
+                     ["estante", "a", "el estante", ["ao lado", "atrás"]]];
+const OBJ_PEQUENOS = [["a caneta", "el lapicero"], ["o grampeador", "la engrapadora"], ["a tesoura", "la tijera"], ["o carregador", "el cargador"],
+                      ["a pasta", "el fólder"], ["o caderno", "el cuaderno"], ["a calculadora", "la calculadora"]];
+function genEscritorio() {
+  const r = Math.random();
+  if (r < 0.35) {
+    const [pt, es] = azar(OBJ_ESCRITORIO);
+    const falso = { "a borracha": " ¡Falso amigo! Ebria es *bêbada*.", "a pasta": " ¡Falso amigo! Los fideos son *macarrão*.", "a cola": " ¡Falso amigo! La cola (fila) es *fila*.",
+                    "o escritório": " ¡Falso amigo! El mueble es *a mesa*.", "a oficina": " ¡Falso amigo! La oficina es *escritório*." }[pt] || "";
+    if (Math.random() < 0.5)
+      return { clave: `escpt-${pt}`, sub: "¿Qué significa?", pregunta: `*${pt}*`, ...armar(es, OBJ_ESCRITORIO.map(x => x[1])), oir: pt,
+               explica: `**${pt}** = ${es}.${falso}`, espanol: `*${pt}* → «${es}»` };
+    return { clave: `esces-${pt}`, sub: "¿Cómo se dice en portugués?", pregunta: `«${es}»`, ...armar(pt, OBJ_ESCRITORIO.map(x => x[0])), oir: pt,
+             explica: `«${es}» = **${pt}**.${falso}`, espanol: `«${es}» → *${pt}*` };
+  }
+  if (r < 0.65) {
+    const [acao, acaoEs, obj, objEs] = azar(USOS_ESC);
+    const pregunta = `Para ${acao}, uso ___.`;
+    return { clave: `escuso-${acao}`, sub: "¿Qué objeto usas?", pregunta, ...armar(obj, USOS_ESC.map(x => x[2])), oir: rellenar(pregunta, obj),
+             explica: `Para ${acaoEs} → **${obj}** (${objEs}).`, espanol: `«Para ${acaoEs}, uso ${objEs}.»` };
+  }
+  const [lugar, gen, lugarEs, poss] = azar(LUGARES_ESC);
+  const pos = azar(poss);
+  const [obj, objEs] = azar(OBJ_PEQUENOS);
+  const d = gen === "a" ? "da" : "do", dMal = gen === "a" ? "do" : "da";
+  const ok = `${pos} ${d}`;
+  const malos = [`${pos} ${dMal}`, `${pos} de ${gen}`, ...Object.keys(POSICOES).filter(x => x !== pos).map(x => `${x} ${d}`)];
+  const pregunta = `${cap(obj)} está ___ ${lugar}. (${POSICOES[pos]} de)`;
+  const lugEs = lugarEs.replace(/^el /, "del ").replace(/^la /, "de la ");
+  return { clave: `escpos-${obj}-${pos}-${lugar}`, sub: "Onde está? ¿Dónde está?", pregunta,
+           ...armar(ok, [malos[0], malos[1], ...mezclar(malos.slice(2)).slice(0, 1)]), oir: `${cap(obj)} está ${ok} ${lugar}.`,
+           explica: `«${POSICOES[pos]} de» = **${pos} de**, y *de* + *${gen} ${lugar}* = **${d}**: *${ok} ${lugar}*.`,
+           espanol: `«${cap(objEs)} está ${POSICOES[pos]} ${lugEs}.»` };
+}
+const BANCO_ESCRITORIO = [
+  { f: "Cadê a minha ___? Preciso escrever. (lapicero)", o: ["caneta", "lapiseira", "cadeira"], r: 0, x: "«lapicero» = **caneta**. *lapiseira* es el portaminas.", es: "«¿Dónde está mi **lapicero**? Necesito escribir.»" },
+  { f: "Trabalho num ___ de advocacia.", o: ["escritório", "oficina", "escritorio"], r: 0, x: "«oficina» = **escritório** (con tilde).", es: "«Trabajo en una **oficina** de abogados.»" },
+  { f: "Levei o carro na ___.", o: ["oficina", "escritório", "biblioteca"], r: 0, x: "El taller mecánico = **oficina**.", es: "«Llevé el auto al **taller**.»" },
+  { f: "Você me ___ a sua régua?", o: ["empresta", "presta", "emprestas-me"], r: 0, x: "«prestar» = **emprestar** → *você me empresta?*", es: "«¿Me **prestas** tu regla?»" },
+  { f: "___ o papel da impressora.", o: ["Acabou", "Acabaram", "Acabei"], r: 0, x: "«Se acabó el papel» = **Acabou o papel** (sin *se*).", es: "«**Se acabó** el papel de la impresora.»" },
+  { f: "Pode me ___ o grampeador?", o: ["passar", "pasar", "passear"], r: 0, x: "«¿Me pasas...?» = **Pode me passar...?** (con *ss*). *passear* es pasear.", es: "«¿Me **pasas** la engrapadora?»" },
+  { f: "Comprei dois ___ novos.", o: ["lápis", "lápises", "lápiz"], r: 0, x: "**lápis** no cambia en plural.", es: "«Compré dos **lápices** nuevos.»" },
+  { f: "O ___ não liga. Acho que está sem bateria.", o: ["notebook", "caderno", "envelope"], r: 0, x: "La laptop = **o notebook**. *caderno* es el cuaderno.", es: "«La **laptop** no prende. Creo que no tiene batería.»" },
+  { f: "Coloquei a carta dentro do ___.", o: ["envelope", "envelopo", "sobre"], r: 0, x: "«el sobre» = **o envelope**. *sobre* en portugués es «sobre, encima de».", es: "«Puse la carta dentro del **sobre**.»" },
+  { f: "Para fechar a caixa, uso ___.", o: ["fita adesiva", "fita métrica", "tesoura"], r: 0, x: "Para cerrar una caja → **fita adesiva** (cinta adhesiva). *fita métrica* es la wincha.", es: "«Para cerrar la caja, uso **cinta adhesiva**.»" },
+  { f: "Os documentos estão ___ armário.", o: ["dentro do", "dentro da", "dentro de o"], r: 0, x: "*dentro de* + *o armário* → **dentro do** armário.", es: "«Los documentos están **dentro del** armario.»" },
+  { f: "A lixeira está ___ mesa.", o: ["embaixo da", "em baixo do", "embaixo do"], r: 0, x: "*embaixo de* + *a mesa* → **embaixo da** mesa.", es: "«El tacho está **debajo de la** mesa.»" },
+  { f: "*a cadeira* es:", o: ["la silla", "la cadera", "la cadena"], r: 0, x: "**cadeira** = silla. La cadera es *quadril*.", es: "«la silla» → *a cadeira*." },
+  { f: "*o grampo* es:", o: ["la grapa", "el clip", "el gancho de ropa"], r: 0, x: "**grampo** = grapa (la del *grampeador*).", es: "«la grapa» → *o grampo*." },
+  { f: "Me passa a ___? Quero colar a foto no caderno. (goma)", o: ["cola", "goma", "colher"], r: 0,
+    x: "«goma, pegamento» = **cola**, y «pegar» = **colar**. ¡Ojo! *pegar* en portugués es «agarrar, tomar». *colher* es cuchara.", es: "«¿Me pasas la **goma**? Quiero pegar la foto en el cuaderno.»" },
+  { f: "O meu ___ está na mesa, ao lado do computador. (celular)", o: ["celular", "celulares", "telemóvel"], r: 0, x: "En Brasil: **o celular**. *telemóvel* es de Portugal.", es: "«Mi **celular** está en la mesa, al lado de la computadora.»" }
+];
+
 // Qué generadores usa cada tema (cada ronda: 100 preguntas distintas)
 const enCurso = (...ids) => Object.assign(() => genCurso(ids, true), { curso: true });   // repite los ejercicios del curso
 const enVocab = (...ids) => () => genVocab(ids);
@@ -8270,6 +9138,14 @@ const ENTRENAR = {
   gerundio: [enCurso("gerundio"), genGerundio, genGerundio, genGerundio, genIrGerundio, () => genBanco(BANCO_GERUNDIO), () => genBanco(BANCO_GERUNDIO),
              enFrases("gerundio"), enVocab("gerundio")],
   terque: [enCurso("terque"), genTerQue, genTerQue, genTerQue, () => genBanco(BANCO_TERQUE), () => genBanco(BANCO_TERQUE), enVocab("terque"), enFrases("terque")],
+  restaurante: [enCurso("restaurante"), genPedido, genPedido, genPedido, () => genBanco(BANCO_RESTAURANTE), () => genBanco(BANCO_RESTAURANTE),
+                enVocab("restaurante"), enFrases("restaurante")],
+  supermercado: [enCurso("supermercado"), genMercado, genMercado, genMercado, () => genBanco(BANCO_MERCADO), () => genBanco(BANCO_MERCADO),
+                 enVocab("supermercado"), enFrases("supermercado")],
+  perfeito: [enCurso("perfeito"), genPerfeito, genPerfeito, genPerfeito, () => genBanco(BANCO_VIAGEM), () => genBanco(BANCO_VIAGEM),
+             enVocab("perfeito"), enFrases("perfeito")],
+  escritorio: [enCurso("escritorio"), genEscritorio, genEscritorio, genEscritorio, () => genBanco(BANCO_ESCRITORIO), () => genBanco(BANCO_ESCRITORIO),
+               enVocab("escritorio"), enFrases("escritorio")],
   numeros: [enCurso("numeros"), genNumero, genNumero, genNumero, enVocab("numeros")],
   colores: [enCurso("colores"), genColor, genColor, genColor, enVocab("colores")],
   familia: [enCurso("familia"), genFamilia, genFamilia, genFamilia, enVocab("familia")],
