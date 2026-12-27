@@ -2729,8 +2729,9 @@ const LECCIONES = [
         tabla: { cab: ["Persona", "Masc.", "Fem.", "Masc. pl.", "Fem. pl."], filas: [
           ["eu", "meu", "minha", "meus", "minhas"], ["você", "seu", "sua", "seus", "suas"],
           ["ele / ela", "dele / dela", "dele / dela", "dele / dela", "dele / dela"], ["nós", "nosso", "nossa", "nossos", "nossas"],
-          ["vocês", "seus / de vocês", "suas / de vocês", "seus", "suas"], ["eles / elas", "deles / delas", "deles / delas", "deles / delas", "deles / delas"]] },
-        porque: "En español *mi* sirve para todo (mi carro, mi casa), pero en portugués cambia **como «nuestro / nuestra»**: *meu carro*, *minha casa*, *meus livros*, *minhas canetas*." },
+          ["vocês", "seu / de vocês", "sua / de vocês", "seus / de vocês", "suas / de vocês"], ["eles / elas", "deles / delas", "deles / delas", "deles / delas", "deles / delas"]] },
+        porque: "En español *mi* sirve para todo (mi carro, mi casa), pero en portugués cambia **como «nuestro / nuestra»**: *meu carro*, *minha casa*, *meus livros*, *minhas canetas*.",
+        ojo: "La tabla de tu clase pone *Vocês → Seus / Suas*, solo en plural. Pero el plural lo decide **la cosa**, no la persona: *Pessoal, este é o **seu** carro?* (un carro de ustedes) · *esses computadores são **seus*** (varias computadoras). Y lo más usado con *vocês* es **de vocês**: *o carro de vocês*." },
       { t: "Con pronunciación y traducción",
         tabla: { cab: ["Português", "Español"], pron: [0], filas: [
           ["meu / minha", "mi (de yo)"], ["meus / minhas", "mis"], ["seu / sua", "tu, su (de você)"], ["seus / suas", "tus, sus"],
@@ -2748,7 +2749,8 @@ const LECCIONES = [
           ["de + eles", "deles", "os filhos **deles** (los hijos de ellos)"], ["de + elas", "delas", "a mãe **delas** (la mamá de ellas)"]] },
         ej: [["Ele sempre sai com o amigo dele.", "Él siempre sale con su amigo."], ["O carro dela é amarelo.", "El carro de ella es amarillo."],
              ["Eu falei com a mãe dele.", "Hablé con la mamá de él."], ["A casa deles é grande.", "La casa de ellos es grande."]],
-        porque: "¿Por qué no usar *seu*? Porque **seu** también significa «tu» (de *você*), y la frase quedaría confusa: *o seu carro* = ¿tu carro o el carro de él? Con **dele / dela** queda clarísimo." },
+        porque: "¿Por qué no usar *seu*? Porque **seu** también significa «tu» (de *você*), y la frase quedaría confusa: *o seu carro* = ¿tu carro o el carro de él? Con **dele / dela** queda clarísimo.",
+        ojo: "Tu material pone *Ele sempre sai com o **seu** amigo* como si fuera igual a *o amigo **dele***. La gramática lo permite, pero en Brasil casi todos lo entenderían como «sale con **tu** amigo». Para hablar del amigo de él, di ***o amigo dele***." },
       { t: "Exemplos do curso",
         p: "El posesivo puede ir **después del verbo ser** (sin artículo) o **antes del sustantivo** (con artículo):",
         ej: [["O livro em cima da mesa é meu.", "El libro sobre la mesa es mío."], ["José, esse caderno aí é seu?", "José, ¿ese cuaderno es tuyo?"],
@@ -2757,7 +2759,7 @@ const LECCIONES = [
              ["José, esse é o seu caderno?", "José, ¿ese es tu cuaderno?"], ["Aquela é a sua mãe.", "Aquella es tu mamá."],
              ["Estas são as nossas havaianas.", "Estas son nuestras sandalias."], ["Juliana e Jaime, esses são os seus computadores.", "Juliana y Jaime, estas son sus computadoras."]],
         porque: "*É meu* = «es **mío**» · *o meu livro* = «**mi** libro». En portugués es la **misma palabra** para los dos (en español cambiamos *mi / mío*).",
-        consejos: ["**Havaianas** es la marca de sandalias más famosa de Brasil: tanto, que ya se usa como nombre común.",
+        consejos: ["**Havaianas** es la marca de sandalias más famosa de Brasil: tanto, que ya se usa como nombre común. ¡Son nuestras **sayonaras**! (también se dice *chinelos*).",
                    "El artículo antes del posesivo (*o meu livro*) es **opcional** en Brasil: *meu livro* también está bien."] },
       { t: "O meu, a minha: cuando el posesivo reemplaza a la cosa",
         facil: "Si no quieres repetir la cosa, el posesivo la **reemplaza** y lleva **artículo**, igual que en español: «mi maleta es roja, ¿y **la tuya**?» → *Minha mala é vermelha. E **a sua**?*",
@@ -2871,6 +2873,321 @@ const LECCIONES = [
       { tipo: "marcar", frase: "«¿Y la tuya? — La mía es negra» se dice:", opciones: ["E a sua? — A minha é preta.", "E a tua? — A mía é preta.", "E sua? — Minha é a preta."], resp: 0,
         oir: "E a sua? — A minha é preta.", explica: "Cuando reemplaza a la cosa, el posesivo lleva artículo: **a sua**, **a minha**.",
         espanol: "«la tuya» → *a sua* · «la mía» → *a minha*." }
+    ]
+  },
+
+  // ---------------------------- Básico 1 · Día 3 ----------------------------
+  {
+    id: "verbostu", grupo: "curso", icono: "🏠", titulo: "Verbos con TU: estudas, fazes, vais (y morar, proteger, receber)",
+    intro: "En tu clase los verbos vienen con **tu**: *tu estudas, tu fazes, tu vais*. Es la forma más parecida al español. Además: *morar, proteger* y *receber*, las letras que cambian con *eu* (protejo, conheço) y las palabras de la casa.",
+    apuntes: [
+      { t: "Las tres conjugaciones: 1ª, 2ª y 3ª",
+        facil: "Tu clase llama a los grupos de verbos **1ª, 2ª y 3ª conjugação**. Es lo mismo que -AR, -ER, -IR, y con los mismos nombres que en español:",
+        tabla: { cab: ["Grupo", "Termina en", "Verbos de tu clase"], filas: [
+          ["1ª conjugação", "-AR", "estudar, morar"], ["2ª conjugação", "-ER", "fazer, proteger, receber"], ["3ª conjugação", "-IR", "ir, partir, abrir"]] },
+        porque: "Saber el grupo te dice qué terminaciones usar: *estud**a**mos* (1ª), *receb**e**mos* (2ª), *part**i**mos* (3ª).",
+        consejos: ["El verbo **pôr** (poner) no termina en -AR, -ER ni -IR: los libros lo ponen en la **2ª conjugação**, porque antes se escribía *poer*."] },
+      { t: "TU en presente: la forma de ELE + S",
+        facil: "Para conjugar con **tu**, toma la forma de **ele** y agrégale **-s**. ¡Igual que en español: *él habla → tú hablas*!",
+        tabla: { cab: ["Pronombre", "ESTUDAR", "FAZER", "IR"], filas: [
+          ["eu", "estudo", "faço", "vou"], ["tu", "estuda**s**", "faze**s**", "vai**s**"], ["ele / ela / você", "estuda", "faz", "vai"],
+          ["nós", "estudamos", "fazemos", "vamos"], ["eles / elas / vocês", "estudam", "fazem", "vão"]] },
+        ej: [["Eu estudo todos os dias.", "Estudio todos los días."], ["Tu estudas na escola?", "¿Estudias en el colegio?"], ["Tu fazes café para mim?", "¿Me haces un café?"],
+             ["Ele faz muitas viagens.", "Él hace muchos viajes."], ["Nós fazemos exercícios de manhã.", "Hacemos ejercicios en la mañana."],
+             ["Tu vais ao cinema hoje?", "¿Vas al cine hoy?"], ["Eles vão estudar à noite.", "Ellos van a estudiar en la noche."]],
+        porque: "Piensa en español: «tú estudi**as**, tú hac**es**, tú v**as**» → *tu estuda**s**, tu faze**s**, tu vai**s***. Ojo con *fazer*: *ele faz*, pero ***tu fazes*** (vuelve la **e**).",
+        ojo: "En Lima decimos «tú», pero en casi todo Brasil se usa **você** (con la forma de *ele*: *você estuda*). **Tu** se oye en el Sur, en el Nordeste y en Portugal. Al hablar, mucha gente dice *tu vai*, sin -s: es informal." },
+      { t: "Más verbos con TU",
+        facil: "Los verbos que más vas a oír con **tu**. Casi todos siguen el truco «ele + s»:",
+        tabla: { cab: ["Verbo", "ele / você", "tu", "Español"], filas: [
+          ["ser", "é", "**és**", "eres"], ["estar", "está", "estás", "estás"], ["ter", "tem", "**tens**", "tienes"], ["vir", "vem", "**vens**", "vienes"],
+          ["querer", "quer", "**queres**", "quieres"], ["poder", "pode", "podes", "puedes"], ["comer", "come", "comes", "comes"], ["partir", "parte", "partes", "partes"]] },
+        ej: [["Tu és peruano?", "¿Eres peruano?"], ["Tu tens irmãos?", "¿Tienes hermanos?"], ["Tu vens comigo?", "¿Vienes conmigo?"], ["Tu queres um café?", "¿Quieres un café?"]],
+        porque: "Los raros: ***tu és*** (eres), ***tu tens*** (tienes) y ***tu vens*** (vienes): la *m* de *tem / vem* se vuelve **ns**. Y *quer* recupera la **e**: *tu quer**es***." },
+      { t: "MORAR, PROTEGER y RECEBER",
+        facil: "Los tres verbos de *Estudo de verbos 2*. Son **regulares**; solo *proteger* cambia una letra con **eu**:",
+        tabla: { cab: ["Pronombre", "MORAR", "PROTEGER", "RECEBER"], filas: [
+          ["eu", "moro", "prote**j**o", "recebo"], ["tu", "moras", "proteges", "recebes"], ["ele / ela / você", "mora", "protege", "recebe"],
+          ["nós", "moramos", "protegemos", "recebemos"], ["eles / elas / vocês", "moram", "protegem", "recebem"]] },
+        ej: [["Eu moro numa casa pequena.", "Vivo en una casa pequeña."], ["Tu moras aqui?", "¿Vives aquí?"], ["Nós moramos em Chapecó.", "Vivimos en Chapecó."],
+             ["Eu protejo os animais.", "Protejo a los animales."], ["Ela protege o filho.", "Ella protege a su hijo."], ["Eu recebo muitos e-mails.", "Recibo muchos correos."],
+             ["Nós recebemos os parentes no Natal.", "Recibimos a los parientes en Navidad."]],
+        porque: "**morar** = vivir en un lugar (*moro em Lima*). **receber** es **-ER**, aunque en español «recibir» es -IR: ***nós recebemos*** (no *recebimos*).",
+        consejos: ["*Chapecó* y *Xaxim* (los ejemplos de tu clase) son ciudades de Santa Catarina, en el Sur de Brasil."] },
+      { t: "Con EU a veces cambia una letra",
+        facil: "Para que el verbo **suene igual**, con *eu* cambia la escritura antes de la **-o**:",
+        tabla: { cab: ["Cambio", "Infinitivo", "Con eu"], filas: [
+          ["g → j", "proteger", "protejo"], ["g → j", "dirigir (manejar)", "dirijo"], ["g → j", "corrigir (corregir)", "corrijo"],
+          ["c → ç", "conhecer (conocer)", "conheço"], ["c → ç", "esquecer (olvidar)", "esqueço"], ["c → ç", "agradecer", "agradeço"]] },
+        porque: "*proteg + o* se leería «protego». Para mantener el sonido se escribe **j**: *protejo*. ¡En español es igual! (proteger → prote**j**o, dirigir → diri**j**o). Con la **c** pasa lo mismo: *conhec + o* sonaría «conheko», por eso va **ç**: *conheço*.",
+        ojo: "Solo cambia con **eu**. Las demás personas no: *tu proteges, ele conhece, nós dirigimos*." },
+      { t: "IR + a: à igreja, ao cinema",
+        facil: "Con **ir**, el lugar va con **a**, que se une al artículo:",
+        tabla: { cab: ["Lugar", "a + artículo", "Ejemplo"], filas: [
+          ["a igreja (fem.)", "a + a = **à**", "Eu vou à igreja."], ["o cinema (masc.)", "a + o = **ao**", "Tu vais ao cinema."],
+          ["a praia (fem.)", "a + a = **à**", "Nós vamos à praia."], ["o mercado (masc.)", "a + o = **ao**", "Ele vai ao mercado."]] },
+        ej: [["Eu vou à igreja no domingo.", "Voy a la iglesia el domingo."], ["Vocês vão ao show?", "¿Ustedes van al concierto?"], ["Ela vai à escola de manhã.", "Ella va al colegio en la mañana."]],
+        porque: "Es como el español «**al** cine» (a + el). En portugués también hay femenino: **à**, con acento grave. Al hablar se usa mucho **para**: *vou pra praia*. Más en la lección **Verbo IR**.",
+        consejos: ["*Eles vão estudar* = «van a estudiar»: **ir + verbo**, sin *a* en el medio."] },
+      { t: "Hablar de tu semana",
+        facil: "Para contar cuándo haces las cosas (como Antônia en tu texto):",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["às quintas e aos sábados", "los jueves y los sábados (cada semana)"], ["na quinta", "el jueves (uno solo)"],
+          ["de manhã · à tarde · à noite", "en la mañana · en la tarde · en la noche"], ["das sete às nove", "de siete a nueve"],
+          ["todos os dias", "todos los días"], ["no fim de semana", "el fin de semana"], ["descansar", "descansar"], ["andar de bicicleta", "montar bicicleta"]] },
+        ej: [["Estudo às quintas e aos sábados.", "Estudio los jueves y los sábados."], ["As aulas são à noite, das sete às nove e meia.", "Las clases son en la noche, de siete a nueve y media."],
+             ["No domingo eu descanso e ando de bicicleta.", "El domingo descanso y monto bicicleta."], ["O que tu fazes no fim de semana?", "¿Qué haces el fin de semana?"]],
+        porque: "«**los** jueves» (cada semana) = ***às** quintas* · «**el** jueves» (uno) = ***na** quinta*. Y «de 7 **a** 9» = ***das** 7 **às** 9*: las horas llevan artículo (*as sete*).",
+        ojo: "«Montar bicicleta» = ***andar de** bicicleta*. *Andar* solo también es caminar: *andar pela praia*." },
+      { t: "A casa: palabras de tu texto",
+        facil: "Del poema *A casinha*. **casinha** = casa + **-inha** (casita):",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["a casa · a casinha", "la casa · la casita"], ["a moradia", "la vivienda"], ["o endereço", "la dirección"], ["o apartamento", "el departamento"],
+          ["o sobrado", "la casa de dos pisos"], ["os cômodos", "los ambientes (de la casa)"], ["a sala", "la sala"], ["o quarto", "el dormitorio, el cuarto"],
+          ["a cozinha", "la cocina"], ["o banheiro", "el baño"], ["a varanda", "el balcón, la terraza"], ["o quintal", "el patio (de atrás)"],
+          ["os parentes", "los parientes, los familiares"], ["receber visitas", "recibir visitas"]] },
+        ej: [["Minha casa tem cinco cômodos.", "Mi casa tiene cinco ambientes."], ["Eu moro num apartamento no terceiro andar.", "Vivo en un departamento en el tercer piso."],
+             ["Qual é o seu endereço?", "¿Cuál es tu dirección?"], ["A casa nos protege do calor e do frio.", "La casa nos protege del calor y del frío."],
+             ["Na casinha nós descansamos e preparamos os alimentos.", "En la casita descansamos y preparamos los alimentos."]],
+        porque: "¡Ojo, peruano! **departamento** en Brasil es una sección (de una tienda o de una empresa). El tuyo es un **apartamento**. Y la **dirección** de tu casa no es *direção* (eso es el rumbo o el volante): es **endereço**.",
+        ojo: "En el poema dice *Na casinha descansamos*, sin *nós*: la terminación **-mos** ya dice quién es. Igual que en español." }
+    ],
+    resolver: {
+      p: "Los ejercicios de esta clase piden completar con el verbo en la persona correcta. Siempre son **3 preguntas**:",
+      pasos: ["**Paso 1: ¿quién?** Mira el sujeto: *eu, tu, ele, nós, eles*... Si es un nombre (*o professor*), va como **ele**; si son dos (*eu e você*), va como **nós**.",
+              "**Paso 2: ¿de qué grupo es?** -AR (1ª), -ER (2ª), -IR (3ª). Ojo: *receber* es -ER aunque «recibir» sea -IR.",
+              "**Paso 3: ¿es raro?** *fazer, ir, ser, ter, vir* se memorizan. Y con *eu*, mira si cambia una letra: *protejo, conheço*."],
+      resueltos: [
+        { f: "Onde ___ os seus avós? (morar)", r: "moram", x: "1) *os seus avós* = ellos → **eles**. 2) *morar* es -AR → **-am**: *moram*. «¿Dónde **viven** tus abuelos?»" },
+        { f: "A Ana e eu ___ perto da praia. (morar)", r: "moramos", x: "1) *a Ana e eu* = nosotros → **nós**. 2) -AR + nós = **-amos** → *moramos*." },
+        { f: "Eu ___ as plantas do sol. (proteger)", r: "protejo", x: "1) **eu** → -o. 3) ¡Cambia una letra! *proteg + o* → **protejo** (como en español)." },
+        { f: "Tu ___ muitos presentes no Natal? (receber)", r: "recebes", x: "1) **tu**. 2) *ele recebe* + **s** → **recebes**. «¿**Recibes** muchos regalos en Navidad?»" },
+        { f: "Nós ___ cartas da avó. (receber)", r: "recebemos", x: "1) **nós**. 2) *receber* es **-ER** → **-emos**: *recebemos* (¡no *recebimos*!)." },
+        { f: "Tu ___ o jantar hoje? (fazer)", r: "fazes", x: "1) **tu**. 3) *fazer* es irregular: *ele faz*, pero con tu vuelve la **e** → **fazes**." },
+        { f: "A Júlia ___ ao Chile amanhã. (ir)", r: "vai", x: "1) *a Júlia* = **ela**. 3) *ir*: vou, vais, **vai**, vamos, vão." }],
+      consejos: ["**El truco de TU:** forma de *ele* + **s** (*estuda → estudas*). Los raros: *és, tens, vens*.",
+                 "**Resumen:** eu -o · tu -as / -es · ele -a / -e · nós -amos / -emos / -imos · eles -am / -em."]
+    },
+    items: [
+      { pt: "estudar", es: "estudiar" }, { pt: "fazer", es: "hacer" }, { pt: "ir", es: "ir" }, { pt: "morar", es: "vivir (en un lugar)" },
+      { pt: "proteger", es: "proteger" }, { pt: "receber", es: "recibir" }, { pt: "tu estudas", es: "tú estudias" }, { pt: "tu fazes", es: "tú haces" },
+      { pt: "tu vais", es: "tú vas" }, { pt: "tu és", es: "tú eres" }, { pt: "tu tens", es: "tú tienes" }, { pt: "eu protejo", es: "yo protejo" },
+      { pt: "eu conheço", es: "yo conozco" }, { pt: "a casinha", es: "la casita" }, { pt: "o endereço", es: "la dirección" }, { pt: "o apartamento", es: "el departamento" },
+      { pt: "os cômodos", es: "los ambientes de la casa" }, { pt: "o quarto", es: "el dormitorio" }, { pt: "o banheiro", es: "el baño" }, { pt: "o quintal", es: "el patio (de atrás)" },
+      { pt: "os parentes", es: "los parientes" }, { pt: "andar de bicicleta", es: "montar bicicleta" }, { pt: "às quintas", es: "los jueves (cada semana)" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "Tu ___ português todos os dias?", resp: ["estudas"], pista: "estudar (tu)",
+        explica: "Con **tu**: *ele estuda* + **s** → **estudas**.", espanol: "«¿**Estudias** portugués todos los días?»" },
+      { tipo: "completar", frase: "Tu ___ o jantar hoje?", resp: ["fazes"], pista: "fazer (tu)",
+        explica: "*ele faz*, pero con tu vuelve la **e**: **fazes**.", espanol: "«¿**Haces** la cena hoy?»" },
+      { tipo: "completar", frase: "Tu ___ à festa amanhã?", resp: ["vais"], pista: "ir (tu)",
+        explica: "*ir* con tu → **vais** (como «vas»).", espanol: "«¿**Vas** a la fiesta mañana?»" },
+      { tipo: "completar", frase: "Tu ___ brasileiro?", resp: ["és"], pista: "ser (tu)",
+        explica: "*ser* con tu → **és** (eres), con acento.", espanol: "«¿**Eres** brasileño?»" },
+      { tipo: "completar", frase: "Tu ___ irmãos?", resp: ["tens"], pista: "ter (tu)",
+        explica: "*ele tem* → **tu tens**: la *m* se vuelve **ns**.", espanol: "«¿**Tienes** hermanos?»" },
+      { tipo: "completar", frase: "Eu ___ os meus filhos.", resp: ["protejo"], pista: "proteger (eu)",
+        explica: "Con eu, **g → j**: *protejo* (como en español).", espanol: "«**Protejo** a mis hijos.»" },
+      { tipo: "completar", frase: "Eu ___ muitos e-mails do trabalho.", resp: ["recebo"], pista: "receber (eu)",
+        explica: "-ER + eu → **-o**: *recebo*.", espanol: "«**Recibo** muchos correos del trabajo.»" },
+      { tipo: "completar", frase: "Nós ___ os amigos em casa.", resp: ["recebemos"], pista: "receber (nós)",
+        explica: "*receber* es **-ER** → **recebemos** (no *recebimos*).", espanol: "«**Recibimos** a los amigos en casa.»" },
+      { tipo: "completar", frase: "Onde vocês ___?", resp: ["moram"], pista: "morar (vocês)",
+        explica: "*vocês* va como *eles* → **-am**: *moram*.", espanol: "«¿Dónde **viven** ustedes?»" },
+      { tipo: "completar", frase: "Eu ___ muito bem esta cidade.", resp: ["conheço"], pista: "conhecer (eu)",
+        explica: "Con eu, **c → ç**: *conheço*.", espanol: "«**Conozco** muy bien esta ciudad.»" },
+      { tipo: "completar", frase: "Eu ___ para o trabalho todos os dias.", resp: ["dirijo"], pista: "dirigir (eu)",
+        explica: "Con eu, **g → j**: *dirijo*.", espanol: "«**Manejo** al trabajo todos los días.»" },
+      { tipo: "completar", frase: "Eles vão ___ cinema no sábado.", resp: ["ao"], pista: "a + o",
+        explica: "*o cinema* es masculino → a + o = **ao**.", espanol: "«Ellos van **al** cine el sábado.»" },
+      { tipo: "completar", frase: "Nós vamos ___ praia.", resp: ["à"], pista: "a + a",
+        explica: "*a praia* es femenino → a + a = **à**.", espanol: "«Vamos **a la** playa.»" },
+      { tipo: "marcar", frase: "«Los jueves estudio» (cada semana) se dice:", opciones: ["Às quintas eu estudo.", "Na quinta eu estudo.", "Os quintas eu estudo."], resp: 0,
+        oir: "Às quintas eu estudo.", explica: "Cada semana → **às quintas** (a + as). *Na quinta* es un jueves solo.", espanol: "«los jueves» (siempre) → *às quintas*" },
+      { tipo: "marcar", frase: "Tu ___ comigo? (vir)", opciones: ["vens", "vem", "vienes"], resp: 0, oir: "Tu vens comigo?",
+        explica: "*ele vem* → **tu vens**.", espanol: "«¿**Vienes** conmigo?»" },
+      { tipo: "marcar", frase: "*o quarto* de una casa es:", opciones: ["el dormitorio", "la cuarta parte", "el baño"], resp: 0, oir: "o quarto",
+        explica: "En la casa, **o quarto** = el dormitorio (el cuarto).", espanol: "«mi dormitorio» → *o meu quarto*" },
+      { tipo: "marcar", frase: "«Vivo en un departamento» se dice:", opciones: ["Moro num apartamento.", "Moro num departamento.", "Vivo num departamento."], resp: 0,
+        oir: "Moro num apartamento.", explica: "En Brasil es **apartamento**; *departamento* es una sección de una empresa o tienda.", espanol: "«departamento» (donde vives) → *apartamento*" },
+      { tipo: "marcar", frase: "«¿Cuál es tu dirección?» se dice:", opciones: ["Qual é o seu endereço?", "Qual é a sua direção?", "Qual é o seu direito?"], resp: 0,
+        oir: "Qual é o seu endereço?", explica: "dirección (de tu casa) = **endereço**. *A direção* es el rumbo o el volante.", espanol: "«dirección» → *endereço*" },
+      { tipo: "marcar", frase: "*receber* es un verbo:", opciones: ["-ER (2ª conjugação)", "-IR (3ª conjugação)", "-AR (1ª conjugação)"], resp: 0,
+        explica: "En español «recibir» es -IR, pero en portugués **receber** es -ER: *nós recebemos*.", espanol: "«recibimos» → *recebemos*" },
+      { tipo: "marcar", frase: "«El domingo monto bicicleta» se dice:", opciones: ["No domingo eu ando de bicicleta.", "No domingo eu monto bicicleta.", "O domingo eu ando em bicicleta."], resp: 0,
+        oir: "No domingo eu ando de bicicleta.", explica: "«montar bicicleta» = **andar de bicicleta**; «el domingo» = **no domingo**.", espanol: "«montar bicicleta» → *andar de bicicleta*" }
+    ]
+  },
+
+  {
+    id: "interrogativas", grupo: "curso", icono: "❓", titulo: "Palavras interrogativas: o que, onde, quem, qual, quanto, cadê",
+    intro: "Las palabras para preguntar. Casi todas se parecen al español, pero hay trampas: *quem* no tiene plural, «¿qué?» es **o que**, y la preposición va adelante: *com quem?, de onde?, para que?*",
+    apuntes: [
+      { t: "Las palabras para preguntar",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["O que?", "¿Qué?"], ["Onde?", "¿Dónde?"], ["Quando?", "¿Cuándo?"], ["Quem?", "¿Quién? · ¿Quiénes?"], ["Por que?", "¿Por qué?"], ["Como?", "¿Cómo?"],
+          ["Quanto? · Quanta?", "¿Cuánto? · ¿Cuánta?"], ["Quantos? · Quantas?", "¿Cuántos? · ¿Cuántas?"], ["Qual? · Quais?", "¿Cuál? · ¿Cuáles?"],
+          ["Quanto custa?", "¿Cuánto cuesta?"], ["Cadê?", "¿Dónde está? (informal)"]] },
+        ej: [["O que você disse? Não entendi.", "¿Qué dijiste? No te entendí."], ["Onde você estuda português?", "¿Dónde estudias portugués?"],
+             ["Quando é a prova?", "¿Cuándo es el examen?"], ["Quem é o seu cantor favorito?", "¿Quién es tu cantante favorito?"],
+             ["Por que você não me esperou?", "¿Por qué no me esperaste?"], ["Como você aprendeu tão rápido?", "¿Cómo aprendiste tan rápido?"],
+             ["Quantas cidades do Brasil você conhece?", "¿Cuántas ciudades de Brasil conoces?"], ["Qual é a sua comida favorita?", "¿Cuál es tu comida favorita?"],
+             ["Quanto custa uma passagem para Salvador?", "¿Cuánto cuesta un pasaje a Salvador?"]],
+        porque: "En portugués estas palabras **no llevan tilde** (*onde, quando, como*) y la pregunta **no lleva ¿**: solo el **?** del final y la voz que sube." },
+      { t: "Piensa en español: 4 trampas",
+        facil: "Casi todo es igual al español. Estas cuatro son distintas:",
+        tabla: { cab: ["Español", "Português"], filas: [
+          ["¿**Qué** quieres?", "**O que** você quer?"], ["¿**Quiénes** son ellos?", "**Quem** são eles? (quem no tiene plural)"],
+          ["¿**Qué hora** es?", "**Que horas** são? (en plural)"], ["¿**Adónde** vas?", "**Aonde** você vai? · **Para onde** você vai?"]] },
+        ej: [["O que é isso?", "¿Qué es eso?"], ["Quem são aqueles meninos?", "¿Quiénes son esos chicos?"], ["Que horas são?", "¿Qué hora es?"],
+             ["Para onde vocês vão nas férias?", "¿Adónde van en las vacaciones?"], ["Quantos anos você tem?", "¿Cuántos años tienes?"], ["Quanta gente!", "¡Cuánta gente!"]],
+        porque: "**Quem** sirve para uno o para varios: *Quem é ela?* · *Quem são eles?* Nunca *quens*. En cambio **quanto** sí cambia, como en español: *quanto dinheiro, quanta água, quantos anos, quantas pessoas*." },
+      { t: "Qual, o que y que",
+        facil: "Para no confundirte, piensa igual que en español:",
+        tabla: { cab: ["Português", "Español"], filas: [
+          ["**Qual** é o seu telefone? (un dato)", "¿**Cuál** es tu teléfono?"], ["**O que** é um cafuné? (una definición)", "¿**Qué** es un cafuné?"],
+          ["**Qual** você prefere? (elegir)", "¿**Cuál** prefieres?"], ["**Que** livro você quer? (+ cosa)", "¿**Qué** libro quieres?"],
+          ["**Quais** são os seus planos?", "¿**Cuáles** son tus planes?"]] },
+        porque: "Antes de **é / são** casi siempre va **qual / quais**: *Qual é a capital do Brasil?* (en español también: «¿Cuál es...?»). Para pedir una definición se dice ***O que é...?***",
+        consejos: ["**cafuné** = pasar los dedos por el pelo de alguien, con cariño. ¡Una palabra muy brasileña!",
+                   "Antes de una cosa sirven **que** y **qual**: *Que livro? = Qual livro?*"] },
+      { t: "Por que, por quê y porque",
+        facil: "Se escriben distinto según dónde van:",
+        tabla: { cab: ["Forma", "Cuándo", "Ejemplo"], filas: [
+          ["**Por que**", "al inicio de la pregunta", "Por que você está triste?"], ["**Por quê**", "sola o al final (con ^)", "Você está triste? Por quê?"],
+          ["**Porque**", "en la respuesta (junto)", "Porque perdi o ônibus."]] },
+        porque: "En español pasa algo parecido: «¿**Por qué**?» (pregunta) y «**porque**» (respuesta). El portugués agrega una forma: cuando va **sola o al final**, lleva acento: ***por quê?***",
+        ojo: "Tu material pone *Por que?* y *O que?* solos en la lista. Cuando la pregunta es solo esa palabra (o termina en ella), se escribe con acento: ***Por quê?*** · ***O quê?*** (*Você disse o quê?*).",
+        consejos: ["Más sobre esto en la lección **Conjunções** (Básico 2)."] },
+      { t: "Con preposición: com quem, de onde, para que",
+        facil: "Igual que en español, la preposición va **antes** de la palabra para preguntar:",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["de que? · em que? · para que?", "¿de qué? · ¿en qué? · ¿para qué?"], ["com quem? · de quem?", "¿con quién? · ¿de quién?"],
+          ["para quem? · em quem?", "¿para quién? · ¿en quién?"], ["de onde? · para onde? · aonde?", "¿de dónde? · ¿hacia dónde? · ¿adónde?"]] },
+        ej: [["De quem você é filho?", "¿De quién eres hijo?"], ["Para que você está estudando?", "¿Para qué estás estudiando?"], ["Com quem você vai ao trabalho?", "¿Con quién vas al trabajo?"],
+             ["De onde ela vem?", "¿De dónde viene ella?"], ["Para quem é este presente?", "¿Para quién es este regalo?"], ["Em que você trabalha?", "¿En qué trabajas?"],
+             ["De que você precisa?", "¿Qué necesitas?"], ["Em quem você confia?", "¿En quién confías?"]],
+        porque: "La pista está en el verbo: *precisar **de*** → ***De** que você precisa?* · *ir **com** alguém* → ***Com** quem você vai?* · *confiar **em*** → ***Em** quem você confia?*",
+        ojo: "**Onde** = dónde (sin movimiento: *Onde você mora?*). **Aonde / para onde** = adónde (con movimiento: *Aonde você vai?*). Al hablar, muchos brasileños usan *onde* para todo." },
+      { t: "Cadê y las preguntas al final",
+        facil: "Así se pregunta **al hablar** en Brasil:",
+        ej: [["Cadê o meu estojo?", "¿Dónde está mi cartuchera?"], ["Cadê a Ana? Ela não veio?", "¿Dónde está Ana? ¿No vino?"],
+             ["Você mora onde?", "¿Dónde vives?"], ["Isso custa quanto?", "¿Cuánto cuesta eso?"], ["Amanhã você vai fazer o quê?", "¿Qué vas a hacer mañana?"],
+             ["Onde é que você mora?", "¿Dónde vives? (con «es que» en el medio)"]],
+        lista: ["**Cadê** + cosa o persona, **sin verbo**: *Cadê o João?* = ¿Dónde está João? Es informal; al escribir, *Onde está...?*",
+                "La palabra para preguntar puede ir **al final**: *Você é de onde?* Suena muy natural. Al final, *o que* y *por que* llevan acento: *o quê?, por quê?*",
+                "**é que** se mete mucho en el medio, sin cambiar el sentido: *O que é que aconteceu?* = ¿Qué pasó?"] },
+      { t: "Cada pregunta pide una respuesta",
+        facil: "Si sabes qué quieres saber, sabes qué palabra usar:",
+        tabla: { cab: ["Pregunta", "Respuesta (ejemplo)"], filas: [
+          ["Onde? (lugar)", "Em Lima. · Na rua das Flores, 120."], ["Quando? (tiempo)", "No dia 15 de março. · Amanhã."], ["Como? (modo)", "De metrô. · De ônibus. · A pé."],
+          ["Por quê? (motivo)", "Porque quero morar no Brasil."], ["Quem? (persona)", "A Marisa Monte."], ["Quanto? (cantidad, precio)", "Cinquenta reais."],
+          ["O que? (cosa, acción)", "Sou engenheira. · Um café."], ["Qual? (dato, elección)", "O azul."]] },
+        porque: "Igual que en español: la respuesta a *Por quê?* empieza con ***Porque...***, y la de *Como você vai?* dice el transporte: ***de** ônibus, **de** metrô, **de** carro*.",
+        ojo: "«A pie» es ***a pé*** (no *de pé*, que significa «de pie», parado). Y en portugués los **meses** y las **nacionalidades** van con minúscula: *6 de **j**unho*, *ela é **b**rasileira*. En el ejercicio de tu clase aparecen con mayúscula (*Junho*, *Brasileira*)." },
+      { t: "Preguntar por otra persona",
+        facil: "Para hablar de alguien (como en la ficha de Pelé de tu libro), usa **ele / ela** y **dele / dela**:",
+        tabla: { cab: ["Pergunta", "Resposta"], filas: [
+          ["Quem é ela?", "É a Carla, minha vizinha."], ["Qual é o apelido dela?", "Carlinha."], ["O que ela faz?", "Ela é médica."],
+          ["Qual é a nacionalidade dela?", "Ela é brasileira."], ["Onde ela nasceu?", "Em Recife. Ela é pernambucana."], ["Quantos anos ela tem?", "Ela tem trinta e quatro anos."],
+          ["Ela é casada?", "Sim, ela é casada."], ["Quantos filhos ela tem?", "Ela tem dois filhos."]] },
+        porque: "**apelido** = apodo (¡no apellido, que es *sobrenome*!). Y de otra persona se pregunta con **dele / dela**: *Qual é o nome **dela**?*",
+        ojo: "Tu libro dice que Pelé *tem 68 anos*: es un libro antiguo. Pelé murió en 2022, a los 82 años; hoy se habla de él en pasado: *Pelé **foi** um jogador de futebol*.",
+        consejos: ["**não... mais** = «ya no» (como en la entrevista a Benedita): *Não sou mais atleta* = Ya no soy atleta."] },
+      { t: "Diálogo: na festa junina",
+        dialogo: [
+          ["Lucas", "Bia, quem é aquela moça de vestido xadrez?", "Bia, ¿quién es esa chica del vestido a cuadros?"],
+          ["Bia", "É a Marina, minha prima. Por quê?", "Es Marina, mi prima. ¿Por qué?"],
+          ["Lucas", "Ela é muito simpática! De onde ela é?", "¡Es muy simpática! ¿De dónde es?"],
+          ["Bia", "Ela é de Recife, mas mora aqui em São Paulo.", "Es de Recife, pero vive aquí en São Paulo."],
+          ["Lucas", "E o que ela faz?", "¿Y a qué se dedica?"],
+          ["Bia", "Ela é professora de dança. Quer conhecer?", "Es profesora de baile. ¿Quieres conocerla?"],
+          ["Lucas", "Quero! Mas antes... cadê o quentão? Estou com frio!", "¡Sí! Pero antes... ¿dónde está el quentão? ¡Tengo frío!"],
+          ["Bia", "Na barraca da esquina. Custa oito reais.", "En el puesto de la esquina. Cuesta ocho reales."],
+          ["Lucas", "Quanto? Oito reais? Que caro!", "¿Cuánto? ¿Ocho reales? ¡Qué caro!"]],
+        porque: "Mira las palabras para preguntar: **quem, por quê, de onde, o que, cadê, quanto**. ¡Y *Por quê?* va con acento porque está sola!",
+        consejos: ["La **festa junina** es la fiesta de junio (San Juan), con comida típica, el baile *quadrilha* y ropa a cuadros (*xadrez*). El **quentão** es una bebida caliente con jengibre y canela."] },
+      { t: "Gentilicios de Brasil", extra: true,
+        facil: "En tu libro: *Ele é de Minas Gerais. Ele é **mineiro***. Cada estado tiene su nombre, como nuestro limeño o cusqueño:",
+        tabla: { cab: ["Lugar", "Gentilicio"], filas: [
+          ["Minas Gerais", "mineiro"], ["Bahia", "baiano"], ["Ceará", "cearense"], ["Pernambuco", "pernambucano"], ["Rio de Janeiro (ciudad)", "carioca"],
+          ["Rio de Janeiro (estado)", "fluminense"], ["São Paulo (estado)", "paulista"], ["São Paulo (ciudad)", "paulistano"], ["Rio Grande do Sul", "gaúcho"], ["Amazonas", "amazonense"]] },
+        ej: [["Ela é de Fortaleza: é cearense.", "Ella es de Fortaleza: es cearense."], ["O Pedro nasceu no Rio: é carioca.", "Pedro nació en Río: es carioca."]],
+        porque: "**carioca** y **paulistano** son de la **ciudad**; **fluminense** y **paulista**, del **estado**." },
+      { t: "Palabras peruanas", extra: true,
+        facil: "Las traducciones de tu material usan español de España. Así se dice en el Perú:",
+        tabla: { cab: ["Português", "En el Perú", "En tu material"], filas: [
+          ["o tênis", "las zapatillas", "las deportivas"], ["legal · bacana", "chévere · bacán", "guay"], ["a passagem", "el pasaje", "el billete"],
+          ["o visto", "la visa", "el visado"], ["o estojo", "la cartuchera", "(el estuche)"]] },
+        ej: [["Que tênis bacana!", "¡Qué zapatillas tan bacanes!"], ["Quando você vai pegar o seu visto?", "¿Cuándo vas a recoger tu visa?"], ["Cadê o meu estojo?", "¿Dónde está mi cartuchera?"]],
+        ojo: "En la traducción del Diálogo 2 dice «una **grande** cantante»: en español, antes del sustantivo, es «una **gran** cantante». En portugués sí: *uma **grande** cantora*." }
+    ],
+    resolver: {
+      p: "Para elegir la palabra para preguntar, mira **qué quieres saber** (o la respuesta que te dan):",
+      pasos: ["**Paso 1: ¿qué pide la respuesta?** lugar → *onde* · tiempo → *quando* · persona → *quem* · modo → *como* · motivo → *por que* · cantidad → *quanto* · cosa → *o que* · dato o elección → *qual*.",
+              "**Paso 2: ¿la respuesta tiene preposición?** (*com* a minha mãe, *de* Lima, *para* o Rio) → ponla **adelante**: *Com quem? De onde? Para onde?*",
+              "**Paso 3: ¿concuerda?** *quanto / quanta / quantos / quantas* y *qual / quais* cambian como en español."],
+      resueltos: [
+        { f: "___ você mora? — No Rio de Janeiro.", r: "Onde", x: "La respuesta es un **lugar** → **Onde**. «¿**Dónde** vives?»" },
+        { f: "___ você vai à aula? — De ônibus.", r: "Como", x: "*de ônibus* es un **modo** (cómo llegas) → **Como**. «¿**Cómo** vas a clase?»" },
+        { f: "___ irmãs você tem? — Duas.", r: "Quantas", x: "Cantidad → *quanto*. *irmãs* es femenino plural → **Quantas**." },
+        { f: "___ você vai ao cinema? — Com a minha namorada.", r: "Com quem", x: "Persona → *quem*. La respuesta tiene **com** → va adelante: **Com quem**." },
+        { f: "___ você é? — Sou do Peru.", r: "De onde", x: "Lugar de origen, con **de** (*do Peru*) → **De onde**." },
+        { f: "___ você estuda português? — Porque quero morar no Brasil.", r: "Por que", x: "Motivo, al inicio → **Por que** (separado). En la respuesta: **Porque** (junto)." },
+        { f: "___ é o seu e-mail?", r: "Qual", x: "Un **dato** antes de *é* → **Qual**. «¿**Cuál** es tu correo?»" }],
+      consejos: ["**El truco final:** di la pregunta en español. Casi siempre la palabra es la misma: *¿Dónde? → Onde* · *¿Con quién? → Com quem*.",
+                 "**Las 3 trampas:** ¿Qué? = **O que** · ¿Quiénes? = **Quem** (sin plural) · ¿Qué hora es? = **Que horas são?**"]
+    },
+    items: [
+      { pt: "O que?", es: "¿Qué?" }, { pt: "Onde?", es: "¿Dónde?" }, { pt: "Quando?", es: "¿Cuándo?" }, { pt: "Quem?", es: "¿Quién? ¿Quiénes?" },
+      { pt: "Por que?", es: "¿Por qué?" }, { pt: "porque", es: "porque" }, { pt: "Como?", es: "¿Cómo?" }, { pt: "Quanto?", es: "¿Cuánto?" },
+      { pt: "Quantas?", es: "¿Cuántas?" }, { pt: "Qual?", es: "¿Cuál?" }, { pt: "Quais?", es: "¿Cuáles?" }, { pt: "Cadê?", es: "¿Dónde está?" },
+      { pt: "De onde?", es: "¿De dónde?" }, { pt: "Para onde?", es: "¿Hacia dónde?" }, { pt: "Com quem?", es: "¿Con quién?" }, { pt: "De quem?", es: "¿De quién?" },
+      { pt: "Para que?", es: "¿Para qué?" }, { pt: "Que horas são?", es: "¿Qué hora es?" }, { pt: "a pé", es: "a pie" }, { pt: "o tênis", es: "las zapatillas" },
+      { pt: "o estojo", es: "la cartuchera" }, { pt: "legal", es: "chévere" }, { pt: "o apelido", es: "el apodo" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "___ você mora? — Em Arequipa.", resp: ["Onde"], pista: "lugar",
+        explica: "Pregunta por un **lugar** → **Onde**.", espanol: "«¿**Dónde** vives? — En Arequipa.»" },
+      { tipo: "completar", frase: "___ é o seu aniversário? — Em março.", resp: ["Quando"], pista: "tiempo",
+        explica: "Pregunta por un **tiempo** → **Quando**.", espanol: "«¿**Cuándo** es tu cumpleaños? — En marzo.»" },
+      { tipo: "completar", frase: "___ é aquele homem? — É o meu professor.", resp: ["Quem"], pista: "persona",
+        explica: "Pregunta por una **persona** → **Quem**.", espanol: "«¿**Quién** es ese señor? — Es mi profesor.»" },
+      { tipo: "completar", frase: "___ irmãos você tem?", resp: ["Quantos"], pista: "cantidad (irmãos)",
+        explica: "*irmãos* es masculino plural → **Quantos**.", espanol: "«¿**Cuántos** hermanos tienes?»" },
+      { tipo: "completar", frase: "___ pessoas moram com você?", resp: ["Quantas"], pista: "cantidad (pessoas)",
+        explica: "*pessoas* es femenino plural → **Quantas**.", espanol: "«¿**Cuántas** personas viven contigo?»" },
+      { tipo: "completar", frase: "___ é o seu telefone?", resp: ["Qual"], pista: "un dato",
+        explica: "Un **dato** antes de *é* → **Qual**.", espanol: "«¿**Cuál** es tu teléfono?»" },
+      { tipo: "completar", frase: "___ você vai para o trabalho? — De metrô.", resp: ["Como"], pista: "modo",
+        explica: "La respuesta es un **modo** (el transporte) → **Como**.", espanol: "«¿**Cómo** vas al trabajo? — En metro.»" },
+      { tipo: "completar", frase: "___ você está triste? — Porque perdi o celular.", resp: ["Por que"], pista: "motivo, al inicio",
+        explica: "Al inicio de la pregunta → **Por que** (separado, sin acento).", espanol: "«¿**Por qué** estás triste? — Porque perdí el celular.»" },
+      { tipo: "completar", frase: "Você não vem? Por ___?", resp: ["quê"], pista: "al final, con acento",
+        explica: "Sola o al final → **por quê**, con acento.", espanol: "«¿No vienes? ¿Por **qué**?»" },
+      { tipo: "completar", frase: "___ você vai ao cinema? — Com a minha irmã.", resp: ["Com quem"], pista: "persona + com",
+        explica: "La respuesta lleva **com** → *Com quem*.", espanol: "«¿**Con quién** vas al cine? — Con mi hermana.»" },
+      { tipo: "completar", frase: "___ você é? — Sou de Cusco.", resp: ["De onde"], pista: "origen",
+        explica: "Origen, con **de** → **De onde**.", espanol: "«¿**De dónde** eres? — Soy de Cusco.»" },
+      { tipo: "completar", frase: "___ o meu celular? Não acho!", resp: ["Cadê"], pista: "¿dónde está? (informal)",
+        explica: "«¿Dónde está...?» al hablar → **Cadê**.", espanol: "«¿**Dónde está** mi celular? ¡No lo encuentro!»" },
+      { tipo: "completar", frase: "___ horas são?", resp: ["Que"], pista: "¿Qué hora es?",
+        explica: "«¿Qué hora es?» → ***Que horas são?***, en plural.", espanol: "«¿**Qué** hora es?»" },
+      { tipo: "marcar", frase: "«¿Quiénes son ellos?» se dice:", opciones: ["Quem são eles?", "Quens são eles?", "Quem é eles?"], resp: 0, oir: "Quem são eles?",
+        explica: "**Quem** no tiene plural; el verbo sí: *são*.", espanol: "«¿Quiénes son ellos?» → *Quem são eles?*" },
+      { tipo: "marcar", frase: "«¿Qué quieres?» se dice:", opciones: ["O que você quer?", "Qual você quer?", "Quê você quer?"], resp: 0, oir: "O que você quer?",
+        explica: "«¿Qué...?» = **O que...?** *Qual você quer?* es «¿Cuál quieres?».", espanol: "«¿Qué quieres?» → *O que você quer?*" },
+      { tipo: "marcar", frase: "*De que você precisa?* significa:", opciones: ["¿Qué necesitas?", "¿De qué te acuerdas?", "¿Para qué lo necesitas?"], resp: 0, oir: "De que você precisa?",
+        explica: "*precisar **de*** = necesitar → la preposición va adelante: ***De** que você precisa?*", espanol: "«¿Qué necesitas?» → *De que você precisa?*" },
+      { tipo: "marcar", frase: "«¿Adónde van ustedes?» se dice:", opciones: ["Para onde vocês vão?", "De onde vocês vão?", "Onde vocês estão?"], resp: 0, oir: "Para onde vocês vão?",
+        explica: "Con movimiento → **Para onde** (o *Aonde*).", espanol: "«¿Adónde van?» → *Para onde vocês vão?*" },
+      { tipo: "marcar", frase: "«Voy a pie» se dice:", opciones: ["Vou a pé.", "Vou de pé.", "Vou em pé."], resp: 0, oir: "Vou a pé.",
+        explica: "a pie = **a pé**. *de pé / em pé* = de pie (parado).", espanol: "«a pie» → *a pé*" },
+      { tipo: "marcar", frase: "*Que tênis bacana!* significa:", opciones: ["¡Qué zapatillas tan bacanes!", "¡Qué buen tenis de mesa!", "¡Qué bacán tu camisa!"], resp: 0, oir: "Que tênis bacana!",
+        explica: "**tênis** = zapatillas · **bacana** = bacán, chévere.", espanol: "«¡Qué zapatillas tan bacanes!» → *Que tênis bacana!*" },
+      { tipo: "marcar", frase: "*Não sou mais atleta* significa:", opciones: ["Ya no soy atleta.", "No soy más que un atleta.", "Soy más atleta."], resp: 0, oir: "Não sou mais atleta.",
+        explica: "**não... mais** = «ya no».", espanol: "«Ya no soy atleta» → *Não sou mais atleta.*" }
     ]
   },
 
@@ -7035,8 +7352,8 @@ const CLASES = [
     lecciones: ["genero", "dias", "presente"] },
   { nivel: "Básico 1", dia: 3,
     temas: ["Projeto comida típica brasileira", "Pronomes possessivos", "Estudo de verbos", "Estudo de verbos 2",
-            "Palavras interrogativas", "Atividade – filme Minhocas"],
-    lecciones: ["verbosreg", "posesivos"] },
+            "Palavras interrogativas", "Atividade – filme Minhocas", "Pergunta de conversação 2"],
+    lecciones: ["posesivos", "verbostu", "interrogativas", "verbosreg"] },
   { nivel: "Básico 2", dia: 1,
     temas: ["A Fábula da Corrupção", "Os números em português", "Diálogo em dupla – Vamos praticar os números", "As horas",
             "Pronomes reflexivos", "Pronomes reflexivos / Desafio em duplas"],
@@ -9388,7 +9705,13 @@ function genVocab(lecciones) {
            oir: it.pt, escribible: true, espanol: `«${it.es}» = *${it.pt}*${it.n ? ". " + it.n : ""}` };
 }
 // Distractores de largo parecido, para que el tamaño no delate la respuesta
-const parecidas = (f, lista) => lista.filter(x => x.pt !== f.pt)
+// Dos frases que comparten casi todas las palabras en los dos idiomas (y las dos afirman o las dos niegan) suelen decir lo mismo:
+// «¿ese cuaderno es tuyo?» / «¿ese es tu cuaderno?». No sirven como opción incorrecta.
+const palabrasDe = s => new Set(sinMd(s).toLowerCase().replace(/[¿?¡!.,;:«»"()—]/g, " ").split(/\s+/).filter(Boolean));
+const jaccard = (a, b) => { let i = 0; a.forEach(x => { if (b.has(x)) i++; }); return i / (a.size + b.size - i || 1); };
+const NIEGA = /(?:^|[\s¿¡—])(?:não|nunca|nada)(?=[\s.,!?]|$)/i;
+const mismoSentido = (a, b) => jaccard(palabrasDe(a.es), palabrasDe(b.es)) >= 0.6 && jaccard(palabrasDe(a.pt), palabrasDe(b.pt)) >= 0.6 && NIEGA.test(a.pt) === NIEGA.test(b.pt);
+const parecidas = (f, lista) => lista.filter(x => x.pt !== f.pt && x.es !== f.es && !mismoSentido(f, x))
   .sort((a, b) => Math.abs(a.pt.length - f.pt.length) - Math.abs(b.pt.length - f.pt.length)).slice(0, 8);
 function genFrase() {
   const f = azar(FRASES);
@@ -9444,8 +9767,11 @@ function genError() {
 const CATEGORIAS = [
   { id: "todo", t: "🎲 Todo" },
   { id: "verbos", t: "⚙️ Verbos", g: [genConjugacion, genConjugacion, genConjugacion, genConjugacion, () => genBanco(BANCO_VERBOS), () => genBanco(BANCO_VERBOS),
-                                      () => genBanco(BANCO_IR), () => genBanco(BANCO_IR), () => genCurso(["serestar", "verbosar", "presente", "ir"])] },
+                                      () => genBanco(BANCO_IR), () => genBanco(BANCO_IR), () => genVerbosTu(), () => genVerbosTu(), () => genBanco(BANCO_VERBOSTU),
+                                      () => genCurso(["serestar", "verbosar", "presente", "ir", "verbostu"])] },
   { id: "posesivos", t: "👜 Posesivos", g: [genPosesivo, genPosesivo, genPosesivo, () => genBanco(BANCO_POSESIVOS), () => genCurso(["posesivos"])] },
+  { id: "preguntas", t: "❓ Preguntas (o que, onde, quem, qual)", g: [() => genInterrog(), () => genInterrog(), () => genInterrog(), () => genBanco(BANCO_INTERROG),
+                                                                    () => genVocab(["interrogativas"]), () => genCurso(["interrogativas"])] },
   { id: "tiempos", t: "⏳ Presente, pasado, futuro", g: [genTiempo, genTiempo, genTiempo, () => genCurso(["verbosreg"])] },
   { id: "gustos", t: "🎨 Gustos", g: [() => genBanco(BANCO_GOSTOS), () => genBanco(BANCO_GOSTOS), () => genVocab(["passatempos"]), () => genCurso(["passatempos"])] },
   { id: "articulos", t: "📌 Artículos", g: [genArticulo, genArticulo, genContraccion, genContraccion, () => genCurso(["articulos"])] },
@@ -9517,7 +9843,7 @@ const CATEGORIA_DE_LECCION = {
   ordinais: "numeros", horas: "horas", reflexivos: "reflexivos", perfirreg: "pasado", preposicoes: "preposicoes",
   conjuncoes: "conectores", tudotodo: "tudotodo", modais: "modais",
   profissoes: "profissoes", perfcontar: "pasado", colores: "cores", frutas: "frutas",
-  moeda: "dinheiro", futuro: "futuro", trazerlevar: "trazer"
+  moeda: "dinheiro", futuro: "futuro", trazerlevar: "trazer", verbostu: "verbos", interrogativas: "preguntas"
 };
 
 // =====================================================================
@@ -9717,7 +10043,14 @@ poderá=podrá|poderão=podrán|trarão=traerán|terão=tendrán|sairão=saldrá
 viremos=vendremos|lembrarás=recordarás|perderão=perderán|pagarem=paguen|mudanças=cambios|esportes=deportes|corpo=cuerpo|falta=falta|
 questão=cuestión|mostrar=mostrar|consegue=consigue, puede|levo=llevo|protetor=protector|solar=solar|torta=torta|lixo=basura|levam=llevan|
 venha=venga|levará=llevará|levarão=llevarán|levarei=llevaré|veterinário=veterinario|levaram=llevaron|trazemos=traemos|trazem=traen|
-luana=Luana (nombre)|maria=María (nombre)|marcos=Marcos (nombre)`;
+luana=Luana (nombre)|maria=María (nombre)|marcos=Marcos (nombre)|
+exercícios=ejercicios|vens=vienes (con tu)|queres=quieres (con tu)|moras=vives (con tu)|protege=protege|e-mails=correos electrónicos|show=concierto|
+descanso=descanso, descanso (verbo descansar)|preparamos=preparamos|alimentos=alimentos|plantas=plantas|recebes=recibes (con tu)|partes=partes (con tu)|
+conheces=conoces (con tu)|protegem=protegen|natureza=naturaleza|diriges=manejas (con tu)|mercado=mercado|sobrado=casa de dos pisos|comes=comes (con tu)|
+visitas=visitas|proteges=proteges (con tu)|protegemos=protegemos|antônia=Antônia (nombre)|favorito=favorito|esperou=esperó|aqueles=aquellos|confia=confía|
+bia=Bia (nombre)|moça=chica, muchacha|xadrez=a cuadros, ajedrez|quentão=quentão (bebida caliente de las fiestas de junio)|barraca=puesto, carpa|
+cearense=cearense (de Ceará)|bacana=bacán, chévere|atleta=atleta|e-mail=correo electrónico|aonde=adónde|sobrinhos=sobrinos|gastou=gastó|capital=capital|
+cafuné=caricia en el pelo|dura=dura|línguas=idiomas, lenguas|aquelas=aquellas`;
 let DICC = null;
 function dicc() {
   if (DICC) return DICC;
@@ -12798,6 +13131,185 @@ const BANCO_TRAZER = [
   { f: "*A viagem leva duas horas* significa:", o: ["El viaje toma dos horas.", "El viaje lleva dos horas puestas.", "El viaje trae dos horas."], r: 0, x: "**levar** + tiempo = demorar.", es: "«El viaje toma dos horas.»" }
 ];
 
+// ---------- Básico 1 · Día 3 ----------
+// Verbos con TU: [infinitivo, formas pt (eu, tu, ele, nós, eles), formas es (yo, tú, él, nosotros, ellos), complementos [pt, es]]
+const VERBOS_TU = [
+  ["estudar", ["estudo", "estudas", "estuda", "estudamos", "estudam"], ["estudio", "estudias", "estudia", "estudiamos", "estudian"], [["português", "portugués"], ["à noite", "en la noche"]]],
+  ["fazer", ["faço", "fazes", "faz", "fazemos", "fazem"], ["hago", "haces", "hace", "hacemos", "hacen"], [["o jantar", "la cena"], ["exercícios", "ejercicios"], ["café", "café"]]],
+  ["ir", ["vou", "vais", "vai", "vamos", "vão"], ["voy", "vas", "va", "vamos", "van"], [["à igreja", "a la iglesia"], ["ao cinema", "al cine"], ["à praia", "a la playa"]]],
+  ["morar", ["moro", "moras", "mora", "moramos", "moram"], ["vivo", "vives", "vive", "vivimos", "viven"], [["em Lima", "en Lima"], ["perto da escola", "cerca del colegio"]]],
+  ["proteger", ["protejo", "proteges", "protege", "protegemos", "protegem"], ["protejo", "proteges", "protege", "protegemos", "protegen"], [["os animais", "a los animales"], ["a natureza", "la naturaleza"]]],
+  ["receber", ["recebo", "recebes", "recebe", "recebemos", "recebem"], ["recibo", "recibes", "recibe", "recibimos", "reciben"], [["visitas", "visitas"], ["muitos e-mails", "muchos correos"]]],
+  ["ser", ["sou", "és", "é", "somos", "são"], ["soy", "eres", "es", "somos", "son"], [["de Lima", "de Lima"], ["daqui", "de aquí"]]],
+  ["ter", ["tenho", "tens", "tem", "temos", "têm"], ["tengo", "tienes", "tiene", "tenemos", "tienen"], [["um cachorro", "un perro"], ["aula hoje", "clase hoy"]]],
+  ["vir", ["venho", "vens", "vem", "vimos", "vêm"], ["vengo", "vienes", "viene", "venimos", "vienen"], [["de ônibus", "en bus"], ["à aula", "a clase"]]],
+  ["querer", ["quero", "queres", "quer", "queremos", "querem"], ["quiero", "quieres", "quiere", "queremos", "quieren"], [["um café", "un café"], ["viajar", "viajar"]]],
+  ["comer", ["como", "comes", "come", "comemos", "comem"], ["como", "comes", "come", "comemos", "comen"], [["peixe", "pescado"], ["muito", "mucho"]]],
+  ["partir", ["parto", "partes", "parte", "partimos", "partem"], ["parto", "partes", "parte", "partimos", "parten"], [["amanhã", "mañana"], ["cedo", "temprano"]]],
+  ["conhecer", ["conheço", "conheces", "conhece", "conhecemos", "conhecem"], ["conozco", "conoces", "conoce", "conocemos", "conocen"], [["o Rio", "Río"], ["a cidade", "la ciudad"]]],
+  ["dirigir", ["dirijo", "diriges", "dirige", "dirigimos", "dirigem"], ["manejo", "manejas", "maneja", "manejamos", "manejan"], [["bem", "bien"], ["à noite", "en la noche"]]]
+];
+// [pronombre pt, persona pt, pronombre es, persona es]
+const SUJ_TU = [["eu", 0, "yo", 0], ["tu", 1, "tú", 1], ["ele", 2, "él", 2], ["ela", 2, "ella", 2], ["você", 2, "usted", 2], ["a gente", 2, "nosotros", 3],
+                ["nós", 3, "nosotros", 3], ["eles", 4, "ellos", 4], ["elas", 4, "ellas", 4], ["vocês", 4, "ustedes", 4]];
+const EU_FALSO = { proteger: "protego", conhecer: "conheco", dirigir: "dirigo", fazer: "fazo", ter: "teno", vir: "veno" };
+const EU_CAMBIO = { proteger: "g → j", dirigir: "g → j", conhecer: "c → ç" };
+const LUGARES_IR = [["igreja", "a", "la iglesia"], ["praia", "a", "la playa"], ["escola", "a", "el colegio"], ["festa", "a", "la fiesta"], ["farmácia", "a", "la farmacia"],
+                    ["cinema", "o", "el cine"], ["mercado", "o", "el mercado"], ["shopping", "o", "el centro comercial"], ["banco", "o", "el banco"], ["parque", "o", "el parque"]];
+// Perú → Brasil (la casa y la semana): [español, portugués, distractores, explicación]
+const CASA_PERU = [
+  ["el departamento (donde vives)", "o apartamento", ["o departamento", "o sobrado", "o andar"], "En Brasil es **apartamento**. *Departamento* es una sección de una empresa o tienda."],
+  ["la dirección (de tu casa)", "o endereço", ["a direção", "o direito", "a rua"], "dirección = **endereço**. *A direção* es el rumbo o el volante."],
+  ["el dormitorio", "o quarto", ["a sala", "o banheiro", "a cozinha"], "dormitorio = **o quarto**."],
+  ["el baño (el cuarto)", "o banheiro", ["o banho", "o quarto", "a banheira"], "el baño = **o banheiro**. *O banho* es la ducha que te das; *a banheira*, la tina."],
+  ["la cocina (el cuarto)", "a cozinha", ["a cocina", "a sala", "o quintal"], "la cocina = **a cozinha**."],
+  ["el patio de atrás", "o quintal", ["a varanda", "o sobrado", "o telhado"], "patio = **o quintal**. *A varanda* es el balcón."],
+  ["la casa de dos pisos", "o sobrado", ["a casinha", "o apartamento", "o quintal"], "casa de dos pisos = **o sobrado**."],
+  ["la casita", "a casinha", ["a caseta", "a casona", "a casita"], "casa + **-inha** (diminutivo) = **a casinha**."],
+  ["los parientes", "os parentes", ["os pais", "os pariantes", "os filhos"], "parientes = **os parentes**. ¡Ojo! *os pais* son los papás."],
+  ["montar bicicleta", "andar de bicicleta", ["montar bicicleta", "andar em bicicleta", "subir bicicleta"], "montar bicicleta = **andar de bicicleta**."],
+  ["los jueves (cada semana)", "às quintas", ["na quinta", "os quintos", "aos quintas"], "Cada semana → **às quintas** (a + as). *Na quinta* es un jueves solo."],
+  ["de siete a nueve (horas)", "das sete às nove", ["de sete a nove", "das sete as nove", "do sete ao nove"], "Las horas llevan artículo: **das** sete **às** nove."]
+];
+function genVerbosTu() {
+  const r = Math.random();
+  const [inf, f, fe, comps] = azar(VERBOS_TU), [comp, compEs] = azar(comps);
+  const lista = `${inf}: ${f.join(" · ")}`;
+  if (r < 0.35) {
+    const bien = f[1], malos = [f[2], f[0], f[4], ...(inf !== "morar" ? [fe[1]] : [])].filter(m => m !== bien);
+    const regla = bien === f[2] + "s" ? `forma de *ele* (*${f[2]}*) + **s** → **${bien}**` : `*ele ${f[2]}* → ***tu ${bien}***: es una forma especial, hay que memorizarla`;
+    return { clave: `tu-${inf}-${comp}`, sub: `TU + ${inf}`, pregunta: `Tu ___ ${comp}? (${inf})`, ...armar(bien, malos), oir: `Tu ${bien} ${comp}?`, escribible: true,
+             explica: `Con **tu**: ${regla}. Como en español: «tú ${fe[1]}».`, espanol: `«¿${cap(fe[1])} ${compEs}?»` };
+  }
+  if (r < 0.7) {
+    const [suj, p, sujEs, pEs] = azar(SUJ_TU), bien = f[p];
+    const malos = [...(p === 0 && EU_FALSO[inf] ? [EU_FALSO[inf]] : []), ...(p === 3 && inf === "receber" ? ["recebimos"] : []),
+                   ...(inf !== "morar" ? [fe[pEs]] : []), ...mezclar(f.filter((x, k) => k !== p))].filter(m => m !== bien);   // «vivo / vives» también existen en portugués (viver)
+    const nota = p === 0 && EU_CAMBIO[inf] ? ` Con *eu* cambia la letra (${EU_CAMBIO[inf]}) para mantener el sonido.` : p === 3 && inf === "receber" ? " *receber* es **-ER**: *recebemos* (no *recebimos*)." : suj === "a gente" ? " *a gente* va como *ele*." : "";
+    const sujEsTxt = [0, 1, 3].includes(pEs) ? "" : sujEs + " ";
+    return { clave: `vtu-${inf}-${suj}-${comp}`, sub: `Presente de ${inf}`, pregunta: `${cap(suj)} ___ ${comp}. (${inf})`, ...armar(bien, [...new Set(malos)].slice(0, 3)),
+             oir: `${cap(suj)} ${bien} ${comp}.`, escribible: true, explica: `${lista} → con ${suj}: **${bien}**.${nota}`, espanol: `«${cap(sujEsTxt + fe[pEs])} ${compEs}.»` };
+  }
+  if (r < 0.85) {
+    const [lugar, art, lugarEs] = azar(LUGARES_IR), [suj, p, sujEs, pEs] = azar(SUJ_TU), ir = VERBOS_TU[2][1][p];
+    const bien = art === "a" ? "à" : "ao", malos = art === "a" ? ["ao", "a", "na"] : ["à", "o", "no"];
+    const sujEsTxt = [0, 1, 3].includes(pEs) ? "" : sujEs + " ";
+    const irEs = ["voy", "vas", "va", "vamos", "van"][pEs], destinoEs = art === "o" ? "al " + lugarEs.replace(/^el /, "") : "a " + lugarEs;
+    return { clave: `irao-${lugar}-${suj}`, sub: "IR + à / ao", pregunta: `${cap(suj)} ${ir} ___ ${lugar}.`, ...armar(bien, malos), oir: `${cap(suj)} ${ir} ${bien} ${lugar}.`, escribible: true,
+             explica: `*${art} ${lugar}* es ${art === "a" ? "femenino" : "masculino"} → a + ${art} = **${bien}**.`, espanol: `«${cap(sujEsTxt + irEs)} ${destinoEs}.»` };
+  }
+  const [es, bien, malos, x] = azar(CASA_PERU);
+  return { clave: `casa-${es}`, sub: "En Perú decimos...", pregunta: `«${es}» se dice:`, ...armar(bien, malos), oir: bien, explica: x, espanol: `«${es}» → *${bien}*` };
+}
+const BANCO_VERBOSTU = [
+  { f: "Tu ___ ao cinema hoje? (ir)", o: ["vais", "vai", "vas"], r: 0, x: "*ir* con tu → **vais** (como «vas»).", es: "«¿**Vas** al cine hoy?»" },
+  { f: "Tu ___ estudante? (ser)", o: ["és", "é", "eres"], r: 0, x: "*ser* con tu → **és**, con acento.", es: "«¿**Eres** estudiante?»" },
+  { f: "Tu ___ carro? (ter)", o: ["tens", "tem", "tienes"], r: 0, x: "*ele tem* → **tu tens**.", es: "«¿**Tienes** auto?»" },
+  { f: "Tu ___ exercícios todo dia? (fazer)", o: ["fazes", "faz", "haces"], r: 0, x: "*ele faz* → **tu fazes** (vuelve la e).", es: "«¿**Haces** ejercicios todos los días?»" },
+  { f: "Eu ___ a natureza. (proteger)", o: ["protejo", "protego", "protege"], r: 0, x: "Con eu, **g → j**: *protejo*.", es: "«**Protejo** la naturaleza.»" },
+  { f: "Nós ___ cartas da avó. (receber)", o: ["recebemos", "recebimos", "recebem"], r: 0, x: "*receber* es -ER → **recebemos**.", es: "«**Recibimos** cartas de la abuela.»" },
+  { f: "Eu ___ a sua irmã. (conhecer)", o: ["conheço", "conheco", "conhezo"], r: 0, x: "Con eu, **c → ç**: *conheço*.", es: "«**Conozco** a tu hermana.»" },
+  { f: "Ela ___ perto da praia. (morar)", o: ["mora", "moras", "moram"], r: 0, x: "*ela* → **mora**.", es: "«Ella **vive** cerca de la playa.»" },
+  { f: "*receber* es de la:", o: ["2ª conjugação (-ER)", "3ª conjugação (-IR)", "1ª conjugação (-AR)"], r: 0, x: "**receber** termina en -ER → 2ª conjugação.", es: "«recibir» → *receber* (-ER)" },
+  { f: "Nós vamos ___ shopping.", o: ["ao", "à", "o"], r: 0, x: "*o shopping* es masculino → a + o = **ao**.", es: "«Vamos **al** centro comercial.»" },
+  { f: "Eu moro num ___ no quinto andar. (departamento)", o: ["apartamento", "departamento", "sobrado"], r: 0, x: "En Brasil: **apartamento**.", es: "«Vivo en un **departamento** en el quinto piso.»" },
+  { f: "Antônia estuda ___ quintas e ___ sábados.", o: ["às … aos", "à … ao", "as … os"], r: 0, x: "Cada semana: **às** quintas (fem. plural) y **aos** sábados (masc. plural).", es: "«Antônia estudia **los** jueves y **los** sábados.»" }
+];
+
+// Palabras para preguntar: [frase con ___ (— respuesta), palabra, español, distractores, explicación, válidas]
+const PREGUNTAS_QA = [
+  ["___ você mora? — Em Lima.", "Onde", "¿Dónde vives? — En Lima.", ["Quando", "Quem", "Como"], "La respuesta es un **lugar** → **Onde**."],
+  ["___ é a festa? — No sábado.", "Quando", "¿Cuándo es la fiesta? — El sábado.", ["Quem", "Qual", "Quanto"], "La respuesta es un **tiempo** → **Quando**."],
+  ["___ é aquela moça? — É a minha prima.", "Quem", "¿Quién es esa chica? — Es mi prima.", ["Qual", "O que", "Onde"], "La respuesta es una **persona** → **Quem**."],
+  ["___ você vai para a aula? — De ônibus.", "Como", "¿Cómo vas a clase? — En bus.", ["Onde", "Quando", "Quem"], "La respuesta dice el **modo** (el transporte) → **Como**."],
+  ["___ você estuda português? — Porque quero viajar.", "Por que", "¿Por qué estudias portugués? — Porque quiero viajar.", ["Porque", "Por quê", "Para quem"], "Pregunta por el **motivo**, al inicio → **Por que** (separado y sin acento)."],
+  ["___ você faz? — Sou engenheiro.", "O que", "¿A qué te dedicas? — Soy ingeniero.", ["Quem", "Qual", "Quanto"], "Pregunta por lo que **haces** → **O que**."],
+  ["___ é o seu nome? — Marcos.", "Qual", "¿Cuál es tu nombre? — Marcos.", ["O que", "Quem", "Quanto"], "Un **dato** antes de *é* → **Qual**.", ["Qual", "Como"]],
+  ["___ custa este caderno? — Doze reais.", "Quanto", "¿Cuánto cuesta este cuaderno? — Doce reales.", ["Quantos", "Qual", "Como"], "Pregunta por el **precio** → **Quanto** custa?"],
+  ["___ você vai ao cinema? — Com o meu irmão.", "Com quem", "¿Con quién vas al cine? — Con mi hermano.", ["Quem", "De quem", "Para quem"], "La respuesta lleva **com** → la preposición va adelante: **Com quem**."],
+  ["___ é este caderno? — É da Ana.", "De quem", "¿De quién es este cuaderno? — Es de Ana.", ["Quem", "Com quem", "Qual"], "*É **da** Ana* (de + a): el dueño → **De quem**."],
+  ["___ você é? — Sou de Trujillo.", "De onde", "¿De dónde eres? — Soy de Trujillo.", ["Onde", "Aonde", "Para onde"], "Origen, con **de** → **De onde**."],
+  ["___ vocês vão nas férias? — Para o Nordeste.", "Para onde", "¿Adónde van en las vacaciones? — Al Nordeste.", ["De onde", "Com quem", "Quando"], "Movimiento hacia un lugar → **Para onde** (o *Aonde*).", ["Para onde", "Aonde", "Pra onde"]],
+  ["___ é este presente? — Para a minha mãe.", "Para quem", "¿Para quién es este regalo? — Para mi mamá.", ["Quem", "De quem", "Com quem"], "La respuesta lleva **para** + persona → **Para quem**."],
+  ["___ você está estudando? — Para viajar ao Brasil.", "Para que", "¿Para qué estás estudiando? — Para viajar a Brasil.", ["Para quem", "Com quem", "Quando"], "La respuesta dice **para qué** (la finalidad) → **Para que**.", ["Para que", "Por que"]],
+  ["___ você precisa? — De um lápis.", "De que", "¿Qué necesitas? — Un lápiz.", ["Quem", "Para quem", "Com quem"], "*precisar **de*** → la preposición va adelante: **De que** você precisa?", ["De que", "Do que", "O que"]],
+  ["___ horas são? — São três e meia.", "Que", "¿Qué hora es? — Son las tres y media.", ["Quais", "Quantas", "O que"], "«¿Qué hora es?» → ***Que horas são?***, en plural."],
+  ["___ são aqueles meninos? — São os meus sobrinhos.", "Quem", "¿Quiénes son esos chicos? — Son mis sobrinos.", ["Quens", "Qual", "O que"], "**Quem** no tiene plural: sirve para «quién» y para «quiénes»."],
+  ["___ o meu celular? Não acho!", "Cadê", "¿Dónde está mi celular? ¡No lo encuentro!", ["Onde", "Quando", "Qual"], "**Cadê** + cosa = ¿dónde está...?, sin verbo. Con *onde* faltaría el verbo: *Onde está...?*"],
+  ["___ você prefere: o azul ou o verde?", "Qual", "¿Cuál prefieres: el azul o el verde?", ["Quem", "Quanto", "Onde"], "**Elegir** entre opciones → **Qual**.", ["Qual", "O que"]],
+  ["___ é um cafuné? — É um carinho no cabelo.", "O que", "¿Qué es un cafuné? — Es un cariño en el pelo.", ["Qual", "Quem", "Quando"], "Pedir una **definición** → **O que** é...?"],
+  ["___ anos você tem? — Vinte e cinco.", "Quantos", "¿Cuántos años tienes? — Veinticinco.", ["Quantas", "Quanto", "Qual"], "*anos* es masculino plural → **Quantos**."],
+  ["Você está triste? Por ___?", "quê", "¿Estás triste? ¿Por qué?", ["que", "quem", "qual"], "Sola o al final → **por quê**, con acento."],
+  ["— Por que você chegou tarde? — ___ perdi o ônibus.", "Porque", "—¿Por qué llegaste tarde? —Porque perdí el bus.", ["Por que", "Por quê", "Para que"], "En la respuesta → **Porque**, junto y sin acento."],
+  ["Amanhã você vai fazer o ___?", "quê", "¿Qué vas a hacer mañana?", ["que", "qual", "quem"], "Al final de la pregunta → **o quê**, con acento."],
+  ["___ você trabalha? — Num banco.", "Onde", "¿Dónde trabajas? — En un banco.", ["Quando", "Com quem", "Quem"], "La respuesta es un **lugar** → **Onde**."],
+  ["___ é a capital do Brasil? — Brasília.", "Qual", "¿Cuál es la capital de Brasil? — Brasilia.", ["Quanto", "O que", "Quem"], "Un **dato** antes de *é* → **Qual** (como «¿Cuál es...?»)."],
+  ["___ são os seus planos para este ano?", "Quais", "¿Cuáles son tus planes para este año?", ["Qual", "Quem", "Quantos"], "Varios (*planos*) → **Quais**."],
+  ["___ água você bebe por dia? — Dois litros.", "Quanta", "¿Cuánta agua tomas al día? — Dos litros.", ["Quanto", "Quantas", "Qual"], "*água* es femenino singular → **Quanta**."],
+  ["___ dinheiro você tem? — Cinquenta reais.", "Quanto", "¿Cuánto dinero tienes? — Cincuenta reales.", ["Quanta", "Quantos", "Qual"], "*dinheiro* es masculino singular → **Quanto**."]
+];
+// Quanto / quanta / quantos / quantas: [sustantivo, forma, resto de la pregunta, español]
+const QUANTO_NOMES = [
+  ["irmãos", "Quantos", "você tem?", "¿Cuántos hermanos tienes?"], ["irmãs", "Quantas", "você tem?", "¿Cuántas hermanas tienes?"],
+  ["pessoas", "Quantas", "moram na sua casa?", "¿Cuántas personas viven en tu casa?"], ["anos", "Quantos", "a sua avó tem?", "¿Cuántos años tiene tu abuela?"],
+  ["filhos", "Quantos", "eles têm?", "¿Cuántos hijos tienen ellos?"], ["livros", "Quantos", "você lê por ano?", "¿Cuántos libros lees al año?"],
+  ["cidades", "Quantas", "você conhece?", "¿Cuántas ciudades conoces?"], ["horas", "Quantas", "você dorme?", "¿Cuántas horas duermes?"],
+  ["vezes", "Quantas", "por semana você estuda?", "¿Cuántas veces por semana estudias?"], ["dinheiro", "Quanto", "você gastou?", "¿Cuánto dinero gastaste?"],
+  ["água", "Quanta", "você bebe?", "¿Cuánta agua tomas?"], ["tempo", "Quanto", "dura a viagem?", "¿Cuánto tiempo dura el viaje?"],
+  ["cômodos", "Quantos", "a sua casa tem?", "¿Cuántos ambientes tiene tu casa?"], ["café", "Quanto", "você toma por dia?", "¿Cuánto café tomas al día?"],
+  ["línguas", "Quantas", "você fala?", "¿Cuántos idiomas hablas?"], ["alunos", "Quantos", "tem a sua turma?", "¿Cuántos alumnos tiene tu salón?"]
+];
+const GENERO_QUANTO = { Quanto: "masculino singular", Quanta: "femenino singular", Quantos: "masculino plural", Quantas: "femenino plural" };
+// Español → portugués: [español, portugués, distractores, explicación]
+const TRAD_INTERROG = [
+  ["¿Qué quieres?", "O que você quer?", ["Qual você quer?", "Quê você quer?", "O quê você quer?"], "«¿Qué...?» al inicio = **O que...?**, sin acento."],
+  ["¿Quiénes son ellos?", "Quem são eles?", ["Quens são eles?", "Quem é eles?", "Quiénes são eles?"], "**Quem** no tiene plural; el verbo sí: *são*."],
+  ["¿Qué hora es?", "Que horas são?", ["Que hora é?", "Qual hora é?", "O que hora é?"], "En portugués se pregunta en plural: ***Que horas são?***"],
+  ["¿Por qué? (sola)", "Por quê?", ["Porque?", "Por que?", "Para quê?"], "Sola → **Por quê?**, separada y con acento."],
+  ["¿Con quién vives?", "Com quem você mora?", ["Quem você mora com?", "Com quem você vive com?", "Com quiem você mora?"], "La preposición va **adelante**, como en español: ***Com quem...?***"],
+  ["¿De dónde eres?", "De onde você é?", ["Onde você é de?", "Aonde você é?", "De onde você está?"], "Origen → ***De onde você é?***, con el verbo *ser*."],
+  ["¿Adónde vas?", "Aonde você vai?", ["De onde você vai?", "Onde a você vai?", "A onde vai você a?"], "Con movimiento → **Aonde** (o *Para onde*)."],
+  ["¿Cuántos años tienes?", "Quantos anos você tem?", ["Quantos anos você é?", "Quantas anos você tem?", "Quanto anos você tem?"], "*anos* es masculino plural → **Quantos**; y la edad se dice con **ter**."],
+  ["¿Cuánto cuesta?", "Quanto custa?", ["Quanto cuesta?", "Quantos custa?", "Qual custa?"], "**Quanto custa?** (de *custar*)."],
+  ["¿Dónde está mi celular? (informal)", "Cadê o meu celular?", ["Cadê está o meu celular?", "Onde o meu celular?", "Quando está o meu celular?"], "**Cadê** ya incluye el «está»: *Cadê o meu celular?*"],
+  ["¿Qué es eso?", "O que é isso?", ["Qual é isso?", "Quê é isso?", "O quê é isso?"], "Para preguntar qué es algo → ***O que é...?***"],
+  ["¿Cuál es tu correo?", "Qual é o seu e-mail?", ["O que é o seu e-mail?", "Quem é o seu e-mail?", "Quais é o seu e-mail?"], "Un dato antes de *é* → **Qual**."],
+  ["¿Para qué sirve esto?", "Para que serve isto?", ["Por que serve isto?", "Para quem serve isto?", "Para quê serve isto?"], "Finalidad → **Para que**, sin acento porque no va al final."],
+  ["¿De quién es esta mochila?", "De quem é esta mochila?", ["Quem é esta mochila?", "De quién é esta mochila?", "Do quem é esta mochila?"], "El dueño → **De quem**."],
+  ["¿Cómo vas al trabajo? — A pie.", "Como você vai ao trabalho? — A pé.", ["Como você vai ao trabalho? — De pé.", "Como você vai ao trabalho? — Em pé.", "Como você vai ao trabalho? — No pé."], "«a pie» = **a pé**; *de pé / em pé* = de pie (parado)."],
+  ["Ya no vivo en Lima.", "Não moro mais em Lima.", ["Já moro em Lima.", "Ainda não moro em Lima.", "Não moro menos em Lima."], "«ya no» = **não... mais**. *Já moro* es «ya vivo»."]
+];
+function genInterrog() {
+  const r = Math.random();
+  if (r < 0.45) {
+    const [frase, bien, es, malos, x, validas] = azar(PREGUNTAS_QA);
+    const completa = rellenar(frase, bien), oir = completa.charAt(0) === "—" ? completa : cap(completa);
+    return { clave: `perg-${frase}`, sub: "¿Qué palabra va?", pregunta: frase, ...armar(bien, malos), oir, escribible: true, validas: validas || [bien], explica: x, espanol: `«${es}»` };
+  }
+  if (r < 0.65) {
+    const [nome, bien, resto, es] = azar(QUANTO_NOMES), frase = `___ ${nome} ${resto}`;
+    return { clave: `quanto-${nome}`, sub: "Quanto, quanta, quantos, quantas", pregunta: frase, ...armar(bien, ["Quanto", "Quanta", "Quantos", "Quantas"]),
+             oir: `${bien} ${nome} ${resto}`, escribible: true, explica: `*${nome}* es ${GENERO_QUANTO[bien]} → **${bien}**. Cambia igual que en español: cuánto, cuánta, cuántos, cuántas.`, espanol: `«${es}»` };
+  }
+  const [es, bien, malos, x] = azar(TRAD_INTERROG);
+  return { clave: `trint-${es}`, sub: "¿Cómo se pregunta?", pregunta: `«${es}» se dice:`, ...armar(bien, malos), oir: bien, explica: x, espanol: `«${es}» → *${bien}*` };
+}
+const BANCO_INTERROG = [
+  { f: "___ você mora? — Em Trujillo.", o: ["Onde", "Quando", "Quem"], r: 0, x: "Un **lugar** → **Onde**.", es: "«¿**Dónde** vives? — En Trujillo.»" },
+  { f: "___ são aquelas meninas? — As minhas primas.", o: ["Quem", "Quens", "Qual"], r: 0, x: "**Quem** no tiene plural.", es: "«¿**Quiénes** son esas chicas? — Mis primas.»" },
+  { f: "___ horas são?", o: ["Que", "Qual", "Quantas"], r: 0, x: "«¿Qué hora es?» → ***Que horas são?***", es: "«¿**Qué** hora es?»" },
+  { f: "Você está cansado? Por ___?", o: ["quê", "que", "quem"], r: 0, x: "Sola o al final → **por quê**.", es: "«¿Estás cansado? ¿Por **qué**?»" },
+  { f: "— Por que você não veio? — ___ estava doente.", o: ["Porque", "Por que", "Por quê"], r: 0, x: "En la respuesta → **Porque**, junto.", es: "«—¿Por qué no viniste? —**Porque** estaba enfermo.»" },
+  { f: "___ você vai à festa? — Com a Lúcia.", o: ["Com quem", "Quem", "Para quem"], r: 0, x: "La respuesta lleva **com** → **Com quem**.", es: "«¿**Con quién** vas a la fiesta? — Con Lucía.»" },
+  { f: "___ você é? — Sou de Piura.", o: ["De onde", "Onde", "Aonde"], r: 0, x: "Origen → **De onde**.", es: "«¿**De dónde** eres? — Soy de Piura.»" },
+  { f: "___ pessoas trabalham aqui?", o: ["Quantas", "Quantos", "Quanta"], r: 0, x: "*pessoas* es femenino plural → **Quantas**.", es: "«¿**Cuántas** personas trabajan aquí?»" },
+  { f: "___ a minha chave? Não encontro!", o: ["Cadê", "Onde", "Qual"], r: 0, x: "**Cadê** + cosa = ¿dónde está...?", es: "«¿**Dónde está** mi llave? ¡No la encuentro!»" },
+  { f: "«¿Qué es eso?» se dice:", o: ["O que é isso?", "Qual é isso?", "Quê é isso?"], r: 0, x: "Para preguntar qué es algo → ***O que é...?***", es: "«¿Qué es eso?» → *O que é isso?*" },
+  { f: "«Voy a pie» se dice:", o: ["Vou a pé.", "Vou de pé.", "Vou em pé."], r: 0, x: "a pie = **a pé**.", es: "«Voy a pie» → *Vou a pé.*" },
+  { f: "*Que tênis legal!* significa:", o: ["¡Qué zapatillas tan chéveres!", "¡Qué partido de tenis!", "¡Qué legal es el tenis!"], r: 0, x: "**tênis** = zapatillas · **legal** = chévere.", es: "«¡Qué zapatillas tan chéveres!» → *Que tênis legal!*" }
+];
+
+
 // Qué generadores usa cada tema (cada ronda: 100 preguntas distintas)
 const enCurso = (...ids) => Object.assign(() => genCurso(ids, true), { curso: true });   // repite los ejercicios del curso
 const enVocab = (...ids) => () => genVocab(ids);
@@ -12821,6 +13333,9 @@ const ENTRENAR = {
                 conjDe("gostar", "dançar", "tocar", "cozinhar", "ler", "ouvir", "assistir")],
   verbosreg: [enCurso("verbosreg"), genTiempo, genTiempo, genTiempo, enVocab("verbosreg"), enFrases("verbosreg")],
   posesivos: [enCurso("posesivos"), genPosesivo, genPosesivo, genPosesivo, () => genBanco(BANCO_POSESIVOS), () => genBanco(BANCO_POSESIVOS), enFrases("posesivos")],
+  verbostu: [enCurso("verbostu"), genVerbosTu, genVerbosTu, genVerbosTu, () => genBanco(BANCO_VERBOSTU), () => genBanco(BANCO_VERBOSTU), enVocab("verbostu"), enFrases("verbostu")],
+  interrogativas: [enCurso("interrogativas"), genInterrog, genInterrog, genInterrog, () => genBanco(BANCO_INTERROG), () => genBanco(BANCO_INTERROG),
+                   enVocab("interrogativas"), enFrases("interrogativas")],
   perfirreg: [enCurso("perfirreg"), genPerfIrreg, genPerfIrreg, genPerfIrreg, () => genBanco(BANCO_PERF_IRREG), () => genBanco(BANCO_PERF_IRREG),
               enVocab("perfirreg"), enFrases("perfirreg")],
   preposicoes: [enCurso("preposicoes"), genPreposicao, genPreposicao, genPreposicao, () => genBanco(BANCO_PREPOSICOES), () => genBanco(BANCO_PREPOSICOES),
