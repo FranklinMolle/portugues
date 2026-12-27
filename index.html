@@ -2726,7 +2726,7 @@ const LECCIONES = [
         ej: [["Meu carro é vermelho.", "Mi auto es rojo."], ["Minha avó tem oitenta anos.", "Mi abuela tiene ochenta años."], ["Seus olhos são verdes.", "Tus ojos son verdes."],
              ["Nossas aulas são às oito.", "Nuestras clases son a las ocho."]],
         p: "Cada persona tiene su posesivo. Y como el sustantivo puede ser masculino o femenino, singular o plural, cada posesivo tiene **cuatro formas**:",
-        tabla: { cab: ["Persona", "Masc.", "Fem.", "Masc. plural", "Fem. plural"], filas: [
+        tabla: { cab: ["Persona", "Masc.", "Fem.", "Masc. pl.", "Fem. pl."], filas: [
           ["eu", "meu", "minha", "meus", "minhas"], ["você", "seu", "sua", "seus", "suas"],
           ["ele / ela", "dele / dela", "dele / dela", "dele / dela", "dele / dela"], ["nós", "nosso", "nossa", "nossos", "nossas"],
           ["vocês", "seus / de vocês", "suas / de vocês", "seus", "suas"], ["eles / elas", "deles / delas", "deles / delas", "deles / delas", "deles / delas"]] },
@@ -2759,6 +2759,26 @@ const LECCIONES = [
         porque: "*É meu* = «es **mío**» · *o meu livro* = «**mi** libro». En portugués es la **misma palabra** para los dos (en español cambiamos *mi / mío*).",
         consejos: ["**Havaianas** es la marca de sandalias más famosa de Brasil: tanto, que ya se usa como nombre común.",
                    "El artículo antes del posesivo (*o meu livro*) es **opcional** en Brasil: *meu livro* también está bien."] },
+      { t: "O meu, a minha: cuando el posesivo reemplaza a la cosa",
+        facil: "Si no quieres repetir la cosa, el posesivo la **reemplaza** y lleva **artículo**, igual que en español: «mi maleta es roja, ¿y **la tuya**?» → *Minha mala é vermelha. E **a sua**?*",
+        tabla: { cab: ["Español", "Português"], filas: [
+          ["el mío / la mía", "o meu / a minha"], ["los míos / las mías", "os meus / as minhas"], ["el tuyo / la tuya (de você)", "o seu / a sua"],
+          ["los tuyos / las tuyas", "os seus / as suas"], ["el nuestro / la nuestra", "o nosso / a nossa"], ["el de él / el de ella", "o dele / o dela"]] },
+        ej: [["Minha mala é a vermelha. E a sua? — A minha é preta.", "Mi maleta es la roja. ¿Y la tuya? — La mía es negra."],
+             ["Meus amigos adoram sair. E os seus? — Os meus também!", "A mis amigos les encanta salir. ¿Y los tuyos? — ¡Los míos también!"],
+             ["Meu celular foi barato. Quanto foi o seu?", "Mi celular fue barato. ¿Cuánto costó el tuyo?"],
+             ["Minha família mora no Rio. E onde mora a sua?", "Mi familia vive en Río. ¿Y dónde vive la tuya?"],
+             ["O meu cachorro se chama Rex. Como se chama o seu?", "Mi perro se llama Rex. ¿Cómo se llama el tuyo?"]],
+        porque: "En español cambiamos la palabra (*mi → el mío*); en portugués **no**: es la misma (*meu → o meu*). Solo se agrega el artículo **o, a, os, as**, que concuerda con la cosa.",
+        ojo: "Después de **ser** el artículo es opcional: *O livro é **meu*** (es mío) · *Este livro é **o meu*** (este libro es el mío)." },
+      { t: "Teu, tua: el posesivo de TU",
+        facil: "Donde la gente usa **tu** (el Sur de Brasil, el Nordeste y Portugal), el posesivo es **teu, tua, teus, tuas**. Es casi como el español: *tu → teu*.",
+        tabla: { cab: ["Persona", "Masc.", "Fem.", "Masc. pl.", "Fem. pl."], filas: [
+          ["eu", "meu", "minha", "meus", "minhas"], ["tu", "teu", "tua", "teus", "tuas"], ["você / ele / ela", "seu", "sua", "seus", "suas"],
+          ["nós", "nosso", "nossa", "nossos", "nossas"], ["vocês / eles / elas", "seu", "sua", "seus", "suas"]] },
+        ej: [["Tu trouxeste o teu livro?", "¿Trajiste tu libro?"], ["Coloca tua camisa no meu carro.", "Pon tu camisa en mi auto."], ["Onde estão as tuas chaves?", "¿Dónde están tus llaves?"]],
+        porque: "Es la tabla de tu clase. Fíjate: **seu** aparece para *você*, *ele* y *eles*. Por eso, para no confundir, se usa tanto *dele / dela / deles* y *de vocês*.",
+        ojo: "Al hablar, muchos brasileños mezclan: dicen *você* pero usan **teu**: *Você trouxe teu livro?* Es informal, pero lo vas a oír mucho." },
       { t: "Más ejemplos", extra: true,
         ej: [["Minha irmã mora em Lima.", "Mi hermana vive en Lima."], ["Meus amigos são brasileiros.", "Mis amigos son brasileños."],
              ["Qual é o seu nome?", "¿Cuál es tu nombre?"], ["Nossa casa é pequena.", "Nuestra casa es pequeña."],
@@ -2795,51 +2815,62 @@ const LECCIONES = [
       { pt: "nossos", es: "nuestros" }, { pt: "nossas", es: "nuestras" }, { pt: "dele", es: "de él" }, { pt: "dela", es: "de ella" },
       { pt: "deles", es: "de ellos" }, { pt: "delas", es: "de ellas" }, { pt: "de vocês", es: "de ustedes" },
       { pt: "o caderno", es: "el cuaderno" }, { pt: "a caneta", es: "el lapicero" }, { pt: "as havaianas", es: "las sandalias" },
-      { pt: "as anotações", es: "los apuntes" }, { pt: "em cima da mesa", es: "sobre la mesa" }
+      { pt: "as anotações", es: "los apuntes" }, { pt: "em cima da mesa", es: "sobre la mesa" },
+      { pt: "teu", es: "tu (de tu, masc.)" }, { pt: "tua", es: "tu (de tu, fem.)" }, { pt: "o meu", es: "el mío" }, { pt: "a minha", es: "la mía" },
+      { pt: "o seu", es: "el tuyo, el suyo" }, { pt: "a mala", es: "la maleta" }
     ],
     ejercicios: [
       { tipo: "completar", frase: "___ nome é João.", resp: ["meu"], pista: "(eu)",
-        explica: "(eu) → *meu*. *nome* es masculino singular → **Meu**. «**Mi** nombre es João»." },
+        explica: "(eu) → *meu*. *nome* es masculino singular → **Meu**.", espanol: "«**Mi** nombre es João.»" },
       { tipo: "completar", frase: "Onde está o ___ carro?", resp: ["seu"], pista: "(você)",
-        explica: "(você) → *seu*. *carro* es masculino → **seu**. «¿Dónde está **tu** carro?»" },
+        explica: "(você) → *seu*. *carro* es masculino → **seu**.", espanol: "«¿Dónde está **tu** carro?»" },
       { tipo: "completar", frase: "Onde está a ___ caneta?", resp: ["sua"], pista: "(você)",
-        explica: "(você) → *seu*, pero *caneta* es **femenina** → **sua**." },
+        explica: "(você) → *seu*, pero *caneta* es **femenina** → **sua**.", espanol: "«¿Dónde está **tu** lapicero?»: en español *tu* no cambia; en portugués sí." },
       { tipo: "completar", frase: "Eu falei com a mãe ___.", resp: ["dele"], pista: "(ele)",
-        explica: "(ele) → **dele** (de + ele). Va después del sustantivo y depende del dueño, no de *mãe*." },
+        explica: "(ele) → **dele** (de + ele). Va después del sustantivo y depende del dueño, no de *mãe*.", espanol: "«Hablé con la mamá **de él**.»" },
       { tipo: "completar", frase: "O ___ carro é azul.", resp: ["nosso"], pista: "(nós)",
-        explica: "(nós) → *nosso*. *carro* es masculino singular → **nosso**." },
+        explica: "(nós) → *nosso*. *carro* es masculino singular → **nosso**.", espanol: "«**Nuestro** carro es azul.»" },
       { tipo: "completar", frase: "O carro ___ é amarelo.", resp: ["dela"], pista: "(ela)",
-        explica: "(ela) → **dela** (de + ela). Depende de la dueña, aunque *carro* sea masculino." },
+        explica: "(ela) → **dela** (de + ela). Depende de la dueña, aunque *carro* sea masculino.", espanol: "«El carro **de ella** es amarillo.»" },
       { tipo: "completar", frase: "___ casas são pequenas.", resp: ["nossas"], pista: "(nós)",
-        explica: "(nós) → *nosso*. *casas* es **femenino plural** → **Nossas**." },
+        explica: "(nós) → *nosso*. *casas* es **femenino plural** → **Nossas**.", espanol: "«**Nuestras** casas son pequeñas.»" },
       { tipo: "completar", frase: "___ aula de português online é muito divertida!", resp: ["nossa"], pista: "(nós)",
-        explica: "(nós) → *nosso*. *aula* es **femenina** (a aula) → **Nossa**. ¡Fíjate en *divertida* (femenino)!" },
+        explica: "(nós) → *nosso*. *aula* es **femenina** (a aula) → **Nossa**. ¡Fíjate en *divertida* (femenino)!", espanol: "«¡**Nuestra** clase de portugués en línea es muy divertida!»" },
       { tipo: "completar", frase: "Nas ___ atividades na rua nós conhecemos muito o Rio.", resp: ["nossas"], pista: "(nós)",
-        explica: "(nós) → *nosso*. *atividades* es **femenino plural** → **nossas**. (*nas* = em + as)." },
+        explica: "(nós) → *nosso*. *atividades* es **femenino plural** → **nossas**. (*nas* = em + as).", espanol: "«En **nuestras** actividades en la calle conocimos mucho Río.»" },
       { tipo: "completar", frase: "Essas anotações são ___.", resp: ["minhas"], pista: "(eu)",
-        explica: "(eu) → *meu*. Hablamos de *anotações* (**femenino plural**) → **minhas** («mías»)." },
+        explica: "(eu) → *meu*. Hablamos de *anotações* (**femenino plural**) → **minhas** («mías»).", espanol: "«Esas anotaciones son **mías**.»" },
       { tipo: "completar", frase: "Estes livros são ___.", resp: ["meus"], pista: "(eu)",
-        explica: "(eu) → *meu*. *livros* es **masculino plural** → **meus** («míos»)." },
+        explica: "(eu) → *meu*. *livros* es **masculino plural** → **meus** («míos»).", espanol: "«Estos libros son **míos**.»" },
       { tipo: "completar", frase: "A ___ irmã mora em Lima.", resp: ["minha"], pista: "(eu)",
-        explica: "(eu) → *meu*. *irmã* es femenina → **minha**." },
+        explica: "(eu) → *meu*. *irmã* es femenina → **minha**.", espanol: "«**Mi** hermana vive en Lima.»" },
       { tipo: "completar", frase: "Os ___ filhos estudam muito.", resp: ["nossos"], pista: "(nós)",
-        explica: "(nós) → *nosso*. *filhos* es masculino plural → **nossos**." },
+        explica: "(nós) → *nosso*. *filhos* es masculino plural → **nossos**.", espanol: "«**Nuestros** hijos estudian mucho.»" },
       { tipo: "completar", frase: "A casa ___ é grande.", resp: ["deles"], pista: "(eles)",
-        explica: "(eles) → **deles** (de + eles), después del sustantivo." },
+        explica: "(eles) → **deles** (de + eles), después del sustantivo.", espanol: "«La casa **de ellos** es grande.»" },
       { tipo: "completar", frase: "Qual é o ___ nome?", resp: ["seu"], pista: "(você)",
-        explica: "(você) → *seu*. *nome* es masculino → **seu**. «¿Cuál es **tu** nombre?»" },
+        explica: "(você) → *seu*. *nome* es masculino → **seu**.", espanol: "«¿Cuál es **tu** nombre?»" },
       { tipo: "marcar", frase: "Un hombre habla de su mamá: ___ mãe.", opciones: ["minha", "meu"], resp: 0, oir: "minha mãe",
-        explica: "Concuerda con la **cosa** (*mãe*, femenina), no con quien habla → **minha**." },
+        explica: "Concuerda con la **cosa** (*mãe*, femenina), no con quien habla → **minha**.", espanol: "«mi mamá» → *minha mãe*." },
       { tipo: "marcar", frase: "Una mujer habla de su papá: ___ pai.", opciones: ["meu", "minha"], resp: 0, oir: "meu pai",
-        explica: "*pai* es masculino → **meu**, aunque hable una mujer." },
+        explica: "*pai* es masculino → **meu**, aunque hable una mujer.", espanol: "«mi papá» → *meu pai*." },
       { tipo: "marcar", frase: "*o carro dela* significa:", opciones: ["el carro de ella", "su carro (de él)", "tu carro"], resp: 0,
-        explica: "**dela** = de + ela = de **ella**." },
+        explica: "**dela** = de + ela = de **ella**.", espanol: "«el carro de ella» → *o carro dela*." },
       { tipo: "marcar", frase: "¿Por qué los brasileños prefieren *dele* en vez de *seu*?", opciones: ["Porque *seu* también puede ser «tu» y confunde", "Porque *seu* es incorrecto"], resp: 0,
-        explica: "*seu* sirve para *você* y para *ele*: *o seu carro* ¿es tu carro o el de él? Con **dele** no hay duda." },
+        explica: "*seu* sirve para *você* y para *ele*: *o seu carro* ¿es tu carro o el de él? Con **dele** no hay duda.", espanol: "En español pasa igual con «su»: *su carro* ¿de usted o de él?" },
       { tipo: "marcar", frase: "*O livro é meu* significa:", opciones: ["El libro es mío", "El libro es mi"], resp: 0,
-        explica: "Después de *ser*, **meu** = «mío». Antes del sustantivo (*meu livro*) = «mi»." },
+        explica: "Después de *ser*, **meu** = «mío». Antes del sustantivo (*meu livro*) = «mi».", espanol: "«El libro es mío» → *O livro é meu*." },
       { tipo: "marcar", frase: "Estas havaianas são ___. (nós)", opciones: ["nossas", "nossos", "nosso"], resp: 0,
-        explica: "*havaianas* es femenino plural → **nossas**." }
+        explica: "*havaianas* es femenino plural → **nossas**.", espanol: "«Estas sandalias son **nuestras**.»" },
+      { tipo: "completar", frase: "Minha mala é a vermelha. E a ___?", resp: ["sua"], pista: "la tuya (você)",
+        explica: "Reemplaza a *mala* (femenina) → **a sua**.", espanol: "«Mi maleta es la roja. ¿Y **la tuya**?»" },
+      { tipo: "completar", frase: "Meus amigos são alegres. E os ___?", resp: ["seus"], pista: "los tuyos (você)",
+        explica: "Reemplaza a *amigos* (masculino plural) → **os seus**.", espanol: "«Mis amigos son alegres. ¿Y **los tuyos**?»" },
+      { tipo: "completar", frase: "Tu trouxeste o ___ livro?", resp: ["teu"], pista: "(tu)",
+        explica: "Con **tu** → *teu*. *livro* es masculino → **teu**.", espanol: "«¿Trajiste **tu** libro?»" },
+      { tipo: "marcar", frase: "«¿Y la tuya? — La mía es negra» se dice:", opciones: ["E a sua? — A minha é preta.", "E a tua? — A mía é preta.", "E sua? — Minha é a preta."], resp: 0,
+        oir: "E a sua? — A minha é preta.", explica: "Cuando reemplaza a la cosa, el posesivo lleva artículo: **a sua**, **a minha**.",
+        espanol: "«la tuya» → *a sua* · «la mía» → *a minha*." }
     ]
   },
 
@@ -3317,6 +3348,308 @@ const LECCIONES = [
         explica: "**machucar-se** = lastimarse. *Você se machucou?* = ¿Te lastimaste?", espanol: "«lastimarse» → *machucar-se*." },
       { tipo: "marcar", frase: "*trocar-se* significa:", opciones: ["cambiarse de ropa", "equivocarse", "tocarse"], resp: 0, oir: "trocar-se",
         explica: "**trocar-se** = cambiarse de ropa (*trocar* = cambiar).", espanol: "«cambiarse» → *trocar-se*." }
+    ]
+  },
+
+  // ---------------------------- Básico 2 · Día 2 ----------------------------
+  {
+    id: "perfirreg", grupo: "curso", icono: "🔨", titulo: "Pretérito perfeito: regulares, -AIR e irregulares (fiz, pus, quis, soube)",
+    intro: "El pretérito perfeito es el pasado de lo que pasó y terminó: hablé, bebí, salí, hice. Aquí están los regulares, los verbos en -AIR (saí, caiu) y la tabla completa de irregulares de tu clase, cada uno comparado con el español.",
+    apuntes: [
+      { t: "Os regulares: FALAR, BEBER, DORMIR",
+        facil: "Para el pasado de un verbo regular, quita **-ar, -er, -ir** y pon la terminación de cada persona. Es como en español: *habl**é** → fal**ei***, *beb**í** → beb**i***, *dorm**í** → dorm**i***.",
+        tabla: { cab: ["", "FALAR", "BEBER", "DORMIR"], filas: [
+          ["eu", "falei", "bebi", "dormi"], ["você / ele / ela", "falou", "bebeu", "dormiu"],
+          ["nós", "falamos", "bebemos", "dormimos"], ["vocês / eles / elas", "falaram", "beberam", "dormiram"]] },
+        ej: [["Os alunos acabaram de comer e foram para a praia.", "Los alumnos terminaron de comer y se fueron a la playa."],
+             ["Nós jogamos futebol de praia na semana passada.", "Jugamos fútbol playa la semana pasada."], ["Ela limpou toda a casa antes de dar a festa.", "Ella limpió toda la casa antes de dar la fiesta."],
+             ["Eles comeram tudo que estava em cima da mesa.", "Ellos comieron todo lo que estaba sobre la mesa."], ["Nós perdemos a corrida de carros.", "Perdimos la carrera de autos."],
+             ["Eles decidiram ir para a festa da família.", "Ellos decidieron ir a la fiesta de la familia."], ["Vocês ouviram uma música no rádio ontem.", "Ustedes escucharon una canción en la radio ayer."]],
+        porque: "Fíjate en **ele**: **-ou** (fal**ou**), **-eu** (beb**eu**), **-iu** (dorm**iu**). Donde el español pone *-ó / -ió*, el portugués pone *-ou / -eu / -iu*.",
+        ojo: "**acabar de** + verbo = terminar de: *acabaram de comer* = terminaron de comer. Y con **nós**, el pasado es igual al presente (*falamos*): el contexto dice cuál es." },
+      { t: "Verbos en -AIR: saí, caiu, distraiu",
+        facil: "*sair* (salir), *cair* (caer) y *distrair* (distraer) llevan **tilde en la í** con *eu*, *nós* y *eles*. Esa tilde importa: *eu **saí*** (salí) no es lo mismo que *ele **sai*** (sale).",
+        tabla: { cab: ["", "SAIR", "CAIR", "Español"], filas: [
+          ["eu", "saí", "caí", "salí / me caí"], ["você / ele / ela", "saiu", "caiu", "salió / se cayó"],
+          ["nós", "saímos", "caímos", "salimos / nos caímos"], ["vocês / eles / elas", "saíram", "caíram", "salieron / se cayeron"]] },
+        ej: [["O menino caiu dentro do rio.", "El niño se cayó dentro del río."], ["Elas saíram muitas vezes durante a viagem.", "Ellas salieron muchas veces durante el viaje."],
+             ["Você se distraiu durante o exercício na escola.", "Te distrajiste durante el ejercicio en la escuela."], ["Joaquina saiu cedo hoje.", "Joaquina salió temprano hoy."],
+             ["Quando você saiu, eu cheguei.", "Cuando saliste, llegué yo."]],
+        porque: "La tilde dice que la **i** suena aparte y fuerte: *sa-**í**-mos*. Sin tilde, *sai* es el presente: *Ele sai às oito* = Él sale a las ocho. *saiu* y *caiu* no llevan tilde.",
+        ojo: "En la tabla verde de -AIR de tu clase faltan las tildes («sai, saimos, sairam»). Se escribe **saí, saímos, saíram**, como aparece bien en la tabla de irregulares." },
+      { t: "Verbos en -GAR y -CAR: cheguei, marquei",
+        facil: "Con **eu**, *chegar* y *marcar* cambian una letra para **no cambiar el sonido**: *che**gu**ei*, *mar**qu**ei*. ¡En español pasa lo mismo!: *lle**gu**é*, *mar**qu**é*.",
+        tabla: { cab: ["", "CHEGAR", "MARCAR"], filas: [
+          ["eu", "cheguei", "marquei"], ["você / ele / ela", "chegou", "marcou"], ["nós", "chegamos", "marcamos"], ["vocês / eles / elas", "chegaram", "marcaram"]] },
+        ej: [["Eu marquei nosso encontro, mas você não veio.", "Yo fijé nuestra cita, pero no viniste."], ["Paguei a conta e fui embora.", "Pagué la cuenta y me fui."],
+             ["Ontem eu toquei violão na festa.", "Ayer toqué guitarra en la fiesta."], ["Eu expliquei tudo para ela.", "Le expliqué todo a ella."]],
+        porque: "*chegei* se leería «cheyéi» (la **ge** suena *zh*) y *marcei* se leería «marséi». Por eso se escribe **gu** y **qu**. Solo con **eu**: *ele chegou*, *ele marcou*.",
+        ojo: "**marcar um encontro** = fijar una cita, quedar con alguien. *Marquei com ela às oito* = Quedé con ella a las ocho." },
+      { t: "Los irregulares: la tabla de tu clase",
+        facil: "Estos verbos **no siguen el modelo**: hay que memorizarlos. La buena noticia: **casi todos se parecen al español**. En cada fila, la primera forma es la de *eu*: léela pensando en español: *fiz* = hice, *pus* = puse, *quis* = quise.",
+        tabla: { cab: ["Verbo", "eu · ele / você", "nós · eles"], filas: [
+          ["dar", "dei · deu", "demos · deram"], ["estar", "estive · esteve", "estivemos · estiveram"],
+          ["fazer", "fiz · fez", "fizemos · fizeram"], ["ir / ser", "fui · foi", "fomos · foram"],
+          ["poder", "pude · pôde", "pudemos · puderam"], ["pôr", "pus · pôs", "pusemos · puseram"],
+          ["querer", "quis · quis", "quisemos · quiseram"], ["saber", "soube · soube", "soubemos · souberam"],
+          ["ter", "tive · teve", "tivemos · tiveram"], ["vir", "vim · veio", "viemos · vieram"]] },
+        porque: "**Truco para nós:** toma la forma de *eles* y cambia **-ram** por **-mos**: *fizeram → fizemos*, *puseram → pusemos*, *souberam → soubemos*, *vieram → viemos*. ¡Funciona con todos!",
+        ojo: "**ir** y **ser** son iguales en pasado, como en español (*fui, fue*). El contexto dice cuál: *Fui ao Rio* (ir) · *Fui muito feliz* (ser)." },
+      { t: "Más irregulares: caber, dizer, ler, trazer, ver",
+        facil: "Tu clase trae una lista con más irregulares. Aquí están conjugados. *ler* y *ver* son cortitos y casi iguales al español.",
+        tabla: { cab: ["Verbo", "eu · ele / você", "nós · eles"], filas: [
+          ["caber", "coube · coube", "coubemos · couberam"], ["dizer", "disse · disse", "dissemos · disseram"],
+          ["ler", "li · leu", "lemos · leram"], ["trazer", "trouxe · trouxe", "trouxemos · trouxeram"], ["ver", "vi · viu", "vimos · viram"]] },
+        ej: [["Meu carro não coube ali.", "Mi auto no cupo ahí."], ["Ele fez como eu disse a ele.", "Él hizo lo que le dije."],
+             ["Eu li todos os livros da Clarice Lispector.", "Leí todos los libros de Clarice Lispector."], ["Nós trouxemos chocolate para você.", "Te trajimos chocolate."],
+             ["Eu o vi ontem.", "Lo vi ayer."]],
+        porque: "**trouxe** se lee *tróusi*: la **x** suena **s**. Y **disse** va con doble **s** (*dísi*).",
+        ojo: "**caber** = caber, entrar en un espacio: *A mala não coube no carro* = La maleta no cupo en el auto." },
+      { t: "Piensa en español: yo hice → eu fiz",
+        facil: "Compara la forma de **yo** en los dos idiomas. Casi siempre hay un parecido que te ayuda a recordarla.",
+        tabla: { cab: ["Español (yo)", "Português (eu)", "La pista"], filas: [
+          ["hice", "fiz", "h → f (hacer → fazer)"], ["puse", "pus", "se cae la -e"], ["quise", "quis", "se cae la -e"],
+          ["supe", "soube", "u → ou · p → b"], ["cupe", "coube", "igual que soube"], ["traje", "trouxe", "a → ou · j → x"],
+          ["dije", "disse", "j → ss"], ["tuve · estuve", "tive · estive", "u → i"], ["pude", "pude", "¡igual!"],
+          ["vine", "vim", "-ne → -m"], ["fui · di · vi · leí", "fui · dei · vi · li", "casi iguales"]] },
+        porque: "Con **ele**, varios cambian solo una vocal: *fiz → **fez***, *pus → **pôs***, *pude → **pôde***, *tive → **teve***, *estive → **esteve***. Y otros son iguales a *eu*: *quis, soube, coube, trouxe, disse*.",
+        ojo: "Ninguno lleva las terminaciones regulares: nunca *fazeu*, *trazeu* ni *sabeu*." },
+      { t: "Trampas: pode o pôde, vi o vim, sai o saí",
+        facil: "Algunas formas se parecen muchísimo. **Una tilde o una letra** cambian el significado.",
+        tabla: { cab: ["Português", "Español", "¿Cuándo?"], filas: [
+          ["ele pode", "él puede", "presente"], ["ele pôde", "él pudo", "pasado"], ["eu vi", "yo vi (ver)", "pasado"], ["eu vim", "yo vine (vir)", "pasado"],
+          ["ele viu", "él vio (ver)", "pasado"], ["ele veio", "él vino (vir)", "pasado"], ["eles viram", "ellos vieron (ver)", "pasado"],
+          ["eles vieram", "ellos vinieron (vir)", "pasado"], ["ele sai", "él sale", "presente"], ["eu saí", "yo salí", "pasado"],
+          ["eu fui", "yo fui", "pasado"], ["ele foi", "él fue", "pasado"]] },
+        porque: "*pôde* lleva **^** justamente para no confundirse con *pode*. En tu clase, *Maxime **pôde** aprender português em 30 dias* está traducido «Maxime **puede**», pero es «Maxime **pudo**» (pasado).",
+        ojo: "**vimos** sirve para dos: «vimos» (*ver*, pasado) y «venimos» (*vir*, presente). *Ontem vimos um filme* = Ayer vimos una película · *Nós vimos de Lima* = Venimos de Lima." },
+      { t: "Tu y vós: las formas de los libros", extra: true,
+        facil: "En la tabla de tu clase aparecen **tu** y **vós**. *tu* se usa en algunas regiones de Brasil; *vós* solo en textos antiguos o religiosos. Hay un truco para formarlos todos.",
+        tabla: { cab: ["eles", "tu", "vós"], filas: [
+          ["trabalharam", "trabalhaste", "trabalhastes"], ["escreveram", "escreveste", "escrevestes"],
+          ["assistiram", "assististe", "assististes"], ["fizeram", "fizeste", "fizestes"], ["quiseram", "quiseste", "quisestes"],
+          ["vieram", "vieste", "viestes"]] },
+        porque: "**Truco:** toma la forma de *eles*, quita **-ram** y pon **-ste**: *fizeram → fize- → **fizeste***. Para *vós* agrega una **s**: *fizestes*. En español también se parece: *hiciste, quisiste, viniste*.",
+        ojo: "Al hablar, en casi todo Brasil se usa **você**: *Você fez?* en lugar de *Tu fizeste?*" },
+      { t: "Exemplos do curso", extra: true,
+        facil: "Los ejemplos de tu clase con su traducción. Fíjate en el verbo en negrita de cada uno.",
+        ej: [["Eu estive em Nova York no último verão.", "Estuve en Nueva York el verano pasado."],
+             ["Eles tentaram me fazer ir para a reabilitação, eu disse não.", "Intentaron hacerme ir a rehabilitación, yo dije que no."],
+             ["Maxime pôde aprender português em 30 dias.", "Maxime pudo aprender portugués en 30 días."], ["Nós pusemos nossas bolsas na mesa.", "Pusimos nuestras carteras en la mesa."],
+             ["Em você encontrei tudo que eu sempre quis.", "En ti encontré todo lo que siempre quise."], ["Eu sempre soube que você era um problema.", "Siempre supe que eras un problema."],
+             ["Eles tiveram que cancelar a reunião.", "Tuvieron que cancelar la reunión."], ["Eu vim de lá pequenininho.", "Vine de allá chiquitito."]],
+        porque: "Dos traducciones de tu clase están mal: *Eu **o** vi ontem* es «**Lo** vi ayer» (*o* = lo), no «Te vi»; y *você **era*** es «**eras**», no «eres».",
+        consejos: ["*Eles tentaram me fazer ir para a reabilitação, eu disse não* es la letra de *Rehab*, de Amy Winehouse, traducida al portugués."] }
+    ],
+    resolver: {
+      p: "Para poner un verbo en perfeito, tres pasos:",
+      pasos: ["**Paso 1: ¿es irregular?** Mira la lista: *dar, estar, fazer, ir, ser, poder, pôr, querer, saber, ter, vir, caber, dizer, ler, trazer, ver*. Si está, piensa en el español: *hice → fiz*.",
+              "**Paso 2: si es irregular, mira la persona:** eu → *fiz* · ele → *fez* · eles → *fizeram* · nós → cambia *-ram* por **-mos** → *fizemos*.",
+              "**Paso 3: si es regular:** -ar → *-ei, -ou, -amos, -aram* · -er → *-i, -eu, -emos, -eram* · -ir → *-i, -iu, -imos, -iram*. Si termina en **-air**: ¡tilde! *saí, saímos, saíram*."],
+      resueltos: [
+        { f: "Ontem eu ___ um bolo de chocolate. (fazer)", r: "fiz", x: "Paso 1: *fazer* es irregular. «yo hice» → **fiz**.", es: "«Ayer **hice** una torta de chocolate.»" },
+        { f: "Ela ___ a chave na bolsa. (pôr)", r: "pôs", x: "Paso 2: *pôr* con ela → **pôs** (con ^), como «puso».", es: "«Ella **puso** la llave en la cartera.»" },
+        { f: "Nós ___ a verdade ontem. (saber)", r: "soubemos", x: "Paso 2: eles *souberam* → cambia *-ram* por *-mos* → **soubemos** (supimos).", es: "«**Supimos** la verdad ayer.»" },
+        { f: "Eu ___ de casa às sete. (sair)", r: "saí", x: "Paso 3: *sair* termina en -air: eu → **saí**, con tilde.", es: "«**Salí** de casa a las siete.»" }],
+      consejos: ["**El truco final:** de *eles* a *nós*, cambia **-ram** por **-mos**: *fizeram → fizemos*, *vieram → viemos*, *disseram → dissemos*.",
+                 "**Resumen:** fiz / fez · pus / pôs · pude / pôde · quis · soube · coube · trouxe · disse · tive / teve · estive / esteve · vim / veio · vi / viu · dei / deu · li / leu · fui / foi."]
+    },
+    items: [
+      { pt: "falei", es: "hablé" }, { pt: "bebeu", es: "bebió, tomó" }, { pt: "dormiram", es: "durmieron" }, { pt: "saí", es: "salí" },
+      { pt: "caiu", es: "se cayó" }, { pt: "cheguei", es: "llegué" }, { pt: "marquei", es: "fijé, marqué" }, { pt: "dei", es: "di" },
+      { pt: "fiz", es: "hice" }, { pt: "fez", es: "hizo" }, { pt: "pus", es: "puse" }, { pt: "pôs", es: "puso" }, { pt: "quis", es: "quise, quiso" },
+      { pt: "soube", es: "supe, supo" }, { pt: "coube", es: "cupe, cupo" }, { pt: "trouxe", es: "traje, trajo" }, { pt: "disse", es: "dije, dijo" },
+      { pt: "li", es: "leí" }, { pt: "leu", es: "leyó" }, { pt: "viu", es: "vio" }, { pt: "vim", es: "vine" }, { pt: "veio", es: "vino" },
+      { pt: "pude", es: "pude" }, { pt: "pôde", es: "pudo" }, { pt: "tive", es: "tuve" }, { pt: "estive", es: "estuve" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "Ontem eu ___ o jantar.", resp: ["fiz"], pista: "fazer",
+        explica: "*fazer* es irregular: eu → **fiz** (hice).", espanol: "«Ayer **hice** la cena.»" },
+      { tipo: "completar", frase: "Ela ___ o celular na mesa.", resp: ["pôs"], pista: "pôr",
+        explica: "*pôr* con ela → **pôs** (puso), con acento circunflejo.", espanol: "«Ella **puso** el celular en la mesa.»" },
+      { tipo: "completar", frase: "Eu não ___ ir à festa.", resp: ["pude"], pista: "poder",
+        explica: "*poder* con eu → **pude** (igual que en español).", espanol: "«No **pude** ir a la fiesta.»" },
+      { tipo: "completar", frase: "Você ___ a notícia?", resp: ["soube"], pista: "saber",
+        explica: "*saber* con você → **soube** (igual que con eu).", espanol: "«¿**Supiste** la noticia?»" },
+      { tipo: "completar", frase: "Eles ___ presentes para todos.", resp: ["trouxeram"], pista: "trazer",
+        explica: "*trazer* con eles → **trouxeram** (trajeron).", espanol: "«Ellos **trajeron** regalos para todos.»" },
+      { tipo: "completar", frase: "Eu ___ a verdade para ele.", resp: ["disse"], pista: "dizer",
+        explica: "*dizer* con eu → **disse** (dije).", espanol: "«Le **dije** la verdad.»" },
+      { tipo: "completar", frase: "Nós ___ um livro muito bom.", resp: ["lemos"], pista: "ler",
+        explica: "*ler* con nós → **lemos** (leímos).", espanol: "«**Leímos** un libro muy bueno.»" },
+      { tipo: "completar", frase: "Você ___ o jogo ontem?", resp: ["viu"], pista: "ver",
+        explica: "*ver* con você → **viu** (viste). Ojo: *veio* es de *vir* (vino).", espanol: "«¿**Viste** el partido ayer?»" },
+      { tipo: "completar", frase: "Eu ___ de ônibus para a aula.", resp: ["vim"], pista: "vir",
+        explica: "*vir* con eu → **vim** (vine). Ojo: *vi* es de *ver*.", espanol: "«**Vine** en bus a la clase.»" },
+      { tipo: "completar", frase: "Ela ___ uma festa no sábado.", resp: ["deu"], pista: "dar",
+        explica: "*dar* con ela → **deu** (dio).", espanol: "«Ella **dio** una fiesta el sábado.»" },
+      { tipo: "completar", frase: "Ontem eu ___ de casa às oito.", resp: ["saí"], pista: "sair",
+        explica: "-air con eu → **saí**, con tilde (sin tilde, *sai* es «sale»).", espanol: "«Ayer **salí** de casa a las ocho.»" },
+      { tipo: "completar", frase: "O menino ___ da bicicleta.", resp: ["caiu"], pista: "cair",
+        explica: "*cair* con ele → **caiu** (sin tilde).", espanol: "«El niño **se cayó** de la bicicleta.»" },
+      { tipo: "completar", frase: "Eu ___ uma reunião para segunda.", resp: ["marquei"], pista: "marcar",
+        explica: "-car con eu → **qu**: mar**qu**ei.", espanol: "«**Fijé** una reunión para el lunes.»" },
+      { tipo: "completar", frase: "Nós ___ que trabalhar no domingo.", resp: ["tivemos"], pista: "ter",
+        explica: "*ter* con nós → **tivemos** (tuvimos).", espanol: "«**Tuvimos** que trabajar el domingo.»" },
+      { tipo: "marcar", frase: "«Él pudo venir» se dice:", opciones: ["Ele pôde vir.", "Ele pode vir.", "Ele pudo vir."], resp: 0, oir: "Ele pôde vir.",
+        explica: "**pôde** (con ^) = pudo. *pode* = puede (presente).", espanol: "«Él pudo venir» → *Ele pôde vir*." },
+      { tipo: "marcar", frase: "*Eu vim* significa:", opciones: ["Yo vine", "Yo vi", "Yo veo"], resp: 0, oir: "Eu vim",
+        explica: "**vim** = vine (*vir*). *vi* = vi (*ver*).", espanol: "«Yo vine» → *Eu vim*." },
+      { tipo: "marcar", frase: "*Ele veio* significa:", opciones: ["Él vino", "Él vio", "Él ve"], resp: 0, oir: "Ele veio",
+        explica: "**veio** = vino (*vir*). «Él vio» es *ele viu*.", espanol: "«Él vino» → *Ele veio*." },
+      { tipo: "marcar", frase: "«Quise ayudar» se dice:", opciones: ["Eu quis ajudar.", "Eu quise ajudar.", "Eu queri ajudar."], resp: 0, oir: "Eu quis ajudar.",
+        explica: "*querer* con eu → **quis** (sin la -e del español).", espanol: "«Quise ayudar» → *Eu quis ajudar*." },
+      { tipo: "marcar", frase: "«Hicieron la tarea» se dice:", opciones: ["Eles fizeram a lição.", "Eles fazeram a lição.", "Eles hicieram a lição."], resp: 0,
+        oir: "Eles fizeram a lição.", explica: "*fazer* con eles → **fizeram** (raíz *fiz-*).", espanol: "«Hicieron la tarea» → *Eles fizeram a lição*." },
+      { tipo: "marcar", frase: "¿Cuál está bien escrita?", opciones: ["Nós saímos cedo.", "Nós saimos cedo.", "Nós salimos cedo."], resp: 0, oir: "Nós saímos cedo.",
+        explica: "*sair* con nós → **saímos**, con tilde en la í.", espanol: "«Salimos temprano» → *Nós saímos cedo*." },
+      { tipo: "marcar", frase: "«Mi auto no cupo» se dice:", opciones: ["Meu carro não coube.", "Meu carro não cabeu.", "Meu carro não cupo."], resp: 0,
+        oir: "Meu carro não coube.", explica: "*caber* es irregular: **coube** (cupe, cupo).", espanol: "«No cupo» → *não coube*." }
+    ]
+  },
+  {
+    id: "preposicoes", grupo: "curso", icono: "🧩", titulo: "Preposições e verbos com preposição (gostar de, pensar em, sonhar com)",
+    intro: "Las preposiciones son las palabritas que unen: de, em, com, sem, até... Casi todas se parecen al español. Lo difícil es que algunos verbos piden una preposición distinta: gostar DE, precisar DE, pensar EM, sonhar COM.",
+    apuntes: [
+      { t: "As preposições simples",
+        facil: "Una **preposición** es una palabra cortita que **une** y dice dónde, con quién, hasta cuándo... La mayoría se escribe **igual o casi igual** que en español. Abajo te digo cuáles cambian.",
+        tabla: { cab: ["Português", "Español", "Exemplo"], filas: [
+          ["a", "a", "Ele vai a Roma no próximo mês."], ["ante", "ante", "Ante tantos problemas, não vemos uma solução."],
+          ["após", "después de", "Eles partiram após duas semanas."], ["até", "hasta", "Vão ficar até o próximo ano."],
+          ["com", "con", "Pablo saiu com a namorada."], ["contra", "contra", "Somos contra o aumento da gasolina."],
+          ["de", "de", "Eu sou de Pernambuco."], ["desde", "desde", "Ela está aqui desde a semana passada."],
+          ["em", "en", "Querem ficar em casa no fim de semana."], ["entre", "entre", "Copacabana fica entre Ipanema e o Leme."],
+          ["para", "para", "Nós vamos para a praia."], ["perante", "ante, delante de", "Ele falou perante o público."],
+          ["por", "por", "Comprei a calça por R$ 79,90."], ["sem", "sin", "Você saiu sem guarda-chuva?"],
+          ["sob", "bajo, debajo de", "O gato dorme sob a mesa."], ["sobre", "sobre, acerca de", "Sobre o que vocês estão falando?"]] },
+        porque: "Las que más cambian son seis: **em** (en), **com** (con), **sem** (sin), **até** (hasta), **após** (después de) y **sob** (bajo). Las demás se escriben igual que en español.",
+        ojo: "**sob** y **sobre** son opuestas: *sob a mesa* = **debajo** de la mesa · *sobre a mesa* = **encima** de la mesa. Al hablar se dice más *embaixo da mesa* y *em cima da mesa*." },
+      { t: "Até, desde, após, sobre: cómo se usan",
+        facil: "Estas cuatro aparecen muchísimo. Mira qué significan y en qué frases las vas a oír.",
+        ej: [["Até logo! Até amanhã!", "¡Hasta luego! ¡Hasta mañana!"], ["Fiquei na praia até as seis.", "Me quedé en la playa hasta las seis."],
+             ["Moro em Lima desde criança.", "Vivo en Lima desde niño."], ["Após o almoço, voltamos ao trabalho.", "Después del almuerzo, volvimos al trabajo."],
+             ["Depois do almoço, voltamos ao trabalho.", "Después del almuerzo, volvimos al trabajo."], ["Vamos falar sobre o filme.", "Vamos a hablar sobre la película."],
+             ["Até a minha avó usa celular!", "¡Hasta mi abuela usa celular!"]],
+        porque: "**após** es un poco formal: al hablar se dice **depois de** (*depois do almoço*). Y **até** también es «incluso», como el «hasta» del español: *Até a minha avó usa celular*.",
+        ojo: "«De ... a ...» con horas: **das** nove **às** seis (con artículo). Con días: **de** segunda **a** sexta." },
+      { t: "COM + pronombre: comigo, conosco",
+        facil: "En español decimos *conmigo* y *contigo*. En portugués también se juntan: **comigo** (conmigo) y **conosco** (con nosotros). Con *você* no se juntan: **com você**.",
+        tabla: { cab: ["Português", "Español"], filas: [
+          ["comigo", "conmigo"], ["com você", "contigo, con usted"], ["contigo", "contigo (con tu)"], ["com ele · com ela", "con él · con ella"],
+          ["conosco", "con nosotros"], ["com a gente", "con nosotros (al hablar)"], ["com vocês", "con ustedes"], ["com eles · com elas", "con ellos · con ellas"]] },
+        ej: [["Você quer ir comigo ao cinema?", "¿Quieres ir conmigo al cine?"], ["Ontem Jonathan sonhou com você!", "¡Ayer Jonathan soñó contigo!"],
+             ["Eles vão viajar conosco.", "Ellos van a viajar con nosotros."], ["Vem com a gente!", "¡Ven con nosotros!"]],
+        porque: "**conosco** viene de *com + nós*: se escribe con una sola **n** en Brasil (en Portugal: *connosco*).",
+        ojo: "Nunca digas *com mim*: es **comigo**. Y en lugar de *com nós*, di **conosco** o *com a gente*." },
+      { t: "Verbos que piden preposición",
+        facil: "Algunos verbos **siempre** van con su preposición, como una pareja: *gostar **de***, *pensar **em***. Si la quitas, la frase queda mal. Apréndelos **juntos**, de a dos.",
+        tabla: { cab: ["Verbo + preposición", "Español", "Exemplo"], filas: [
+          ["gostar de", "gustar", "Gosto de café."], ["precisar de", "necesitar", "Preciso de ajuda."], ["lembrar de", "acordarse de", "Lembro de você."],
+          ["esquecer de", "olvidarse de", "Esqueci de ligar."], ["terminar de", "terminar de", "Terminei de comer."], ["morar em", "vivir en", "Moro em Lima."],
+          ["pensar em", "pensar en", "Penso em você."], ["chegar a · em", "llegar a", "Cheguei ao hotel. · Cheguei no hotel."], ["começar a", "empezar a", "Comecei a estudar."],
+          ["aprender a", "aprender a", "Aprendi a nadar."], ["ir · voltar para", "ir · volver a (adónde)", "Voltei para casa."],
+          ["ir · voltar de", "ir · volver en (transporte)", "Fui de avião."], ["sonhar com", "soñar con", "Sonhei com o mar."], ["sonhar em + verbo", "soñar con + verbo", "Sonho em morar no Brasil."]] },
+        porque: "Muchos son **iguales al español**: *pensar **em*** (pensar en), *terminar **de***, *começar **a***. Los que cambian están en el bloque siguiente: ¡ahí está la trampa!",
+        ojo: "**chegar**: al hablar, en Brasil se usa **em** (*cheguei **no** hotel*); al escribir, **a** (*cheguei **ao** hotel*). Las dos están bien." },
+      { t: "Piensa en español: los que cambian",
+        facil: "Estos son los que más fallamos los hispanohablantes, porque en español llevan **otra preposición o ninguna**.",
+        tabla: { cab: ["Español", "Português", "Exemplo"], filas: [
+          ["gustar (sin preposición)", "gostar **de**", "*Gosto de praia.* = Me gusta la playa."], ["necesitar (sin preposición)", "precisar **de**", "*Preciso de um táxi.* = Necesito un taxi."],
+          ["soñar **con** + verbo", "sonhar **em** + verbo", "*Sonho em viajar.* = Sueño con viajar."], ["ir **en** bus", "ir **de** ônibus", "*Vou de metrô.* = Voy en metro."],
+          ["volver **en** Uber", "voltar **de** Uber", "*Voltei de Uber.* = Volví en Uber."], ["enamorarse **de**", "apaixonar-se **por**", "*Ela se apaixonou por ele.*"],
+          ["preocuparse **por**", "preocupar-se **com**", "*Não se preocupe com isso.*"], ["dejar **de**", "parar **de**", "*Parei de fumar.* = Dejé de fumar."],
+          ["estar de acuerdo **con**", "concordar **com**", "*Concordo com você.*"]] },
+        porque: "*Gosto **de** café* suena raro en español, pero **gostar** siempre lleva **de**: es la pareja más importante del portugués. Lo mismo **precisar de** con cosas.",
+        ojo: "En tu clase, *Eles sonham em morar no Brasil* está traducido «sueñan **en** vivir», pero en español se dice «sueñan **con** vivir». Y *voltar de Uber* es «volver **en** Uber»." },
+      { t: "¿Con verbo o con cosa? aprender a, precisar de",
+        facil: "A veces la preposición depende de **lo que viene después**: si es **un verbo** o **una cosa**. Mira estos cuatro:",
+        tabla: { cab: ["Verbo", "+ verbo", "+ cosa"], filas: [
+          ["aprender", "Aprendi **a** nadar.", "Aprendi português. (sin *a*)"], ["terminar", "Terminei **de** ler.", "Terminei o livro. (sin *de*)"],
+          ["começar", "Comecei **a** trabalhar.", "Comecei o curso. (sin *a*)"], ["precisar", "Preciso estudar. (sin *de*)", "Preciso **de** dinheiro."]] },
+        ej: [["Valéria aprendeu português.", "Valeria aprendió portugués."], ["Eu terminei o livro.", "Terminé el libro."], ["Ele precisa aprender a dirigir.", "Él necesita aprender a manejar."]],
+        porque: "**precisar** funciona al revés: con una **cosa** lleva **de** (*preciso de dinheiro*), pero con un **verbo** el *de* se cae (*preciso estudar*). Por eso en tu clase dice *Ele precisa aprender a dirigir*, sin *de*.",
+        ojo: "**gostar de** no cambia: *Gosto **de** ler* (verbo) y *Gosto **de** livros* (cosa). Siempre con *de*." },
+      { t: "Preposición + artículo = contração",
+        facil: "Cuando después de la preposición viene **o, a, os, as**, se juntan en una sola palabra (como *del* y *al* en español). Con **com** no se juntan.",
+        tabla: { cab: ["Unión", "Resultado", "Exemplo"], filas: [
+          ["de + o · a", "do · da", "Gosto do Brasil. · Venho da praia."], ["em + o · a", "no · na", "Penso na família. · Moro no centro."],
+          ["a + o · a", "ao · à", "Vou ao banco. · Cheguei à escola."], ["por + o · a", "pelo · pela", "Passamos pela rua das Flores."],
+          ["com + o · a", "com o · com a", "Sonhei com o mar. (no se juntan)"]] },
+        porque: "*Nós gostamos **das** aulas de português*: primero el verbo pide **de**, después viene el artículo **as** → de + as = **das**.",
+        ojo: "En la tabla verde de contrações de tu clase, la columna en español tiene errores: *de + o* es «**del**» (no «de lo»), *em + o* es «**en el**» (no «en lo») y *por + o* es «**por el**» (no «por lo»)." },
+      { t: "Exemplos do curso", extra: true,
+        facil: "Los ejemplos de tu clase con la traducción. Mira la pareja verbo + preposición de cada uno.",
+        ej: [["Nós gostamos das aulas de português em grupo!", "¡Nos gustan las clases de portugués en grupo!"], ["Eu fui para a Bahia mês passado.", "Fui a Bahía el mes pasado."],
+             ["Ele vai de avião para São Paulo.", "Él va en avión a São Paulo."], ["Estou cansado, vou voltar para casa.", "Estoy cansado, voy a volver a casa."],
+             ["Não se preocupe, vou voltar de Uber.", "No te preocupes, voy a volver en Uber."], ["Jonas chegou na Suíça ontem.", "Jonas llegó a Suiza ayer."],
+             ["Não se esqueça de mim!", "¡No te olvides de mí!"], ["Clara mora em Copacabana.", "Clara vive en Copacabana."],
+             ["John vai começar a estudar português com aulas particulares.", "John va a empezar a estudiar portugués con clases particulares."],
+             ["Quero aprender a andar de bicicleta.", "Quiero aprender a andar en bicicleta."], ["Marie está pensando em viajar.", "Marie está pensando en viajar."],
+             ["Eles sonham em morar no Brasil.", "Ellos sueñan con vivir en Brasil."]],
+        porque: "*aulas privadas* (como dice tu clase) también se dice **aulas particulares**: clases particulares." }
+    ],
+    resolver: {
+      p: "Para elegir la preposición correcta, tres pasos:",
+      pasos: ["**Paso 1: ¿el verbo tiene pareja?** Búscala en la lista: *gostar **de***, *precisar **de***, *pensar **em***, *morar **em***, *sonhar **com***, *começar **a***...",
+              "**Paso 2: ¿después viene un verbo o una cosa?** *aprender **a** nadar* pero *aprender português*; *preciso **de** ajuda* pero *preciso estudar*.",
+              "**Paso 3: ¿viene un artículo (o, a, os, as)?** Júntalos: de + o = **do**, em + a = **na**, a + o = **ao**, por + a = **pela**. Con *com* no se juntan."],
+      resueltos: [
+        { f: "Eu gosto ___ praia.", r: "da", x: "Paso 1: *gostar* pide **de**. Paso 3: viene *a praia* → de + a = **da**.", es: "«Me gusta **la** playa.»" },
+        { f: "Ela sempre pensa ___ família.", r: "na", x: "Paso 1: *pensar* pide **em**. Paso 3: viene *a família* → em + a = **na**.", es: "«Ella siempre piensa **en la** familia.»" },
+        { f: "Quero aprender ___ dirigir.", r: "a", x: "Paso 2: después viene un verbo (*dirigir*) → *aprender* **a**.", es: "«Quiero aprender **a** manejar.»" },
+        { f: "Ontem eu sonhei ___ você!", r: "com", x: "Paso 1: *sonhar* + persona → **com**. Sin artículo, no se junta nada.", es: "«¡Ayer soñé **contigo**!»" }],
+      consejos: ["**El truco final:** aprende los verbos **en pareja**, como si fueran una sola palabra: *gostar de, precisar de, pensar em, morar em, sonhar com*.",
+                 "**Resumen:** em = en · com = con · sem = sin · até = hasta · após = después de · sob = bajo · comigo · conosco."]
+    },
+    items: [
+      { pt: "após", es: "después de" }, { pt: "até", es: "hasta" }, { pt: "com", es: "con" }, { pt: "contra", es: "contra" }, { pt: "desde", es: "desde" },
+      { pt: "em", es: "en" }, { pt: "entre", es: "entre" }, { pt: "perante", es: "ante, delante de" }, { pt: "sem", es: "sin" }, { pt: "sob", es: "bajo, debajo de" },
+      { pt: "sobre", es: "sobre, acerca de" }, { pt: "comigo", es: "conmigo" }, { pt: "conosco", es: "con nosotros" }, { pt: "gostar de", es: "gustar" },
+      { pt: "precisar de", es: "necesitar" }, { pt: "pensar em", es: "pensar en" }, { pt: "sonhar com", es: "soñar con" }, { pt: "morar em", es: "vivir en" },
+      { pt: "concordar com", es: "estar de acuerdo con" }, { pt: "parar de", es: "dejar de" }, { pt: "apaixonar-se por", es: "enamorarse de" },
+      { pt: "o guarda-chuva", es: "el paraguas" }, { pt: "aulas particulares", es: "clases particulares" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "Eu gosto muito ___ chocolate.", resp: ["de"], pista: "gustar",
+        explica: "*gostar* siempre pide **de**.", espanol: "«Me gusta mucho el chocolate.»" },
+      { tipo: "completar", frase: "Ela gosta ___ praia.", resp: ["da"], pista: "de + a",
+        explica: "*gostar* **de** + *a praia* → **da**.", espanol: "«A ella le gusta la playa.»" },
+      { tipo: "completar", frase: "Nós moramos ___ Lima.", resp: ["em"], pista: "vivir en",
+        explica: "*morar* pide **em**. *Lima* no lleva artículo → **em** solo.", espanol: "«Vivimos **en** Lima.»" },
+      { tipo: "completar", frase: "Eu penso muito ___ meus filhos.", resp: ["nos"], pista: "em + os",
+        explica: "*pensar* **em** + *os meus filhos* → **nos**.", espanol: "«Pienso mucho **en mis** hijos.»" },
+      { tipo: "completar", frase: "Preciso ___ um táxi agora.", resp: ["de"], pista: "necesitar",
+        explica: "*precisar* + cosa → **de** (en español «necesito un taxi», sin preposición).", espanol: "«Necesito un taxi ahora.»" },
+      { tipo: "completar", frase: "Você quer ir ___ ao cinema?", resp: ["comigo"], pista: "conmigo",
+        explica: "«conmigo» = **comigo** (nunca *com mim*).", espanol: "«¿Quieres ir **conmigo** al cine?»" },
+      { tipo: "completar", frase: "Eles vão viajar ___ no domingo.", resp: ["conosco"], pista: "con nosotros",
+        explica: "«con nosotros» = **conosco**.", espanol: "«Ellos van a viajar **con nosotros** el domingo.»" },
+      { tipo: "completar", frase: "Você saiu ___ guarda-chuva?", resp: ["sem"], pista: "sin",
+        explica: "«sin» = **sem**.", espanol: "«¿Saliste **sin** paraguas?»" },
+      { tipo: "completar", frase: "Vou ficar aqui ___ domingo.", resp: ["até"], pista: "hasta",
+        explica: "«hasta» = **até**.", espanol: "«Me voy a quedar aquí **hasta** el domingo.»" },
+      { tipo: "completar", frase: "Quero aprender ___ nadar.", resp: ["a"], pista: "aprender + verbo",
+        explica: "*aprender* + verbo → **a**.", espanol: "«Quiero aprender **a** nadar.»" },
+      { tipo: "completar", frase: "Terminei ___ ler o livro.", resp: ["de"], pista: "terminar + verbo",
+        explica: "*terminar* + verbo → **de**, igual que en español.", espanol: "«Terminé **de** leer el libro.»" },
+      { tipo: "completar", frase: "Ontem sonhei ___ você.", resp: ["com"], pista: "soñar con",
+        explica: "*sonhar* + persona → **com**.", espanol: "«Ayer soñé **contigo**.»" },
+      { tipo: "completar", frase: "Ele sonha ___ morar no Brasil.", resp: ["em"], pista: "soñar con + verbo",
+        explica: "*sonhar* + verbo → **em** (en español: soñar **con**).", espanol: "«Él sueña **con** vivir en Brasil.»" },
+      { tipo: "completar", frase: "Vou ___ ônibus para o trabalho.", resp: ["de"], pista: "ir en bus",
+        explica: "Transporte → **de**: *de ônibus, de carro, de avião*.", espanol: "«Voy **en** bus al trabajo.»" },
+      { tipo: "marcar", frase: "«Me gusta el café» se dice:", opciones: ["Eu gosto de café.", "Eu gosto o café.", "Me gosta o café."], resp: 0, oir: "Eu gosto de café.",
+        explica: "*gostar* se conjuga con **eu** y pide **de**.", espanol: "«Me gusta el café» → *Eu gosto de café*." },
+      { tipo: "marcar", frase: "«Necesito ayuda» se dice:", opciones: ["Preciso de ajuda.", "Preciso ajuda.", "Preciso em ajuda."], resp: 0, oir: "Preciso de ajuda.",
+        explica: "*precisar* + cosa → **de**.", espanol: "«Necesito ayuda» → *Preciso de ajuda*." },
+      { tipo: "marcar", frase: "*sob a mesa* significa:", opciones: ["debajo de la mesa", "encima de la mesa", "sin la mesa"], resp: 0, oir: "sob a mesa",
+        explica: "**sob** = bajo, debajo. *sobre* = encima.", espanol: "«debajo de la mesa» → *sob a mesa* (o *embaixo da mesa*)." },
+      { tipo: "marcar", frase: "«Estoy de acuerdo contigo» se dice:", opciones: ["Concordo com você.", "Concordo você.", "Concordo em você."], resp: 0, oir: "Concordo com você.",
+        explica: "*concordar* pide **com**.", espanol: "«Estoy de acuerdo contigo» → *Concordo com você*." },
+      { tipo: "marcar", frase: "*após o almoço* significa:", opciones: ["después del almuerzo", "antes del almuerzo", "durante el almuerzo"], resp: 0, oir: "após o almoço",
+        explica: "**após** = después de (al hablar: *depois do almoço*).", espanol: "«después del almuerzo» → *após o almoço*." },
+      { tipo: "marcar", frase: "¿Cuál está bien?", opciones: ["Gosto de ler.", "Gosto ler.", "Gosto a ler."], resp: 0, oir: "Gosto de ler.",
+        explica: "*gostar* lleva **de** también antes de un verbo.", espanol: "«Me gusta leer» → *Gosto de ler*." }
     ]
   },
 
@@ -5469,6 +5802,10 @@ const CLASES = [
     temas: ["A Fábula da Corrupção", "Os números em português", "Diálogo em dupla – Vamos praticar os números", "As horas",
             "Pronomes reflexivos", "Pronomes reflexivos / Desafio em duplas"],
     lecciones: ["numeros", "ordinais", "horas", "reflexivos"] },
+  { nivel: "Básico 2", dia: 2,
+    temas: ["Pretérito perfeito do indicativo", "Estudo de verbos pretérito perfeito", "Desafio pretérito perfeito", "Pronomes possessivos",
+            "Preposições", "Exame parcial"],
+    lecciones: ["perfirreg", "posesivos", "preposicoes"] },
   { nivel: "Básico 3", dia: 1,
     temas: ["As estações do ano", "Pretérito imperfeito do indicativo", "Pretérito perfeito e imperfeito", "Atividade com pretérito imperfeito do indicativo",
             "Desafio", "Comparativo e superlativo", "Desafio para a próxima sessão"],
@@ -7052,7 +7389,10 @@ const ES_IRREGULARES = {
   encontrar: { presente: ["encuentro", "encuentra", "encontramos", "encuentran"] },
   entender: { presente: ["entiendo", "entiende", "entendemos", "entienden"] },
   atender: { presente: ["atiendo", "atiende", "atendemos", "atienden"] },
-  ver: { presente: ["veo", "ve", "vemos", "ven"], pasado: ["vi", "vio", "vimos", "vieron"], imperfeito: ["veía", "veía", "veíamos", "veían"] }
+  ver: { presente: ["veo", "ve", "vemos", "ven"], pasado: ["vi", "vio", "vimos", "vieron"], imperfeito: ["veía", "veía", "veíamos", "veían"] },
+  pensar: { presente: ["pienso", "piensa", "pensamos", "piensan"] },
+  "soñar": { presente: ["sueño", "sueña", "soñamos", "sueñan"] },
+  creer: { pasado: ["creí", "creyó", "creímos", "creyeron"] }
 };
 function conjugarEs(inf, t, p) {
   const irr = ES_IRREGULARES[inf] && ES_IRREGULARES[inf][t];
@@ -7832,7 +8172,7 @@ const CATEGORIAS = [
   { id: "todo", t: "🎲 Todo" },
   { id: "verbos", t: "⚙️ Verbos", g: [genConjugacion, genConjugacion, genConjugacion, genConjugacion, () => genBanco(BANCO_VERBOS), () => genBanco(BANCO_VERBOS),
                                       () => genBanco(BANCO_IR), () => genBanco(BANCO_IR), () => genCurso(["serestar", "verbosar", "presente", "ir"])] },
-  { id: "posesivos", t: "👜 Posesivos", g: [genPosesivo, genPosesivo, genPosesivo, () => genCurso(["posesivos"])] },
+  { id: "posesivos", t: "👜 Posesivos", g: [genPosesivo, genPosesivo, genPosesivo, () => genBanco(BANCO_POSESIVOS), () => genCurso(["posesivos"])] },
   { id: "tiempos", t: "⏳ Presente, pasado, futuro", g: [genTiempo, genTiempo, genTiempo, () => genCurso(["verbosreg"])] },
   { id: "gustos", t: "🎨 Gustos", g: [() => genBanco(BANCO_GOSTOS), () => genBanco(BANCO_GOSTOS), () => genVocab(["passatempos"]), () => genCurso(["passatempos"])] },
   { id: "articulos", t: "📌 Artículos", g: [genArticulo, genArticulo, genContraccion, genContraccion, () => genCurso(["articulos"])] },
@@ -7853,7 +8193,10 @@ const CATEGORIAS = [
                                                 () => genVocab(["estacoes"]), () => genCurso(["estacoes"])] },
   { id: "pasado", t: "🕰️ Pasado: perfeito e imperfeito", g: [() => genImperfeito(), () => genImperfeito(), () => genPerfImperf(), () => genPerfImperf(),
                                                             () => genEstavaIa(), () => genBanco(BANCO_PERFEITO), () => genPerfeito(), () => genPerfeito(),
-                                                            () => genBanco(BANCO_VIAGEM), () => genCurso(["imperfeito", "perfimperf", "perfeito"])] },
+                                                            () => genBanco(BANCO_VIAGEM), () => genCurso(["imperfeito", "perfimperf", "perfeito"]),
+                                                            () => genPerfIrreg(), () => genPerfIrreg(), () => genBanco(BANCO_PERF_IRREG), () => genCurso(["perfirreg"])] },
+  { id: "preposicoes", t: "🧩 Preposiciones (com, sem, até, gostar de)", g: [() => genPreposicao(), () => genPreposicao(), () => genPreposicao(),
+                                                                          () => genBanco(BANCO_PREPOSICOES), () => genVocab(["preposicoes"]), () => genCurso(["preposicoes"])] },
   { id: "comparar", t: "📊 Comparar", g: [() => genComparativo(), () => genComparativo(), () => genIssimo(), () => genBanco(BANCO_COMPARATIVO),
                                          () => genCurso(["comparativo"])] },
   { id: "trato", t: "🤝 Trato y direcciones", g: [() => genTratamento(), () => genTratamento(), () => genVirDar(), () => genDirecao(), () => genDirecao(),
@@ -7882,7 +8225,7 @@ const CATEGORIA_DE_LECCION = {
   estacoes: "clima", imperfeito: "pasado", perfimperf: "pasado", comparativo: "comparar",
   tratamento: "trato", direcoes: "trato", contracoes: "contracoes", contrespanol: "contracoes", adverbios: "adverbios",
   gerundio: "gerundio", terque: "saude", restaurante: "mesa", supermercado: "mesa", perfeito: "pasado", escritorio: "escritorio",
-  ordinais: "numeros", horas: "horas", reflexivos: "reflexivos"
+  ordinais: "numeros", horas: "horas", reflexivos: "reflexivos", perfirreg: "pasado", preposicoes: "preposicoes"
 };
 
 // =====================================================================
@@ -8032,7 +8375,15 @@ sente=siente (verbo sentir)|sinto=siento (verbo sentir: sentir algo)|despedir=de
 gerente=gerente|dedico=dedico|estudos=estudios|enganamos=equivocamos (nos enganamos: nos equivocamos)|caminho=camino|
 machucou=lastimó (se machucou: se lastimó)|arrependeu=arrepintió (se arrependeu: se arrepintió)|meia=media (e meia: y media); al dictar un teléfono: seis|
 meio-dia=mediodía|meia-noite=medianoche|madrugada=madrugada|fuso=huso (fuso horário: huso horario)|
-horário=horario|enquanto=mientras|adiantado=adelantado|dúzia=docena|barulho=ruido`;
+horário=horario|enquanto=mientras|adiantado=adelantado|dúzia=docena|barulho=ruido|
+acabaram=terminaron, acabaron (acabar de: terminar de)|perdemos=perdimos, perdemos|ouviram=oyeron, escucharon|distraiu=distrajo (se distraiu: se distrajo)|
+tentaram=intentaron|reabilitação=rehabilitación|cancelar=cancelar|pequenininho=chiquitito|notícia=noticia|elevador=ascensor|adeus=adiós|
+grupo=grupo|preocupe=preocupe (não se preocupe: no te preocupes)|esqueça=olvide (não se esqueça: no te olvides)|pensando=pensando|
+concordo=estoy de acuerdo (verbo concordar)|previsão=previsión, pronóstico (previsão do tempo)|futuro=futuro|filmes=películas|aumento=aumento|
+gasolina=gasolina|público=público|cama=cama|parei=dejé, paré (parar de: dejar de)|fumar=fumar|estas=estas|adoram=les encanta (verbo adorar)|
+trouxeste=trajiste (con tu)|coloca=pon, coloca (verbo colocar)|teus=tus (de tu)|tuas=tus (de tu)|online=en línea|alegres=alegres|namorada=novia, enamorada|
+joaquina=Joaquina (nombre)|maxime=Maxime (nombre)|valéria=Valeria (nombre)|jonas=Jonas (nombre)|clara=Clara (nombre); también: clara|john=John (nombre)|
+marie=Marie (nombre)|josé=José (nombre)|juliana=Juliana (nombre)|copacabana=Copacabana (playa de Río)|pablo=Pablo (nombre)`;
 let DICC = null;
 function dicc() {
   if (DICC) return DICC;
@@ -8121,6 +8472,17 @@ function dicc() {
     });
   });
   RECIPROCOS.forEach(([inf, es]) => [0, 1, 2, 3].forEach(p => poner(conjugar(inf, "pasado", p), `«${conjugarEs(es, "pasado", p)}» (verbo *${inf}*, perfeito)`)));
+  // Básico 2 · Día 2: perfeito irregular y -AIR; verbos con preposición
+  Object.entries(IRR_PERF).forEach(([inf, [es, pt, esF]]) => { poner(inf, `«${es}» (infinitivo)`); pt.forEach((f, p) => poner(f, `«${esF[p]}» (verbo *${inf}*, perfeito)`)); });
+  Object.entries(AIR_PERF).forEach(([inf, [pt, esF, pres]]) => {
+    pt.forEach((f, p) => poner(f, `«${esF[p]}» (verbo *${inf}*, perfeito)`));
+    const presEs = inf === "cair" ? ["me caigo", "se cae", "nos caemos", "se caen"] : ["salgo", "sale", "salimos", "salen"];
+    pres.forEach((f, p) => poner(f, `«${presEs[p]}» (verbo *${inf}*, presente)`));
+  });
+  VERBOS_PREP.forEach(([inf, , es]) => [0, 1, 2, 3].forEach(p => {
+    poner(conjugar(inf, "presente", p), `«${conjugarEs(es, "presente", p)}» (verbo *${inf}*)`);
+    poner(conjugar(inf, "pasado", p), `«${conjugarEs(es, "pasado", p)}» (verbo *${inf}*, perfeito)`);
+  }));
   ISSIMO.forEach(([, sup, , esSup]) => { poner(sup, `«${esSup}»`); poner(sup.replace(/o$/, "a"), `«${esSup.replace(/o$/, "a")}»`); });
   ADJ_PESSOA.concat(ADJ_TRANSPORTE).forEach(([m, f, em, ef]) => { poner(m, `«${em}»`); poner(f, `«${ef}»`); });
   return d;
@@ -9903,6 +10265,267 @@ const BANCO_REFLEXIVOS = [
     x: "Las dos son correctas: **Olhei-me** (formal) y **Me olhei** (Brasil, al hablar).", es: "«Me miré en el espejo.»" }
 ];
 
+// ---------- Básico 2 · Día 2 ----------
+// Perfeito irregular: [español, formas (eu, ele, nós, eles), formas en español (yo, él, nosotros, ellos), frases [pt con ___, es con {V}]]
+const IRR_PERF = {
+  dar: ["dar", ["dei", "deu", "demos", "deram"], ["di", "dio", "dimos", "dieron"],
+        [["___ uma festa no sábado", "{V} una fiesta el sábado"], ["___ um presente para a professora", "{V} un regalo para la profesora"]]],
+  estar: ["estar", ["estive", "esteve", "estivemos", "estiveram"], ["estuve", "estuvo", "estuvimos", "estuvieron"],
+          [["___ no Brasil em 2019", "{V} en Brasil en 2019"], ["___ em casa o dia todo", "{V} en casa todo el día"]]],
+  fazer: ["hacer", ["fiz", "fez", "fizemos", "fizeram"], ["hice", "hizo", "hicimos", "hicieron"],
+          [["___ um bolo de chocolate", "{V} una torta de chocolate"], ["___ a lição de casa", "{V} la tarea"]]],
+  ir: ["ir", ["fui", "foi", "fomos", "foram"], ["fui", "fue", "fuimos", "fueron"],
+       [["___ ao cinema ontem", "{V} al cine ayer"], ["___ à praia no domingo", "{V} a la playa el domingo"]]],
+  poder: ["poder", ["pude", "pôde", "pudemos", "puderam"], ["pude", "pudo", "pudimos", "pudieron"],
+          [["não ___ dormir bem", "no {V} dormir bien"], ["não ___ vir à aula", "no {V} venir a la clase"]]],
+  "pôr": ["poner", ["pus", "pôs", "pusemos", "puseram"], ["puse", "puso", "pusimos", "pusieron"],
+          [["___ a chave na bolsa", "{V} la llave en la cartera"], ["___ açúcar no café", "{V} azúcar en el café"]]],
+  querer: ["querer", ["quis", "quis", "quisemos", "quiseram"], ["quise", "quiso", "quisimos", "quisieron"],
+           [["não ___ sair de casa", "no {V} salir de casa"], ["___ ajudar a vizinha", "{V} ayudar a la vecina"]]],
+  saber: ["saber", ["soube", "soube", "soubemos", "souberam"], ["supe", "supo", "supimos", "supieron"],
+          [["___ a notícia pelo jornal", "{V} la noticia por el periódico"], ["___ a verdade ontem", "{V} la verdad ayer"]]],
+  ter: ["tener", ["tive", "teve", "tivemos", "tiveram"], ["tuve", "tuvo", "tuvimos", "tuvieron"],
+        [["___ que trabalhar no sábado", "{V} que trabajar el sábado"], ["___ um problema com o carro", "{V} un problema con el auto"]]],
+  vir: ["venir", ["vim", "veio", "viemos", "vieram"], ["vine", "vino", "vinimos", "vinieron"],
+        [["___ de ônibus para a aula", "{V} en bus a la clase"], ["___ à festa de táxi", "{V} a la fiesta en taxi"]]],
+  caber: ["caber", ["coube", "coube", "coubemos", "couberam"], ["cupe", "cupo", "cupimos", "cupieron"],
+          [["não ___ no carro", "no {V} en el auto"], ["não ___ no elevador", "no {V} en el ascensor"]]],
+  dizer: ["decir", ["disse", "disse", "dissemos", "disseram"], ["dije", "dijo", "dijimos", "dijeron"],
+          [["___ a verdade", "{V} la verdad"], ["___ adeus aos amigos", "{V} adiós a los amigos"]]],
+  ler: ["leer", ["li", "leu", "lemos", "leram"], ["leí", "leyó", "leímos", "leyeron"],
+        [["___ o livro todo", "{V} todo el libro"], ["___ o jornal de manhã", "{V} el periódico en la mañana"]]],
+  trazer: ["traer", ["trouxe", "trouxe", "trouxemos", "trouxeram"], ["traje", "trajo", "trajimos", "trajeron"],
+           [["___ chocolate para todos", "{V} chocolate para todos"], ["___ um presente do Brasil", "{V} un regalo de Brasil"]]],
+  ver: ["ver", ["vi", "viu", "vimos", "viram"], ["vi", "vio", "vimos", "vieron"],
+        [["___ o filme ontem", "{V} la película ayer"], ["___ o Cristo Redentor de perto", "{V} el Cristo Redentor de cerca"]]]
+};
+// Verbos en -AIR: [formas, español, presente (para distractores), frases]
+const AIR_PERF = {
+  sair: [["saí", "saiu", "saímos", "saíram"], ["salí", "salió", "salimos", "salieron"], ["saio", "sai", "saímos", "saem"],
+         [["Ontem ___ de casa às sete", "Ayer {V} de casa a las siete"], ["Na sexta ___ cedo do trabalho", "El viernes {V} temprano del trabajo"]]],
+  cair: [["caí", "caiu", "caímos", "caíram"], ["me caí", "se cayó", "nos caímos", "se cayeron"], ["caio", "cai", "caímos", "caem"],
+         [["Ontem ___ da bicicleta", "Ayer {V} de la bicicleta"], ["No sábado ___ na rua", "El sábado {V} en la calle"]]]
+};
+// Verbos que se confunden entre sí (para «¿de qué verbo es?»)
+const CONFUNDE_PERF = { vir: "ver", ver: "vir", "pôr": "poder", poder: "pôr", saber: "caber", caber: "saber", dar: "dizer", dizer: "dar",
+                        ter: "trazer", trazer: "ter", fazer: "querer", querer: "fazer", estar: "ter", ler: "ver" };
+const PERSONA_PT = ["eu", "ele / você", "nós", "eles / vocês"];
+function notaIrr(inf, p, pEs, suj) {
+  const [es, pt, esF] = IRR_PERF[inf];
+  let t = `*${inf}* (${es}) es irregular: ${suj} → **${pt[p]}** (como «${esF[pEs]}»).`;
+  if (p === 2) t += ` Truco: de *eles ${pt[3]}* cambia -ram por -mos → **${pt[2]}**.`;
+  if (inf === "vir") t += " Ojo: *vi, viu, viram* son de *ver*.";
+  if (inf === "ver") t += " Ojo: *vim, veio, vieram* son de *vir* (venir).";
+  if (inf === "poder" && p === 1) t += " Con **^**: *pôde* es pasado; *pode* es presente.";
+  if (inf === "pôr" && p === 1) t += " Con **^**: *pôs*.";
+  if (suj === "a gente") t += " (*a gente* se conjuga como *ele*.)";
+  return t;
+}
+function genPerfIrreg() {
+  const r = Math.random();
+  const [suj, p, sujEs, pEs] = azar(SUJ_PASADO);
+  if (r < 0.15) {
+    // -AIR: saí, caiu (con tilde)
+    const inf = azar(Object.keys(AIR_PERF));
+    const [pt, esF, pres, frases] = AIR_PERF[inf];
+    const [fr, frEs] = azar(frases);
+    const bien = pt[p];
+    const frase = fr.replace("___", suj + " ___");
+    const pregunta = `${frase}. (${inf})`;
+    const fraseEs = frEs.replace("{V}", sujEs + " " + esF[pEs]);
+    return { clave: `air-${inf}-${suj}-${fr}`, sub: "Verbos en -AIR: ¿con tilde o sin tilde?", pregunta,
+             ...armar(bien, [bien.replace("í", "i"), pres[p], ...pt, esF[pEs].replace(/^(me|se|nos) /, "")]), oir: rellenar(frase, bien) + ".", escribible: true,
+             explica: `*${inf}* en pasado con ${suj} → **${bien}**.${bien.includes("í") ? " Lleva **tilde en la í**: sin tilde sería otra palabra o un error." : " *saiu* y *caiu* no llevan tilde."}${suj === "a gente" ? " (*a gente* va como *ele*.)" : ""}`,
+             espanol: `«${fraseEs}.»` };
+  }
+  const infs = Object.keys(IRR_PERF);
+  const inf = azar(infs);
+  const [es, pt, esF, frases] = IRR_PERF[inf];
+  const [fr, frEs] = azar(frases);
+  const bien = pt[p];
+  const malos = [...pt, esF[pEs]];
+  if (["fazer", "poder", "querer", "saber", "caber", "dizer", "trazer", "estar"].includes(inf)) malos.push(conjugar(inf, "pasado", p));   // fazeu, sabeu...
+  if (inf === "vir") malos.push(IRR_PERF.ver[1][p]);
+  if (inf === "ver") malos.push(IRR_PERF.vir[1][p]);
+  if (inf === "poder" && p === 1) malos.push("pode");
+  const frase = `${cap(suj)} ${fr}.`;
+  const fraseEs = `${cap(sujEs)} ${frEs.replace("{V}", esF[pEs])}.`;
+  if (r < 0.6) {
+    const pregunta = `${frase} (${inf})`;
+    return { clave: `irr-${inf}-${suj}-${fr}`, sub: `Perfeito de ${inf} (${es})`, pregunta, ...armar(bien, malos), oir: rellenar(frase, bien), escribible: true,
+             explica: notaIrr(inf, p, pEs, suj), espanol: `«${fraseEs}»` };
+  }
+  if (r < 0.85) {
+    const conVerbo = f => rellenar(frase, f);
+    const bienF = conVerbo(bien);
+    return { clave: `irres-${inf}-${suj}-${fr}`, sub: "¿Cómo se dice?", pregunta: `«${fraseEs}»`, ...armar(bienF, malos.map(conVerbo)), oir: bienF,
+             explica: notaIrr(inf, p, pEs, suj), espanol: `→ *${bienF}*` };
+  }
+  // ¿De qué verbo es? (sin ir/ser, que comparten formas)
+  const inf2 = azar(infs.filter(i => i !== "ir"));
+  const k = azar([0, 1, 3]);
+  const forma = IRR_PERF[inf2][1][k];
+  const otros = [CONFUNDE_PERF[inf2], ...mezclar(infs.filter(i => i !== inf2 && i !== "ir")).slice(0, 3)];
+  return { clave: `irrde-${inf2}-${k}`, sub: "¿De qué verbo es?", pregunta: `*${forma}* es el pasado de:`, ...armar(inf2, otros), oir: forma,
+           explica: `*${forma}* = «${IRR_PERF[inf2][2][k]}» → verbo **${inf2}** (${IRR_PERF[inf2][0]}).${inf2 === "ver" && k === 0 ? " (Ojo: *vim* es de *vir*.)" : ""}${inf2 === "vir" ? " Ojo: no es *ver* (vi, viu, viram)." : ""}`,
+           espanol: `«${IRR_PERF[inf2][2][k]}» → *${forma}*` };
+}
+const BANCO_PERF_IRREG = [
+  { f: "Maxime ___ aprender português em 30 dias. (pudo)", o: ["pôde", "pode", "pude"], r: 0,
+    x: "**pôde** (con ^) = pudo. *pode* = puede (presente) y *pude* = (yo) pude.", es: "«Maxime **pudo** aprender portugués en 30 días.»" },
+  { f: "Eu ___ de Lima para estudar aqui. (vine)", o: ["vim", "vi", "veio"], r: 0, x: "«vine» = **vim** (*vir*). *vi* es «vi» (*ver*).", es: "«**Vine** de Lima para estudiar aquí.»" },
+  { f: "Ontem eu ___ um filme ótimo. (vi)", o: ["vi", "vim", "viu"], r: 0, x: "«vi» = **vi** (*ver*), igual que en español.", es: "«Ayer **vi** una película excelente.»" },
+  { f: "Ele ___ para a festa de táxi. (vino)", o: ["veio", "viu", "vem"], r: 0, x: "«vino» = **veio** (*vir*). *viu* = vio.", es: "«Él **vino** a la fiesta en taxi.»" },
+  { f: "Eles ___ o jogo pela TV. (vieron)", o: ["viram", "vieram", "veram"], r: 0, x: "«vieron» = **viram** (*ver*). *vieram* = vinieron (*vir*).", es: "«Ellos **vieron** el partido por la tele.»" },
+  { f: "Ela ___ a mesa para o jantar. (puso)", o: ["pôs", "pus", "pusou"], r: 0, x: "*pôr* con ela → **pôs**. *pus* es con eu.", es: "«Ella **puso** la mesa para la cena.»" },
+  { f: "Eu ___ a verdade ontem. (supe)", o: ["soube", "sabi", "supe"], r: 0, x: "«supe» = **soube** (u → ou, p → b).", es: "«**Supe** la verdad ayer.»" },
+  { f: "O sofá não ___ na sala. (cupo)", o: ["coube", "cabeu", "cupo"], r: 0, x: "*caber* es irregular: **coube** (como *soube*).", es: "«El sofá no **cupo** en la sala.»" },
+  { f: "Você ___ o livro todo? (leíste)", o: ["leu", "leió", "lê"], r: 0, x: "*ler* con você → **leu**. *lê* es presente.", es: "«¿**Leíste** todo el libro?»" },
+  { f: "Nós ___ chocolate para você. (trajimos)", o: ["trouxemos", "trazemos", "traximos"], r: 0,
+    x: "«trajimos» = **trouxemos**. *trazemos* es el presente (traemos).", es: "«Te **trajimos** chocolate.»" },
+  { f: "Eu sempre ___ ser médica. (quise)", o: ["quis", "quise", "queri"], r: 0, x: "«quise» = **quis** (sin la -e).", es: "«Siempre **quise** ser médica.»" },
+  { f: "Eles ___ que cancelar a reunião. (tuvieron)", o: ["tiveram", "teveram", "tuveram"], r: 0, x: "«tuvieron» = **tiveram** (u → i).", es: "«**Tuvieron** que cancelar la reunión.»" },
+  { f: "Ontem eu ___ cedo do trabalho. (salí)", o: ["saí", "sai", "sali"], r: 0, x: "«salí» = **saí**, con tilde. *sai* = sale.", es: "«Ayer **salí** temprano del trabajo.»" },
+  { f: "*Fui* puede ser:", o: ["de ir o de ser (fui al cine / fui feliz)", "solo de ir", "solo de ser"], r: 0,
+    x: "**ir** y **ser** son iguales en perfeito, como en español.", es: "«fui» → *fui*" },
+  { f: "*Eu o vi ontem* significa:", o: ["Lo vi ayer.", "Te vi ayer.", "Lo veo hoy."], r: 0,
+    x: "*o* = lo. «Te vi» sería *Eu te vi* o *Eu vi você*.", es: "«Lo vi ayer» → *Eu o vi ontem*." },
+  { f: "Você ___ a lição? (hiciste)", o: ["fez", "fiz", "fazeu"], r: 0, x: "*fazer* con você → **fez**. *fiz* es con eu.", es: "«¿**Hiciste** la tarea?»" }
+];
+
+// Preposiciones + artículo
+const PREP_ART = { de: ["do", "da", "dos", "das"], em: ["no", "na", "nos", "nas"], a: ["ao", "à", "aos", "às"], por: ["pelo", "pela", "pelos", "pelas"],
+                   com: ["com o", "com a", "com os", "com as"], "": ["o", "a", "os", "as"] };
+const ART_IDX = { o: 0, a: 1, os: 2, as: 3 };
+// [infinitivo, preposición, español, prep. en español, preposiciones que no van, marcador de pasado, cosas [artículo, sustantivo, español]]
+const VERBOS_PREP = [
+  ["gostar", "de", "gustar", "", ["em", "a", "por", ""], null,
+   [["a", "praia", "la playa"], ["o", "Brasil", "Brasil"], ["os", "filmes brasileiros", "las películas brasileñas"], ["as", "aulas de português", "las clases de portugués"], ["o", "futebol", "el fútbol"]]],
+  ["precisar", "de", "necesitar", "", ["em", "a", "por", ""], ["Ontem", "Ayer"],
+   [["o", "carro", "el auto"], ["a", "sua ajuda", "tu ayuda"], ["os", "documentos", "los documentos"], ["as", "chaves", "las llaves"]]],
+  ["pensar", "em", "pensar", "en", ["a", "de", "por"], ["Ontem", "Ayer"],
+   [["o", "futuro", "el futuro"], ["a", "família", "la familia"], ["os", "filhos", "los hijos"], ["as", "férias", "las vacaciones"]]],
+  ["sonhar", "com", "soñar", "con", ["de", "a", ""], ["Ontem", "Ayer"],
+   [["o", "mar", "el mar"], ["a", "viagem", "el viaje"], ["os", "amigos", "los amigos"], ["as", "férias", "las vacaciones"]]],
+  ["morar", "em", "vivir", "en", ["a", "de", ""], ["Em 2020", "En 2020"],
+   [["o", "centro", "el centro"], ["a", "rua das Flores", "la calle de las Flores"], ["a", "casa dos meus pais", "la casa de mis padres"], ["o", "Rio de Janeiro", "Río de Janeiro"]]],
+  ["acreditar", "em", "creer", "en", ["a", "de", ""], null,
+   [["o", "amor", "el amor"], ["a", "sorte", "la suerte"], ["os", "amigos", "los amigos"], ["a", "previsão do tempo", "el pronóstico del tiempo"]]],
+  ["entrar", "em", "entrar", "en", ["a", "de", ""], ["Ontem", "Ayer"],
+   [["o", "carro", "el auto"], ["a", "sala", "la sala"], ["o", "ônibus", "el bus"], ["a", "loja", "la tienda"]]]
+];
+// Preposiciones simples en contexto: [frase, respuesta, pista, español, distractores]
+const PREP_FRASES = [
+  ["Você saiu ___ guarda-chuva?", "sem", "sin", "¿Saliste sin paraguas?", ["sim", "sen", "com"]],
+  ["Vou ficar aqui ___ domingo.", "até", "hasta", "Me voy a quedar aquí hasta el domingo.", ["hasta", "desde", "após"]],
+  ["Moro em Lima ___ 2015.", "desde", "desde", "Vivo en Lima desde 2015.", ["até", "após", "entre"]],
+  ["___ o almoço, voltamos ao trabalho.", "Após", "después de", "Después del almuerzo, volvimos al trabajo.", ["Sob", "Até", "Ante"]],
+  ["O gato dorme ___ a mesa.", "sob", "debajo de", "El gato duerme debajo de la mesa.", ["sobre", "sem", "bajo"]],
+  ["O livro está ___ a mesa.", "sobre", "encima de", "El libro está encima de la mesa.", ["sob", "sem", "entre"]],
+  ["Vamos falar ___ o filme.", "sobre", "acerca de", "Vamos a hablar acerca de la película.", ["sob", "contra", "até"]],
+  ["Copacabana fica ___ Ipanema e o Leme.", "entre", "entre", "Copacabana queda entre Ipanema y Leme.", ["sobre", "contra", "após"]],
+  ["Somos ___ o aumento da gasolina.", "contra", "contra", "Estamos contra el aumento de la gasolina.", ["com", "sem", "sob"]],
+  ["Ele falou ___ o público.", "perante", "ante", "Él habló ante el público.", ["sob", "após", "sem"]],
+  ["Pablo saiu ___ a namorada.", "com", "con", "Pablo salió con su novia.", ["con", "sem", "sob"]],
+  ["Quero um café ___ açúcar.", "sem", "sin", "Quiero un café sin azúcar.", ["sin", "sob", "contra"]]
+];
+const COM_FRASES = [["Você quer almoçar ___?", "¿Quieres almorzar {X}?"], ["Ela sempre estuda ___.", "Ella siempre estudia {X}."],
+                    ["Vocês querem vir ___ ao parque?", "¿Ustedes quieren venir {X} al parque?"], ["Ele foi ao cinema ___.", "Él fue al cine {X}."]];
+const COM_PRON = [["comigo", "conmigo", ["com mim", "conmigo", "conosco"]], ["conosco", "con nosotros", ["com nós", "comigo", "con nosco"]]];
+// Verbo + verbo o verbo + cosa: [verbo con eu, español, preposición, otra preposición, [objeto, español, ¿es verbo?]]
+const VERBO_O_COSA = [
+  ["aprendi", "aprendí", "a", "de", [["nadar", "nadar", true], ["dirigir", "manejar", true], ["português", "portugués", false], ["a lição", "la lección", false]]],
+  ["comecei", "empecé", "a", "de", [["trabalhar", "trabajar", true], ["estudar", "estudiar", true], ["o curso", "el curso", false], ["a aula", "la clase", false]]],
+  ["terminei", "terminé", "de", "a", [["ler", "leer", true], ["comer", "comer", true], ["o livro", "el libro", false], ["o trabalho", "el trabajo", false]]]
+];
+function genPreposicao() {
+  const r = Math.random();
+  if (r < 0.55) {
+    const [inf, prep, esInf, esPrep, no, pasado, cosas] = azar(VERBOS_PREP);
+    const [art, nome, nomeEs] = azar(cosas);
+    const [suj, p, sujEs, pEs] = azar(SUJ_PASADO);
+    const t = pasado && Math.random() < 0.4 ? "pasado" : "presente";
+    const forma = conjugar(inf, t, p);
+    const k = ART_IDX[art];
+    const bien = PREP_ART[prep][k];
+    const inicio = t === "pasado" ? `${pasado[0]} ${suj}` : cap(suj);
+    const pregunta = `${inicio} ${forma} ___ ${nome}.`;
+    const plural = k >= 2;
+    let fraseEs;
+    if (inf === "gostar") {
+      const quien = [`Me`, `A ${sujEs} le`, `Nos`, `A ${sujEs} les`][pEs];
+      fraseEs = `${quien} ${plural ? "gustan" : "gusta"} ${nomeEs}.`;
+    } else {
+      const inicioEs = t === "pasado" ? `${pasado[1]} ${sujEs}` : cap(sujEs);
+      fraseEs = `${inicioEs} ${conjugarEs(esInf, t, pEs)} ${esPrep ? esPrep + " " : ""}${nomeEs}.`;
+    }
+    const union = prep === "com" ? `con *com* no se junta: **com ${art}**` : `viene *${art} ${nome}* → ${prep} + ${art} = **${bien}**`;
+    return { clave: `prep-${inf}-${nome}-${suj}-${t}`, sub: `${inf} + ${prep}`, pregunta, ...armar(bien, no.map(d => PREP_ART[d][k])), oir: rellenar(pregunta, bien), escribible: true,
+             explica: `*${inf}* siempre va con **${prep}** (${inf} ${prep}); ${union}.${["gostar", "precisar"].includes(inf) ? ` En español «${esInf}» no lleva preposición; en portugués **sí**.` : ""}`,
+             espanol: `«${fraseEs}»` };
+  }
+  if (r < 0.8) {
+    const [frase, bien, pista, es, malos] = azar(PREP_FRASES);
+    const pregunta = `${frase} (${pista})`;
+    return { clave: `prepf-${frase}`, sub: "¿Qué preposición va?", pregunta, ...armar(bien, malos), oir: rellenar(frase, bien), escribible: true,
+             explica: `«${pista}» = **${bien.toLowerCase()}**.${bien.toLowerCase() === "sob" ? " Ojo: *sob* = debajo · *sobre* = encima." : ""}${bien === "Após" ? " Al hablar también se dice *depois do almoço*." : ""}`,
+             espanol: `«${es}»` };
+  }
+  if (r < 0.9) {
+    const [frase, fraseEs] = azar(COM_FRASES);
+    const [bien, es, malos] = azar(COM_PRON);
+    const pregunta = `${frase} (${es})`;
+    return { clave: `prepcom-${frase}-${bien}`, sub: "COM + pronombre", pregunta, ...armar(bien, malos), oir: rellenar(frase, bien), escribible: true,
+             explica: `«${es}» = **${bien}**. ${bien === "comigo" ? "Nunca *com mim*." : "En lugar de *com nós*, se dice **conosco** (o *com a gente*)."}`,
+             espanol: `«${fraseEs.replace("{X}", es)}»` };
+  }
+  const [forma, esForma, prep, otra, objetos] = azar(VERBO_O_COSA);
+  const [obj, objEs, esVerbo] = azar(objetos);
+  const m = obj.match(/^(o|a|os|as) (.+)$/);
+  const conPrep = pr => m ? `${PREP_ART[pr][ART_IDX[m[1]]]} ${m[2]}` : `${pr} ${obj}`;
+  const bien = `Eu ${forma} ${esVerbo ? prep + " " + obj : obj}.`;
+  const malos = esVerbo ? [`Eu ${forma} ${obj}.`, `Eu ${forma} ${otra} ${obj}.`, `Eu ${forma} em ${obj}.`] : [`Eu ${forma} ${conPrep(prep)}.`, `Eu ${forma} ${conPrep(otra)}.`];
+  return { clave: `prepvc-${forma}-${obj}`, sub: "¿Con verbo o con cosa?", pregunta: `«${cap(esForma)} ${esVerbo ? (prep === "a" ? "a " : "de ") : ""}${objEs}.»`, ...armar(bien, malos), oir: bien,
+           explica: esVerbo ? `Después viene un **verbo** (*${obj}*) → lleva **${prep}**: *${forma} ${prep} ${obj}*.` : `Después viene una **cosa** (*${obj}*) → **sin preposición**: *${forma} ${obj}*.`,
+           espanol: `Igual que en español: «${esForma}${esVerbo ? " " + prep : ""} ${objEs}» → *${bien}*` };
+}
+const BANCO_PREPOSICOES = [
+  { f: "Eles sonham ___ morar no Brasil.", o: ["em", "com", "de"], r: 0, x: "*sonhar* + verbo → **em** (en español: soñar **con** + verbo).", es: "«Ellos sueñan **con** vivir en Brasil.»" },
+  { f: "Ontem Jonathan sonhou ___ você!", o: ["com", "em", "de"], r: 0, x: "*sonhar* + persona o cosa → **com**.", es: "«¡Ayer Jonathan soñó **contigo**!»" },
+  { f: "Você quer ir ___ ao cinema? (conmigo)", o: ["comigo", "com mim", "conmigo"], r: 0, x: "«conmigo» = **comigo**. Nunca *com mim*.", es: "«¿Quieres ir **conmigo** al cine?»" },
+  { f: "Eles vão viajar ___. (con nosotros)", o: ["conosco", "com nós", "con nosco"], r: 0, x: "«con nosotros» = **conosco**, todo junto.", es: "«Ellos van a viajar **con nosotros**.»" },
+  { f: "O gato está ___ a cama. (debajo de)", o: ["sob", "sobre", "sem"], r: 0, x: "**sob** = debajo. *sobre* = encima.", es: "«El gato está **debajo de** la cama.»" },
+  { f: "Você saiu ___ guarda-chuva? (sin)", o: ["sem", "sim", "sen"], r: 0, x: "«sin» = **sem**. *sim* = sí.", es: "«¿Saliste **sin** paraguas?»" },
+  { f: "Vamos ficar aqui ___ o próximo ano. (hasta)", o: ["até", "hasta", "asta"], r: 0, x: "«hasta» = **até**.", es: "«Nos vamos a quedar aquí **hasta** el próximo año.»" },
+  { f: "___ o almoço, voltamos ao trabalho. (después del)", o: ["Após", "Antes", "Sob"], r: 0, x: "**após** = después de (al hablar: *depois do almoço*).", es: "«**Después del** almuerzo, volvimos al trabajo.»" },
+  { f: "«Me gusta el café» se dice:", o: ["Eu gosto de café.", "Eu gosto o café.", "Me gosta o café."], r: 0, x: "*gostar* se conjuga con **eu** y siempre lleva **de**.", es: "«Me gusta el café.»" },
+  { f: "«Necesito un taxi» se dice:", o: ["Preciso de um táxi.", "Preciso um táxi.", "Preciso em um táxi."], r: 0, x: "*precisar* + cosa → **de**.", es: "«Necesito un taxi.»" },
+  { f: "Ele precisa aprender ___ dirigir.", o: ["a", "de", "em"], r: 0, x: "*aprender* + verbo → **a**. (*precisar* + verbo va sin *de*.)", es: "«Él necesita aprender **a** manejar.»" },
+  { f: "¿Cuál está bien?", o: ["Valéria aprendeu português.", "Valéria aprendeu a português.", "Valéria aprendeu de português."], r: 0,
+    x: "*aprender* + **cosa** → sin preposición. Solo con verbo lleva *a*: *aprendeu a falar*.", es: "«Valeria aprendió portugués.»" },
+  { f: "Marie está pensando ___ viajar.", o: ["em", "de", "a"], r: 0, x: "*pensar* **em**, igual que «pensar en».", es: "«Marie está pensando **en** viajar.»" },
+  { f: "Vou ___ ônibus para o trabalho.", o: ["de", "em", "com"], r: 0, x: "Transporte → **de**: *de ônibus, de carro, de avião* (excepto *a pé*).", es: "«Voy **en** bus al trabajo.»" },
+  { f: "Não se esqueça ___ mim!", o: ["de", "a", "com"], r: 0, x: "*esquecer-se* **de**, igual que «olvidarse de».", es: "«¡No te olvides **de** mí!»" },
+  { f: "Concordo ___ você.", o: ["com", "em", "a"], r: 0, x: "*concordar* **com** = estar de acuerdo con.", es: "«Estoy de acuerdo **contigo**.»" },
+  { f: "Parei ___ fumar.", o: ["de", "a", "com"], r: 0, x: "*parar* **de** + verbo = dejar de.", es: "«**Dejé de** fumar.»" },
+  { f: "Nós gostamos ___ aulas de português em grupo!", o: ["das", "nas", "às"], r: 0, x: "*gostar* **de** + *as aulas* → **das**.", es: "«¡Nos gustan las clases de portugués en grupo!»" },
+  { f: "Jonas chegou ___ Suíça ontem.", o: ["na", "em a", "com a"], r: 0, x: "*chegar* **em** + *a Suíça* → **na** (se juntan siempre). Al escribir también: *à Suíça*.", es: "«Jonas llegó **a** Suiza ayer.»" },
+  { f: "*sobre* significa:", o: ["sobre, acerca de", "debajo de", "sin"], r: 0, x: "**sobre** = sobre, encima, acerca de. *Falamos sobre o filme*.", es: "«sobre» → *sobre*" }
+];
+// Posesivos: teu / tua y «o meu, a minha»
+const BANCO_POSESIVOS = [
+  { f: "Tu trouxeste o ___ livro? (tu)", o: ["teu", "tua", "seu"], r: 0, x: "Con **tu** → *teu*. *livro* es masculino → **teu**.", es: "«¿Trajiste **tu** libro?»" },
+  { f: "Esta é a ___ casa? (tu)", o: ["tua", "teu", "tuas"], r: 0, x: "Con **tu** → *teu*; *casa* es femenina → **tua**.", es: "«¿Esta es **tu** casa?»" },
+  { f: "Minha mala é a vermelha. E a ___? (você)", o: ["sua", "seu", "suas"], r: 0, x: "Reemplaza a *mala* (femenina singular) → **a sua**.", es: "«Mi maleta es la roja. ¿Y **la tuya**?»" },
+  { f: "Meus amigos são alegres. E os ___? (você)", o: ["seus", "suas", "seu"], r: 0, x: "Reemplaza a *amigos* (masculino plural) → **os seus**.", es: "«Mis amigos son alegres. ¿Y **los tuyos**?»" },
+  { f: "Meu celular foi barato. E o ___? (você)", o: ["seu", "sua", "meu"], r: 0, x: "Reemplaza a *celular* (masculino) → **o seu**.", es: "«Mi celular fue barato. ¿Y **el tuyo**?»" },
+  { f: "Sua família mora em Lima. A ___ mora no Rio. (eu)", o: ["minha", "meu", "minhas"], r: 0, x: "Reemplaza a *família* (femenina) → **a minha**.", es: "«Tu familia vive en Lima. **La mía** vive en Río.»" },
+  { f: "*A minha é preta* significa:", o: ["La mía es negra.", "Mi negra.", "Mía es negra."], r: 0, x: "**a minha** = la mía (el posesivo reemplaza a la cosa y lleva artículo).", es: "«La mía es negra.»" },
+  { f: "«El auto de ustedes» se dice:", o: ["o carro de vocês", "o carro de ustedes", "o carro dos vocês"], r: 0, x: "Con *vocês* se usa mucho **de vocês**.", es: "«el auto de ustedes»" },
+  { f: "Ele sempre sai com o amigo ___. (de él)", o: ["dele", "dela", "deles"], r: 0, x: "«de él» = **dele**.", es: "«Él siempre sale con **su** amigo.»" },
+  { f: "*teu* y *tua* se usan con:", o: ["tu", "vocês", "nós"], r: 0, x: "**teu, tua** son los posesivos de **tu**. Al hablar, mucha gente los mezcla con *você*.", es: "«tu» → *teu / tua*" }
+];
+
 // Qué generadores usa cada tema (cada ronda: 100 preguntas distintas)
 const enCurso = (...ids) => Object.assign(() => genCurso(ids, true), { curso: true });   // repite los ejercicios del curso
 const enVocab = (...ids) => () => genVocab(ids);
@@ -9925,7 +10548,11 @@ const ENTRENAR = {
   passatempos: [enCurso("passatempos"), () => genBanco(BANCO_GOSTOS), () => genBanco(BANCO_GOSTOS), enVocab("passatempos"), enFrases("passatempos"),
                 conjDe("gostar", "dançar", "tocar", "cozinhar", "ler", "ouvir", "assistir")],
   verbosreg: [enCurso("verbosreg"), genTiempo, genTiempo, genTiempo, enVocab("verbosreg"), enFrases("verbosreg")],
-  posesivos: [enCurso("posesivos"), genPosesivo, genPosesivo, genPosesivo, enFrases("posesivos")],
+  posesivos: [enCurso("posesivos"), genPosesivo, genPosesivo, genPosesivo, () => genBanco(BANCO_POSESIVOS), () => genBanco(BANCO_POSESIVOS), enFrases("posesivos")],
+  perfirreg: [enCurso("perfirreg"), genPerfIrreg, genPerfIrreg, genPerfIrreg, () => genBanco(BANCO_PERF_IRREG), () => genBanco(BANCO_PERF_IRREG),
+              enVocab("perfirreg"), enFrases("perfirreg")],
+  preposicoes: [enCurso("preposicoes"), genPreposicao, genPreposicao, genPreposicao, () => genBanco(BANCO_PREPOSICOES), () => genBanco(BANCO_PREPOSICOES),
+                enVocab("preposicoes"), enFrases("preposicoes")],
   estacoes: [enCurso("estacoes"), genEstacao, genEstacao, () => genBanco(BANCO_ESTACOES), () => genBanco(BANCO_ESTACOES), enVocab("estacoes"), enFrases("estacoes")],
   imperfeito: [enCurso("imperfeito"), genImperfeito, genImperfeito, genImperfeito, genEstavaIa, genEstavaIa, enFrases("imperfeito"), enVocab("imperfeito")],
   perfimperf: [enCurso("perfimperf"), genPerfImperf, genPerfImperf, genPerfImperf, genEstavaIa, () => genBanco(BANCO_PERFEITO), () => genBanco(BANCO_PERFEITO),
