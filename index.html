@@ -124,10 +124,22 @@
   }
   .barra-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   header h1 { font-size: 1.08rem; margin: 0; flex: 1; display: flex; align-items: center; gap: 10px; font-weight: 800; white-space: nowrap; }
+  header h1 { min-width: 0; }
+  .marca-txt { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  @media (max-width: 480px) { header .marca-logo { display: none; } }
   .btn-icono {
     background: var(--tarjeta); color: var(--tinta); border: 1px solid var(--borde);
     border-radius: 12px; padding: 7px 11px; font-size: .9rem; font-weight: 600; cursor: pointer; transition: background .15s;
   }
+  /* elegir la voz */
+  .voces { display: grid; gap: 8px; margin: 10px 0; }
+  .voz { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap;
+    padding: 10px 12px; border: 1px solid var(--borde); border-radius: 14px; background: var(--fondo-2); }
+  .voz.usa { border-color: var(--verde-vivo); background: var(--verde-claro); }
+  .voz-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .voz-txt small { color: var(--gris); font-size: .82rem; }
+  .voz-bot { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .voz-ok { font-weight: 700; color: var(--verde-txt); font-size: .9rem; }
   .btn-icono:hover { background: var(--fondo-2); }
   .progreso { order: 9; flex-basis: 100%; display: flex; align-items: center; gap: 10px; font-size: .8rem; color: var(--gris); font-weight: 600; margin-top: 8px; }
   .progreso span { white-space: nowrap; }
@@ -1045,11 +1057,12 @@
 <header>
   <div class="barra-top">
     <button class="btn-icono" id="btnMenu" onclick="abrirMenu()" aria-label="Abrir menú">☰</button>
-    <h1><span class="marca-logo">P</span>🇧🇷 Aprende Portugués</h1>
+    <h1><span class="marca-logo">P</span><span class="marca-txt">🇧🇷 Aprende Portugués</span></h1>
     <div class="progreso">
       <span id="txtProgreso"></span>
       <div class="barra"><div id="barraProgreso" style="width:0"></div></div>
     </div>
+    <button class="btn-icono" id="btnVoz" onclick="location.hash = '#/audio'" aria-label="Elegir la voz" title="Elegir la voz">🗣️<span class="txt-vel"> Voz</span></button>
     <button class="btn-icono" id="btnVelocidad" onclick="cambiarVelocidad()">🐇 Normal</button>
     <button class="btn-icono" id="btnTema" onclick="cambiarTema()" aria-label="Cambiar tema">🌙</button>
   </div>
@@ -11044,10 +11057,18 @@ function filtrarGlosario(q) {
 }
 
 // ---------- voz ----------
+const esVozBR = v => /^pt[-_]br/i.test(v.lang);
+const vozNatural = v => /natural|neural|online|google|premium|enhanced|mejorada|melhorada/i.test(v.name);
+// Voces en portugués: primero las de Brasil que suenan naturales, después las demás de Brasil y al final las de Portugal
+function vocesPortugues() {
+  if (!("speechSynthesis" in window)) return [];
+  const rango = v => (esVozBR(v) ? 0 : 2) + (vozNatural(v) ? 0 : 1);
+  return speechSynthesis.getVoices().filter(v => /^pt/i.test(v.lang)).sort((a, b) => rango(a) - rango(b));
+}
+// La voz que eligió el usuario (se guarda en este aparato); si no eligió o no existe aquí, la mejor de Brasil
 function vozPortugues() {
-  const voces = speechSynthesis.getVoices();
-  return voces.find(v => v.lang === "pt-BR" || v.lang === "pt_BR") ||
-         voces.find(v => v.lang.startsWith("pt"));
+  const voces = vocesPortugues(), mia = localStorage.getItem("pt-voz");
+  return (mia && voces.find(v => v.name === mia)) || voces[0];
 }
 let vozActual = null;   // referencia para que el navegador no la descarte mientras habla
 function hablar(texto, op = {}) {
@@ -11055,7 +11076,7 @@ function hablar(texto, op = {}) {
   const synth = window.speechSynthesis;
   const u = new SpeechSynthesisUtterance(texto.replace(/\.\.\./g, ""));
   u.lang = "pt-BR";
-  const v = op.sinVoz ? null : vozPortugues();
+  const v = op.sinVoz ? null : (op.voz || vozPortugues());
   if (v) u.voice = v;
   u.rate = velocidadLenta ? 0.6 : 0.9;
   u.volume = 1;
@@ -11693,8 +11714,24 @@ function pintarAudio() {
   const elegida = hay ? vozPortugues() : null;
   const desdeInicio = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
   $app.innerHTML = `
-    ${htmlCabeza("🔊", "Probar el audio", "Si no escuchas la voz en portugués, aquí ves por qué y cómo arreglarlo.")}
+    ${htmlCabeza("🔊", "Voces y audio", "Elige la voz que mejor entiendas. Y si no escuchas nada, aquí ves por qué y cómo arreglarlo.")}
     <div class="apunte">
+      <h3>🗣️ Elige la voz</h3>
+      <p>Toca <strong>▶️ Probar</strong> para escuchar cada voz y quédate con la que mejor entiendas. Tu elección se guarda en este aparato y se usa en toda la página.</p>
+      <div id="listaVoces">${htmlVoces()}</div>
+    </div>
+    <div class="apunte">
+      <h3>➕ ¿Quieres más voces?</h3>
+      <p>Las voces no vienen de la página: vienen de tu navegador y de tu aparato. Por eso cada uno tiene voces distintas.</p>
+      <ul>
+        <li>💻 <strong>En la computadora:</strong> <strong>Microsoft Edge</strong> trae voces naturales de Brasil (por ejemplo, Francisca y Antonio); necesitan internet. <strong>Chrome</strong> trae «Google português do Brasil».</li>
+        <li>🤖 <strong>Android:</strong> Ajustes → Sistema → Idiomas → Salida de texto a voz → ⚙️ del motor de Google → Instalar datos de voz → Portugués (Brasil). Ahí puedes escoger otra voz. (El camino cambia un poco según el celular.)</li>
+        <li>📱 <strong>iPhone:</strong> Ajustes → Accesibilidad → Contenido leído → Voces → Portugués (Brasil) → descarga otra voz. Las que dicen «mejorada» suenan más naturales.</li>
+        <li>Después de instalar una voz, cierra la página y ábrela de nuevo para que aparezca en la lista.</li>
+      </ul>
+    </div>
+    <div class="apunte">
+      <h3>🔊 Probar el audio</h3>
       <p>Toca un botón y escucha:</p>
       <div class="controles izq">
         <button class="btn" onclick="probarAudio(false)">▶️ Voz en portugués</button>
@@ -11708,7 +11745,7 @@ function pintarAudio() {
         <li>Voz del navegador: ${hay ? "✅ disponible" : "❌ no disponible"}</li>
         <li>Voces instaladas: ${voces.length}</li>
         <li>Voces en portugués: ${vocesPt.length ? esc(vocesPt.map(v => `${v.name} (${v.lang})`).join(", ")) : "❌ ninguna"}</li>
-        <li>Voz que usa la página: ${elegida ? esc(elegida.name) : "la del sistema"}</li>
+        <li>Voz que usa la página: ${elegida ? esc(elegida.name) + (localStorage.getItem("pt-voz") === elegida.name ? " (la elegiste tú)" : " (automática)") : "la del sistema"}</li>
         <li>Abierta desde un ícono de la pantalla de inicio: ${desdeInicio ? "sí" : "no"}</li>
       </ul>
     </div>
@@ -11738,6 +11775,41 @@ function probarAudio(sinVoz) {
     fin: () => { estado.innerHTML += "<br>✅ Terminó de hablar."; },
     error: e => { empezo = true; estado.innerHTML = "❌ Error de voz: " + esc(e) + ". Mándame una captura de esta pantalla."; }
   });
+}
+// Elegir la voz
+function nombreVoz(v) {
+  const n = v.name.replace(/^Microsoft\s+/i, "").replace(/\s*Online\s*\(Natural\)/i, "").replace(/\s*-\s*Portuguese.*$/i, "")
+    .replace(/\s*\((Brazil|Brasil|Portugal)\)/i, "").trim();
+  return n || v.name;
+}
+function htmlVoces() {
+  const voces = vocesPortugues(), mia = localStorage.getItem("pt-voz"), usa = vozPortugues();
+  if (!voces.length) return `<p>❌ Tu navegador todavía no muestra voces en portugués. Mira abajo «¿Quieres más voces?». Si acabas de abrir la página, espera unos segundos: a veces las voces tardan en aparecer.</p>`;
+  const perdida = mia && !voces.some(v => v.name === mia);
+  return `
+    ${perdida ? `<p class="o-txt">ℹ️ La voz que elegiste antes no está en este aparato. Mientras tanto uso la automática.</p>` : ""}
+    <div class="voces">${voces.map((v, i) => `
+      <div class="voz ${usa === v ? "usa" : ""}">
+        <div class="voz-txt"><strong>${esVozBR(v) ? "🇧🇷" : "🇵🇹"} ${esc(nombreVoz(v))}</strong>
+          <small>${[esVozBR(v) ? "Brasil" : "Portugal: suena distinto a Brasil", vozNatural(v) ? "✨ natural" : "", v.localService === false ? "📶 usa internet" : ""].filter(Boolean).join(" · ")}</small></div>
+        <div class="voz-bot">
+          <button class="btn sec peq" onclick="probarVoz(${i})">▶️ Probar</button>
+          ${usa === v ? `<span class="voz-ok">✅ En uso</span>` : `<button class="btn peq" onclick="usarVoz(${i})">Usar esta</button>`}
+        </div>
+      </div>`).join("")}</div>
+    ${mia && !perdida ? `<button class="btn sec peq" onclick="usarVoz(-1)">↺ Volver a la automática</button>`
+      : `<p class="o-txt">🤖 Ahora está en <strong>automático</strong>: la página usa la voz de Brasil que mejor suena de tu aparato.</p>`}`;
+}
+function probarVoz(i) {
+  const v = vocesPortugues()[i];
+  if (v) hablar("Olá! Eu sou a voz do seu curso de português. O robô está dentro da tubulação.", { voz: v });
+}
+function usarVoz(i) {
+  const v = vocesPortugues()[i];
+  if (v) localStorage.setItem("pt-voz", v.name); else localStorage.removeItem("pt-voz");
+  const c = document.getElementById("listaVoces");
+  if (c) c.innerHTML = htmlVoces();
+  hablar(v ? "Pronto! Agora eu sou a sua voz." : "Pronto! Voltei para a voz automática.", v ? { voz: v } : {});
 }
 
 // Teoría
