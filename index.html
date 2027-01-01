@@ -947,6 +947,28 @@
   @media (max-width: 400px) { .o-pal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   /* la regla */
   .o-igual { background: var(--verde-suave); border: 1px solid var(--verde-borde); border-radius: 12px; padding: 10px 14px; margin-top: 12px; font-size: .93rem; }
+  /* curso en orden: teoría completa */
+  .o-teoria .o-facil { margin: 0 0 14px; }
+  .o-teoria .tabla-wrap { margin-top: 12px; }
+  .o-extra h3 .num { font-size: 1rem; }
+  .o-receta { margin: 8px 0 0; padding-left: 24px; }
+  .o-receta li { margin: 7px 0; line-height: 1.55; }
+  .o-receta li::marker { color: var(--verde-txt); font-weight: 800; }
+  .o-errores { display: grid; gap: 10px; margin-top: 10px; }
+  .o-error { border: 1px solid var(--borde); border-radius: 14px; padding: 10px 14px; background: var(--fondo-2); }
+  .o-mal { color: var(--error); font-size: .95rem; }
+  .o-mal span { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .o-mal small { color: var(--gris); font-size: .88rem; }
+  .o-bien { display: flex; align-items: center; gap: 8px; margin-top: 6px; cursor: pointer; color: var(--verde-txt); }
+  .o-bien .altavoz { flex: none; }
+  .o-error p { margin: 6px 0 0; font-size: .93rem; color: var(--gris); }
+  .o-recordar { background: var(--verde-suave); border-color: var(--verde-borde); }
+  .o-recordar ul { margin: 8px 0 12px; padding-left: 22px; }
+  .o-recordar li { margin: 6px 0; line-height: 1.55; }
+  .o-recuerda { margin: 10px 0 12px; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px; padding: 8px 12px; }
+  .o-recuerda summary { cursor: pointer; font-weight: 700; color: var(--tinta); }
+  .o-recuerda ul { margin: 8px 0 2px; padding-left: 22px; }
+  .o-recuerda li { margin: 4px 0; }
   /* juegos */
   .o-j-tabs { margin-top: 0; }
   .o-j-caja { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); padding: 16px; box-shadow: var(--sombra); }
@@ -20429,6 +20451,1160 @@ Object.assign(PALABRAS_CUENTOS, {
 });
 ["léo", "totó", "bia"].forEach(n => NOMBRES_CUENTOS.add(n));
 
+// ---------- curso en orden: teoría completa de cada unidad ----------
+// Se suma a la regla de cada unidad: en palabras simples, tablas, paso a paso, errores típicos y resumen.
+// tablas: { índice del bloque de la regla: { cab, filas, pron: [columnas con pronunciación] } }
+// errores: [lo que se dice mal, lo correcto en portugués, por qué]
+const TEORIA_O = {
+  u01: {
+    facil: "El portugués usa casi las mismas letras que el español, pero **unas pocas suenan distinto**. Piensa en un primo que se llama igual que tú pero tiene otra voz: lo reconoces enseguida, solo tienes que acostumbrarte a cómo suena. Hoy aprendes esas pocas voces distintas, y con ellas ya puedes leer en voz alta casi cualquier palabra.",
+    tablas: {
+      0: { cab: ["Se escribe", "Suena (más o menos)", "Ejemplos"], filas: [
+        ["**ão**", "«aun» por la nariz", "não, pão, João"], ["**ãe**", "«ain» por la nariz", "mãe, pães"],
+        ["**õe**", "«oin» por la nariz", "limões, põe"], ["**-m** al final", "la vocal va por la nariz y la boca no se cierra", "bem, sim, um"]] },
+      2: { cab: ["Se escribe", "Suena", "Ejemplo"], filas: [
+        ["**-o** al final", "«u»", "obrigado → «obrigádu»"], ["**-e** al final", "«i»", "leite → «léichi»"],
+        ["**te · ti**", "«chi»", "tio → «chíu»"], ["**de · di**", "«dyi»", "dia → «dyía»"]] },
+      3: { cab: ["Se escribe", "Suena", "Ejemplo"], filas: [
+        ["**r** al inicio · **rr**", "«j» suave, echando aire", "Rio, carro"], ["**r** entre vocales", "como nuestra r de «cara»", "caro, para"],
+        ["**s** entre vocales", "«z», como un zumbido", "casa, mesa"], ["**ç**", "«s»", "açúcar, praça"],
+        ["**ch**", "«sh», como cuando pides silencio", "chá, chuva"], ["**j** · **ge** · **gi**", "la «y» arrastrada de los argentinos", "janela, gente"]] }
+    },
+    pasos: [
+      "Lee la palabra como en español: la mayoría de las letras suenan igual.",
+      "Busca una **~** o una **m** al final: esa parte va **por la nariz**.",
+      "Mira el final: **-o** suena «u» y **-e** suena «i».",
+      "¿Hay **te, ti, de, di**? Dilas «chi» y «dyi».",
+      "¿Empieza con **r** o tiene **rr**? Échale aire, como una j suave. Así, *cidade* se lee «si-dá-dyi»."
+    ],
+    errores: [
+      ["«nao», «pao»", "não, pão", "La **ão** es un solo sonido por la nariz: «naun», «paun»."],
+      ["«vi-no»", "vinho", "**nh** suena como nuestra **ñ**: «víñu»."],
+      ["«lei-te», como en español", "leite", "La **te** del final suena «chi»: «léichi»."],
+      ["«Río», con la r fuerte del español", "Rio", "La **r** del inicio suena como una **j suave**: «jíu»."]
+    ],
+    resumen: [
+      "La **~** y la **m** final van por la nariz: *não, mãe, bem*.",
+      "**nh** = ñ y **lh** = ll: *vinho, filho*.",
+      "Al final, **-o** suena «u» y **-e** suena «i». **te/ti** = «chi» y **de/di** = «dyi».",
+      "La **r** inicial y la **rr** son una j suave. La **s** entre vocales suena z."
+    ]
+  },
+  u02: {
+    facil: "Saludar es como tocar la puerta antes de entrar: abre la conversación. En Brasil casi todo empieza con **Oi! Tudo bem?**, y lo bonito es que la respuesta repite la pregunta: *Tudo bem!* Con tres o cuatro frases ya puedes saludar, agradecer y despedirte como un brasileño.",
+    tablas: {
+      1: { cab: ["Cuándo", "Se dice", "Español"], pron: [1], filas: [
+        ["En la mañana", "Bom dia!", "¡Buenos días!"], ["En la tarde", "Boa tarde!", "¡Buenas tardes!"], ["En la noche", "Boa noite!", "¡Buenas noches!"],
+        ["Al irte", "Tchau! Até logo!", "¡Chau! ¡Hasta luego!"], ["Hasta mañana", "Até amanhã!", "¡Hasta mañana!"]] },
+      2: { cab: ["Português", "Español"], pron: [0], filas: [
+        ["Por favor", "Por favor"], ["Obrigado / Obrigada", "Gracias"], ["De nada", "De nada"], ["Desculpa", "Perdón, disculpa"], ["Com licença", "Con permiso"]] }
+    },
+    pasos: [
+      "Saluda con **Oi!** Si es una persona mayor o un cliente, mejor **Bom dia!**, **Boa tarde!** o **Boa noite!**, según la hora.",
+      "Pregunta cómo está: **Tudo bem?**",
+      "Cuando te pregunten a ti: **Tudo bem, e você?**",
+      "Si te ayudan: **Obrigado** (si eres hombre) u **Obrigada** (si eres mujer).",
+      "Para irte: **Tchau! Até logo!**"
+    ],
+    errores: [
+      ["Bons dias!", "Bom dia!", "Va en singular, aunque en español digamos «buenos días»."],
+      ["Bom tarde!", "Boa tarde!", "*tarde* es femenino: **boa** tarde, **boa** noite."],
+      ["Obrigado (si lo dice una mujer)", "Obrigada!", "Depende de quién habla: la mujer dice **obrigada**."]
+    ],
+    resumen: [
+      "**Oi! Tudo bem?** → **Tudo bem, e você?**",
+      "**bom** dia · **boa** tarde · **boa** noite.",
+      "El hombre dice **obrigado** y la mujer, **obrigada**. Se responde **De nada**.",
+      "Para irte: **Tchau!**, **Até logo!**, **Até amanhã!**"
+    ]
+  },
+  u03: {
+    facil: "Presentarte es como mostrar tu carnet, pero hablando: tu nombre, de dónde eres y dónde vives. En portugués son casi las mismas frases que en español; solo cambian unas palabritas: *me llamo* → **me chamo**, *soy del Perú* → **sou do Peru**, *vivo en* → **moro em**.",
+    tablas: {
+      0: { cab: ["Para decir…", "Português", "Español"], filas: [
+        ["Tu nombre", "Eu me chamo… / Meu nome é…", "Me llamo… / Mi nombre es…"], ["Tu país", "Eu sou do Peru.", "Soy del Perú."],
+        ["Tu ciudad", "Eu sou de Lima.", "Soy de Lima."], ["Dónde vives", "Eu moro em…", "Vivo en…"], ["Tu nacionalidad", "Eu sou peruano. / Eu sou peruana.", "Soy peruano. / Soy peruana."]] },
+      1: { cab: ["País", "Soy de…", "Español"], filas: [
+        ["o Peru", "Sou **do** Peru.", "Soy del Perú."], ["o Brasil", "Sou **do** Brasil.", "Soy de Brasil."], ["o Chile", "Sou **do** Chile.", "Soy de Chile."],
+        ["a Colômbia", "Sou **da** Colômbia.", "Soy de Colombia."], ["a Argentina", "Sou **da** Argentina.", "Soy de Argentina."], ["Portugal (sin artículo)", "Sou **de** Portugal.", "Soy de Portugal."]] },
+      2: { cab: ["Él", "Ella", "Español"], filas: [
+        ["peruano", "peruana", "peruano, peruana"], ["brasileiro", "brasileira", "brasileño, brasileña"], ["chileno", "chilena", "chileno, chilena"],
+        ["colombiano", "colombiana", "colombiano, colombiana"], ["espanhol", "espanhola", "español, española"]] }
+    },
+    pasos: [
+      "Saluda (unidad 2): **Oi! Tudo bem?**",
+      "Di tu nombre: **Eu me chamo Diego.**",
+      "Di de dónde eres: **Eu sou do Peru, de Lima.**",
+      "Di dónde vives: **Eu moro em São Paulo.**",
+      "Cierra con **Muito prazer!** La otra persona responde **O prazer é meu!**"
+    ],
+    errores: [
+      ["Eu sou de o Peru.", "Eu sou do Peru.", "*de* + *o* se juntan siempre: **do**."],
+      ["Eu sou da Lima.", "Eu sou de Lima.", "Las ciudades casi nunca llevan artículo: **de** Lima, **de** Cusco."],
+      ["Eu sou brasilero.", "Eu sou brasileiro.", "Lleva **ei**: brasil**ei**ro."]
+    ],
+    resumen: [
+      "Tu nombre: **Eu me chamo…** o **Meu nome é…**",
+      "Tu país: **do** Peru, **do** Brasil, **da** Colômbia. Tu ciudad: **de** Lima.",
+      "Vivir en un lugar = **morar**: *Eu moro em Lima*.",
+      "La nacionalidad cambia con el género: **peruano / peruana**, **brasileiro / brasileira**."
+    ]
+  },
+  u04: {
+    facil: "Los números en portugués son primos de los nuestros: *cinco* es **cinco**, *ocho* es **oito**, *diez* es **dez**. Solo hay que fijarse en unos pocos que cambian, y en que **uno** y **dos** tienen forma de chico y de chica, como *un* y *una*.",
+    tablas: {
+      0: { cab: ["Nº", "Português", "Español"], pron: [1], filas: [
+        ["0", "zero", "cero"], ["1", "um / uma", "uno / una"], ["2", "dois / duas", "dos"], ["3", "três", "tres"], ["4", "quatro", "cuatro"], ["5", "cinco", "cinco"],
+        ["6", "seis", "seis"], ["7", "sete", "siete"], ["8", "oito", "ocho"], ["9", "nove", "nueve"], ["10", "dez", "diez"]] },
+      1: { cab: ["Nº", "Português", "Español"], pron: [1], filas: [
+        ["11", "onze", "once"], ["12", "doze", "doce"], ["13", "treze", "trece"], ["14", "catorze / quatorze", "catorce"], ["15", "quinze", "quince"],
+        ["16", "dezesseis", "dieciséis"], ["17", "dezessete", "diecisiete"], ["18", "dezoito", "dieciocho"], ["19", "dezenove", "diecinueve"], ["20", "vinte", "veinte"]] }
+    },
+    pasos: [
+      "Señala la cosa y pregunta: **Quanto é?** o **Quanto custa?**",
+      "Escucha dos cosas: el **número** y la palabra **real** o **reais**.",
+      "Si es 1, te dirán **É um real**. Si son más, **São cinco reais**.",
+      "Si no entendiste el número, pide que te lo escriban: **Pode escrever?**"
+    ],
+    errores: [
+      ["dois casas", "duas casas", "Con palabras femeninas, *dos* se dice **duas**."],
+      ["São um real.", "É um real.", "Con 1 va **é**; desde 2 va **são**: *são dois reais*."],
+      ["cinco reales", "cinco reais", "El plural de *real* es **reais** (en la unidad 8 verás por qué)."]
+    ],
+    resumen: [
+      "**um / uma** y **dois / duas** cambian con el género.",
+      "Del 16 al 19 van todo junto: **dezesseis, dezessete, dezoito, dezenove**.",
+      "El precio: **Quanto é?** → **É um real** / **São dez reais**.",
+      "Por teléfono, el 6 se dice **meia**."
+    ]
+  },
+  u05: {
+    facil: "Pedir algo es como tocar un timbre: basta una frase corta y amable. Los brasileños casi nunca piden de forma seca; usan frases suaves como **Eu queria…** (quería…) o **Me vê…?** Y al final, siempre **por favor** y **obrigado**.",
+    tablas: {
+      0: { cab: ["Para…", "Português", "Español"], filas: [
+        ["Pedir, amable", "Eu queria um café, por favor.", "Quería un café, por favor."], ["Pedir, en la calle", "Me vê um pão de queijo?", "¿Me da un pan de queso?"],
+        ["Pedir otro igual", "Mais um, por favor.", "Uno más, por favor."], ["Para llevar", "Para viagem, por favor.", "Para llevar, por favor."],
+        ["Pedir la cuenta", "A conta, por favor.", "La cuenta, por favor."]] }
+    },
+    pasos: [
+      "Saluda: **Bom dia!**",
+      "Pide con **Eu queria** + *um* o *uma* + la cosa: *Eu queria **um** café e **uma** água.*",
+      "Agrega **por favor**.",
+      "Pregunta el precio (unidad 4): **Quanto é?**",
+      "Cuando te lo den (**Aqui está**), di **Obrigado!** u **Obrigada!**"
+    ],
+    errores: [
+      ["Um água, por favor.", "Uma água, por favor.", "*água* es femenina: **uma** água."],
+      ["Eu queria um sumo.", "Eu queria um suco.", "En Brasil, «jugo» es **suco**. *Sumo* se dice en Portugal."],
+      ["Mais uno, por favor.", "Mais um, por favor.", "«Uno» en portugués es **um**, con sonido nasal."]
+    ],
+    resumen: [
+      "Pedir amable: **Eu queria** + la cosa + **por favor**.",
+      "En la calle: **Me vê um…?**",
+      "Otro igual: **Mais um, por favor**. La cuenta: **A conta, por favor**.",
+      "Cuando te entregan algo (**Aqui está**), responde **Obrigado!**"
+    ]
+  },
+  u06: {
+    facil: "Las palabras de pregunta son como llaves: cada una abre una información distinta. **Onde** abre el «dónde», **quando** el «cuándo» y **quem** el «quién». Con estas llaves y la frase salvavidas **Não entendi**, nunca te quedas atascado.",
+    tablas: {
+      0: { cab: ["Português", "Español", "Pregunta por…"], pron: [0], filas: [
+        ["o que?", "¿qué?", "una cosa"], ["quem?", "¿quién?", "una persona"], ["onde?", "¿dónde?", "un lugar"], ["quando?", "¿cuándo?", "un momento"],
+        ["como?", "¿cómo?", "la manera"], ["qual?", "¿cuál?", "una opción"], ["quanto?", "¿cuánto?", "una cantidad o un precio"], ["por quê?", "¿por qué?", "la razón"]] }
+    },
+    pasos: [
+      "Elige la llave: ¿buscas un lugar? **onde**. ¿Una persona? **quem**. ¿Un momento? **quando**.",
+      "Ponla al inicio, y después lo que buscas: ***Onde** fica o banco?*",
+      "Sube la voz al final, como en español.",
+      "Si no entiendes la respuesta: **Não entendi. Pode repetir?**"
+    ],
+    errores: [
+      ["Você vai por que?", "Você vai por quê?", "Cuando va al final de la pregunta, lleva tilde y se escribe **por quê**."],
+      ["Por que eu moro aqui. (al responder)", "Porque eu moro aqui.", "Para responder se escribe junto: **porque**."],
+      ["«kem»", "quem", "La **m** final va por la nariz: «kéin»."]
+    ],
+    resumen: [
+      "**o que, quem, onde, quando, como, qual, quanto**: casi como en español.",
+      "Para preguntar: **por que…?**, y al final **por quê?** Para responder: **porque**.",
+      "**Cadê…?** = ¿dónde está…? (informal).",
+      "Salvavidas: **Não entendi**, **Pode repetir?**, **Mais devagar, por favor**."
+    ]
+  },
+  u07: {
+    facil: "Los artículos son como la etiqueta de una caja: te dicen si lo que viene es «de chico» (**o, um**) o «de chica» (**a, uma**), y si es uno o varios. En portugués son más cortitos que en español: *el* es solo **o** y *la* es solo **a**.",
+    tablas: {
+      0: { cab: ["", "Masculino", "Femenino"], filas: [
+        ["el / la", "**o** livro", "**a** casa"], ["los / las", "**os** livros", "**as** casas"], ["un / una", "**um** carro", "**uma** mesa"], ["unos / unas", "**uns** carros", "**umas** mesas"]] },
+      2: { cab: ["Português", "Español", "Cambia a…"], filas: [
+        ["o leite", "la leche", "masculino"], ["o sal", "la sal", "masculino"], ["o nariz", "la nariz", "masculino"], ["o sangue", "la sangre", "masculino"],
+        ["a viagem", "el viaje", "femenino"], ["a árvore", "el árbol", "femenino"], ["a dor", "el dolor", "femenino"], ["a cor", "el color", "femenino"]] }
+    },
+    pasos: [
+      "Piensa la palabra en español: *el libro*.",
+      "Si es *el*, pon **o**; si es *la*, pon **a**: *o livro*.",
+      "¿Termina en **-agem**? Siempre va con **a**: *a viagem*.",
+      "¿Está en la lista de las que cambian? Apréndela con su artículo pegado: *o leite*."
+    ],
+    errores: [
+      ["a leite", "o leite", "En portugués, *leite* es masculino."],
+      ["o viagem", "a viagem", "Las palabras en **-agem** son femeninas."],
+      ["a nariz", "o nariz", "En portugués, *nariz* es masculino."]
+    ],
+    resumen: [
+      "**o / a / os / as** = el / la / los / las.",
+      "**um / uma / uns / umas** = un / una / unos / unas.",
+      "Casi siempre el género es igual que en español.",
+      "Cambian: **o** leite, **o** sal, **o** nariz · **a** viagem, **a** árvore, **a** dor. Las que terminan en **-agem** son femeninas."
+    ]
+  },
+  u08: {
+    facil: "Hacer el plural es como multiplicar galletas: casi siempre basta con agregar una **-s**, igual que en español. Solo unas pocas terminaciones tienen su truquito, y el mejor truco es mirar cómo es el plural en español.",
+    tablas: {
+      1: { cab: ["Termina en…", "Cambia a…", "Ejemplo"], filas: [
+        ["vocal", "+ **s**", "casa → casas"], ["-r · -z", "+ **es**", "flor → flores · rapaz → rapazes"], ["-m", "**-ns**", "homem → homens · trem → trens"],
+        ["-al · -ol · -ul", "**-ais · -óis · -uis**", "animal → animais · sol → sóis · azul → azuis"], ["-el", "**-éis**", "hotel → hotéis · papel → papéis"],
+        ["-ão", "**-ões · -ães · -ãos**", "limão → limões · pão → pães · irmão → irmãos"]] }
+    },
+    pasos: [
+      "Mira cómo termina la palabra.",
+      "¿En vocal? Agrega **-s**. ¿En **-r** o **-z**? Agrega **-es**.",
+      "¿En **-m**? Cámbiala por **-ns**. ¿En **-l**? Cámbiala por **-is**.",
+      "¿En **-ão**? Piensa el plural en español: -ones → **-ões**, -anes → **-ães**, -anos → **-ãos**.",
+      "No olvides el artículo: *o* → **os**, *a* → **as**."
+    ],
+    errores: [
+      ["os homems", "os homens", "La **-m** se vuelve **-ns**."],
+      ["os animals", "os animais", "La **-l** se vuelve **-is**."],
+      ["os pãos", "os pães", "En español es «panes», así que va **pães**."]
+    ],
+    resumen: [
+      "Vocal → **+s** · -r y -z → **+es**.",
+      "-m → **-ns** (homens) · -l → **-is** (animais, hotéis).",
+      "-ão → mira el español: limones **limões**, panes **pães**, hermanos **irmãos**.",
+      "El artículo también va en plural: **os**, **as**."
+    ]
+  },
+  u09: {
+    facil: "SER es el verbo del carnet de identidad: dice lo que **eres**, lo que no cambia de un día para otro: tu nombre, tu país, tu profesión, cómo eres. Lo bueno: en Brasil solo necesitas **cuatro formas**: *sou, é, somos, são*.",
+    tablas: {
+      0: { cab: ["Pronombre", "SER", "Español"], pron: [1], filas: [
+        ["eu", "sou", "yo soy"], ["você · ele · ela", "é", "tú eres · él es · ella es"], ["nós", "somos", "nosotros somos"], ["vocês · eles · elas", "são", "ustedes son · ellos son"]] },
+      1: { cab: ["Para decir…", "Português", "Español"], filas: [
+        ["Quién eres", "Eu sou a Ana.", "Soy Ana."], ["De dónde eres", "Nós somos do Peru.", "Somos del Perú."], ["Tu profesión", "Ele é médico.", "Él es médico."],
+        ["Cómo eres", "Ela é simpática.", "Ella es simpática."], ["Qué es algo", "Isto é um livro.", "Esto es un libro."]] }
+    },
+    pasos: [
+      "¿Quién? Elige el pronombre: *eu, você, ele, nós…*",
+      "Pon la forma de SER de la tabla: *eu* → **sou**.",
+      "Agrega lo que eres: país, profesión o cómo eres: *Eu sou **engenheiro***.",
+      "Para negar, pon **não** antes del verbo: *Eu **não** sou médico.*",
+      "Para preguntar, dices la misma frase subiendo la voz: *Você é peruano?*"
+    ],
+    errores: [
+      ["Eu sou um professor.", "Eu sou professor.", "Con la profesión no va *um*."],
+      ["Você és peruano?", "Você é peruano?", "*você* va con la forma de *ele*: **é**."],
+      ["Eles é amigos.", "Eles são amigos.", "En plural es **são**."]
+    ],
+    resumen: [
+      "**sou · é · somos · são**.",
+      "**você** va como **ele** (*você é*) y **vocês** va como **eles** (*vocês são*).",
+      "SER = lo que no cambia: quién eres, de dónde, tu profesión, cómo eres.",
+      "La profesión va sin *um*: *Sou professor*."
+    ]
+  },
+  u10: {
+    facil: "Si SER es tu carnet, ESTAR es tu **foto de hoy**: cómo te sientes ahora y dónde estás ahora. Mañana la foto puede cambiar: hoy estás cansado y mañana no. La buena noticia: funciona igual que en español.",
+    tablas: {
+      0: { cab: ["Pronombre", "ESTAR", "Al hablar", "Español"], pron: [1], filas: [
+        ["eu", "estou", "tô", "yo estoy"], ["você · ele · ela", "está", "tá", "tú estás · él está"], ["nós", "estamos", "tamos", "nosotros estamos"],
+        ["vocês · eles · elas", "estão", "tão", "ustedes están · ellos están"]] },
+      1: { cab: ["SER (no cambia)", "ESTAR (cambia)"], filas: [
+        ["Ele **é** alto.", "Ele **está** cansado."], ["Eu **sou** de Lima.", "Eu **estou** em São Paulo."], ["Ela **é** alegre.", "Ela **está** triste hoje."], ["O café **é** bom.", "O café **está** frio."]] },
+      2: { cab: ["En español: tener…", "En Brasil: estar com…"], pron: [1], filas: [
+        ["tengo hambre", "estou com fome"], ["tengo sed", "estou com sede"], ["tengo frío", "estou com frio"], ["tengo calor", "estou com calor"],
+        ["tengo sueño", "estou com sono"], ["tengo miedo", "estou com medo"]] }
+    },
+    pasos: [
+      "¿Es algo que **define** a la persona o a la cosa (origen, profesión, carácter)? → **SER**.",
+      "¿Es cómo está **ahora** o **dónde** está? → **ESTAR**.",
+      "¿En español dirías «tengo hambre», «tengo sed», «tengo frío» o «tengo sueño»? → **estar com**.",
+      "Pon la forma de la tabla: *eu **estou***, *ela **está***."
+    ],
+    errores: [
+      ["Eu sou cansado.", "Eu estou cansado.", "Cansado es cómo estás ahora: va con **estar**."],
+      ["Eu tenho fome.", "Eu estou com fome.", "Se entiende, pero en Brasil casi nadie lo dice: lo natural es **estou com fome**."],
+      ["Eles estam em casa.", "Eles estão em casa.", "En plural es **estão**, con sonido nasal."]
+    ],
+    resumen: [
+      "**estou · está · estamos · estão** (al hablar: *tô, tá, tamos, tão*).",
+      "SER = lo que eres · ESTAR = cómo o dónde estás ahora.",
+      "Tener hambre, sed, frío o sueño → **estar com** fome, sede, frio, sono.",
+      "Igual que en español: si dices «estar», en portugués también es *estar*."
+    ]
+  },
+  u11: {
+    facil: "Describir es como pintar a una persona con palabras: alto, bajo, simpático, rojo… En portugués el adjetivo se porta igual que en español: va **después** de la cosa y se «viste» como ella. Si la cosa es femenina, el adjetivo también; si son varias, también va en plural.",
+    tablas: {
+      0: { cab: ["Masculino", "Femenino", "Plural", "Español"], filas: [
+        ["alto", "alta", "altos · altas", "alto"], ["baixo", "baixa", "baixos · baixas", "bajo"], ["bonito", "bonita", "bonitos · bonitas", "bonito"],
+        ["simpático", "simpática", "simpáticos · simpáticas", "simpático"], ["inteligente", "inteligente", "inteligentes", "inteligente"], ["feliz", "feliz", "felizes", "feliz"]] },
+      1: { cab: ["Português", "Español", "Ojo"], filas: [
+        ["vermelho · vermelha", "rojo · roja", ""], ["amarelo · amarela", "amarillo · amarilla", ""], ["branco · branca", "blanco · blanca", ""],
+        ["preto · preta", "negro · negra", "para cosas"], ["roxo · roxa", "morado · morada", "¡no es rojo!"],
+        ["azul, verde, rosa, laranja, cinza, marrom", "azul, verde, rosado, naranja, gris, marrón", "no cambian con el género"]] },
+      2: { cab: ["Português", "Significa", "Se parece a…"], filas: [
+        ["chato", "aburrido, pesado", "«chato» (en el Perú, bajito)"], ["esquisito", "raro", "«exquisito»"], ["embaraçada", "avergonzada", "«embarazada»"],
+        ["grávida", "embarazada", ""], ["delicioso", "exquisito, rico", ""]] }
+    },
+    pasos: [
+      "Empieza con SER (unidad 9): *Ela é…*",
+      "Elige el adjetivo: *alto, simpático…*",
+      "Vístelo como la persona: si es mujer, termina en **-a** (*Ela é alt**a***). Si son varios, agrega **-s** (*Eles são alt**os***).",
+      "Para unir dos adjetivos usa **e** (y): *Ela é alta **e** simpática.*",
+      "Con cosas, el color va después: *o carro **vermelho***."
+    ],
+    errores: [
+      ["a camiseta vermelho", "a camiseta vermelha", "El color combina con la cosa, y *camiseta* es femenina."],
+      ["A comida está esquisita. (queriendo decir exquisita)", "A comida está deliciosa.", "*esquisito* significa **raro**. Para la comida rica: **delicioso**."],
+      ["Ela está embaraçada. (queriendo decir embarazada)", "Ela está grávida.", "*embaraçada* = avergonzada. «Embarazada» es **grávida**."]
+    ],
+    resumen: [
+      "El adjetivo va **después** y combina: *o carro novo, a casa nova, os carros novos*.",
+      "Los que terminan en **-e** o **-z** sirven para los dos géneros: *inteligente, feliz*.",
+      "**vermelho** = rojo · **roxo** = morado · **preto** = negro.",
+      "Falsos amigos: **chato** = aburrido · **esquisito** = raro · **embaraçada** = avergonzada."
+    ]
+  },
+  u12: {
+    facil: "TER es el verbo de la mochila: dice lo que **tienes** dentro: un hermano, un carro, veinte años. Y tiene un truco muy brasileño: **tem** también significa **hay**. *Tem pão?* = ¿Hay pan?",
+    tablas: {
+      0: { cab: ["Pronombre", "TER", "Español"], pron: [1], filas: [
+        ["eu", "tenho", "yo tengo"], ["você · ele · ela", "tem", "tú tienes · él tiene"], ["nós", "temos", "nosotros tenemos"], ["vocês · eles · elas", "têm", "ustedes tienen · ellos tienen"]] },
+      3: { cab: ["Nº", "Português", "Español"], pron: [1], filas: [
+        ["20", "vinte", "veinte"], ["30", "trinta", "treinta"], ["40", "quarenta", "cuarenta"], ["50", "cinquenta", "cincuenta"], ["60", "sessenta", "sesenta"],
+        ["70", "setenta", "setenta"], ["80", "oitenta", "ochenta"], ["90", "noventa", "noventa"], ["100", "cem", "cien"]] }
+    },
+    pasos: [
+      "Escucha la pregunta: **Quantos anos você tem?**",
+      "Empieza con **Eu tenho** (o solo **Tenho**).",
+      "Arma el número: decena + **e** + unidad: *vinte **e** cinco*.",
+      "Termina con **anos**: *Tenho vinte e cinco anos.*",
+      "Para preguntar si hay algo: **Tem…?** → *Tem, sim!* o *Não tem.*"
+    ],
+    errores: [
+      ["Eu tenho vinte cinco anos.", "Eu tenho vinte e cinco anos.", "Entre la decena y la unidad va **e**."],
+      ["Eu sou vinte anos.", "Eu tenho vinte anos.", "La edad va con **ter**, como en español."],
+      ["Eles tem dois filhos.", "Eles têm dois filhos.", "En plural lleva el gorrito: **têm**."]
+    ],
+    resumen: [
+      "**tenho · tem · temos · têm**.",
+      "La edad: **Tenho vinte e cinco anos**.",
+      "**Tem** = hay: *Tem pão? · Não tem água.*",
+      "Decenas: **vinte, trinta, quarenta, cinquenta, sessenta, setenta, oitenta, noventa, cem**."
+    ]
+  },
+  u13: {
+    facil: "La familia es como un árbol: los abuelos arriba, los papás en el medio y tú con tus hermanos abajo. Para decir de quién es cada uno usamos **meu, minha** (mi), **seu, sua** (tu) y **nosso, nossa** (nuestro). La única regla: se visten como la persona o la cosa de la que hablas, no como el dueño.",
+    tablas: {
+      0: { cab: ["Él", "Ella", "Español"], filas: [
+        ["o pai", "a mãe", "papá · mamá"], ["o filho", "a filha", "hijo · hija"], ["o irmão", "a irmã", "hermano · hermana"], ["o avô", "a avó", "abuelo · abuela"],
+        ["o tio", "a tia", "tío · tía"], ["o primo", "a prima", "primo · prima"], ["o marido", "a esposa · a mulher", "esposo · esposa"]] },
+      1: { cab: ["", "Masculino", "Femenino", "Plural"], filas: [
+        ["mi", "meu", "minha", "meus · minhas"], ["tu · su (de usted)", "seu", "sua", "seus · suas"], ["nuestro", "nosso", "nossa", "nossos · nossas"]] },
+      2: { cab: ["Se juntan", "Português", "Español"], filas: [
+        ["de + ele", "dele", "de él"], ["de + ela", "dela", "de ella"], ["de + eles", "deles", "de ellos"], ["de + elas", "delas", "de ellas"]] }
+    },
+    pasos: [
+      "Mira la **cosa o persona**, no al dueño: *mãe* es femenina.",
+      "Elige la forma que combina: *mãe* → **minha**.",
+      "En Brasil se pone el artículo delante: ***a** minha mãe*.",
+      "Para «su» de él o de ella, pon **dele** o **dela** después de la cosa: *a casa **dela***."
+    ],
+    errores: [
+      ["o minha pai", "o meu pai", "*pai* es masculino, así que va **meu**."],
+      ["a sua casa (queriendo decir de él)", "a casa dele", "*sua* casi siempre se entiende como «tu». Para «de él»: **dele**, después de la cosa."],
+      ["a avô", "a avó", "La abuela lleva **ó** abierta: *a avó*. *O avô* es el abuelo."]
+    ],
+    resumen: [
+      "**meu / minha · seu / sua · nosso / nossa**, y en plural con **-s**.",
+      "Combinan con la **cosa**: *a minha casa*, *o meu carro*.",
+      "En Brasil van con artículo: **o meu**, **a minha**.",
+      "«Su» de él o de ella: **dele**, **dela**, después de la cosa. Y **os pais** = papá y mamá."
+    ]
+  },
+  u14: {
+    facil: "Los verbos en -AR son como una receta de cocina: siempre los mismos pasos. Quitas el **-ar** (como pelar una fruta) y pones la terminación que toca según quién hace la acción. Aprende la receta con *falar* y te sirve para cientos de verbos: *trabalhar, estudar, morar, gostar…*",
+    tablas: {
+      0: { cab: ["Pronombre", "Terminación", "falar", "Español"], pron: [2], filas: [
+        ["eu", "-o", "falo", "hablo"], ["você · ele · ela", "-a", "fala", "hablas · habla"], ["nós", "-amos", "falamos", "hablamos"], ["vocês · eles · elas", "-am", "falam", "hablan"]] },
+      2: { cab: ["Verbo", "Significa", "Ejemplo"], filas: [
+        ["morar", "vivir (en un lugar)", "Eu moro em Lima."], ["trabalhar", "trabajar", "Ela trabalha aqui."], ["estudar", "estudiar", "Nós estudamos português."],
+        ["tomar", "tomar, beber", "Eu tomo café."], ["jogar", "jugar (un juego o un deporte)", "Eles jogam futebol."], ["chegar", "llegar", "Eu chego cedo."]] }
+    },
+    pasos: [
+      "Toma el verbo: *estudar*.",
+      "Quita el **-ar**: *estud-*.",
+      "Mira quién lo hace y pon la terminación: eu **-o**, ele **-a**, nós **-amos**, eles **-am**.",
+      "Listo: *eu estud**o***, *ela estud**a***, *nós estud**amos***, *eles estud**am***.",
+      "¿Negar? **não** delante: *Eu **não** estudo.*"
+    ],
+    errores: [
+      ["Você falas português?", "Você fala português?", "*você* usa la forma de *ele*: **fala**, sin -s."],
+      ["Eu no falo inglês.", "Eu não falo inglês.", "Para negar se usa **não**. *No* en portugués significa «en el» (unidad 20)."],
+      ["Eles falão.", "Eles falam.", "La terminación de *eles* se escribe **-am** (suena «-aun»)."]
+    ],
+    resumen: [
+      "La receta: quita **-ar** y pon **-o, -a, -amos, -am**.",
+      "**você** va como **ele**: *você fala*.",
+      "Preguntar: la misma frase con la voz hacia arriba. Negar: **não** + verbo.",
+      "**morar** = vivir en un lugar · **tomar** = beber · **jogar** = jugar."
+    ]
+  },
+  u15: {
+    facil: "En español decimos «me gusta el café», como si el café hiciera algo. En portugués es al revés y más fácil: **tú** eres el que «gusta»: *eu gosto de café*, como decir «yo gusto del café». Por eso el verbo cambia con la persona (*eu gosto, ela gosta*) y siempre lleva **de**.",
+    tablas: {
+      0: { cab: ["Español", "Português"], filas: [
+        ["Me gusta el café.", "Eu gost**o** de café."], ["Te gusta…", "Você gost**a** de…"], ["A ella le gusta…", "Ela gost**a** de…"],
+        ["Nos gusta…", "Nós gost**amos** de…"], ["Les gusta…", "Eles gost**am** de…"]] },
+      1: { cab: ["de +", "Se vuelve", "Ejemplo"], filas: [
+        ["o", "**do**", "Gosto do Brasil."], ["a", "**da**", "Gosto da praia."], ["os", "**dos**", "Gosto dos filmes."], ["as", "**das**", "Gosto das músicas."]] }
+    },
+    pasos: [
+      "¿Quién? *eu, ela, nós…*",
+      "Conjuga **gostar** como todo verbo en -AR (unidad 14): *eu gost**o***.",
+      "Pon **de**. Si la cosa lleva artículo, se juntan: *de + a praia* → **da praia**.",
+      "Con otro verbo, va directo: *gosto **de** dançar*.",
+      "¿No te gusta? **não** delante: *Eu **não** gosto de frio.*"
+    ],
+    errores: [
+      ["Eu gosto café.", "Eu gosto de café.", "¡Siempre con **de**!"],
+      ["Me gosta o café.", "Eu gosto de café.", "En portugués la persona es la que «gusta»: **eu gosto**."],
+      ["Eu gosto de o Brasil.", "Eu gosto do Brasil.", "*de* + *o* se juntan: **do**."]
+    ],
+    resumen: [
+      "**Eu gosto de** + cosa: la persona es la que «gusta».",
+      "Siempre con **de**, que se junta: **do, da, dos, das**.",
+      "Con un verbo: *gosto de dançar*.",
+      "**Eu também!** = yo también · **Eu também não** = yo tampoco."
+    ]
+  },
+  u16: {
+    facil: "Ya conoces la receta de -AR. Los verbos en **-ER** y **-IR** siguen una receta hermana: quitas el final y, donde -AR tenía **a**, ahora va **e**: *fala* → *com**e***. Y -IR es igualito a -ER, menos con **nós**. ¡Es casi como en español: *como, come, comemos*!",
+    tablas: {
+      0: { cab: ["Pronombre", "-AR (falar)", "-ER (comer)", "-IR (abrir)"], filas: [
+        ["eu", "fal**o**", "com**o**", "abr**o**"], ["você · ele · ela", "fal**a**", "com**e**", "abr**e**"], ["nós", "fal**amos**", "com**emos**", "abr**imos**"],
+        ["vocês · eles · elas", "fal**am**", "com**em**", "abr**em**"]] },
+      1: { cab: ["Verbo", "Significa", "Ejemplo"], filas: [
+        ["beber", "beber", "Eu bebo água."], ["escrever", "escribir", "Ela escreve bem."], ["aprender", "aprender", "Nós aprendemos português."],
+        ["vender", "vender", "Eles vendem frutas."], ["dividir", "dividir, compartir", "Nós dividimos a conta."], ["partir", "partir, irse", "O ônibus parte cedo."]] }
+    },
+    pasos: [
+      "Mira el final del verbo: **-ER** o **-IR**.",
+      "Quítalo: *comer* → *com-*, *abrir* → *abr-*.",
+      "Pon **-o** (eu), **-e** (ele, você) o **-em** (eles, vocês).",
+      "Con *nós*: los de -ER llevan **-emos** y los de -IR, **-imos**."
+    ],
+    errores: [
+      ["Ele comi.", "Ele come.", "Con *ele* y *você* la terminación es **-e**."],
+      ["Nós abremos.", "Nós abrimos.", "Con -IR, *nós* lleva **-imos**."],
+      ["Eu assisto o telefone.", "Eu atendo o telefone.", "Contestar el teléfono es **atender**; *assistir* es ver."]
+    ],
+    resumen: [
+      "-ER: **-o, -e, -emos, -em** (como, come, comemos, comem).",
+      "-IR: igual, pero con *nós* → **-imos** (abrimos).",
+      "**assistir** = ver (la tele, una película, un partido).",
+      "**atender** = contestar el teléfono o atender a alguien."
+    ]
+  },
+  u17: {
+    facil: "Los días de la semana en portugués se cuentan con números, como escalones: el domingo es el primero, y desde ahí **segunda, terça, quarta, quinta, sexta**. Y la hora se dice igual que en español: *es la una, son las dos*.",
+    tablas: {
+      0: { cab: ["Español", "Português", "Al hablar"], pron: [1], filas: [
+        ["lunes", "segunda-feira", "segunda"], ["martes", "terça-feira", "terça"], ["miércoles", "quarta-feira", "quarta"], ["jueves", "quinta-feira", "quinta"],
+        ["viernes", "sexta-feira", "sexta"], ["sábado", "sábado", "sábado"], ["domingo", "domingo", "domingo"]] },
+      1: { cab: ["Hora", "Português", "Español"], filas: [
+        ["1:00", "É uma hora.", "Es la una."], ["2:00", "São duas horas.", "Son las dos."], ["3:30", "São três e meia.", "Son las tres y media."],
+        ["4:15", "São quatro e quinze.", "Son las cuatro y cuarto."], ["7:45", "São quinze para as oito.", "Son las ocho menos cuarto."],
+        ["12:00", "É meio-dia.", "Es mediodía."], ["0:00", "É meia-noite.", "Es medianoche."]] }
+    },
+    pasos: [
+      "Di la acción: *eu trabalho*.",
+      "Agrega **às** + la hora: *às oito* (para la una: **à uma**).",
+      "Agrega la parte del día: **da manhã, da tarde, da noite**.",
+      "Y el día: **na segunda**, **no sábado**. Así: *Eu trabalho às oito da manhã, de segunda a sexta.*"
+    ],
+    errores: [
+      ["São as duas horas.", "São duas horas.", "Al decir la hora no va artículo: *são duas*, *é uma*."],
+      ["Às uma hora.", "À uma hora.", "La una es singular: **à** uma."],
+      ["pensar que *sexta* es sábado", "sexta-feira", "Se cuenta desde el domingo: la **sexta** es el **viernes**."]
+    ],
+    resumen: [
+      "De lunes a viernes: **segunda, terça, quarta, quinta, sexta** (-feira).",
+      "**É uma hora** · **São duas horas** · **e meia** · **quinze para as…**",
+      "¿A qué hora? → **Às** oito (y **à** uma).",
+      "**de manhã, à tarde, à noite**."
+    ]
+  },
+  u18: {
+    facil: "Estos cuatro verbos son como las cuatro ruedas de un carro: con ellos llegas a todas partes. **ir**, **fazer** (hacer), **querer** y **poder**. Son irregulares, pero se parecen mucho al español. Y después de *querer* y *poder* puedes poner cualquier verbo sin cambiarlo: *quero **comer***, *posso **entrar***.",
+    tablas: {
+      0: { cab: ["Pronombre", "IR", "FAZER", "QUERER", "PODER"], filas: [
+        ["eu", "vou", "faço", "quero", "posso"], ["você · ele · ela", "vai", "faz", "quer", "pode"], ["nós", "vamos", "fazemos", "queremos", "podemos"],
+        ["vocês · eles · elas", "vão", "fazem", "querem", "podem"]] },
+      1: { cab: ["Se juntan", "Resultado", "Ejemplo"], filas: [
+        ["a + o", "**ao**", "Vou ao mercado."], ["a + a", "**à**", "Vou à praia."], ["para + a", "**pra**", "Vou pra casa."], ["para + o", "**pro**", "Vou pro trabalho."]] },
+      2: [
+        { cab: ["El clima", "Português", "Español"], pron: [1], filas: [
+          ["calor", "Faz calor.", "Hace calor."], ["frío", "Faz frio.", "Hace frío."], ["sol", "Faz sol.", "Hace sol."], ["lluvia", "Está chovendo.", "Está lloviendo."], ["nubes", "Está nublado.", "Está nublado."]] },
+        { cab: ["Estación", "Português", "Meses (en Brasil y en el Perú)"], pron: [1], filas: [
+          ["verano", "o verão", "de diciembre a marzo"], ["otoño", "o outono", "de marzo a junio"], ["invierno", "o inverno", "de junio a septiembre"], ["primavera", "a primavera", "de septiembre a diciembre"]] }
+      ]
+    },
+    pasos: [
+      "Conjuga **querer** o **poder**: *eu **quero***, *você **pode***.",
+      "Pon el otro verbo tal cual, sin cambiarlo: *eu quero **viajar***.",
+      "Para preguntar, sube la voz: *Você pode **me ajudar**?*",
+      "Para ir a un lugar: **ir** + **ao / à / pra** + lugar: *Vou **à** praia.*"
+    ],
+    errores: [
+      ["Eu posso vou.", "Eu posso ir.", "Después de *poder* y *querer*, el verbo va sin cambiar."],
+      ["Eu fazo compras.", "Eu faço compras.", "*fazer* con *eu* es **faço**, con ç."],
+      ["Vou a o mercado.", "Vou ao mercado.", "*a* + *o* se juntan: **ao**."]
+    ],
+    resumen: [
+      "**IR**: vou, vai, vamos, vão.",
+      "**FAZER**: faço, faz · **QUERER**: quero, quer · **PODER**: posso, pode.",
+      "*quero* o *posso* + verbo sin cambiar: *quero comer*.",
+      "**ao** (a + o), **à** (a + a), y al hablar **pra** y **pro**.",
+      "El clima: **faz frio**, **faz calor**. Las estaciones: **o verão, o outono, o inverno, a primavera**."
+    ]
+  },
+  u19: {
+    facil: "Tu rutina es como una fila de fichas de dominó: una tras otra, todos los días. Para contarla necesitas verbos como *levantarse* o *vestirse*, que llevan **me, se, nos** igual que en español, y palabritas para ordenar: **primeiro, depois, finalmente**. Ojo: algunos verbos que en español llevan «se», en portugués no lo llevan.",
+    tablas: {
+      0: { cab: ["Pronombre", "levantar-se", "Español"], filas: [
+        ["eu", "**me** levanto", "me levanto"], ["você · ele · ela", "**se** levanta", "te levantas · se levanta"], ["nós", "**nos** levantamos", "nos levantamos"],
+        ["vocês · eles · elas", "**se** levantam", "se levantan"]] },
+      1: { cab: ["En español", "En portugués (sin «se»)"], pron: [1], filas: [
+        ["despertarse", "acordar"], ["bañarse, ducharse", "tomar banho"], ["cepillarse los dientes", "escovar os dentes"], ["quedarse", "ficar"]] }
+    },
+    pasos: [
+      "Empieza por la mañana, con la hora (unidad 17): *Eu acordo **às seis**.*",
+      "Usa **me / se / nos** antes del verbo cuando toca: *Eu **me** levanto.*",
+      "Une las acciones: **primeiro… depois… em seguida…**",
+      "Termina en la noche: *À noite, eu **durmo** às onze.*"
+    ],
+    errores: [
+      ["Eu me acordo às seis.", "Eu acordo às seis.", "«Despertarse» es **acordar**, sin *me*."],
+      ["Eu dormo às onze.", "Eu durmo às onze.", "*dormir* con *eu* cambia a **durmo**."],
+      ["Eu me banho.", "Eu tomo banho.", "Lo natural en Brasil es **tomar banho**."]
+    ],
+    resumen: [
+      "**me, se, nos** van **antes** del verbo: *eu me levanto*.",
+      "Sin «se»: **acordar**, **tomar banho**, **escovar os dentes**.",
+      "Para ordenar: **primeiro → depois → em seguida → finalmente**.",
+      "**eu durmo**, pero *ele dorme*."
+    ]
+  },
+  u20: {
+    facil: "Para moverte por una ciudad necesitas dos cosas: saber **dónde está** cada lugar y decir **cerca de qué** está. En portugués, *en el* se junta en una sola palabrita: **no** (en el) y **na** (en la). Y para preguntar por un lugar se usa **fica** (queda).",
+    tablas: {
+      0: { cab: ["em +", "Se vuelve", "Ejemplo"], filas: [
+        ["o", "**no**", "no hotel"], ["a", "**na**", "na praça"], ["os", "**nos**", "nos Estados Unidos"], ["as", "**nas**", "nas lojas"],
+        ["um", "**num**", "num restaurante"], ["uma", "**numa**", "numa loja"]] },
+      2: { cab: ["Português", "Español"], pron: [0], filas: [
+        ["perto de", "cerca de"], ["longe de", "lejos de"], ["ao lado de", "al lado de"], ["em frente de", "enfrente de"], ["atrás de", "detrás de"],
+        ["entre", "entre"], ["na esquina", "en la esquina"]] }
+    },
+    pasos: [
+      "Pregunta: **Onde fica** + lugar? → *Onde fica **a** farmácia?*",
+      "Responde con **fica** + **no / na** + lugar: *Fica **na** praça.*",
+      "O con cerca, lejos o al lado + **do / da**: *Fica perto **do** banco.*",
+      "Agradece (unidad 2): **Obrigado!**"
+    ],
+    errores: [
+      ["Eu estou em o hotel.", "Eu estou no hotel.", "*em* + *o* se juntan: **no**."],
+      ["Fica perto de o banco.", "Fica perto do banco.", "*de* + *o* se juntan: **do**."],
+      ["No tem farmácia aqui. (queriendo decir «no hay»)", "Não tem farmácia aqui.", "*no* = en el. Para negar se usa **não**."]
+    ],
+    resumen: [
+      "**no, na, nos, nas** = en el, en la, en los, en las.",
+      "**Onde fica…?** → **Fica na praça.**",
+      "**perto do, longe da, ao lado do, em frente da, atrás do**.",
+      "*no* es «en el»; el «no» de negar es **não**."
+    ]
+  },
+  u21: {
+    facil: "Dar o pedir una dirección es como seguir el mapa de un tesoro: «camina recto, voltea a la derecha, en la segunda esquina…». En portugués necesitas muy pocas palabras: **direita** (derecha), **esquerda** (izquierda), **reto** (recto) y los números de orden: **primeira, segunda, terceira**.",
+    tablas: {
+      1: { cab: ["Forma de «usted»", "Al hablar", "Español"], filas: [
+        ["Siga reto.", "Segue reto.", "Siga recto."], ["Vire à direita.", "Vira à direita.", "Voltee a la derecha."], ["Pegue a rua…", "Pega a rua…", "Tome la calle…"],
+        ["Atravesse a rua.", "Atravessa a rua.", "Cruce la calle."], ["Suba a rua. / Desça a rua.", "Sobe a rua. / Desce a rua.", "Suba la calle. / Baje la calle."]] },
+      2: { cab: ["Nº", "Masculino", "Femenino"], filas: [
+        ["1.º", "primeiro", "primeira"], ["2.º", "segundo", "segunda"], ["3.º", "terceiro", "terceira"], ["4.º", "quarto", "quarta"], ["5.º", "quinto", "quinta"], ["6.º", "sexto", "sexta"]] }
+    },
+    pasos: [
+      "Pide permiso y pregunta (unidades 2 y 20): **Com licença, onde fica o metrô?**",
+      "Escucha la primera acción: **siga reto**, **vire à direita** o **vire à esquerda**.",
+      "Fíjate en el número: **na primeira / segunda esquina**, **a dois quarteirões**.",
+      "Repite para confirmar: **À direita, na segunda rua?**",
+      "Agradece: **Muito obrigado!**"
+    ],
+    errores: [
+      ["Vire a direita.", "Vire à direita.", "Lleva **à** (a + a), con el acento hacia atrás."],
+      ["No primeiro esquina.", "Na primeira esquina.", "*esquina* es femenina: **na primeira**."],
+      ["Fica a dois quadras.", "Fica a dois quarteirões.", "«Cuadra» se dice **quarteirão** (en plural, *quarteirões*)."]
+    ],
+    resumen: [
+      "**à direita** = a la derecha · **à esquerda** = a la izquierda · **reto** o **em frente** = recto.",
+      "**Siga, vire, pegue, atravesse** (al hablar: *segue, vira, pega*).",
+      "**primeiro/a, segundo/a, terceiro/a**: *na primeira esquina*.",
+      "**quarteirão** = cuadra · **sinal** = semáforo."
+    ]
+  },
+  u22: {
+    facil: "Moverte en una ciudad nueva es como un videojuego por niveles: subes al bus, pagas y bajas en tu paradero. En portugués se dice **de** + transporte (*de ônibus*, como «en bus»); **pegar** es tomar el bus y **descer** es bajarte.",
+    tablas: {
+      0: { cab: ["Português", "Español", "Cómo vas"], filas: [
+        ["o ônibus", "el bus", "de ônibus"], ["o metrô", "el metro", "de metrô"], ["o carro", "el carro", "de carro"], ["o táxi", "el taxi", "de táxi"],
+        ["a bicicleta", "la bicicleta", "de bicicleta"], ["o avião", "el avión", "de avião"], ["caminando", "a pie", "a pé"]] },
+      2: { cab: ["Para preguntar…", "Português"], pron: [1], filas: [
+        ["cuánto demora", "Quanto tempo demora?"], ["cuánto es el pasaje", "Quanto é a passagem?"], ["dónde es el paradero", "Onde fica o ponto de ônibus?"],
+        ["si este bus va al centro", "Esse ônibus vai pro centro?"], ["dónde bajarte", "Onde eu desço?"]] }
+    },
+    pasos: [
+      "Busca el **ponto de ônibus** (el paradero).",
+      "Pregunta: **Esse ônibus vai pro centro?**",
+      "Sube y paga la **passagem**.",
+      "Pregunta: **Onde eu desço para a praia?**",
+      "Cuando llegues, avisa: **Vou descer!** o toca el timbre."
+    ],
+    errores: [
+      ["Eu vou em ônibus.", "Eu vou de ônibus.", "Con los transportes va **de**: *de ônibus, de metrô*."],
+      ["Eu vou de pé.", "Eu vou a pé.", "Caminando se dice **a pé**."],
+      ["dois ônibuses", "dois ônibus", "*ônibus* no cambia en plural."]
+    ],
+    resumen: [
+      "**de** + transporte: *de ônibus, de metrô, de carro*. Caminando: **a pé**.",
+      "**pegar** = tomar (el bus) · **descer** = bajar · **subir** = subir.",
+      "**Quanto tempo demora?** · **Quanto é a passagem?**",
+      "**ônibus** es igual en singular y en plural. **ponto** = paradero."
+    ]
+  },
+  u23: {
+    facil: "Ir de compras es contar y preguntar: cuánto cuesta, si hay otra talla, si aceptan tarjeta. Los números grandes en portugués se arman como en español, pieza por pieza: *duzentos e cinquenta* = doscientos cincuenta. Y unas pocas frases de tienda te sacan de cualquier apuro.",
+    tablas: {
+      0: { cab: ["Nº", "Português", "Español"], pron: [1], filas: [
+        ["100", "cem", "cien"], ["101", "cento e um", "ciento uno"], ["200", "duzentos", "doscientos"], ["300", "trezentos", "trescientos"], ["400", "quatrocentos", "cuatrocientos"],
+        ["500", "quinhentos", "quinientos"], ["600", "seiscentos", "seiscientos"], ["700", "setecentos", "setecientos"], ["800", "oitocentos", "ochocientos"],
+        ["900", "novecentos", "novecientos"], ["1000", "mil", "mil"]] },
+      2: { cab: ["Português", "Español"], pron: [0], filas: [
+        ["Posso provar?", "¿Me lo puedo probar?"], ["Tem no tamanho M?", "¿Hay en talla M?"], ["Tem em outra cor?", "¿Hay en otro color?"], ["Tem desconto?", "¿Hay descuento?"],
+        ["Posso pagar com cartão?", "¿Puedo pagar con tarjeta?"], ["Vou levar.", "Me lo llevo."], ["Só estou olhando.", "Solo estoy mirando."]] }
+    },
+    pasos: [
+      "Lee los reais, lo que va antes de la coma: *R$ 125,90* → **cento e vinte e cinco reais**.",
+      "Pon **e** entre las centenas, las decenas y las unidades: *cento **e** vinte **e** cinco*.",
+      "Lee los centavos, lo que va después de la coma: **e noventa centavos**.",
+      "Al hablar se acorta: *cento e vinte e cinco e noventa*."
+    ],
+    errores: [
+      ["cem e vinte", "cento e vinte", "**cem** es solo el 100 exacto; desde el 101 se dice **cento**."],
+      ["dois cientos", "duzentos", "Las centenas son una sola palabra: **duzentos, trezentos, quinhentos**."],
+      ["Posso probar?", "Posso provar?", "En portugués es **provar**, con v."]
+    ],
+    resumen: [
+      "**cem** = 100 · desde el 101, **cento e…**",
+      "**duzentos, trezentos, quinhentos**… **mil**. En femenino: *duzentas pessoas*.",
+      "**R$ 25,50** = vinte e cinco reais e cinquenta (centavos).",
+      "**Posso provar? · Tem em outra cor? · Vou levar!**"
+    ]
+  },
+  u24: {
+    facil: "En un restaurante la conversación sigue siempre el mismo camino: pides mesa, miras la carta, pides la comida, el postre y la cuenta. Si conoces cada parada del camino, comer en Brasil es facilísimo. Solo cuidado con tres palabras tramposas: **sobremesa** (postre), **garçom** (mozo) y **cardápio** (carta).",
+    tablas: {
+      0: { cab: ["Momento", "Português", "Español"], filas: [
+        ["Al llegar", "Uma mesa para dois, por favor.", "Una mesa para dos, por favor."], ["La carta", "Pode me trazer o cardápio?", "¿Me puede traer la carta?"],
+        ["La comida", "Eu vou querer o frango.", "Voy a querer el pollo."], ["La bebida", "Para mim, um suco de laranja.", "Para mí, un jugo de naranja."],
+        ["El postre", "O que tem de sobremesa?", "¿Qué hay de postre?"], ["Al final", "A conta, por favor.", "La cuenta, por favor."]] },
+      1: { cab: ["Português", "Significa", "No es…"], filas: [
+        ["a sobremesa", "el postre", "la sobremesa"], ["o garçom", "el mozo", "«garzón»"], ["o cardápio", "la carta, el menú", ""], ["a pimenta", "el ají, el picante", "solo pimienta"],
+        ["o copo", "el vaso", "un copo"], ["a taça", "la copa", "una taza"], ["a xícara", "la taza", ""]] }
+    },
+    pasos: [
+      "Al entrar: **Boa noite! Uma mesa para dois, por favor.**",
+      "Pide la carta: **Pode me trazer o cardápio?**",
+      "Pide con **Eu vou querer…** o **Para mim…**",
+      "Si no quieres picante: **sem pimenta**.",
+      "Al final: **A conta, por favor.** Mira si ya incluye el **10%**."
+    ],
+    errores: [
+      ["O que tem de postre?", "O que tem de sobremesa?", "«Postre» se dice **sobremesa**."],
+      ["Garção, a conta!", "Garçom, a conta!", "Se escribe **garçom**, con m al final."],
+      ["Pode me trazer a carta?", "Pode me trazer o cardápio?", "*carta* es la que se envía por correo. La del restaurante es **o cardápio**."]
+    ],
+    resumen: [
+      "**Eu vou querer…** · **Para mim, um…** · **Pode me trazer…?**",
+      "**sobremesa** = postre · **garçom** = mozo · **cardápio** = carta.",
+      "**sem pimenta** = sin picante.",
+      "La cuenta puede traer el **10% de serviço**. En la **comida a quilo** pagas por el peso."
+    ]
+  },
+  u25: {
+    facil: "El pasado es como una foto que ya sacaste: la acción **ya terminó**. Para los verbos en -AR la receta es la misma de siempre: quitas **-ar** y pones las terminaciones del pasado: **-ei, -ou, -amos, -aram**. Son casi como en español: *hablé → fal**ei***, *habló → fal**ou***.",
+    tablas: {
+      0: { cab: ["Pronombre", "Presente", "Pasado", "Español (pasado)"], pron: [2], filas: [
+        ["eu", "falo", "falei", "hablé"], ["você · ele · ela", "fala", "falou", "hablaste · habló"], ["nós", "falamos", "falamos", "hablamos"], ["vocês · eles · elas", "falam", "falaram", "hablaron"]] },
+      2: { cab: ["Verbo", "Con eu", "¿Por qué cambia?"], filas: [
+        ["ficar", "fi**quei**", "para que la c siga sonando «k»"], ["chegar", "che**guei**", "para que la g siga sonando como en «gato»"],
+        ["começar", "come**cei**", "delante de e, la ç se escribe c"], ["pagar", "pa**guei**", "igual que chegar"], ["tocar", "to**quei**", "igual que ficar"]] }
+    },
+    pasos: [
+      "Quita el **-ar**: *trabalhar* → *trabalh-*.",
+      "Pon: eu **-ei**, ele **-ou**, nós **-amos**, eles **-aram**.",
+      "Si el verbo termina en **-car, -gar** o **-çar**, cambia la letra solo con *eu*: *cheguei*.",
+      "Di cuándo pasó: **ontem** (ayer) o **na semana passada** (la semana pasada)."
+    ],
+    errores: [
+      ["Eu falé.", "Eu falei.", "Con *eu* la terminación es **-ei**."],
+      ["Ele faló.", "Ele falou.", "Con *ele* la terminación es **-ou**."],
+      ["Eu chegei.", "Eu cheguei.", "Para que la g suene igual se agrega una **u**: *cheguei*."]
+    ],
+    resumen: [
+      "Pasado de -AR: **-ei, -ou, -amos, -aram**.",
+      "**nós falamos** sirve para hoy y para ayer.",
+      "Con *eu*: **-quei, -guei, -cei** (*fiquei, cheguei, comecei*).",
+      "**gostei** = me gustó: *Eu gostei do filme*."
+    ]
+  },
+  u26: {
+    facil: "Los verbos en -ER y -IR también tienen su receta de pasado, y es todavía más parecida al español: *comí → com**i***, *abrí → abr**i***. Solo cambia la terminación de *él*: **-eu** para -ER (*comeu*) y **-iu** para -IR (*abriu*).",
+    tablas: {
+      0: { cab: ["Pronombre", "-AR (falar)", "-ER (comer)", "-IR (abrir)"], filas: [
+        ["eu", "fal**ei**", "com**i**", "abr**i**"], ["você · ele · ela", "fal**ou**", "com**eu**", "abr**iu**"], ["nós", "fal**amos**", "com**emos**", "abr**imos**"],
+        ["vocês · eles · elas", "fal**aram**", "com**eram**", "abr**iram**"]] },
+      2: { cab: ["Verbo", "eu", "ele", "Español"], filas: [
+        ["sair", "saí", "saiu", "salí · salió"], ["receber", "recebi", "recebeu", "recibí · recibió"], ["dormir", "dormi", "dormiu", "dormí · durmió"],
+        ["beber", "bebi", "bebeu", "bebí · bebió"], ["decidir", "decidi", "decidiu", "decidí · decidió"]] }
+    },
+    pasos: [
+      "Mira si el verbo es **-ER** o **-IR**.",
+      "Quita el final: *beber* → *beb-*, *partir* → *part-*.",
+      "Pon: eu **-i**; ele **-eu** (-ER) o **-iu** (-IR); nós **-emos** o **-imos**; eles **-eram** o **-iram**.",
+      "Con *sair*, la i lleva tilde cuando suena fuerte: *eu sa**í***, *nós sa**í**mos*."
+    ],
+    errores: [
+      ["Ele comió.", "Ele comeu.", "Con *ele*, los verbos en -ER terminan en **-eu**."],
+      ["Ele abrió.", "Ele abriu.", "Con *ele*, los verbos en -IR terminan en **-iu**."],
+      ["Eles comieram.", "Eles comeram.", "Sin la i del español: **-eram**."]
+    ],
+    resumen: [
+      "-ER: **-i, -eu, -emos, -eram** (comi, comeu…).",
+      "-IR: **-i, -iu, -imos, -iram** (abri, abriu…).",
+      "**sair**: saí, saiu, saímos, saíram.",
+      "Muy usados: **recebi, dormi, assisti, decidi**."
+    ]
+  },
+  u27: {
+    facil: "Algunos verbos no siguen la receta: son los «rebeldes». Pero no te asustes, son los mismos rebeldes del español (*fui, tuve, hice, dije, traje*) y se parecen mucho. Apréndelos como una canción: *tive, teve · fiz, fez · disse, disse*.",
+    tablas: {
+      1: { cab: ["Verbo", "eu", "você · ele · ela", "nós", "eles · vocês"], filas: [
+        ["ser · ir", "fui", "foi", "fomos", "foram"], ["ter", "tive", "teve", "tivemos", "tiveram"], ["estar", "estive", "esteve", "estivemos", "estiveram"],
+        ["fazer", "fiz", "fez", "fizemos", "fizeram"], ["poder", "pude", "pôde", "pudemos", "puderam"], ["querer", "quis", "quis", "quisemos", "quiseram"]] },
+      2: { cab: ["Verbo", "eu", "você · ele · ela", "nós", "eles · vocês"], filas: [
+        ["dizer", "disse", "disse", "dissemos", "disseram"], ["trazer", "trouxe", "trouxe", "trouxemos", "trouxeram"], ["ver", "vi", "viu", "vimos", "viram"],
+        ["vir", "vim", "veio", "viemos", "vieram"], ["dar", "dei", "deu", "demos", "deram"], ["saber", "soube", "soube", "soubemos", "souberam"]] }
+    },
+    pasos: [
+      "Piensa el pasado en español: *tuve, hice, dije, traje*.",
+      "Busca a su primo en portugués: *tuve → **tive***, *hice → **fiz***, *dije → **disse***, *traje → **trouxe***.",
+      "Fíjate que **eu** y **ele** casi siempre cambian en una sola letra: *tiv**e** / tev**e***, *fi**z** / fe**z***.",
+      "Para *nós*, toma la forma de *eles* y cambia **-ram** por **-mos**: *tiveram → tivemos*, *fizeram → fizemos*."
+    ],
+    errores: [
+      ["Eu fazi.", "Eu fiz.", "*fazer* es irregular: **fiz**, y con *ele*, **fez**."],
+      ["Eu tivi um problema.", "Eu tive um problema.", "Con *eu* termina en **-e**: *tive, estive, pude*."],
+      ["Eu vim a Ana. (queriendo decir «vi»)", "Eu vi a Ana.", "**vi** es de *ver*; **vim** es de *vir* (venir)."]
+    ],
+    resumen: [
+      "**ser** e **ir**: fui, foi, fomos, foram.",
+      "**tive, estive, fiz, pude, quis** (eu) · **teve, esteve, fez, pôde, quis** (ele).",
+      "**disse, trouxe, vi, vim**.",
+      "Truco: *nós* sale de *eles* cambiando **-ram** por **-mos**."
+    ]
+  },
+  u28: {
+    facil: "Contar algo que pasó es como armar una línea del tiempo: ¿cuándo fue? ¿qué pasó primero y qué después? En portugués, «hace dos días» se dice **há dois dias**, y para ordenar la historia usas palabritas como **primeiro, depois, então, de repente, no final**.",
+    tablas: {
+      0: { cab: ["Português", "Español"], pron: [0], filas: [
+        ["ontem", "ayer"], ["anteontem", "anteayer"], ["ontem à noite", "anoche"], ["na semana passada", "la semana pasada"], ["no mês passado", "el mes pasado"],
+        ["no ano passado", "el año pasado"], ["há dois dias", "hace dos días"]] },
+      1: { cab: ["Para…", "Usa", "Ejemplo"], filas: [
+        ["un año", "**em**", "em 2020"], ["un mes", "**em**", "em março"], ["un día", "**no**", "no sábado · no dia 5"], ["una semana", "**na**", "na semana passada"],
+        ["un fin de semana", "**no**", "no fim de semana"]] },
+      2: { cab: ["Português", "Español", "Sirve para…"], filas: [
+        ["primeiro", "primero", "empezar"], ["depois", "después", "seguir"], ["então", "entonces", "seguir"], ["de repente", "de repente", "una sorpresa"],
+        ["por isso", "por eso", "explicar"], ["no final", "al final", "terminar"]] }
+    },
+    pasos: [
+      "Di cuándo: ***No sábado passado**…*",
+      "Cuenta lo primero en pasado (unidades 25 a 27): ***Primeiro**, eu fui ao mercado.*",
+      "Sigue con ***depois**…* y ***então**…*",
+      "La sorpresa: ***De repente**, começou a chover.*",
+      "Termina: ***No final**, deu tudo certo!*"
+    ],
+    errores: [
+      ["Eu cheguei hace dois dias.", "Eu cheguei há dois dias.", "«Hace» (tiempo) se dice **há**, y suena «á»."],
+      ["Eu nasci no 1995.", "Eu nasci em 1995.", "Con los años va **em**, sin artículo."],
+      ["Eu vou chegar há dois dias.", "Eu vou chegar daqui a dois dias.", "*há* es para el pasado. Para el futuro: **daqui a**."]
+    ],
+    resumen: [
+      "**há** + tiempo = hace: *há dois dias*.",
+      "**em** 2020 · **em** março · **no** sábado · **na** semana passada.",
+      "**ontem**, **ontem à noite**, **anteontem**.",
+      "**primeiro → depois → então → de repente → no final** · **por isso**."
+    ]
+  },
+  u29: {
+    facil: "Hay dos pasados. El de hoy sirve para los **recuerdos que se repetían** y para **describir** cómo eran las cosas, como cuando cuentas tu infancia: «yo jugaba en la calle, mi casa era grande». En español termina en *-aba* y *-ía*, y en portugués es casi igual: **-ava** y **-ia**.",
+    tablas: {
+      0: { cab: ["Pronombre", "-AR (brincar)", "-ER (comer)", "-IR (abrir)"], filas: [
+        ["eu", "brinc**ava**", "com**ia**", "abr**ia**"], ["você · ele · ela", "brinc**ava**", "com**ia**", "abr**ia**"], ["nós", "brinc**ávamos**", "com**íamos**", "abr**íamos**"],
+        ["vocês · eles · elas", "brinc**avam**", "com**iam**", "abr**iam**"]] },
+      2: { cab: ["Verbo", "eu · ele", "nós", "eles"], filas: [
+        ["ser", "era", "éramos", "eram"], ["ter", "tinha", "tínhamos", "tinham"], ["vir", "vinha", "vínhamos", "vinham"], ["pôr", "punha", "púnhamos", "punham"],
+        ["ir (regular)", "ia", "íamos", "iam"]] }
+    },
+    pasos: [
+      "Empieza con **Quando eu era criança…**",
+      "Di lo que hacías siempre con **-ava** o **-ia**: *eu brinc**ava***, *eu com**ia***.",
+      "Agrega cada cuánto: **sempre, todo dia, toda semana, às vezes**.",
+      "Describe: *A minha casa **era** pequena e **tinha** um quintal.*"
+    ],
+    errores: [
+      ["eu brincaba", "eu brincava", "En portugués va con **v**: *-ava*."],
+      ["eu tenía", "eu tinha", "*ter* es irregular: **tinha**."],
+      ["Eu jogava com as bonecas.", "Eu brincava com as bonecas.", "Los niños **brincam**; *jogar* es para juegos con reglas o deportes."]
+    ],
+    resumen: [
+      "-AR: **-ava, -ávamos, -avam** · -ER e -IR: **-ia, -íamos, -iam**.",
+      "Irregulares: **era, tinha, vinha, punha**.",
+      "Sirve para costumbres (**sempre, todo dia**) y para describir.",
+      "**brincar** = jugar (los niños) · **jogar** = jugar un juego o un deporte."
+    ]
+  },
+  u30: {
+    facil: "Piensa en una película: está el **fondo** (llovía, era de noche, yo dormía) y la **acción** (de pronto sonó el teléfono). El fondo va en **imperfeito** (-ava, -ia) y la acción que pasa de golpe va en **perfeito** (-ei, -ou, -i). Si en español dirías «llovía cuando salí», en portugués es igual: *chovia quando eu saí*.",
+    tablas: {
+      0: { cab: ["El fondo (imperfeito)", "La acción (perfeito)"], filas: [
+        ["Chovia…", "…quando eu saí."], ["Eu estava em casa…", "…quando ela ligou."], ["Eu dormia…", "…quando o telefone tocou."], ["Era meia-noite…", "…quando eles chegaram."]] },
+      2: { cab: ["Una vez (perfeito)", "Siempre (imperfeito)"], filas: [
+        ["Ontem eu **fui** à praia.", "Eu **ia** à praia todo domingo."], ["Ontem eu **comi** peixe.", "Eu **comia** peixe toda sexta."], ["Ela **ligou** às oito.", "Ela **ligava** todo dia."]] }
+    },
+    pasos: [
+      "¿Es el **fondo**: cómo estaban las cosas o lo que estaba pasando? → **imperfeito**.",
+      "¿Es algo que **pasó de golpe** y terminó? → **perfeito**.",
+      "¿Se repetía (**sempre, todo dia**)? → **imperfeito**. ¿Pasó una vez (**ontem, de repente**)? → **perfeito**.",
+      "Si dudas, dilo en español: «-aba / -ía» → *imperfeito*; «-é / -ó» → *perfeito*."
+    ],
+    errores: [
+      ["Eu dormi quando o telefone tocou. (queriendo decir «dormía»)", "Eu dormia quando o telefone tocou.", "Estar durmiendo es el fondo: **dormia**."],
+      ["Ontem eu ia à praia. (una sola vez)", "Ontem eu fui à praia.", "Pasó una vez y terminó: **fui**."],
+      ["Enquanto eu cozinhei, ele lavou a louça.", "Enquanto eu cozinhava, ele lavava a louça.", "Con **enquanto**, las dos cosas pasaban a la vez: van en imperfeito."]
+    ],
+    resumen: [
+      "**Imperfeito** = el fondo: *chovia, eu dormia, era tarde*.",
+      "**Perfeito** = la acción que pasó y terminó: *o telefone tocou*.",
+      "**enquanto** + imperfeito: dos cosas a la vez.",
+      "**ligar** = llamar por teléfono (y también prender la luz)."
+    ]
+  },
+  u31: {
+    facil: "Para hablar de tus planes, el portugués usa el mismo truco que el español: «voy a + verbo». Solo hay una diferencia: **se quita la «a»**. *Voy a viajar* → **vou viajar**. Es una fórmula: *vou* + verbo, y listo.",
+    tablas: {
+      0: { cab: ["Pronombre", "IR", "+ verbo", "Español"], filas: [
+        ["eu", "vou", "viajar", "voy a viajar"], ["você · ele · ela", "vai", "comer", "vas a comer · va a comer"], ["nós", "vamos", "estudar", "vamos a estudiar"],
+        ["vocês · eles · elas", "vão", "sair", "van a salir"]] },
+      1: { cab: ["Português", "Español"], pron: [0], filas: [
+        ["amanhã", "mañana"], ["depois de amanhã", "pasado mañana"], ["hoje à noite", "esta noche"], ["mais tarde", "más tarde"], ["na semana que vem", "la próxima semana"],
+        ["no mês que vem", "el próximo mes"], ["no ano que vem", "el próximo año"], ["daqui a dez minutos", "dentro de diez minutos"]] }
+    },
+    pasos: [
+      "Conjuga **ir** en presente (unidad 18): *eu **vou***.",
+      "Pon el verbo del plan tal cual, **sin a**: *eu vou **viajar***.",
+      "Di cuándo: ***amanhã***, ***na semana que vem***, ***daqui a** um mês*.",
+      "Para negar, **não** antes de *vou*: *Eu **não** vou sair hoje.*"
+    ],
+    errores: [
+      ["Eu vou a viajar.", "Eu vou viajar.", "¡Sin la «a»!"],
+      ["Eu vou ir à praia.", "Eu vou à praia.", "Se oye, pero lo natural es solo **vou**."],
+      ["O ônibus chega há dez minutos.", "O ônibus chega daqui a dez minutos.", "Para el futuro, «dentro de» es **daqui a**; *há* es para el pasado."]
+    ],
+    resumen: [
+      "**vou / vai / vamos / vão** + verbo, **sin a**.",
+      "Cuándo: **amanhã, mais tarde, na semana que vem, no ano que vem**.",
+      "**daqui a** + tiempo = dentro de (futuro) · **há** = hace (pasado).",
+      "«Voy a ir» es solo **vou**: *Amanhã eu vou à praia*."
+    ]
+  },
+  u32: {
+    facil: "Esta unidad es como una cámara en vivo: muestra lo que está pasando **ahora mismo**. *Estoy hablando*, *está lloviendo*. En portugués se arma igual que en español: **estar** + el verbo con **-ndo**. Y no tiene irregulares: ¡todos los verbos siguen la misma receta!",
+    tablas: {
+      0: { cab: ["Verbo", "Quita -r, pon -ndo", "Español"], filas: [
+        ["falar", "fala**ndo**", "hablando"], ["comer", "come**ndo**", "comiendo"], ["dormir", "dormi**ndo**", "durmiendo"], ["fazer", "faze**ndo**", "haciendo"],
+        ["ir", "i**ndo**", "yendo"], ["ler", "le**ndo**", "leyendo"]] },
+      2: { cab: ["Ahora", "Antes (el fondo de una historia)"], filas: [
+        ["Eu **estou** dormindo.", "Eu **estava** dormindo quando…"], ["Ela **está** estudando.", "Ela **estava** estudando quando…"], ["Nós **estamos** jantando.", "Nós **estávamos** jantando quando…"]] }
+    },
+    pasos: [
+      "Conjuga **estar** (unidad 10): *eu **estou***, *ela **está***.",
+      "Toma el verbo y quítale la **-r**: *falar* → *fala-*.",
+      "Agrega **-ndo**: *fala**ndo***.",
+      "Junta todo: *Eu estou falando.* Al hablar: ***Tô** falando.*"
+    ],
+    errores: [
+      ["Eu estou a falar.", "Eu estou falando.", "*a falar* es de Portugal. En Brasil se dice **falando**."],
+      ["Ele está dormiendo.", "Ele está dormindo.", "Sin la *e* del español: **-indo**."],
+      ["Está choviendo.", "Está chovendo.", "Sin la *i* del español: **chovendo**."]
+    ],
+    resumen: [
+      "**estar** + verbo sin -r + **-ndo**: *falando, comendo, dormindo*.",
+      "No hay irregulares: *fazendo, indo, lendo*.",
+      "**Tô chegando!** · **Estou indo!** (¡ya voy!).",
+      "En pasado, **estava** + -ndo es el fondo de una historia."
+    ]
+  },
+  u33: {
+    facil: "Hay cosas que **tienes que** hacer, cosas que **necesitas**, cosas que **deberías** hacer y cosas que **no se pueden** hacer. Son como las señales de tránsito de la vida. En portugués casi todas se arman igual que en español: un verbo + otro verbo sin cambiar. *Tenho que trabalhar.*",
+    tablas: {
+      0: { cab: ["Pronombre", "Presente", "Pasado (unidad 27)"], filas: [
+        ["eu", "tenho que", "tive que"], ["você · ele · ela", "tem que", "teve que"], ["nós", "temos que", "tivemos que"], ["vocês · eles · elas", "têm que", "tiveram que"]] },
+      2: { cab: ["Para decir…", "Português", "Español"], filas: [
+        ["obligación", "Eu **tenho que** trabalhar.", "Tengo que trabajar."], ["necesidad", "Eu **preciso** estudar.", "Necesito estudiar."],
+        ["necesito una cosa", "Eu **preciso de** ajuda.", "Necesito ayuda."], ["consejo", "Você **deve** descansar.", "Deberías descansar."],
+        ["permiso", "**Pode** entrar.", "Puede pasar."], ["prohibición", "**Não pode** fumar. · **É proibido** fumar.", "No se puede fumar. · Prohibido fumar."]] }
+    },
+    pasos: [
+      "Elige la fuerza: **tenho que** (obligación), **preciso** (necesidad) o **devo** (consejo).",
+      "Conjúgalo: *eu **tenho que***, *você **precisa***, *ele **deve***.",
+      "Pon el otro verbo sin cambiar: *tenho que **trabalhar***.",
+      "¿Es una cosa y no un verbo? Con *precisar* agrega **de**: *preciso **de** um médico*."
+    ],
+    errores: [
+      ["Eu preciso ajuda.", "Eu preciso de ajuda.", "Con una cosa, *precisar* lleva **de**."],
+      ["Eu preciso de estudar.", "Eu preciso estudar.", "Con un verbo, *precisar* va sin *de*."],
+      ["Eu tengo que trabalhar.", "Eu tenho que trabalhar.", "«Tengo» es **tenho**, con nh."]
+    ],
+    resumen: [
+      "**ter que** + verbo = tener que.",
+      "**precisar de** + cosa · **precisar** + verbo.",
+      "**dever** = deber (un consejo) · **pode** = se puede.",
+      "**não pode** y **é proibido** = no se puede, prohibido."
+    ]
+  },
+  u34: {
+    facil: "Comparar es poner dos cosas en una balanza: ¿cuál pesa más? En portugués se arma como en español: **mais** (más) o **menos** + adjetivo + **do que** (que). Solo cuatro palabras tienen forma especial, igual que nuestras *mejor, peor, mayor, menor*.",
+    tablas: {
+      0: { cab: ["", "Português", "Español"], filas: [
+        ["más … que", "**mais** alto **(do) que**", "más alto que"], ["menos … que", "**menos** caro **(do) que**", "menos caro que"],
+        ["tan … como", "**tão** bom **quanto**", "tan bueno como"], ["el más … de", "**o mais** alto **da** turma", "el más alto de la clase"]] },
+      2: { cab: ["Adjetivo", "Comparativo", "Español"], filas: [
+        ["bom", "melhor", "bueno → mejor"], ["ruim", "pior", "malo → peor"], ["grande", "maior", "grande → mayor, más grande"], ["pequeno", "menor", "pequeño → menor, más pequeño"]] }
+    },
+    pasos: [
+      "Pon la primera cosa: *O ônibus é…*",
+      "Elige **mais** o **menos**: *…mais barato…*",
+      "Agrega **do que** y la segunda cosa: *…do que o táxi.*",
+      "¿Es *bom, ruim, grande* o *pequeno*? Usa **melhor, pior, maior, menor**, sin *mais*."
+    ],
+    errores: [
+      ["Este café é mais bom.", "Este café é melhor.", "*bom* tiene forma especial: **melhor**."],
+      ["O Brasil é mais grande do que o Peru.", "O Brasil é maior do que o Peru.", "*grande* → **maior**."],
+      ["Esse hotel é carísimo.", "Esse hotel é caríssimo.", "En portugués se escribe con dos s: **-íssimo**."]
+    ],
+    resumen: [
+      "**mais / menos** + adjetivo + **(do) que**.",
+      "**tão** + adjetivo + **quanto**.",
+      "**melhor, pior, maior, menor** (nunca «mais bom»).",
+      "**o mais** + adjetivo + **de** = el más… · **-íssimo** = muy, muy."
+    ]
+  },
+  u35: {
+    facil: "El futuro de esta unidad es como ponerse terno: se usa en noticias, discursos y correos formales. Se arma fácil: el verbo **completo** más una terminación: *falar**ei***. Su hermano, el condicional (**gostaria, poderia**), es la forma más amable de pedir algo, como nuestro *me gustaría*.",
+    tablas: {
+      0: { cab: ["Pronombre", "Futuro", "Condicional", "Español"], filas: [
+        ["eu", "falar**ei**", "falar**ia**", "hablaré · hablaría"], ["você · ele · ela", "falar**á**", "falar**ia**", "hablará · hablaría"],
+        ["nós", "falar**emos**", "falar**íamos**", "hablaremos · hablaríamos"], ["vocês · eles · elas", "falar**ão**", "falar**iam**", "hablarán · hablarían"]] },
+      1: { cab: ["Verbo", "Futuro", "Condicional"], filas: [["fazer", "farei", "faria"], ["dizer", "direi", "diria"], ["trazer", "trarei", "traria"]] },
+      2: { cab: ["Cortesía", "Português", "Español"], filas: [
+        ["directa", "Eu quero um café.", "Quiero un café."], ["amable", "Eu queria um café.", "Quería un café."], ["muy amable", "Eu gostaria de um café.", "Me gustaría un café."],
+        ["pedir ayuda", "Você poderia me ajudar?", "¿Podría ayudarme?"]] }
+    },
+    pasos: [
+      "Toma el verbo **completo**, sin quitarle nada: *viajar*.",
+      "Para el futuro, agrega **-ei, -á, -emos, -ão**: *viajar**ei***.",
+      "Para el condicional, agrega **-ia, -íamos, -iam**: *viajar**ia***.",
+      "Con amigos, para tus planes usa mejor **vou + verbo** (unidad 31)."
+    ],
+    errores: [
+      ["Eu gostaria um café.", "Eu gostaria de um café.", "*gostar* siempre lleva **de**, también en *gostaria de*."],
+      ["Eu fazerei.", "Eu farei.", "*fazer* es irregular: **farei**."],
+      ["Amanhã eu viajarei. (hablando con amigos)", "Amanhã eu vou viajar.", "El futuro con *-ei* suena muy formal al hablar. Lo natural es **vou + verbo**."]
+    ],
+    resumen: [
+      "Futuro (formal): infinitivo + **-ei, -á, -emos, -ão**.",
+      "Irregulares: **farei, direi, trarei**.",
+      "Condicional: infinitivo + **-ia**: **gostaria, poderia, seria**.",
+      "**Eu gostaria de…** es la forma más amable de pedir."
+    ]
+  },
+  u36: {
+    facil: "En Brasil, la forma de decir «nosotros» y «tú» cambia según con quién hablas, como cambiarte de ropa según la ocasión. Con amigos: **a gente** (nosotros) y **você** (tú). Con una persona mayor o un cliente: **o senhor / a senhora** (usted). Y lo mejor: todos usan el verbo de *ele*.",
+    tablas: {
+      0: { cab: ["Quién", "Forma", "Verbo como…", "Ejemplo"], filas: [
+        ["nosotros (formal)", "nós", "nós", "Nós vamos."], ["nosotros (al hablar)", "a gente", "ele", "A gente vai."], ["tú", "você", "ele", "Você vai?"],
+        ["usted", "o senhor · a senhora", "ele", "O senhor vai?"], ["ustedes", "vocês", "eles", "Vocês vão?"]] },
+      1: { cab: ["Con…", "Usa"], filas: [
+        ["amigos, compañeros, gente de tu edad", "você"], ["una persona mayor", "o senhor · a senhora"], ["un cliente o un jefe, al inicio", "o senhor · a senhora"],
+        ["un grupo", "vocês"], ["un desconocido joven, para llamarlo", "moço · moça"], ["tus amigos", "cara · galera"]] }
+    },
+    pasos: [
+      "¿Hablas de «nosotros» en una charla normal? Usa **a gente**.",
+      "Conjúgalo como **ele**: *a gente **vai***, *a gente **comeu***.",
+      "¿Hablas con una persona mayor o con un cliente? Usa **o senhor / a senhora**, también con el verbo de *ele*.",
+      "Para un grupo, siempre **vocês**."
+    ],
+    errores: [
+      ["A gente vamos.", "A gente vai.", "*a gente* usa el verbo de **ele**."],
+      ["A gente é muito simpática. (hablando de las personas)", "As pessoas são muito simpáticas.", "*a gente* = nosotros. «La gente» es **as pessoas**."],
+      ["O senhor queres um café?", "O senhor quer um café?", "*o senhor* usa el verbo de **ele**: *quer*."]
+    ],
+    resumen: [
+      "**a gente** = nosotros, con el verbo de *ele*: *a gente vai*.",
+      "**você** con casi todos · **o senhor / a senhora** con respeto.",
+      "**vocês** = ustedes, siempre.",
+      "**as pessoas** = la gente · **moço, moça** para llamar a alguien."
+    ]
+  },
+  u37: {
+    facil: "Los pronombres son atajos: en lugar de repetir «vi a Ana, saludé a Ana», dices «la vi, la saludé». En Brasil hay dos formas: la **de la calle** (*eu vi ela*) y la **de escribir** (*eu a vi*). Y **me** y **te** casi siempre van delante del verbo, como en español.",
+    tablas: {
+      0: { cab: ["Persona", "Al hablar", "Al escribir (formal)", "Español"], filas: [
+        ["él", "Eu vi **ele**.", "Eu **o** vi.", "Lo vi."], ["ella", "Eu vi **ela**.", "Eu **a** vi.", "La vi."], ["ellos", "Eu vi **eles**.", "Eu **os** vi.", "Los vi."],
+        ["ellas", "Eu vi **elas**.", "Eu **as** vi.", "Las vi."]] },
+      2: { cab: ["Español", "Português"], pron: [1], filas: [
+        ["conmigo", "comigo"], ["contigo", "com você"], ["con él · con ella", "com ele · com ela"], ["con nosotros", "conosco · com a gente"], ["con ustedes", "com vocês"]] }
+    },
+    pasos: [
+      "¿Hablas con amigos? Pon **ele / ela** después del verbo: *Eu conheço **ela***.",
+      "¿Escribes algo formal? Pon **o / a** antes del verbo: *Eu **a** conheço.*",
+      "¿Es *me* o *te*? Va antes del verbo: *Eu **te** ligo.*",
+      "¿Con quién? **comigo**, **com você**, **conosco**."
+    ],
+    errores: [
+      ["Eu lo vi.", "Eu o vi.", "En portugués no existe «lo»: es **o** al escribir, o *Eu vi ele* al hablar."],
+      ["Você vem com mim?", "Você vem comigo?", "«Conmigo» es una sola palabra: **comigo**."],
+      ["Liga-me amanhã.", "Me liga amanhã.", "En Brasil, **me** va antes del verbo. *Liga-me* es de Portugal."]
+    ],
+    resumen: [
+      "Al hablar: *Eu vi **ele*** · al escribir: *Eu **o** vi*.",
+      "**me** y **te** van antes del verbo: *Me ajuda! · Eu te ligo.*",
+      "Formal con infinitivo: *comprá-lo* · al hablar: *vou comprar*.",
+      "**comigo, com você, conosco**."
+    ]
+  },
+  u38: {
+    facil: "El subjuntivo es el tiempo de los **deseos y las dudas**: «espero que **sea** fácil», «ojalá que no **llueva**». Tú ya lo usas en español sin pensar. En portugués funciona casi igual, y se forma con el mismo truco: cambias la vocal del final por la «contraria».",
+    tablas: {
+      0: { cab: ["Pronombre", "-AR (falar)", "-ER (comer)", "-IR (abrir)"], filas: [
+        ["que eu", "fal**e**", "com**a**", "abr**a**"], ["que você · ele · ela", "fal**e**", "com**a**", "abr**a**"], ["que nós", "fal**emos**", "com**amos**", "abr**amos**"],
+        ["que vocês · eles · elas", "fal**em**", "com**am**", "abr**am**"]] },
+      1: { cab: ["Verbo", "que eu · que ele", "Español"], filas: [
+        ["ser", "seja", "sea"], ["estar", "esteja", "esté"], ["ir", "vá", "vaya"], ["saber", "saiba", "sepa"], ["querer", "queira", "quiera"], ["dar", "dê", "dé"], ["haver", "haja", "haya"]] },
+      2: { cab: ["Aparece después de…", "Ejemplo"], filas: [
+        ["un deseo: **espero que**, **tomara que**, **quero que**", "Tomara que dê tudo certo!"], ["una necesidad: **é importante que**, **é preciso que**", "É preciso que você descanse."],
+        ["una duda: **talvez**", "Talvez ele venha."]] }
+    },
+    pasos: [
+      "Busca la señal: ¿hay **espero que, tomara que, quero que, é importante que** o **talvez**?",
+      "Toma el *eu* del presente: *falo*, *como*, *faço*.",
+      "Quita la **-o** y pon la vocal contraria: -AR → **-e**; -ER e -IR → **-a**: *fale, coma, faça*.",
+      "Si es irregular, usa la tabla: *seja, esteja, vá*."
+    ],
+    errores: [
+      ["Espero que é fácil.", "Espero que seja fácil.", "Después de *espero que* va subjuntivo: **seja**."],
+      ["Tomara que não chove.", "Tomara que não chova.", "*tomara que* siempre va con subjuntivo: **chova**."],
+      ["Quero que você vai comigo.", "Quero que você vá comigo.", "*ir* en subjuntivo es **vá**."]
+    ],
+    resumen: [
+      "Del *eu* del presente: quita **-o**; -AR → **-e**, -ER e -IR → **-a**.",
+      "Irregulares: **seja, esteja, vá, saiba, queira, dê, haja**.",
+      "Se usa con deseos, necesidades y dudas.",
+      "**tomara que** = ojalá (siempre con subjuntivo)."
+    ]
+  },
+  u39: {
+    facil: "Este tiempo es como una promesa con condición: «**cuando** llegue, te llamo», «**si** quieres, vamos». Solo aparece después de **quando**, **se** y **assim que**, y solo hablando del futuro. Lo bueno: en los verbos regulares se ve igualito al infinitivo: *quando eu **chegar***.",
+    tablas: {
+      1: { cab: ["Pronombre", "chegar", "comer", "Español"], filas: [
+        ["(quando) eu", "chegar", "comer", "(cuando) llegue · coma"], ["você · ele · ela", "chegar", "comer", "llegues · llegue"], ["nós", "chegar**mos**", "comer**mos**", "lleguemos · comamos"],
+        ["vocês · eles · elas", "chegar**em**", "comer**em**", "lleguen · coman"]] },
+      2: { cab: ["Pasado (eles)", "Quita -ram, pon -r", "Ejemplo"], filas: [
+        ["fizeram", "**fizer**", "Se fizer sol…"], ["tiveram", "**tiver**", "Se eu tiver tempo…"], ["foram", "**for**", "Quando você for ao Brasil…"], ["puderam", "**puder**", "Assim que eu puder…"],
+        ["quiseram", "**quiser**", "Se você quiser…"], ["vieram", "**vier**", "Quando você vier…"], ["estiveram", "**estiver**", "Se você estiver cansado…"], ["deram", "**der**", "Se der…"]] }
+    },
+    pasos: [
+      "¿Hay **quando, se** o **assim que** y hablas del futuro? Entonces va este tiempo.",
+      "¿Es regular? Pon el infinitivo: *quando eu **chegar***.",
+      "¿Es irregular? Toma *eles* del pasado, quita **-ram** y pon **-r**: *tiveram → **tiver***.",
+      "Con *nós* y *eles*, agrega **-mos** y **-em**: *chegarmos, chegarem*.",
+      "Completa con lo que pasará: *…**te ligo**.*"
+    ],
+    errores: [
+      ["Quando eu chego, te ligo. (hablando del futuro)", "Quando eu chegar, te ligo.", "Si es futuro, después de *quando* va **chegar**."],
+      ["Quando você vem ao Peru, me avisa!", "Quando você vier ao Peru, me avisa!", "Futuro después de *quando*: *vir* → **vier**."],
+      ["Se eu fazer isso…", "Se eu fizer isso…", "*fazer* es irregular: **fizer** (de *fizeram*)."]
+    ],
+    resumen: [
+      "Va después de **quando, se, assim que** cuando hablas del futuro.",
+      "Regulares = el infinitivo (*chegar*), con **-mos** y **-em** para nós y eles.",
+      "Irregulares: *eles* del pasado sin **-ram** + **-r**: *fizer, tiver, for, puder, quiser, vier*.",
+      "**Se der** = si se puede."
+    ]
+  },
+  u40: {
+    facil: "Ya sabes la gramática; ahora toca la «música» del idioma: los atajos y las frases que los brasileños usan todo el tiempo. Es como pasar de hablar como un libro a hablar como un amigo. *Estou* se vuelve **tô**, *para* se vuelve **pra**, y *gracias* puede ser un simple **valeu!**",
+    tablas: {
+      0: { cab: ["Completo", "Al hablar", "Español"], filas: [
+        ["estou", "tô", "estoy"], ["está", "tá", "está"], ["para", "pra", "para"], ["para o", "pro", "para el"], ["você", "cê", "tú"], ["não é?", "né?", "¿no?"], ["vamos embora", "bora", "¡vamos!"]] },
+      1: { cab: ["Português", "Español", "Cuándo se dice"], filas: [
+        ["Beleza?", "¿Todo bien?", "para saludar"], ["Valeu!", "¡Gracias!", "entre amigos"], ["Nossa!", "¡Uy!, ¡wow!", "cuando algo te sorprende"], ["Que legal!", "¡Qué bacán!", "cuando algo te gusta"],
+        ["Fica à vontade.", "Ponte cómodo.", "cuando recibes a alguien"], ["Dá pra…?", "¿Se puede…?", "para preguntar"], ["Que saudade!", "¡Cuánto te extraño!", "cuando extrañas con cariño"]] },
+      2: { cab: ["Português", "Significa", "Lo que tú quieres decir"], filas: [
+        ["esquisito", "raro", "exquisito → delicioso"], ["polvo", "pulpo", "polvo → pó"], ["borracha", "borrador, goma", "borracha → bêbada"], ["oficina", "taller mecánico", "oficina → escritório"],
+        ["apelido", "apodo", "apellido → sobrenome"], ["largo", "ancho", "largo → comprido"], ["ninho", "nido", "niño → menino"]] }
+    },
+    pasos: [
+      "Saluda con **E aí, beleza?** y responde **Beleza!**",
+      "Usa los atajos al hablar: ***Tô** indo **pra** casa.*",
+      "Termina tus frases con **né?** para buscar acuerdo: *Legal, né?*",
+      "Agradece con **Valeu!** entre amigos y con **Obrigado!** en situaciones formales.",
+      "En correos y exámenes, escribe las palabras completas: *estou, para, você*."
+    ],
+    errores: [
+      ["Estou na oficina. (queriendo decir «en la oficina»)", "Estou no escritório.", "*oficina* es un taller mecánico. La oficina es **o escritório**."],
+      ["Qual é o seu apelido? (queriendo decir «apellido»)", "Qual é o seu sobrenome?", "*apelido* = apodo. «Apellido» = **sobrenome**."],
+      ["Cê vai? (en un correo formal)", "Você vai?", "**cê** es solo para hablar. Al escribir: **você**."]
+    ],
+    resumen: [
+      "**tô, tá, pra, pro, cê, né, bora**: solo al hablar o en mensajes.",
+      "**Beleza? · Valeu! · Nossa! · Que saudade!**",
+      "Falsos amigos: **oficina** = taller · **apelido** = apodo · **largo** = ancho · **polvo** = pulpo.",
+      "En textos formales, escribe las palabras completas."
+    ]
+  }
+};
+
 // ---------- curso en orden: progreso ----------
 const ORDEN_CLAVE = "pt-orden", RELOJ_CLAVE = "pt-o-reloj";
 let ordenP = (() => { try { return JSON.parse(localStorage.getItem(ORDEN_CLAVE) || "{}") || {}; } catch (e) { return {}; } })();
@@ -20629,6 +21805,8 @@ function htmlFinO(tipo) {
     return `<div class="o-aviso ${bien >= n - 1 ? "ok" : ""}">
         <p>${bien === n ? "🧠 ¡Memoria de acero! Lo anterior está firme." : bien === n - 1 ? "👍 ¡Bien! Casi todo firme." :
           `🔁 Te conviene repasar un poquito la <a href="#/orden/${ant.id}/regla">Unidad ${uNum(ant)}: ${esc(ant.t)}</a>, pero puedes seguir.`}</p>
+        ${teoriaDe(ant).resumen ? `<details class="o-recuerda" ${bien < n ? "open" : ""}><summary>📝 Lo que viste en la Unidad ${uNum(ant)}: ${esc(ant.t)}</summary>
+          <ul>${teoriaDe(ant).resumen.map(x => `<li>${md(x)}</li>`).join("")}</ul></details>` : ""}
         <button class="btn peq" onclick="irPaso(1)">🌉 Seguir al puente →</button></div>`;
   }
   if (tipo === "reto") {
@@ -20753,7 +21931,7 @@ function pintarMapa() {
       <ul class="o-lista-pasos o-metodo-lista">${METODO.map(([i, t, d]) => `<li><span>${i}</span><div><strong>${t}</strong><small>${d}</small></div></li>`).join("")}</ul>
       <p class="o-txt"><strong>Cada unidad tiene siempre los mismos 7 pasos:</strong></p>
       <ol class="o-lista-pasos">${PASOS.map(p => `<li><span>${p.ico}</span><div><strong>${p.t}</strong><small>${p.d}</small></div></li>`).join("")}</ol>
-      <p class="o-txt">📘 Tu curso de Ciunac sigue intacto en <a href="#/curso">Mi curso</a>. Cada unidad de aquí te dice en qué día de tu curso está ese tema, por si quieres ver más ejemplos y ejercicios.</p>
+      <p class="o-txt">📗 <strong>Este curso es independiente:</strong> cada unidad trae su propia teoría completa (en palabras simples, tablas, paso a paso, errores típicos y resumen), sus palabras, juegos, historia y reto. No necesitas abrir tus clases para entenderlo. Tu curso de Ciunac sigue intacto en <a href="#/curso">Mi curso</a>.</p>
     </details>
     ${etapas}
     <footer>Tu avance en el Curso en orden se guarda en este navegador.<br><a href="#" onclick="return reiniciarOrden()">Reiniciar el Curso en orden</a></footer>`;
@@ -20795,7 +21973,6 @@ function pintarUnidad(dir) {
     <div class="migas"><a href="#/orden">Curso en orden</a><span class="sep">/</span><span>Etapa ${e.n} · ${esc(e.t)}</span></div>
     ${htmlCabeza(u.ico, `Unidad ${uNum(u)} · ${esc(u.t)}`, esc(u.meta))}
     <div class="meta-chips">${chips}</div>
-    ${htmlEnCurso(u)}
     ${htmlPasos()}
     <div class="o-cuerpo ${dir ? (dir > 0 ? "c-pasa-der" : "c-pasa-izq") : ""}" id="oCuerpo">${htmlPasoO()}</div>
     ${htmlNavPasos()}`;
@@ -20837,7 +22014,7 @@ function htmlAcuerdas() {
   if (uIdx(u) === 0) return `
     <div class="caja o-intro">
       <h3>👋 ¡Bienvenido al Curso en orden!</h3>
-      <p>Cada unidad tiene siempre estos 7 pasos. Hazlos en orden: cada uno prepara el siguiente.</p>
+      <p>Cada unidad tiene siempre estos 7 pasos. Hazlos en orden: cada uno prepara el siguiente. Todo lo que necesitas está aquí: la teoría de cada tema la encuentras en el paso <strong>📘 La regla</strong>, sin salir del curso.</p>
       <ol class="o-lista-pasos">${PASOS.map(p => `<li><span>${p.ico}</span><div><strong>${p.t}</strong><small>${p.d}</small></div></li>`).join("")}</ol>
       <p>Como esta es la primera unidad, todavía no hay nada que repasar. Pero no empiezas con las manos vacías: <strong>ya sabes español</strong>, y casi 9 de cada 10 palabras del portugués se parecen a una del español. 🙂</p>
       <div class="controles izq"><button class="btn" onclick="irPaso(1)">🌉 Empezar →</button></div>
@@ -20906,18 +22083,59 @@ function escucharTodas() {
   paso(0);
 }
 // Paso 4: la regla
+// La teoría completa de la unidad (TEORIA_O): palabras simples, tablas, paso a paso, errores típicos y resumen
+const teoriaDe = u => (u && TEORIA_O[u.id]) || {};
+function tablaO(t) {
+  const expandir = (fila, celda) => fila.flatMap((c, k) => t.pron && t.pron.includes(k) ? [md(c), celda(c)] : [md(c)]);
+  return `
+        <div class="tabla-wrap"><table>
+          ${t.cab.some(c => c) ? `<tr>${expandir(t.cab, () => "🗣️").map(c => `<th>${c}</th>`).join("")}</tr>` : ""}
+          ${t.filas.map(f => `<tr>${expandir(f, c => c ? `<span class="pron">${esc(pron(decirTxt(c)))}</span>` : "").map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}
+        </table></div>`;
+}
 function htmlReglaO() {
-  return `<div class="o-teoria">` + unidad.regla.map((a, bi) => {
-    const usados = new Set(), mdT = s => conTerminos(md(s), usados);
-    return `
+  const u = unidad, T = teoriaDe(u), tabs = T.tablas || {};
+  let n = 0;
+  const num = () => String(++n).padStart(2, "0");
+  const cabeza = (ico, t) => `<h3><span class="num">${ico || num()}</span><span class="h-txt">${esc(t)}</span></h3>`;
+  const mdU = (() => { const usados = new Set(); return s => conTerminos(md(s), usados); })();
+  return `<div class="o-teoria">` +
+    (T.facil ? `<div class="facil o-facil">🧒 <strong>En palabras simples:</strong> ${mdU(T.facil)}</div>` : "") +
+    u.regla.map((a, bi) => {
+      const usados = new Set(), mdT = s => conTerminos(md(s), usados);
+      return `
       <div class="apunte" data-i="${bi}">
-        <h3><span class="num">${String(bi + 1).padStart(2, "0")}</span><span class="h-txt">${esc(a.t)}</span></h3>
+        ${cabeza(null, a.t)}
         ${a.p ? `<p>${mdT(a.p)}</p>` : ""}
+        ${[].concat(tabs[bi] || []).map(tablaO).join("")}
         ${a.ej ? `<div class="lista">${a.ej.map(([pt, es]) => filaO(pt, es)).join("")}</div>` : ""}
         ${a.igual ? `<div class="o-igual">🇵🇪 <strong>Piensa en español:</strong> ${mdT(a.igual)}</div>` : ""}
         ${a.ojo ? `<div class="ojo">⚠️ <strong>Ojo:</strong> ${mdT(a.ojo)}</div>` : ""}
       </div>`;
-  }).join("") + `</div>`;
+    }).join("") +
+    (T.pasos ? `
+      <div class="apunte o-extra">
+        ${cabeza("🪜", "Paso a paso")}
+        <ol class="o-receta">${T.pasos.map(p => `<li>${mdU(p)}</li>`).join("")}</ol>
+      </div>` : "") +
+    (T.errores ? `
+      <div class="apunte o-extra">
+        ${cabeza("❌", "Errores típicos de quien habla español")}
+        <div class="o-errores">${T.errores.map(([mal, bien, x]) => `
+          <div class="o-error">
+            <div class="o-mal">❌ <span>${md(mal.replace(/\s*\([^)]*\)$/, ""))}</span>${/\([^)]*\)$/.test(mal) ? ` <small>${md(mal.match(/\([^)]*\)$/)[0])}</small>` : ""}</div>
+            <div class="o-bien" data-pt="${esc(decirTxt(bien))}" onclick="hablar(this.dataset.pt)"><button class="altavoz" aria-label="Escuchar">🔊</button><span>✅ <strong>${md(bien)}</strong></span></div>
+            <p>${mdU(x)}</p>
+          </div>`).join("")}
+        </div>
+      </div>` : "") +
+    (T.resumen ? `
+      <div class="apunte o-extra o-recordar">
+        ${cabeza("📝", "Resumen: lo que tienes que recordar")}
+        <ul>${T.resumen.map(x => `<li>${mdU(x)}</li>`).join("")}</ul>
+        <div class="controles izq"><button class="btn peq" onclick="irPaso(4)">🎮 Ahora, a practicar →</button></div>
+      </div>` : "") +
+    `</div>`;
 }
 
 // Paso 5: juegos (emparejar → escuchar → ordenar la frase)
@@ -21239,16 +22457,16 @@ function panelUnidad() {
     ["Estrellas", p.est ? estrellasTxt(p.est) : "Pasa el reto final ✅"],
     ["Próximo repaso", p.prox ? cuandoO(p.prox) : "Después del reto"]
   ];
-  const lecs = lecsDe(u);
+  // El curso es independiente: de Ciunac solo se dice en qué día de tu curso está el mismo tema (sin enlace)
+  const enCiunac = lecsDe(u).map(l => diasDe(l.id)[0]).find(Boolean);
+  if (enCiunac) filas.push(["En tu curso Ciunac", enCiunac]);
   return `<div class="p-card">
       <div class="p-hero">${muestra.map((t, k) => `<span class="p-pill ${k === 1 ? "llena" : k === 2 ? "blanca" : ""}">${esc(t)}</span>`).join("")}</div>
       <div class="p-filas">${filas.map(([a, b]) => `<div class="p-fila"><span>${a}</span><strong>${esc(b)}</strong></div>`).join("")}</div>
     </div>
     <div class="p-card"><div class="p-cuerpo"><div class="p-eti">Los 7 pasos</div>
       <div class="p-indice" style="margin-top:8px">${PASOS.map((s, k) => `<a class="${k === oPaso ? "activo" : ""}" onclick="irPaso(${k})"><span class="num">${s.ico}</span><span>${s.t}${vis.includes(s.id) ? " ✓" : ""}</span></a>`).join("")}</div>
-    </div></div>
-    ${lecs.length ? `<div class="p-card"><div class="p-cuerpo"><div class="p-eti">Más ejemplos en tu curso</div>
-      <div class="minis" style="margin-top:8px">${lecs.map(l => `<a class="mini" href="#/l/${l.id}">${l.icono} ${esc(l.titulo)}</a>`).join("")}</div></div></div>` : ""}`;
+    </div></div>`;
 }
 function panelOrden() {
   const h = unidadesHechas(), mejor = +localStorage.getItem(RELOJ_CLAVE) || 0;
