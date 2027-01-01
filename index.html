@@ -666,6 +666,136 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+
+  /* ---------- cuentos para leer ---------- */
+  .sub-practica { max-width: 520px; }
+  .sub-practica a {
+    border-radius: 12px; padding: 9px 4px; font-weight: 600; color: var(--tinta); text-decoration: none; font-size: .9rem;
+    display: flex; align-items: center; justify-content: center; gap: 7px; transition: background .15s, color .15s, box-shadow .15s;
+  }
+  .sub-practica a span { font-size: 1.05rem; }
+  .sub-practica a:hover { background: rgba(255,255,255,.55); }
+  :root[data-tema="oscuro"] .sub-practica a:hover { background: rgba(255,255,255,.06); }
+  .sub-practica a.activa { background: var(--tarjeta); color: var(--verde-txt); font-weight: 800; box-shadow: 0 1px 3px rgba(13,36,24,.12), 0 4px 10px rgba(13,36,24,.06); }
+  .accesos .palabra-dia { grid-column: 1 / -1; }
+  @media (min-width: 560px) { .accesos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1700px) { .accesos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .menu .m-pc { display: none; }
+  @media (min-width: 900px) { .menu .m-pc { display: flex; } }
+  .menu .m-cuenta { flex: none; font-size: .72rem; font-weight: 800; color: var(--verde-txt); background: var(--verde-claro); border-radius: 99px; padding: 1px 8px; }
+  .btn:disabled { opacity: .45; cursor: default; transform: none; }
+  .btn.sec:disabled:hover { background: var(--tarjeta); }
+
+  /* los dibujos */
+  .escena { display: block; width: 100%; height: auto; aspect-ratio: 400 / 220; }
+  .escena .e-cosa { font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif;
+                    transform-box: fill-box; transform-origin: 50% 100%; animation: brotar .55s cubic-bezier(.3, 1.45, .5, 1) both; }
+  .escena .e-txt { font-family: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .escena .e-globo { transform-box: fill-box; transform-origin: 50% 100%; animation: globo .45s ease both; }
+  .escena .e-nube { animation: nube 14s ease-in-out infinite alternate; }
+  .escena .e-nube + .e-nube { animation-duration: 20s; animation-direction: alternate-reverse; }
+  .escena .e-lluvia { animation: llover .5s linear infinite; }
+  .escena .e-estrella { animation: titilar 2.4s ease-in-out infinite; }
+  .escena .e-ola { animation: ola 3.2s ease-in-out infinite alternate; }
+  .escena.quieta * { animation: none !important; }
+  @keyframes brotar { from { opacity: 0; transform: translateY(10px) scale(.6); } }
+  @keyframes globo { from { opacity: 0; transform: scale(.7); } }
+  @keyframes nube { to { transform: translateX(28px); } }
+  @keyframes llover { from { transform: translate(0, -14px); } to { transform: translate(-5px, 14px); } }
+  @keyframes titilar { 50% { opacity: .25; } }
+  @keyframes ola { to { transform: translateX(-12px); } }
+  :root[data-tema="oscuro"] .escena { filter: brightness(.9) saturate(.95); }
+
+  /* lista de cuentos */
+  .c-nivel-txt { margin: -2px 0 10px; }
+  .cuentos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .cuento-card {
+    display: flex; flex-direction: column; text-decoration: none; color: var(--texto); background: var(--tarjeta);
+    border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s;
+  }
+  .cuento-card:hover { transform: translateY(-3px); box-shadow: var(--sombra-alta); border-color: var(--verde-borde); }
+  .cuento-card:active { transform: scale(.98); }
+  .cuento-card.hecha { border-color: var(--verde-borde); }
+  .cc-portada { position: relative; border-bottom: 1px solid var(--borde); }
+  .cc-nivel {
+    position: absolute; left: 10px; top: 10px; background: rgba(255,255,255,.93); color: var(--verde-txt);
+    font-size: .72rem; font-weight: 800; border-radius: 99px; padding: 3px 10px; box-shadow: 0 1px 4px rgba(0,0,0,.12);
+  }
+  :root[data-tema="oscuro"] .cc-nivel { background: rgba(18,26,22,.88); color: #8fe0b0; }
+  .cc-cuerpo { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .cc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .cc-ico { font-size: 1.5rem; line-height: 1; }
+  .cuento-card h3 { margin: 2px 0 0; font-size: 1.08rem; line-height: 1.25; font-weight: 800; color: var(--tinta); }
+  .cuento-card p { margin: 0; color: var(--gris); font-size: .88rem; line-height: 1.4; flex: 1; }
+  .cuento-card small { color: var(--gris); font-size: .78rem; font-weight: 600; margin-top: 6px; }
+  .insignia.nuevo { background: var(--verde-claro); color: var(--verde-txt); }
+
+  /* leer un cuento */
+  .c-lector { max-width: 1080px; margin: 0 auto; container-type: inline-size; scroll-margin-top: calc(var(--alto-header, 60px) + 12px); }
+  .c-herr { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .c-herr .chip { flex: none; }
+  .c-libro { display: grid; gap: 14px; }
+  .escena-marco {
+    position: relative; border-radius: 22px; overflow: hidden; box-shadow: var(--sombra-alta); border: 1px solid var(--borde);
+    background: var(--fondo-2); width: 100%; max-width: 640px; margin: 0 auto; touch-action: pan-y;
+  }
+  .c-num { position: absolute; right: 10px; bottom: 10px; background: rgba(13,36,24,.72); color: #fff; font-size: .76rem; font-weight: 800; border-radius: 99px; padding: 3px 10px; }
+  .c-frases { display: flex; flex-direction: column; gap: 8px; }
+  .frase-c {
+    display: flex; gap: 12px; align-items: flex-start; background: var(--tarjeta); border: 1px solid var(--borde);
+    border-radius: 16px; padding: 12px 14px; transition: border-color .2s, background .2s, box-shadow .2s;
+  }
+  .frase-c .altavoz { width: 36px; height: 36px; font-size: .95rem; margin-top: 2px; }
+  .fc-txt { min-width: 0; flex: 1; }
+  .c-pt { margin: 0; font-size: 1.14rem; line-height: 1.6; color: var(--tinta); font-weight: 500; overflow-wrap: anywhere; }
+  .c-es { margin: 4px 0 0; color: var(--gris); font-size: .93rem; line-height: 1.45; }
+  .frase-c .pron { display: none; margin-top: 2px; }
+  .c-frases.con-pron .pron { display: block; }
+  .c-frases.sin-trad .c-es { display: none; }
+  .c-frases.sin-trad .frase-c { cursor: pointer; }
+  .c-frases.sin-trad .frase-c.ver .c-es { display: block; animation: subir .25s ease both; }
+  .frase-c.leyendo { border-color: var(--verde-vivo); background: var(--verde-suave); box-shadow: 0 0 0 3px rgba(34,165,91,.15); }
+  .pal { cursor: pointer; border-radius: 5px; transition: background .12s, box-shadow .12s; }
+  .pal:hover { background: var(--verde-claro); }
+  .pal.clave { font-weight: 800; color: var(--verde-txt); border-bottom: 2px dotted var(--verde-borde); }
+  .pal.tocada { background: var(--verde-claro); box-shadow: 0 0 0 2px var(--verde-vivo); }
+  .c-ayuda { color: var(--gris); font-size: .82rem; margin: 10px 2px 0; }
+  .c-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 4px; }
+  .c-nav .btn { flex: none; }
+  .c-puntos { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .c-puntos button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 99px; background: var(--suave); cursor: pointer; transition: width .25s, background .25s; }
+  .c-puntos button.visto { background: var(--verde-borde); }
+  .c-puntos button.activo { width: 26px; background: var(--verde-vivo); }
+  .c-puntos button.preg { width: auto; min-width: 20px; height: 20px; padding: 0 6px; font-size: .72rem; font-weight: 800; color: var(--gris); line-height: 20px; }
+  .c-puntos button.preg.activo { color: #fff; }
+  .c-pasa-der { animation: pasaDer .35s ease both; }
+  .c-pasa-izq { animation: pasaIzq .35s ease both; }
+  @keyframes pasaDer { from { opacity: 0; transform: translateX(26px); } }
+  @keyframes pasaIzq { from { opacity: 0; transform: translateX(-26px); } }
+  @container (min-width: 860px) {
+    .c-libro { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: start; gap: 22px; }
+    .escena-marco { position: sticky; top: calc(var(--alto-header, 60px) + 16px); max-width: none; }
+  }
+  @media (max-width: 480px) {
+    .c-nav .txt-nav { display: none; }
+    .c-pt { font-size: 1.08rem; }
+    .frase-c { padding: 10px 12px; gap: 10px; }
+    .escena-marco { border-radius: 18px; }
+  }
+  .c-preguntas { display: flex; flex-direction: column; gap: 12px; }
+  .c-preguntas .marcador { margin-bottom: 0; }
+  .c-preg .frase { line-height: 1.45; font-weight: 700; font-size: 1.08rem; }
+  .c-p-txt { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 6px; }
+  .c-p-txt .altavoz { width: 34px; height: 34px; font-size: .9rem; }
+  .c-gram { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .c-gram li { line-height: 1.5; }
+  .c-lecs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 14px; color: var(--gris); font-size: .88rem; font-weight: 600; }
+  #hoja .h-palabra { display: flex; align-items: center; gap: 10px; }
+  #hoja .h-palabra .altavoz { width: 34px; height: 34px; font-size: .9rem; }
+  #hoja .es-frase { color: var(--gris); }
+  .p-pasos { margin: 8px 0 0; padding-left: 20px; font-size: .88rem; display: flex; flex-direction: column; gap: 6px; }
+  .p-tecla { font-size: .8rem; color: var(--gris); margin: 10px 0 0; }
 </style>
 </head>
 <body>
@@ -10843,7 +10973,7 @@ function ruta() {
 // Marca en la barra de íconos dónde estás
 function marcarRiel() {
   const h = location.hash;
-  const r = h.startsWith("#/practica") ? "practica" : h === "#/glosario" ? "glosario" : h === "#/progreso" ? "progreso"
+  const r = h.startsWith("#/practica") || h.startsWith("#/cuentos") ? "practica" : h === "#/glosario" ? "glosario" : h === "#/progreso" ? "progreso"
           : h === "#/audio" ? "audio" : (h === "#/curso" || leccion) ? "curso" : "inicio";
   document.querySelectorAll(".riel [data-r], .abajo [data-r]").forEach(a => a.classList.toggle("activo", a.dataset.r === r));
 }
@@ -10856,6 +10986,16 @@ function animarEntrada() {
   animarEntrada.t = setTimeout(() => $app.classList.remove("entrando"), 900);
 }
 function rutaBase() {
+  pararLectura();
+  const mc = location.hash.match(/^#\/cuentos(?:\/([\w-]+)(?:\/(\d+))?)?/);
+  if (mc) {
+    leccion = null;
+    const c = mc[1] && CUENTOS.find(x => x.id === mc[1]);
+    if (c) abrirCuento(c, mc[2]); else { cuento = null; pintarCuentos(); }
+    window.scrollTo(0, 0);
+    return;
+  }
+  cuento = null;
   if (location.hash === "#/audio") { leccion = null; pintarAudio(); return; }
   if (location.hash === "#/glosario") { leccion = null; pintarGlosario(); window.scrollTo(0, 0); return; }
   if (location.hash === "#/progreso") { leccion = null; pintarProgresoPagina(); window.scrollTo(0, 0); return; }
@@ -10895,6 +11035,7 @@ function pintarMenu() {
   if (!menu) return;
   const enPractica = location.hash.startsWith("#/practica");
   const enGlosario = location.hash === "#/glosario";
+  const enCuentos = location.hash.startsWith("#/cuentos");
   const enInicio = !leccion && ["", "#", "#/"].includes(location.hash);
   const item = l => {
     const activa = leccion && leccion.id === l.id;
@@ -10918,6 +11059,7 @@ function pintarMenu() {
   menu.innerHTML = `
     <a class="m-item m-top ${enInicio ? "activo" : ""}" href="#/"><span class="m-ico">🏠</span><span class="m-txt">Inicio</span></a>
     <a class="m-item m-top ${enPractica ? "activo" : ""}" href="#/practica"><span class="m-ico">🚌</span><span class="m-txt">Práctica sin fin</span></a>
+    <a class="m-item m-top ${enCuentos ? "activo" : ""}" href="#/cuentos"><span class="m-ico">📚</span><span class="m-txt">Cuentos para leer</span></a>
     <a class="m-item m-top ${enGlosario ? "activo" : ""}" href="#/glosario"><span class="m-ico">📖</span><span class="m-txt">Palabras de gramática</span></a>
     <a class="m-item m-top ${location.hash === "#/progreso" ? "activo" : ""}" href="#/progreso"><span class="m-ico">📈</span><span class="m-txt">Tu progreso</span></a>
     <div class="m-cab"><h2>Mi curso</h2><small>${hechas} de ${LECCIONES.length} lecciones completadas</small>
@@ -10927,7 +11069,8 @@ function pintarMenu() {
                  : c.lecciones.map(item).join(""))}
     <div class="m-titulo">➕ Práctica extra</div>
     ${LECCIONES.filter(l => l.grupo !== "curso").map(item).join("")}
-    <a class="m-item ${leccion && leccion.id === "repaso" ? "activo" : ""}" href="#/l/repaso"><span class="m-ico">🏆</span><span class="m-txt">Repaso general</span></a>`;
+    <a class="m-item ${leccion && leccion.id === "repaso" ? "activo" : ""}" href="#/l/repaso"><span class="m-ico">🏆</span><span class="m-txt">Repaso general</span></a>
+    <a class="m-item m-pc ${enCuentos ? "activo" : ""}" href="#/cuentos"><span class="m-ico">📚</span><span class="m-txt">Cuentos para leer</span>${cuentosHechos() ? `<span class="m-cuenta">${cuentosHechos()}/${CUENTOS.length}</span>` : ""}</a>`;
   // Desplaza solo el menú (no la página) para que se vea la lección abierta
   const activo = menu.querySelector(".m-item.activo");
   if (activo && (activo.offsetTop < menu.scrollTop || activo.offsetTop > menu.scrollTop + menu.clientHeight - 80)) {
@@ -11058,6 +11201,8 @@ function pintarInicio(soloCurso) {
     <div class="accesos">
       <a class="acceso" href="#/practica"><span class="a-ico">🚌</span><div><h3>Práctica sin fin</h3>
         <small>Preguntas infinitas, una por una. Ideal para el transporte.${nErr ? ` · 🔁 ${nErr} errores por repasar` : ""}</small></div><span class="flecha">→</span></a>
+      <a class="acceso" href="#/cuentos"><span class="a-ico">📚</span><div><h3>Cuentos para leer</h3>
+        <small>${CUENTOS.length} historias con dibujos, del Básico 1 al 4. Toca cualquier palabra para ver qué significa.</small></div><span class="flecha">→</span></a>
       <a class="acceso" href="#/glosario"><span class="a-ico">📖</span><div><h3>Palabras de gramática</h3>
         <small>¿Qué es una consonante, una sílaba, un verbo o un artículo? Explicado en palabras simples.</small></div><span class="flecha">→</span></a>
       <a class="acceso" href="#/progreso"><span class="a-ico">📈</span><div><h3>Tu progreso</h3>
@@ -11194,8 +11339,11 @@ function pintarPanel(nuevo) {
     if (titulos.length) html += `<div class="p-card"><div class="p-cuerpo"><div class="p-eti">En esta lección</div>
       <div class="p-indice" style="margin-top:8px">${titulos.map((t, i) => `<a onclick="irATeoria(${i})"><span class="num">${String(i + 1).padStart(2, "0")}</span><span>${esc(t || "Bloque " + (i + 1))}</span></a>`).join("")}</div>
     </div></div>`;
+  } else if (cuento) {
+    html += panelCuento();
   } else {
     html += panelSemana();
+    if (location.hash.startsWith("#/cuentos")) html += panelCuentos();
     if (location.hash.startsWith("#/practica")) html += `<div class="p-card"><div class="p-cuerpo"><div class="p-eti">Tu práctica sin fin</div>
       <div class="p-filas" style="padding:6px 0 0">
         <div class="p-fila"><span>Respuestas</span><strong>${statsPr.total}</strong></div>
@@ -11249,12 +11397,14 @@ function pintarProgresoPagina() {
       <div class="tile"><span class="t-ico">🎯</span><strong>${statsPr.total}</strong><small>${statsPr.total === 1 ? "respuesta" : "respuestas"} en práctica sin fin · ${pctBien}% bien</small></div>
       <div class="tile"><span class="t-ico">🏆</span><strong>${statsPr.record}</strong><small>aciertos seguidos (tu récord)</small></div>
       <div class="tile"><span class="t-ico">🔁</span><strong>${nErr}</strong><small>errores por repasar</small>${nErr ? `<a href="#/practica/errores">Repasarlos →</a>` : ""}</div>
+      <div class="tile"><span class="t-ico">📚</span><strong>${cuentosHechos()}/${CUENTOS.length}</strong><small>cuentos entendidos (70% o más en sus preguntas)</small><a href="#/cuentos">Leer →</a></div>
     </div>
     <div class="caja"><h3>📅 Tus días de práctica</h3>
       <div class="calendario">${cal}</div>
-      <p style="color:var(--gris);font-size:.85rem;margin:10px 0 0">Cada cuadrito verde es un día en que respondiste ejercicios, el quiz, el entrenamiento o la práctica sin fin.</p>
+      <p style="color:var(--gris);font-size:.85rem;margin:10px 0 0">Cada cuadrito verde es un día en que respondiste ejercicios, el quiz, el entrenamiento, la práctica sin fin o las preguntas de un cuento.</p>
     </div>
     ${porNivel}
+    ${cajaCuentosProgreso()}
     ${extras.length ? `<div class="caja"><div class="nivel-cab" style="margin:0 0 10px"><h3>Práctica extra</h3></div><div class="minis">${extras.map(mini).join("")}</div></div>` : ""}
     <footer>${enlaceReiniciar}</footer>`;
   animarBarras($app);
@@ -17584,6 +17734,7 @@ function pintarPractica() {
     }
   }
   $app.innerHTML = `<div class="angosto">
+    ${htmlSubPractica("sinfin")}
     ${htmlCabeza("🚌", "Práctica sin fin", "Preguntas infinitas, una por una. Elige un tema o mézclalos todos.")}
     <div class="chips">${chips}</div>
     <div class="modo">
@@ -17592,6 +17743,1224 @@ function pintarPractica() {
     </div>
     <div class="stats"><span>✅ ${s.bien} · ❌ ${s.mal}</span><span>🔥 Racha ${s.racha}</span><span>🏆 ${statsPr.record}</span></div>
     ${cuerpo}</div>`;
+}
+
+
+// =====================================================================
+// CUENTOS PARA LEER: historias cortas con dibujos, por nivel
+// Cada página: { f: fondo, h: "dia" | "tarde" | "noite", c: [[emoji, x, y, tamaño, girar?]], g: [[globo, x, y]],
+//               t: [[portugués, español]] }   (el dibujo mide 400 × 220; y = línea de apoyo del emoji)
+// =====================================================================
+const CIELOS = { dia: ["#8fd3ff", "#e6f6ff"], tarde: ["#ffb27a", "#ffe9cf"], noite: ["#131d3b", "#33467a"] };
+const VENTANA = { dia: "#bfe6ff", tarde: "#ffcf9e", noite: "#24345f" };
+const nube = (x, y, s = 1) => `<g class="e-nube" fill="#fff" opacity=".92"><ellipse cx="${x}" cy="${y}" rx="${22 * s}" ry="${11 * s}"/><ellipse cx="${x - 14 * s}" cy="${y + 4 * s}" rx="${14 * s}" ry="${8 * s}"/><ellipse cx="${x + 16 * s}" cy="${y + 4 * s}" rx="${15 * s}" ry="${8 * s}"/></g>`;
+function cieloSvg(h) {
+  const [a, b] = CIELOS[h] || CIELOS.dia;
+  let s = `<defs><linearGradient id="cielo-${h}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="220" fill="url(#cielo-${h})"/>`;
+  if (h === "noite") {
+    s += [[30, 30], [80, 55], [130, 22], [190, 45], [250, 18], [290, 60], [372, 84], [60, 95], [220, 85]]
+      .map(([x, y], i) => `<circle class="e-estrella" style="animation-delay:${(i % 4) * .5}s" cx="${x}" cy="${y}" r="${i % 3 ? 1.3 : 1.9}" fill="#fff"/>`).join("");
+    s += `<circle cx="345" cy="42" r="17" fill="#fff5c4"/><circle cx="353" cy="36" r="15" fill="${a}"/>`;
+  } else {
+    const [sx, sy] = h === "tarde" ? [330, 92] : [345, 42];
+    s += `<circle cx="${sx}" cy="${sy}" r="30" fill="#ffd23f" opacity=".25"/><circle cx="${sx}" cy="${sy}" r="19" fill="#ffd23f"/>` + nube(80, 42) + nube(228, 28, .8);
+  }
+  return s;
+}
+// Edificios con ventanas (de noche, algunas ventanas encendidas)
+function edificios(lista, base, noche) {
+  return lista.map(([x, w, alto, color], k) => {
+    let s = `<rect x="${x}" y="${base - alto}" width="${w}" height="${alto}" fill="${noche ? ["#3b4767", "#46527a"][k % 2] : color}"/>`;
+    for (let yy = base - alto + 10; yy < base - 14; yy += 18)
+      for (let xx = x + 7; xx < x + w - 8; xx += 14)
+        s += `<rect x="${xx}" y="${yy}" width="6" height="9" rx="1" fill="${noche ? ((xx * 7 + yy * 3) % 5 < 3 ? "#ffd970" : "#2c3654") : "#f4f9fc"}" opacity="${noche ? 1 : .75}"/>`;
+    return s;
+  }).join("");
+}
+const ventanaSvg = (x, y, w, alto, h) => `<rect x="${x}" y="${y}" width="${w}" height="${alto}" fill="${VENTANA[h] || VENTANA.dia}"/>` +
+  (h === "noite" ? `<circle cx="${x + w - 20}" cy="${y + 18}" r="8" fill="#fff5c4"/><circle cx="${x + 16}" cy="${y + 14}" r="1.4" fill="#fff"/><circle cx="${x + 30}" cy="${y + 30}" r="1.2" fill="#fff"/>`
+                 : `<circle cx="${x + w - 20}" cy="${y + 20}" r="9" fill="#ffd23f"/><ellipse cx="${x + 26}" cy="${y + 24}" rx="14" ry="6" fill="#fff" opacity=".9"/>`) +
+  `<rect x="${x}" y="${y}" width="${w}" height="${alto}" fill="none" stroke="#fff" stroke-width="6"/>` +
+  `<line x1="${x + w / 2}" y1="${y}" x2="${x + w / 2}" y2="${y + alto}" stroke="#fff" stroke-width="4"/><line x1="${x}" y1="${y + alto / 2}" x2="${x + w}" y2="${y + alto / 2}" stroke="#fff" stroke-width="4"/>`;
+const oscurecer = h => h === "noite" ? `<rect width="400" height="220" fill="#1a2340" opacity=".2"/>` : "";
+const arbol = (x, base, s = 1) => `<rect x="${x - 4 * s}" y="${base - 34 * s}" width="${8 * s}" height="${34 * s}" fill="#7a5230"/><circle cx="${x}" cy="${base - 46 * s}" r="${22 * s}" fill="#3f9d5a"/><circle cx="${x - 15 * s}" cy="${base - 34 * s}" r="${15 * s}" fill="#4fb169"/><circle cx="${x + 15 * s}" cy="${base - 36 * s}" r="${16 * s}" fill="#46a862"/>`;
+function palmera(x, base) {
+  const tx = x + 12, ty = base - 96;
+  const hojas = [-170, -130, -95, -50, -10, 25].map(a => {
+    const r = a * Math.PI / 180, cx = tx + 24 * Math.cos(r), cy = ty + 24 * Math.sin(r) + 6;
+    return `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="27" ry="7" fill="${a % 20 ? "#2e9e5b" : "#3bb56b"}" transform="rotate(${a} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`;
+  }).join("");
+  return `<path d="M${x} ${base} q -8 -52 12 -96" stroke="#8b5a2b" stroke-width="9" stroke-linecap="round" fill="none"/>${hojas}<circle cx="${tx - 4}" cy="${ty + 6}" r="5" fill="#7a4a1f"/><circle cx="${tx + 5}" cy="${ty + 8}" r="5" fill="#8b5a2b"/>`;
+}
+function tienda(texto, x = 252) {
+  let s = `<rect x="${x}" y="104" width="140" height="66" fill="#fff3df"/>`;
+  for (let i = 0; i < 10; i++) s += `<rect x="${x + i * 14}" y="96" width="14" height="13" fill="${i % 2 ? "#fff" : "#d94f30"}"/><circle cx="${x + i * 14 + 7}" cy="109" r="7" fill="${i % 2 ? "#fff" : "#d94f30"}"/>`;
+  return s + `<rect x="${x + 20}" y="76" width="100" height="19" rx="4" fill="#0f6e34"/><text class="e-txt" x="${x + 70}" y="89.5" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">${esc(texto)}</text>` +
+    `<rect x="${x + 12}" y="124" width="66" height="34" fill="#cfeaf7" stroke="#8d5a3b" stroke-width="3"/><rect x="${x + 92}" y="124" width="30" height="46" fill="#8d5a3b"/><circle cx="${x + 116}" cy="148" r="2" fill="#f2c14e"/>`;
+}
+function barraca(x, color) {
+  let s = `<rect x="${x + 4}" y="92" width="4" height="78" fill="#8d6e63"/><rect x="${x + 112}" y="92" width="4" height="78" fill="#8d6e63"/>`;
+  for (let k = 0; k < 8; k++) s += `<rect x="${x + k * 15}" y="70" width="15" height="24" fill="${k % 2 ? "#fff" : color}"/><circle cx="${x + k * 15 + 7.5}" cy="94" r="7.5" fill="${k % 2 ? "#fff" : color}"/>`;
+  return s + `<rect x="${x}" y="140" width="120" height="8" fill="#a1887f"/><rect x="${x + 4}" y="148" width="112" height="22" fill="#8d6e63"/>`;
+}
+const lluvia = () => `<g class="e-lluvia" stroke="#cfe3ff" stroke-width="1.5" opacity=".75">` +
+  Array.from({ length: 48 }, (_, i) => { const x = (i * 53) % 430, y = (i * 37) % 250 - 24; return `<line x1="${x}" y1="${y}" x2="${x - 5}" y2="${y + 14}"/>`; }).join("") + `</g>`;
+const FONDOS = {
+  rua: p => {
+    const n = p.h === "noite";
+    return cieloSvg(p.h) +
+      edificios([[0, 62, 112, "#c3d1dc"], [58, 52, 142, "#a9bccb"], [106, 70, 96, "#d6c6b3"], [172, 46, 150, "#b5c8ad"], [214, 64, 116, "#dbb8a3"], [274, 52, 134, "#c2c9df"], [322, 78, 102, "#cdd8c4"]], 170, n) +
+      (p.tienda ? tienda(p.tienda) : "") +
+      `<rect x="34" y="96" width="4" height="76" fill="#50565e"/><rect x="26" y="90" width="20" height="8" rx="3" fill="#50565e"/>` +
+      (n ? `<circle cx="36" cy="100" r="24" fill="#ffe08a" opacity=".3"/>` : "") +
+      `<rect y="170" width="400" height="13" fill="${n ? "#8d8a82" : "#d9d3c5"}"/><rect y="182" width="400" height="38" fill="${n ? "#3e444b" : "#5f666e"}"/>` +
+      `<line x1="0" y1="203" x2="400" y2="203" stroke="#f1f1f1" stroke-width="3" stroke-dasharray="18 14" opacity=".75"/>` +
+      (p.lluvia ? lluvia() : "");
+  },
+  praia: p => cieloSvg(p.h) +
+    `<rect y="112" width="400" height="56" fill="#3aa0cf"/><rect y="112" width="400" height="10" fill="#7cc6e6"/>` +
+    `<g class="e-ola" fill="none" stroke="#fff" stroke-width="2" opacity=".7"><path d="M20 135 q10 -6 20 0 t20 0"/><path d="M150 128 q10 -6 20 0 t20 0"/><path d="M280 140 q10 -6 20 0 t20 0"/><path d="M90 150 q10 -6 20 0 t20 0"/><path d="M340 125 q10 -6 20 0 t20 0"/></g>` +
+    `<path d="M0 162 Q 120 146 240 156 T 400 152 L400 220 L0 220 Z" fill="#f2d59b"/>` +
+    [[60, 190], [130, 205], [210, 185], [280, 210], [350, 192], [100, 214]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#d9b677"/>`).join("") +
+    palmera(36, 206),
+  parque: p => cieloSvg(p.h) +
+    `<ellipse cx="90" cy="195" rx="190" ry="72" fill="#a3dbab"/><ellipse cx="330" cy="205" rx="210" ry="82" fill="#8bcf97"/><rect y="176" width="400" height="44" fill="#76c486"/>` +
+    arbol(300, 172, .8) + arbol(58, 180, 1.1) + arbol(350, 182, 1.3) +
+    `<path d="M160 220 Q 190 192 250 176 L 272 176 Q 222 196 214 220 Z" fill="#e8d9b5"/>`,
+  casa: p => `<rect width="400" height="166" fill="${p.h === "noite" ? "#eadfce" : "#fdf0e1"}"/>` + ventanaSvg(40, 34, 110, 86, p.h) +
+    `<path d="M26 28 h22 v98 q-11 8 -22 0 z" fill="#f4a261"/><path d="M142 28 h22 v98 q-11 8 -22 0 z" fill="#f4a261"/><rect x="22" y="24" width="146" height="6" rx="3" fill="#b07b4f"/>` +
+    `<rect x="292" y="46" width="64" height="48" rx="3" fill="#fff" stroke="#c9a27a" stroke-width="4"/><path d="M298 88 L 316 64 L 330 80 L 340 70 L 350 88 Z" fill="#7cc98a"/><circle cx="340" cy="60" r="5" fill="#ffd23f"/>` +
+    `<rect y="160" width="400" height="6" fill="#e6cfb2"/><rect y="166" width="400" height="54" fill="#d9b48c"/>` +
+    `<line x1="0" y1="184" x2="400" y2="184" stroke="#cfa77c"/><line x1="0" y1="203" x2="400" y2="203" stroke="#cfa77c"/>` +
+    `<ellipse cx="200" cy="206" rx="120" ry="11" fill="#e9c46a" opacity=".5"/>` + oscurecer(p.h),
+  cozinha: p => `<rect width="400" height="220" fill="#eef7f1"/><rect width="210" height="62" fill="#f1e3c8"/>` +
+    `<line x1="70" y1="0" x2="70" y2="62" stroke="#dcc9a6" stroke-width="2"/><line x1="140" y1="0" x2="140" y2="62" stroke="#dcc9a6" stroke-width="2"/>` +
+    [60, 80, 130, 150, 200].map(x => `<circle cx="${x}" cy="50" r="2.5" fill="#b08a5a"/>`).join("") +
+    ventanaSvg(246, 22, 104, 62, p.h) +
+    `<rect y="92" width="400" height="56" fill="#e2f1e7"/>` +
+    Array.from({ length: 20 }, (_, i) => `<line x1="${i * 20}" y1="92" x2="${i * 20}" y2="148" stroke="#cfe5d7"/>`).join("") +
+    `<line x1="0" y1="111" x2="400" y2="111" stroke="#cfe5d7"/><line x1="0" y1="130" x2="400" y2="130" stroke="#cfe5d7"/>` +
+    `<rect y="148" width="400" height="9" fill="#e9e1d3"/><rect y="157" width="400" height="50" fill="#c98f5a"/>` +
+    [80, 160, 240, 320].map(x => `<line x1="${x}" y1="157" x2="${x}" y2="207" stroke="#b07b4a" stroke-width="2"/><circle cx="${x - 10}" cy="170" r="2.5" fill="#8a5a30"/>`).join("") +
+    `<rect y="207" width="400" height="13" fill="#cfd8d3"/>` + oscurecer(p.h),
+  quarto: p => `<rect width="400" height="168" fill="#ebe7fb"/>` + ventanaSvg(252, 34, 104, 80, p.h) +
+    `<rect y="168" width="400" height="52" fill="#dcc6a8"/>` +
+    `<rect x="24" y="98" width="18" height="92" rx="4" fill="#8e6cc8"/><rect x="24" y="146" width="202" height="28" rx="6" fill="#fff"/>` +
+    `<rect x="96" y="140" width="132" height="40" rx="9" fill="#7fb3f5"/><rect x="40" y="174" width="8" height="18" fill="#6d4ea8"/><rect x="214" y="174" width="8" height="18" fill="#6d4ea8"/>` +
+    `<ellipse cx="68" cy="146" rx="24" ry="10" fill="#fff" stroke="#dcd8ee"/>` +
+    `<rect x="238" y="150" width="42" height="36" rx="3" fill="#c9945f"/><line x1="238" y1="166" x2="280" y2="166" stroke="#a8763f"/>` + oscurecer(p.h),
+  padaria: p => `<rect width="400" height="220" fill="#fff1d6"/><rect x="12" y="38" width="150" height="114" fill="#f3dcb4"/>` +
+    [68, 102, 136].map(y => `<rect x="12" y="${y}" width="150" height="5" fill="#9c6b3f"/>`).join("") +
+    `<rect x="172" y="10" width="112" height="26" rx="6" fill="#b5552b"/><text class="e-txt" x="228" y="28" font-size="13" font-weight="800" fill="#fff" text-anchor="middle" letter-spacing="1">PADARIA</text>` +
+    `<rect x="300" y="88" width="88" height="58" rx="4" fill="#2f4a3a" stroke="#9c6b3f" stroke-width="4"/>` +
+    ["Pão francês", "Pão de queijo", "Café com leite"].map((t, i) => `<text class="e-txt" x="344" y="${106 + i * 15}" font-size="9" font-weight="600" fill="#f1f1e6" text-anchor="middle">${t}</text>`).join("") +
+    `<rect y="150" width="400" height="10" fill="#dff4ff" stroke="#a8c9d9"/><rect y="160" width="400" height="60" fill="#c0713c"/>` +
+    [100, 200, 300].map(x => `<line x1="${x}" y1="160" x2="${x}" y2="220" stroke="#a45d2e" stroke-width="2"/>`).join(""),
+  feira: p => cieloSvg(p.h) + `<rect y="168" width="400" height="52" fill="#e3d6bd"/>` + [0, 1, 2].map(i => barraca(8 + i * 132, ["#e63946", "#2a9d8f", "#f4a261"][i])).join(""),
+  escola: p => `<rect width="400" height="220" fill="#eef5e9"/><rect x="56" y="24" width="288" height="98" rx="4" fill="#2f5d46" stroke="#a0714f" stroke-width="7"/>` +
+    `<text class="e-txt" x="200" y="80" font-size="20" font-weight="700" fill="#f1f1e6" text-anchor="middle" opacity=".92">${esc(p.quadro || "")}</text>` +
+    `<rect x="90" y="124" width="220" height="5" fill="#a0714f"/><rect y="172" width="400" height="48" fill="#d8c29d"/>`,
+  escritorio: p => `<rect width="400" height="220" fill="#eef1f6"/><rect x="20" y="24" width="170" height="100" fill="${VENTANA[p.h] || VENTANA.dia}"/>` +
+    [[28, 30, 56], [62, 24, 76], [90, 34, 46], [128, 26, 66], [158, 26, 52]].map(([x, w, a]) => `<rect x="${x}" y="${124 - a}" width="${w}" height="${a}" fill="${p.h === "noite" ? "#3b4767" : "#b8c7d9"}"/>`).join("") +
+    `<rect x="20" y="24" width="170" height="100" fill="none" stroke="#fff" stroke-width="6"/><line x1="105" y1="24" x2="105" y2="124" stroke="#fff" stroke-width="4"/>` +
+    `<rect y="176" width="400" height="44" fill="#cfd6de"/>` +
+    `<rect x="170" y="140" width="220" height="9" rx="2" fill="#c8a27a"/><rect x="178" y="149" width="6" height="28" fill="#a78460"/><rect x="376" y="149" width="6" height="28" fill="#a78460"/>` +
+    `<rect x="300" y="96" width="70" height="42" rx="3" fill="#2b2d42"/><rect x="304" y="100" width="62" height="32" fill="#8ecae6"/><rect x="331" y="138" width="8" height="3" fill="#2b2d42"/>` +
+    `<rect x="214" y="118" width="18" height="22" rx="3" fill="#e07a5f"/><circle cx="223" cy="112" r="11" fill="#52b36c"/>` + oscurecer(p.h),
+  restaurante: p => `<rect width="400" height="124" fill="#f6e3cf"/><rect y="124" width="400" height="62" fill="#b5673f"/>` +
+    [50, 100, 150, 200, 250, 300, 350].map(x => `<line x1="${x}" y1="128" x2="${x}" y2="182" stroke="#9c5633" stroke-width="2"/>`).join("") +
+    ventanaSvg(300, 28, 80, 70, p.h === "dia" ? "tarde" : p.h) +
+    [92, 206].map(x => `<line x1="${x}" y1="0" x2="${x}" y2="26" stroke="#5c4033" stroke-width="2"/><circle cx="${x}" cy="42" r="28" fill="#ffe08a" opacity=".25"/><path d="M${x - 16} 40 Q ${x} 16 ${x + 16} 40 Z" fill="#e9c46a"/>`).join("") +
+    `<rect y="186" width="400" height="34" fill="#6d4c41"/>` +
+    `<rect x="110" y="152" width="180" height="38" fill="#fff"/><path d="M110 189 q 15 8 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 Z" fill="#fff"/><rect x="104" y="148" width="192" height="6" rx="3" fill="#f1ece4"/>`,
+  onibus: p => `<rect width="400" height="220" fill="#e7edf2"/><rect width="400" height="11" fill="#cfd8df"/>` +
+    [0, 1, 2].map(i => {
+      const x = 18 + i * 128;
+      return `<rect x="${x}" y="26" width="110" height="82" rx="8" fill="${VENTANA[p.h] || VENTANA.dia}"/>` +
+        [[8, 22, 40], [34, 18, 54], [56, 26, 34], [86, 16, 46]].map(([dx, w, a]) => `<rect x="${x + dx}" y="${108 - a}" width="${w}" height="${a}" fill="${p.h === "noite" ? "#3b4767" : "#b8c7d9"}"/>`).join("") +
+        `<rect x="${x}" y="26" width="110" height="82" rx="8" fill="none" stroke="#3d4a57" stroke-width="5"/>`;
+    }).join("") +
+    `<rect y="15" width="400" height="4" fill="#f2b705"/><rect x="141" y="15" width="5" height="205" fill="#f2b705"/><rect x="269" y="15" width="5" height="205" fill="#f2b705"/>` +
+    `<rect x="24" y="126" width="96" height="58" rx="10" fill="#2f6fb3"/><rect x="22" y="168" width="102" height="16" rx="6" fill="#285f9a"/>` +
+    `<rect x="286" y="126" width="96" height="58" rx="10" fill="#2f6fb3"/><rect x="284" y="168" width="102" height="16" rx="6" fill="#285f9a"/>` +
+    `<rect y="196" width="400" height="24" fill="#7a8690"/>`,
+  aeroporto: p => cieloSvg(p.h) + `<rect y="92" width="400" height="84" fill="#dfe7ee"/>` +
+    Array.from({ length: 10 }, (_, i) => `<rect x="${8 + i * 39}" y="104" width="33" height="58" fill="#9fc3dd" opacity=".85"/>`).join("") +
+    `<rect y="86" width="400" height="8" fill="#8aa1b5"/><rect x="140" y="60" width="120" height="22" rx="4" fill="#0f6e34"/>` +
+    `<text class="e-txt" x="200" y="75.5" font-size="12" font-weight="800" fill="#fff" text-anchor="middle" letter-spacing="1">${esc(p.letrero || "AEROPORTO")}</text>` +
+    `<rect y="176" width="400" height="44" fill="#c2c9d1"/><line x1="0" y1="198" x2="400" y2="198" stroke="#fff" stroke-width="3" stroke-dasharray="24 16" opacity=".8"/>`,
+  rio: p => cieloSvg(p.h) + `<rect y="140" width="400" height="44" fill="#3aa0cf"/>` +
+    `<path d="M-10 152 L 30 112 Q 72 40 96 44 Q 120 50 160 152 Z" fill="#2f6b47"/>` +
+    `<rect x="94.5" y="21" width="3" height="25" fill="#f4f4f4"/><rect x="85" y="27" width="22" height="3" rx="1" fill="#f4f4f4"/><circle cx="96" cy="19" r="2.6" fill="#f4f4f4"/>` +
+    `<path d="M216 152 Q 234 62 270 66 Q 294 72 304 152 Z" fill="#3d7f55"/><path d="M288 152 Q 318 108 340 110 Q 362 114 378 152 Z" fill="#4a8f62"/>` +
+    `<line x1="270" y1="66" x2="340" y2="110" stroke="#444" stroke-width="1"/>` +
+    `<g class="e-ola" fill="none" stroke="#fff" stroke-width="2" opacity=".65"><path d="M40 166 q10 -6 20 0 t20 0"/><path d="M190 160 q10 -6 20 0 t20 0"/><path d="M320 170 q10 -6 20 0 t20 0"/></g>` +
+    `<path d="M0 178 Q 200 168 400 180 L400 220 L0 220 Z" fill="#f2d59b"/><rect y="202" width="400" height="14" fill="#fff"/>` +
+    `<path d="M0 209 ${Array.from({ length: 17 }, () => "q 6 -7 12 0 t 12 0").join(" ")}" stroke="#222" stroke-width="3" fill="none"/>`,
+  arequipa: p => cieloSvg(p.h) +
+    `<path d="M-20 174 L 60 102 L 132 174 Z" fill="#a8998a"/><path d="M80 174 L 200 48 L 320 174 Z" fill="#8d7b6a"/>` +
+    `<path d="M168 82 L 200 48 L 232 82 Q 222 76 214 86 Q 206 74 198 86 Q 188 76 180 88 Q 174 78 168 82 Z" fill="#fff"/>` +
+    `<path d="M262 174 L 318 118 L 350 130 L 420 174 Z" fill="#9f8f7f"/>` +
+    `<rect x="14" y="138" width="96" height="42" fill="#f4efe6"/><rect x="250" y="132" width="120" height="48" fill="#f4efe6"/>` +
+    [24, 52, 80, 262, 292, 322, 352].map(x => `<path d="M${x} 180 v-18 a9 9 0 0 1 18 0 v18 z" fill="#d8cfc0"/>`).join("") +
+    `<rect x="150" y="120" width="26" height="60" fill="#f4efe6"/><path d="M150 120 q 13 -20 26 0 z" fill="#f4efe6"/><rect x="158" y="132" width="10" height="14" fill="#d8cfc0"/>` +
+    `<rect y="178" width="400" height="42" fill="#d9c9a8"/>`,
+  hospital: p => `<rect width="400" height="220" fill="#f1f7fb"/><rect y="110" width="400" height="8" fill="#9fd8c3"/>` + ventanaSvg(28, 26, 100, 70, p.h) +
+    `<rect x="154" y="28" width="44" height="44" rx="8" fill="#fff" stroke="#dde7ee" stroke-width="2"/><rect x="171" y="36" width="10" height="28" fill="#e63946"/><rect x="162" y="45" width="28" height="10" fill="#e63946"/>` +
+    `<rect x="190" y="58" width="3" height="122" fill="#90a4ae"/><rect x="180" y="62" width="22" height="26" rx="4" fill="#d6eef8" stroke="#90a4ae"/>` +
+    `<rect x="212" y="118" width="8" height="62" fill="#90a4ae"/><rect x="374" y="128" width="8" height="52" fill="#90a4ae"/>` +
+    `<rect x="212" y="140" width="170" height="24" rx="5" fill="#fff" stroke="#b0bec5" stroke-width="2"/><ellipse cx="246" cy="140" rx="24" ry="8" fill="#fff" stroke="#cfd8dc"/>` +
+    `<rect x="262" y="134" width="118" height="30" rx="6" fill="#9fd8c3"/><rect y="180" width="400" height="40" fill="#cfdde6"/>`
+};
+// Dibuja una escena: el fondo + los emojis (personas, cosas) + los globos de lo que dicen
+function escena(p, quieta) {
+  const uid = "e" + (escena.n = (escena.n || 0) + 1);   // cada dibujo con su propio degradado (no se mezclan entre dibujos)
+  const fondo = (FONDOS[p.f] || FONDOS.casa)(p).replace(/cielo-(dia|tarde|noite)/g, "cielo-" + uid);
+  const cosas = (p.c || []).map(([e, x, y, t, girar], i) => {
+    const sombra = y > 150 && t >= 36 ? `<ellipse cx="${x}" cy="${y + t * .04}" rx="${(t * .3).toFixed(1)}" ry="${(t * .06).toFixed(1)}" fill="rgba(0,0,0,.14)"/>` : "";
+    const txt = `<text class="e-cosa" style="animation-delay:${(.12 + i * .08).toFixed(2)}s" x="${x}" y="${y}" font-size="${t}" text-anchor="middle">${e}</text>`;
+    return sombra + (girar ? `<g transform="translate(${2 * x} 0) scale(-1 1)">${txt}</g>` : txt);
+  }).join("");
+  const globos = (p.g || []).map(([texto, x, y], i) => {
+    const w = Math.min(388, Math.round(Array.from(texto).length * 7.1 + 26));
+    const cx = Math.max(w / 2 + 6, Math.min(394 - w / 2, x));
+    const cola = Math.max(cx - w / 2 + 14, Math.min(cx + w / 2 - 24, x - 5));
+    return `<g class="e-globo" style="animation-delay:${(.55 + i * .4).toFixed(2)}s"><rect x="${(cx - w / 2).toFixed(1)}" y="${y}" width="${w}" height="28" rx="14" fill="#fff" stroke="rgba(13,36,24,.2)"/>` +
+      `<path d="M${cola.toFixed(1)} ${y + 27} l12 0 l-8 10 z" fill="#fff"/><text class="e-txt" x="${cx.toFixed(1)}" y="${y + 18.5}" font-size="13" font-weight="700" fill="#0d2418" text-anchor="middle">${esc(texto)}</text></g>`;
+  }).join("");
+  return `<svg class="escena${quieta ? " quieta" : ""}" viewBox="0 0 400 220" role="img" aria-label="Dibujo de la escena">${fondo}${cosas}${globos}</svg>`;
+}
+
+const CUENTOS = [
+  // =============================== BÁSICO 1 ===============================
+  {
+    id: "padaria", nivel: "Básico 1", icono: "🥖", titulo: "Bom dia na padaria",
+    resumen: "Ana, una peruana que vive en São Paulo, compra el desayuno en la panadería de su barrio.",
+    temas: "saludos · presente · la panadería", lecciones: ["saludos", "padaria", "ir"],
+    paginas: [
+      { f: "rua", h: "dia", tienda: "PADARIA", c: [["👩🏽", 120, 198, 64], ["🐦", 70, 74, 18]], g: [["São Paulo, 7h da manhã", 150, 40]],
+        t: [["É segunda-feira. São sete horas da manhã.", "Es lunes. Son las siete de la mañana."],
+            ["A **Ana** mora em São Paulo. Ela é peruana, de Lima.", "Ana vive en São Paulo. Ella es peruana, de Lima."],
+            ["Todas as manhãs, ela vai à **padaria**.", "Todas las mañanas, ella va a la panadería."]] },
+      { f: "padaria", h: "dia", c: [["🥖", 45, 64, 24], ["🥐", 88, 64, 22], ["🍞", 130, 64, 22], ["🥐", 45, 98, 22], ["🥖", 90, 98, 24], ["🍞", 132, 98, 22], ["🧁", 48, 132, 20], ["🍩", 90, 132, 20], ["🥯", 132, 132, 20],
+                                   ["👨🏻‍🍳", 240, 152, 70], ["👩🏽", 110, 218, 70]], g: [["Bom dia, Ana! Tudo bem?", 250, 46]],
+        t: [["— **Bom dia**, Ana! **Tudo bem**? — pergunta o seu Zé.", "—¡Buenos días, Ana! ¿Todo bien? —pregunta el señor Zé."],
+            ["— Tudo ótimo, seu Zé! E o senhor?", "—¡Todo excelente, señor Zé! ¿Y usted?"],
+            ["O seu Zé é o **padeiro**. Ele é alto, simpático e muito trabalhador.", "El señor Zé es el panadero. Él es alto, simpático y muy trabajador."]] },
+      { f: "padaria", h: "dia", c: [["🥖", 45, 64, 24], ["🥖", 90, 64, 24], ["🥖", 132, 64, 24], ["🧀", 60, 98, 22], ["🥯", 110, 98, 22], ["👨🏻‍🍳", 240, 152, 70], ["👩🏽", 110, 218, 70], ["🛍️", 250, 146, 26]],
+        g: [["Quatro pães, por favor!", 120, 50]],
+        t: [["— Eu quero quatro **pães franceses** e um **pão de queijo**, por favor.", "—Quiero cuatro panes franceses y un pan de queso, por favor."],
+            ["O pão francês é o pão do dia a dia no Brasil.", "El pan francés es el pan de todos los días en Brasil."],
+            ["O pão de queijo é pequeno, redondo e **quentinho**.", "El pan de queso es pequeño, redondito y calientito."]] },
+      { f: "padaria", h: "dia", c: [["☕", 196, 146, 28], ["💵", 150, 146, 22], ["👨🏻‍🍳", 260, 152, 70], ["👩🏽", 100, 218, 70]], g: [["Quanto é?", 100, 56], ["São doze reais.", 270, 40]],
+        t: [["Ana também pede um **café com leite**.", "Ana también pide un café con leche."],
+            ["— **Quanto é**, seu Zé?", "—¿Cuánto es, señor Zé?"],
+            ["— São doze reais.", "—Son doce reales."],
+            ["Ela paga e diz: — **Obrigada**! **Até amanhã**!", "Ella paga y dice: —¡Gracias! ¡Hasta mañana!"]] },
+      { f: "rua", h: "dia", tienda: "PADARIA", c: [["👩🏽", 150, 198, 64, true], ["🛍️", 186, 186, 24], ["😋", 200, 120, 24]], g: [["Que delícia!", 150, 48]],
+        t: [["Ana sai da padaria muito **feliz**.", "Ana sale de la panadería muy feliz."],
+            ["Ela come o pão de queijo na rua. Que **delícia**!", "Ella se come el pan de queso en la calle. ¡Qué delicia!"]] }
+    ],
+    vocab: [["a padaria", "la panadería"], ["o padeiro", "el panadero"], ["o pão francês", "el pan francés (el pan de todos los días)"], ["os pães", "los panes"],
+            ["o pão de queijo", "el pan de queso"], ["quentinho", "calientito"], ["o café com leite", "el café con leche"], ["Quanto é?", "¿Cuánto es?"],
+            ["obrigada", "gracias (lo dice una mujer)"], ["até amanhã", "hasta mañana"], ["a manhã", "la mañana (parte del día)"], ["que delícia!", "¡qué delicia!"]],
+    gramatica: [
+      "**Ela vai à padaria**: *à* = *a* + *a* («a la»). Con lugares femeninos: *à padaria*, *à escola*, *à praia*.",
+      "**Obrigada** termina en *-a* porque quien habla es mujer (Ana). Un hombre dice *obrigado*.",
+      "**O seu Zé**: en Brasil, *seu* (de *senhor*) va antes del nombre de un señor, con cariño y respeto. Es como decir «don Zé».",
+      "**Pães**: el plural de *pão* es *pães* (como *mão → mãos*, pero *pão → pães*). Hay que aprenderlo de memoria."
+    ],
+    preguntas: [
+      { p: "Onde a Ana mora?", es: "¿Dónde vive Ana?", o: ["Em Lima", "Em São Paulo", "No Rio de Janeiro"], r: 1,
+        x: "«A Ana **mora em São Paulo**. Ela é peruana, de Lima.» Es de Lima, pero vive en São Paulo." },
+      { p: "Quem é o seu Zé?", es: "¿Quién es el señor Zé?", o: ["O padeiro", "O pai da Ana", "Um professor"], r: 0,
+        x: "«O seu Zé é o **padeiro**.» *Padeiro* = panadero." },
+      { p: "O que a Ana bebe?", es: "¿Qué toma Ana?", o: ["Suco de laranja", "Café com leite", "Água"], r: 1,
+        x: "«Ana também pede um **café com leite**.»" },
+      { p: "Quanto a Ana paga?", es: "¿Cuánto paga Ana?", o: ["Dez reais", "Dois reais", "Doze reais"], r: 2,
+        x: "*Doze* = 12. No lo confundas con *dez* (10) ni con *dois* (2)." }
+    ]
+  },
+  {
+    id: "familia", nivel: "Básico 1", icono: "👪", titulo: "A família da Lúcia",
+    resumen: "Lúcia, una niña de Salvador, te presenta a su familia: cómo son y qué les gusta.",
+    temas: "familia · posesivos · descripciones · ter", lecciones: ["familia", "descripciones", "posesivos"],
+    paginas: [
+      { f: "casa", h: "dia", c: [["👧🏽", 200, 210, 84], ["🪴", 352, 204, 40]], g: [["Oi! Eu sou a Lúcia.", 200, 30]],
+        t: [["**Oi**! Eu me chamo Lúcia e tenho dez anos.", "¡Hola! Me llamo Lucía y tengo diez años."],
+            ["Eu moro em Salvador, na Bahia, com a minha **família**.", "Vivo en Salvador, en Bahía, con mi familia."]] },
+      { f: "cozinha", h: "dia", c: [["👨🏾‍🍳", 150, 152, 74], ["🍲", 246, 148, 30], ["👧🏽", 332, 214, 58]], g: [["Que cheiro bom, pai!", 300, 100]],
+        t: [["Este é o meu **pai**. Ele se chama Carlos e é **cozinheiro**.", "Este es mi papá. Se llama Carlos y es cocinero."],
+            ["Ele é **alto** e **engraçado**. Ele cozinha muito bem!", "Es alto y gracioso. ¡Cocina muy bien!"]] },
+      { f: "casa", h: "dia", c: [["👩🏽‍⚕️", 180, 208, 84], ["👧🏽", 300, 212, 58]], g: [["Beijo, filha!", 180, 40]],
+        t: [["Esta é a minha **mãe**. Ela se chama Rita e é médica.", "Esta es mi mamá. Se llama Rita y es doctora."],
+            ["Ela é **baixa**, tem o cabelo **cacheado** e usa **óculos**.", "Es bajita, tiene el pelo rizado y usa lentes."]] },
+      { f: "parque", h: "dia", c: [["👦🏽", 110, 202, 66], ["⚽", 168, 204, 26], ["👵🏾", 292, 206, 66], ["🌼", 350, 212, 20]], g: [["Gol!", 110, 50]],
+        t: [["Eu tenho um **irmão** mais velho. O nome dele é Pedro.", "Tengo un hermano mayor. Su nombre es Pedro."],
+            ["O Pedro tem quinze anos e **gosta de** jogar futebol.", "Pedro tiene quince años y le gusta jugar fútbol."],
+            ["A minha **avó** também mora com a gente.", "Mi abuela también vive con nosotros."]] },
+      { f: "casa", h: "tarde", c: [["👨🏾", 84, 206, 60], ["👩🏽", 146, 206, 60], ["👧🏽", 206, 210, 52], ["👦🏽", 262, 208, 56], ["👵🏾", 326, 206, 58], ["🐶", 190, 218, 38]], g: [["Au, au!", 190, 120]],
+        t: [["E este é o Bolinha, o nosso **cachorro**.", "Y este es Bolinha, nuestro perro."],
+            ["Ele é pequeno, branco e muito **brincalhão**.", "Es pequeño, blanco y muy juguetón."],
+            ["Eu amo a minha família!", "¡Amo a mi familia!"]] }
+    ],
+    vocab: [["a família", "la familia"], ["o pai", "el papá"], ["a mãe", "la mamá"], ["o irmão", "el hermano"], ["mais velho", "mayor (de edad)"],
+            ["a avó", "la abuela"], ["o cozinheiro", "el cocinero"], ["engraçado", "gracioso, chistoso"], ["baixa", "bajita"], ["cacheado", "rizado (pelo)"],
+            ["os óculos", "los lentes"], ["o cachorro", "el perro"], ["brincalhão", "juguetón"], ["a gente", "nosotros"]],
+    gramatica: [
+      "**O nome dele** = «su nombre» (de él). Para ella: *o nome dela*. *Dele* y *dela* dicen de quién es, sin confusión.",
+      "**Este é / Esta é**: *este* para masculino (*o pai*), *esta* para femenino (*a mãe*).",
+      "**A minha mãe**, **o meu pai**: en Brasil el posesivo suele llevar artículo. En español no: «mi mamá».",
+      "**Avó** (ó abierta) = abuela · **avô** (ô cerrada) = abuelo. ¡Solo cambia la tilde!",
+      "**Gosta de jogar**: *gostar* siempre va con *de*. «Le gusta jugar» = *gosta de jogar*."
+    ],
+    preguntas: [
+      { p: "Quantos anos a Lúcia tem?", es: "¿Cuántos años tiene Lúcia?", o: ["Quinze anos", "Dez anos", "Doze anos"], r: 1,
+        x: "«Eu me chamo Lúcia e **tenho dez anos**.» Quince años tiene su hermano Pedro." },
+      { p: "Qual é a profissão do pai?", es: "¿Cuál es la profesión del papá?", o: ["Médico", "Professor", "Cozinheiro"], r: 2,
+        x: "«Ele se chama Carlos e é **cozinheiro**.» La médica es la mamá." },
+      { p: "Como é a mãe da Lúcia?", es: "¿Cómo es la mamá de Lúcia?", o: ["Alta e loira", "Baixa, com cabelo cacheado", "Alta e engraçada"], r: 1,
+        x: "«Ela é **baixa**, tem o cabelo **cacheado** e usa óculos.»" },
+      { p: "Quem é o Bolinha?", es: "¿Quién es Bolinha?", o: ["O irmão", "O cachorro", "O avô"], r: 1,
+        x: "«E este é o Bolinha, o nosso **cachorro**.» *Cachorro* = perro (no «cachorrito»)." }
+    ]
+  },
+  {
+    id: "semana", nivel: "Básico 1", icono: "📅", titulo: "A semana do Diego",
+    resumen: "Diego, un arequipeño que estudia en Río de Janeiro, cuenta qué hace cada día de la semana.",
+    temas: "días de la semana · presente -AR, -ER, -IR · ir a", lecciones: ["dias", "presente", "ir"],
+    paginas: [
+      { f: "quarto", h: "tarde", c: [["🥱", 70, 158, 40], ["⏰", 258, 148, 28]], g: [["Que sono!", 90, 60]],
+        t: [["O Diego é estudante. Ele é de Arequipa, mas mora no Rio de Janeiro.", "Diego es estudiante. Es de Arequipa, pero vive en Río de Janeiro."],
+            ["Ele **acorda** às seis horas todos os dias.", "Se despierta a las seis todos los días."]] },
+      { f: "escola", h: "dia", quadro: "Bom dia, turma!", c: [["👩🏻‍🏫", 306, 204, 72], ["👨🏽", 110, 214, 62], ["📚", 162, 208, 26]], g: [["Muito bem, Diego!", 290, 130]],
+        t: [["Na **segunda-feira** e na **quarta-feira**, ele estuda português.", "El lunes y el miércoles, estudia portugués."],
+            ["A professora se chama Marta. Ela fala **devagar** e explica tudo.", "La profesora se llama Marta. Habla despacio y explica todo."]] },
+      { f: "restaurante", h: "noite", c: [["👨🏽", 330, 208, 66], ["🍽️", 200, 150, 30], ["👩🏻", 150, 152, 52]], g: [["Aqui está, senhora!", 300, 60]],
+        t: [["Na **terça-feira** e na **quinta-feira**, ele **trabalha** num restaurante.", "El martes y el jueves, trabaja en un restaurante."],
+            ["Ele **lava** os pratos e atende os clientes.", "Lava los platos y atiende a los clientes."]] },
+      { f: "parque", h: "dia", c: [["🏃🏽‍♂️", 130, 202, 60], ["🏃🏾‍♀️", 214, 206, 56], ["🏃🏻‍♂️", 296, 202, 58]], g: [["Vamos, pessoal!", 130, 60]],
+        t: [["Na **sexta-feira**, ele **corre** no parque com os amigos.", "El viernes, corre en el parque con sus amigos."]] },
+      { f: "praia", h: "dia", c: [["🏊🏽‍♂️", 250, 146, 30], ["⛱️", 316, 204, 60], ["👨🏽", 176, 210, 62], ["🥥", 222, 206, 28]], g: [["Que delícia!", 176, 60]],
+        t: [["No **sábado**, ele vai à praia de Copacabana.", "El sábado, va a la playa de Copacabana."],
+            ["Ele nada no mar e bebe **água de coco**.", "Nada en el mar y toma agua de coco."]] },
+      { f: "casa", h: "noite", c: [["👨🏽", 160, 208, 70], ["📱", 212, 172, 28], ["❤️", 250, 120, 20]], g: [["Que saudade, mãe!", 160, 40]],
+        t: [["No **domingo**, ele descansa e **liga para** a mãe, em Arequipa.", "El domingo, descansa y llama a su mamá, a Arequipa."],
+            ["— Que **saudade**, mãe! — diz o Diego.", "—¡Cuánto te extraño, mamá! —dice Diego."]] }
+    ],
+    vocab: [["acordar", "despertarse"], ["a segunda-feira", "el lunes"], ["a quarta-feira", "el miércoles"], ["devagar", "despacio"],
+            ["trabalhar", "trabajar"], ["lavar os pratos", "lavar los platos"], ["correr", "correr"], ["a água de coco", "el agua de coco"],
+            ["ligar para", "llamar (por teléfono) a"], ["a saudade", "la nostalgia, extrañar a alguien"], ["descansar", "descansar"]],
+    gramatica: [
+      "**Na segunda-feira** / **no sábado**: los días que terminan en *-feira* son femeninos (*na*). *Sábado* y *domingo* son masculinos (*no*).",
+      "**Ele acorda**: en portugués *acordar* no lleva *se*. «Se despierta» = *acorda*.",
+      "**Ele vai à praia**: *ir a* + *a praia* = *à praia*.",
+      "Presente con *ele*: los verbos en -AR terminan en *-a* (*estuda, trabalha, lava*); los de -ER y -IR, en *-e* (*bebe, corre, atende*).",
+      "**Que saudade!**: *saudade* es extrañar a alguien o algo. «¡Te extraño!» = *Que saudade!* o *Estou com saudade!*"
+    ],
+    preguntas: [
+      { p: "De onde é o Diego?", es: "¿De dónde es Diego?", o: ["Do Rio de Janeiro", "De Lima", "De Arequipa"], r: 2,
+        x: "«Ele **é de Arequipa**, mas mora no Rio de Janeiro.» *Ser de* = de dónde eres; *morar em* = dónde vives." },
+      { p: "O que o Diego faz na terça-feira?", es: "¿Qué hace Diego el martes?", o: ["Estuda português", "Trabalha num restaurante", "Vai à praia"], r: 1,
+        x: "«Na **terça-feira** e na quinta-feira, ele **trabalha** num restaurante.»" },
+      { p: "O que ele bebe na praia?", es: "¿Qué toma en la playa?", o: ["Água de coco", "Café", "Suco de manga"], r: 0,
+        x: "«Ele nada no mar e bebe **água de coco**.»" },
+      { p: "O que ele faz no domingo?", es: "¿Qué hace el domingo?", o: ["Trabalha", "Corre no parque", "Descansa e liga para a mãe"], r: 2,
+        x: "«No **domingo**, ele **descansa** e **liga para a mãe**.»" }
+    ]
+  },
+  // =============================== BÁSICO 2 ===============================
+  {
+    id: "feira", nivel: "Básico 2", icono: "🍍", titulo: "A feira de domingo",
+    resumen: "Júlia va a la feria de su calle: frutas de colores, precios, un pastel y un jugo de caña.",
+    temas: "frutas · colores · números y precios · querer, poder, precisar", lecciones: ["frutas", "colores", "numeros", "modais"],
+    paginas: [
+      { f: "rua", h: "dia", c: [["👩🏻", 120, 198, 64], ["📝", 160, 170, 24]], g: [["Hoje é dia de feira!", 140, 40]],
+        t: [["Hoje é domingo e a Júlia **precisa** comprar frutas.", "Hoy es domingo y Júlia necesita comprar frutas."],
+            ["Ela vai à **feira** da rua dela. A feira abre às sete e fecha à uma da tarde.", "Va a la feria de su calle. La feria abre a las siete y cierra a la una de la tarde."]] },
+      { f: "feira", h: "dia", c: [["🍌", 36, 142, 26], ["🍌", 66, 142, 26], ["🍍", 100, 142, 28], ["🍉", 164, 142, 28], ["🍉", 198, 142, 28], ["🥭", 232, 142, 26],
+                                  ["🍊", 294, 142, 24], ["🍓", 324, 142, 22], ["🍇", 356, 142, 24], ["👨🏾", 200, 218, 58]], g: [["Olha a banana!", 110, 30]],
+        t: [["Na feira, tudo é **colorido**: as bananas são amarelas, e as **melancias** são verdes e vermelhas.", "En la feria todo es colorido: los plátanos son amarillos, y las sandías son verdes y rojas."],
+            ["Os **feirantes** gritam: — Olha a banana! Olha o **abacaxi** fresquinho!", "Los vendedores gritan: —¡Mire el plátano! ¡Mire la piña fresquita!"]] },
+      { f: "feira", h: "dia", c: [["🍍", 56, 142, 28], ["🍍", 90, 142, 28], ["🍍", 124, 142, 28], ["👨🏾", 110, 216, 62], ["👩🏻", 290, 216, 62]], g: [["Quanto custa?", 290, 36], ["Dois por dez!", 100, 20]],
+        t: [["— **Moço**, quanto custa o abacaxi?", "—Joven, ¿cuánto cuesta la piña?"],
+            ["— Custa seis reais. Mas você **pode** levar dois por dez!", "—Cuesta seis reales. ¡Pero puede llevar dos por diez!"],
+            ["— Ótimo! Então eu **quero** dois.", "—¡Excelente! Entonces quiero dos."]] },
+      { f: "feira", h: "dia", c: [["🥭", 168, 142, 26], ["🥭", 198, 142, 26], ["🥭", 228, 142, 26], ["🍌", 40, 142, 26], ["🍌", 70, 142, 26], ["👩🏻", 200, 216, 62], ["🛍️", 246, 204, 26]], g: [["Bem maduras!", 200, 30]],
+        t: [["Depois, ela compra uma **dúzia** de bananas e três **mangas** bem maduras.", "Después, compra una docena de plátanos y tres mangos bien maduros."],
+            ["A manga é **doce** e cheirosa. É a fruta favorita dela.", "El mango es dulce y fragante. Es su fruta favorita."]] },
+      { f: "feira", h: "dia", c: [["🥟", 300, 142, 30], ["🥟", 336, 142, 30], ["🥤", 270, 142, 26], ["👩🏻", 140, 216, 62], ["👨🏻", 330, 216, 56]], g: [["Um pastel de queijo, por favor!", 170, 30]],
+        t: [["No fim da feira, a Júlia está com fome.", "Al final de la feria, Júlia tiene hambre."],
+            ["Ela come um **pastel** de queijo e toma um **caldo de cana**.", "Come un pastel de queso y toma un jugo de caña."],
+            ["Pastel com caldo de cana: é uma tradição das feiras de São Paulo!", "Pastel con jugo de caña: ¡es una tradición de las ferias de São Paulo!"]] },
+      { f: "rua", h: "tarde", c: [["👩🏻", 190, 198, 64, true], ["🛍️", 226, 188, 24], ["🛍️", 156, 188, 24]], g: [["Que domingo bom!", 190, 40]],
+        t: [["No total, ela gasta vinte e cinco reais.", "En total, gasta veinticinco reales."],
+            ["Ela volta para casa com as **sacolas** cheias e muito contente.", "Vuelve a casa con las bolsas llenas y muy contenta."]] }
+    ],
+    vocab: [["a feira", "la feria (mercado en la calle)"], ["o feirante", "el vendedor de la feria"], ["o abacaxi", "la piña"], ["a banana", "el plátano"],
+            ["a melancia", "la sandía"], ["a manga", "el mango"], ["maduro", "maduro"], ["doce", "dulce"], ["a dúzia", "la docena"],
+            ["o pastel", "el pastel (empanada frita)"], ["o caldo de cana", "el jugo de caña"], ["a sacola", "la bolsa"], ["moço", "joven (para llamar a alguien)"],
+            ["fresquinho", "fresquito"]],
+    gramatica: [
+      "**Precisa comprar**, **pode levar**, **quero dois**: verbos modales + infinitivo, igual que en español (necesita comprar, puede llevar). Ojo: *precisar* + infinitivo va sin *de*; con un nombre sí: *preciso de frutas*.",
+      "**A manga** es femenino en portugués; en español es *el mango*. (Y *manga* también es la manga de la camisa.)",
+      "**Tudo é colorido**: *tudo* = todo (las cosas en general). Con un nombre se usa *todo/toda*: *toda a feira*.",
+      "**Vinte e cinco** (25): en portugués se pone *e* entre las decenas y las unidades: *trinta e dois*, *quarenta e oito*.",
+      "**Banana** = plátano. En Brasil *plátano* es un árbol, no la fruta."
+    ],
+    preguntas: [
+      { p: "A que horas a feira fecha?", es: "¿A qué hora cierra la feria?", o: ["Às sete da manhã", "À uma da tarde", "Às seis da tarde"], r: 1,
+        x: "«A feira abre às sete e **fecha à uma da tarde**.» *Fechar* = cerrar." },
+      { p: "Quanto custam dois abacaxis?", es: "¿Cuánto cuestan dos piñas?", o: ["Seis reais", "Doze reais", "Dez reais"], r: 2,
+        x: "Uno cuesta seis reales, pero «você pode levar **dois por dez**»." },
+      { p: "Qual é a fruta favorita da Júlia?", es: "¿Cuál es la fruta favorita de Júlia?", o: ["A manga", "A banana", "A melancia"], r: 0,
+        x: "«A manga é doce e cheirosa. **É a fruta favorita dela**.»" },
+      { p: "O que ela come no fim da feira?", es: "¿Qué come al final de la feria?", o: ["Um pão de queijo", "Um pastel de queijo", "Uma salada de frutas"], r: 1,
+        x: "«Ela come um **pastel de queijo** e toma um caldo de cana.»" }
+    ]
+  },
+  {
+    id: "trabalho", nivel: "Básico 2", icono: "🩺", titulo: "O primeiro dia de trabalho",
+    resumen: "Marcos cuenta su primer día como enfermero: se despierta temprano, toma el bus y conoce el hospital.",
+    temas: "pretérito perfeito · reflexivos · las horas · profesiones", lecciones: ["perfirreg", "reflexivos", "horas", "profissoes"],
+    paginas: [
+      { f: "quarto", h: "noite", c: [["😰", 68, 158, 40], ["⏰", 258, 148, 28]], g: [["5h30... já?!", 100, 50]],
+        t: [["Ontem foi o meu primeiro dia como **enfermeiro** no hospital.", "Ayer fue mi primer día como enfermero en el hospital."],
+            ["Eu **acordei** às cinco e meia. Não **dormi** bem: fiquei nervoso a noite toda.", "Me desperté a las cinco y media. No dormí bien: estuve nervioso toda la noche."]] },
+      { f: "cozinha", h: "tarde", c: [["👨🏽", 140, 152, 70], ["☕", 236, 148, 26], ["🫓", 274, 148, 26]], g: [["Café e tapioca!", 250, 100]],
+        t: [["**Tomei banho**, **me vesti** e **me penteei** rápido.", "Me bañé, me vestí y me peiné rápido."],
+            ["Depois, **tomei** um café preto e **comi** uma tapioca.", "Después, tomé un café negro y comí una tapioca."]] },
+      { f: "rua", h: "dia", c: [["🚌", 290, 196, 84], ["👨🏽", 110, 198, 62]], g: [["Lá vem o ônibus!", 120, 40]],
+        t: [["**Saí** de casa às seis e quinze e **peguei** o ônibus.", "Salí de casa a las seis y cuarto y tomé el bus."],
+            ["**Cheguei** ao hospital às seis e cinquenta, dez minutos antes do meu horário.", "Llegué al hospital a las seis y cincuenta, diez minutos antes de mi horario."]] },
+      { f: "hospital", h: "dia", c: [["👩🏾‍⚕️", 110, 208, 72], ["👨🏽‍⚕️", 180, 208, 70]], g: [["Seja bem-vindo, Marcos!", 130, 30]],
+        t: [["A enfermeira-chefe, dona Fátima, **me recebeu** com um sorriso.", "La jefa de enfermeras, doña Fátima, me recibió con una sonrisa."],
+            ["— Seja **bem-vindo**, Marcos! — ela **disse**.", "—¡Bienvenido, Marcos! —dijo ella."],
+            ["Ela me **mostrou** todo o hospital e me **apresentou** aos colegas.", "Me mostró todo el hospital y me presentó a los compañeros."]] },
+      { f: "hospital", h: "dia", c: [["👴🏻", 246, 150, 40], ["👨🏽‍⚕️", 120, 208, 72], ["💊", 160, 120, 20]], g: [["Obrigado, rapaz!", 280, 70]],
+        t: [["De manhã, eu **cuidei de** oito pacientes.", "En la mañana, cuidé a ocho pacientes."],
+            ["Um senhor de oitenta anos me **contou** histórias da juventude dele.", "Un señor de ochenta años me contó historias de su juventud."]] },
+      { f: "casa", h: "noite", c: [["🛋️", 190, 212, 96], ["😴", 176, 170, 40]], g: [["Zzz...", 240, 100]],
+        t: [["**Voltei** para casa às sete da noite, muito **cansado**, mas feliz.", "Volví a casa a las siete de la noche, muy cansado, pero feliz."],
+            ["**Jantei**, **me deitei** cedo e dormi como um bebê.", "Cené, me acosté temprano y dormí como un bebé."]] }
+    ],
+    vocab: [["o enfermeiro", "el enfermero"], ["ontem", "ayer"], ["tomar banho", "bañarse, ducharse"], ["vestir-se", "vestirse"], ["pentear-se", "peinarse"],
+            ["a tapioca", "la tapioca (tortilla de yuca)"], ["pegar o ônibus", "tomar el bus"], ["o horário", "el horario"], ["bem-vindo", "bienvenido"],
+            ["o colega", "el compañero (de trabajo)"], ["cuidar de", "cuidar a"], ["cansado", "cansado"], ["deitar-se", "acostarse"], ["cedo", "temprano"]],
+    gramatica: [
+      "Pretérito perfeito (lo que pasó una vez y terminó) con *eu*: los verbos en -AR terminan en *-ei* (*acordei, tomei, cheguei*); los de -ER y -IR, en *-i* (*comi, saí, dormi*).",
+      "**Me vesti**, **me penteei**, **me deitei**: verbos reflexivos en pasado. En Brasil el *me* va casi siempre antes del verbo.",
+      "**Cheguei ao hospital**: *chegar a* + *o* = *ao*. Al hablar, los brasileños también dicen *cheguei no hospital*.",
+      "**Seis e quinze** = seis y cuarto · **cinco e meia** = cinco y media.",
+      "**Cuidar de** alguien: en portugués lleva *de*: *cuidei de oito pacientes*."
+    ],
+    preguntas: [
+      { p: "Qual é a profissão do Marcos?", es: "¿Cuál es la profesión de Marcos?", o: ["Médico", "Enfermeiro", "Motorista"], r: 1,
+        x: "«Ontem foi o meu primeiro dia como **enfermeiro** no hospital.»" },
+      { p: "A que horas ele acordou?", es: "¿A qué hora se despertó?", o: ["Às seis e quinze", "Às cinco e meia", "Às sete"], r: 1,
+        x: "«Eu **acordei às cinco e meia**.» A las seis y cuarto salió de casa." },
+      { p: "Como ele foi para o hospital?", es: "¿Cómo fue al hospital?", o: ["De ônibus", "De carro", "A pé"], r: 0,
+        x: "«Saí de casa às seis e quinze e **peguei o ônibus**.»" },
+      { p: "Como ele se sentiu no fim do dia?", es: "¿Cómo se sintió al final del día?", o: ["Triste e nervoso", "Cansado, mas feliz", "Doente"], r: 1,
+        x: "«Voltei para casa às sete da noite, muito **cansado, mas feliz**.»" }
+    ]
+  },
+  {
+    id: "celular", nivel: "Básico 2", icono: "📱", titulo: "O celular perdido",
+    resumen: "Sofía olvida su celular en el bus. Una señora amable y el chofer la ayudan a recuperarlo.",
+    temas: "pretérito perfeito irregular · conjunciones · preposiciones", lecciones: ["perfirreg", "conjuncoes", "preposicoes"],
+    paginas: [
+      { f: "onibus", h: "dia", c: [["👩🏽", 74, 166, 56], ["📱", 108, 150, 20], ["🎵", 130, 100, 20], ["🎶", 150, 84, 18]], g: [["Que música boa!", 110, 40]],
+        t: [["Na sexta-feira, a Sofia **pegou** o ônibus para o centro da cidade.", "El viernes, Sofía tomó el bus al centro de la ciudad."],
+            ["Ela **ouviu** música durante a viagem e **olhou** as fotos no celular.", "Escuchó música durante el viaje y miró las fotos en el celular."]] },
+      { f: "rua", h: "dia", c: [["🚌", 330, 196, 74], ["💨", 388, 190, 22], ["👩🏽", 130, 198, 62], ["👜", 164, 188, 24]], g: [["Cadê o meu celular?!", 140, 40]],
+        t: [["Quando **desceu** do ônibus, ela colocou a mão na bolsa... e nada do celular!", "Cuando bajó del bus, metió la mano en su cartera... ¡y nada del celular!"],
+            ["— **Cadê** o meu celular?! — ela gritou.", "—¡¿Dónde está mi celular?! —gritó."]] },
+      { f: "rua", h: "dia", c: [["👩🏽", 120, 198, 62], ["👵🏻", 240, 198, 62]], g: [["Calma, menina!", 240, 40]],
+        t: [["Uma senhora **viu** tudo e **disse**: — Calma, menina! Você deixou o celular no **banco** do ônibus.", "Una señora vio todo y dijo: —¡Calma, niña! Dejaste el celular en el asiento del bus."],
+            ["— Liga para o seu número do meu celular!", "—¡Llama a tu número desde mi celular!"]] },
+      { f: "rua", h: "dia", c: [["👩🏽", 150, 198, 62], ["👵🏻", 250, 198, 58], ["📱", 184, 164, 22]], g: [["Alô? Aqui é o motorista!", 200, 40]],
+        t: [["A Sofia **ligou**, e um homem **atendeu**: — Alô? Aqui é o **motorista** do ônibus!", "Sofía llamó y un hombre contestó: —¿Aló? ¡Habla el chofer del bus!"],
+            ["Ele **achou** o celular **embaixo do** banco.", "Él encontró el celular debajo del asiento."],
+            ["— Eu volto ao **ponto final** às seis horas. Você pode ir lá?", "—Regreso al paradero final a las seis. ¿Puedes ir allá?"]] },
+      { f: "rua", h: "tarde", c: [["🚏", 350, 198, 60], ["🚌", 262, 196, 74], ["👨🏾", 170, 198, 60], ["👩🏽", 96, 198, 60], ["📱", 134, 166, 20]], g: [["Muito obrigada!", 96, 40]],
+        t: [["Às seis **em ponto**, a Sofia **foi** ao ponto final.", "A las seis en punto, Sofía fue al paradero final."],
+            ["O motorista **devolveu** o celular, e ela **ficou** muito aliviada.", "El chofer le devolvió el celular y ella quedó muy aliviada."],
+            ["— Muito obrigada! O senhor é muito **gentil**.", "—¡Muchas gracias! Usted es muy amable."]] },
+      { f: "quarto", h: "noite", c: [["👩🏽", 120, 170, 56], ["📱", 258, 148, 24], ["📝", 160, 180, 22]], g: [["Nunca mais!", 120, 50]],
+        t: [["Naquela noite, ela **fez** uma promessa: «Nunca mais vou esquecer o celular no ônibus!»", "Esa noche hizo una promesa: «¡Nunca más voy a olvidar el celular en el bus!»"],
+            ["**Porque** às vezes a gente tem sorte, **mas** nem sempre!", "Porque a veces uno tiene suerte, ¡pero no siempre!"]] }
+    ],
+    vocab: [["pegar o ônibus", "tomar el bus"], ["descer", "bajar"], ["a bolsa", "la cartera"], ["cadê?", "¿dónde está? (informal)"], ["o banco", "el asiento (y también el banco)"],
+            ["o motorista", "el chofer"], ["atender", "contestar (el teléfono)"], ["achar", "encontrar"], ["embaixo de", "debajo de"], ["o ponto final", "el paradero final"],
+            ["em ponto", "en punto"], ["devolver", "devolver"], ["aliviado", "aliviado"], ["gentil", "amable"], ["a promessa", "la promesa"]],
+    gramatica: [
+      "Pasado de verbos irregulares: *ver → viu*, *dizer → disse*, *ir → foi*, *fazer → fez*. Son muy comunes: apréndelos de memoria.",
+      "**Ela foi ao ponto final**: *foi* es el pasado de *ir* y también de *ser* (*foi* = fue). El contexto te dice cuál es.",
+      "**Cadê?** es la forma informal de preguntar «¿dónde está?»: *Cadê o meu celular?*",
+      "Conjunciones: *e* (y), *mas* (pero), *porque* (porque), *quando* (cuando). Unen dos ideas.",
+      "**Banco** tiene dos sentidos: el banco del dinero y el **asiento** (del bus, de la plaza)."
+    ],
+    preguntas: [
+      { p: "Onde a Sofia esqueceu o celular?", es: "¿Dónde olvidó Sofía el celular?", o: ["No banco do ônibus", "Na padaria", "Em casa"], r: 0,
+        x: "«Você deixou o celular **no banco do ônibus**.» Aquí *banco* = asiento." },
+      { p: "Quem achou o celular?", es: "¿Quién encontró el celular?", o: ["Uma senhora", "O motorista", "A Sofia"], r: 1,
+        x: "«Aqui é **o motorista** do ônibus! [...] Ele **achou** o celular embaixo do banco.»" },
+      { p: "A que horas ela foi ao ponto final?", es: "¿A qué hora fue al paradero final?", o: ["Às cinco", "Às seis", "Às sete"], r: 1,
+        x: "«**Às seis em ponto**, a Sofia foi ao ponto final.»" },
+      { p: "Qual foi a promessa da Sofia?", es: "¿Cuál fue la promesa de Sofía?", o: ["Comprar outro celular", "Nunca mais esquecer o celular no ônibus", "Nunca mais pegar ônibus"], r: 1,
+        x: "«Nunca mais vou **esquecer o celular no ônibus**!»" }
+    ]
+  },
+  // =============================== BÁSICO 3 ===============================
+  {
+    id: "infancia", nivel: "Básico 3", icono: "🌋", titulo: "Quando eu era criança",
+    resumen: "La abuela Rosa le cuenta a su nieto cómo era su infancia en Arequipa, cerca del volcán Misti.",
+    temas: "pretérito imperfeito · perfeito e imperfeito · comparativos", lecciones: ["imperfeito", "perfimperf", "comparativo", "estacoes"],
+    paginas: [
+      { f: "casa", h: "tarde", c: [["👵🏽", 140, 208, 74], ["👦🏻", 254, 210, 60]], g: [["Vovó, conta uma história!", 250, 30]],
+        t: [["A avó Rosa é de Arequipa, mas mora em Curitiba há quarenta anos.", "La abuela Rosa es de Arequipa, pero vive en Curitiba hace cuarenta años."],
+            ["Todo domingo, o neto dela, o Mateus, vem visitá-la.", "Todos los domingos, su nieto Mateus viene a visitarla."],
+            ["— **Vovó**, como **era** a sua vida quando a senhora **era** criança?", "—Abuelita, ¿cómo era su vida cuando usted era niña?"]] },
+      { f: "arequipa", h: "dia", c: [["👧🏽", 120, 208, 48], ["👦🏽", 170, 208, 44], ["🐕", 232, 210, 34], ["🌸", 60, 212, 18]], g: [["Vem brincar!", 130, 110]],
+        t: [["— Eu **morava** em Arequipa, perto do vulcão Misti.", "—Vivía en Arequipa, cerca del volcán Misti."],
+            ["A nossa casa **era** pequena, mas **tinha** um **quintal** enorme.", "Nuestra casa era pequeña, pero tenía un patio enorme."],
+            ["Eu **brincava** lá o dia todo com os meus irmãos.", "Yo jugaba allí todo el día con mis hermanos."]] },
+      { f: "arequipa", h: "tarde", c: [["🚶🏽‍♀️", 130, 208, 50], ["🚶🏽", 180, 208, 48], ["🎒", 100, 200, 22]], g: [["Que frio!", 140, 110]],
+        t: [["Todos os dias, a gente **ia** a pé para a escola.", "Todos los días, íbamos a pie a la escuela."],
+            ["A escola **ficava** longe, e no **inverno** **fazia** muito frio de manhã.", "La escuela quedaba lejos, y en invierno hacía mucho frío en la mañana."]] },
+      { f: "cozinha", h: "dia", c: [["👩🏽‍🍳", 150, 152, 74], ["🌶️", 240, 148, 26], ["🍲", 282, 148, 30]], g: [["Rocoto recheado!", 190, 40]],
+        t: [["A minha mãe **cozinhava** muito bem. Aos domingos, ela **fazia** rocoto recheado.", "Mi mamá cocinaba muy bien. Los domingos, hacía rocoto relleno."],
+            ["O **cheiro** **enchia** a casa toda!", "¡El olor llenaba toda la casa!"]] },
+      { f: "praia", h: "dia", c: [["👨🏽", 120, 210, 56], ["👩🏽", 172, 210, 56], ["👧🏽", 218, 212, 44], ["⛱️", 306, 204, 62], ["🪣", 256, 214, 22]], g: [["Mollendo!", 170, 100]],
+        t: [["No **verão**, a família toda **ia** para a praia de Mollendo.", "En verano, toda la familia iba a la playa de Mollendo."],
+            ["A viagem **era mais longa do que** hoje, porque as **estradas** **eram piores**.", "El viaje era más largo que hoy, porque las carreteras eran peores."]] },
+      { f: "casa", h: "tarde", c: [["👵🏽", 160, 208, 74], ["👦🏻", 246, 210, 60], ["❤️", 204, 120, 22]], g: [["O Misti continua lindo!", 160, 30]],
+        t: [["— Hoje a cidade é **maior** e tem mais carros **do que** antes.", "—Hoy la ciudad es más grande y tiene más carros que antes."],
+            ["Mas o Misti continua lá, **tão** bonito **quanto** naquela época.", "Pero el Misti sigue ahí, tan bonito como en aquella época."],
+            ["O Mateus **sorriu** e **abraçou** a avó.", "Mateus sonrió y abrazó a su abuela."]] }
+    ],
+    vocab: [["a vovó", "la abuelita"], ["o neto", "el nieto"], ["há quarenta anos", "hace cuarenta años"], ["o quintal", "el patio (de la casa)"], ["brincar", "jugar (los niños)"],
+            ["a pé", "a pie"], ["ficar longe", "quedar lejos"], ["o inverno", "el invierno"], ["o verão", "el verano"], ["o cheiro", "el olor"], ["encher", "llenar"],
+            ["a estrada", "la carretera"], ["naquela época", "en aquella época"], ["continuar", "seguir"], ["abraçar", "abrazar"], ["o vulcão", "el volcán"]],
+    gramatica: [
+      "Imperfeito = lo que **pasaba siempre** o cómo **era** algo en el pasado: *morava, brincava, ia, fazia*. Igual que «vivía, jugaba, iba, hacía».",
+      "Perfeito = una acción que pasó **una vez** y terminó: *O Mateus sorriu e abraçou a avó*.",
+      "Comparativos: *mais longa do que* (más largo que), *maior do que* (más grande que), *tão bonito quanto* (tan bonito como). Ojo: «más grande» es *maior*, no «mais grande»; «peores» es *piores*.",
+      "**Brincar** = jugar por diversión (los niños); **jogar** = jugar un juego con reglas (*jogar futebol*).",
+      "**A gente ia** = íbamos: *a gente* significa «nosotros», pero el verbo va como con *ele/ela*.",
+      "**Há quarenta anos** = hace cuarenta años: con tiempo, *há* (del verbo *haver*) es «hace»."
+    ],
+    preguntas: [
+      { p: "Onde a avó Rosa morava quando era criança?", es: "¿Dónde vivía la abuela Rosa cuando era niña?", o: ["Em Lima", "Em Arequipa", "Em Curitiba"], r: 1,
+        x: "«Eu **morava em Arequipa**, perto do vulcão Misti.» Ahora vive en Curitiba." },
+      { p: "Como as crianças iam para a escola?", es: "¿Cómo iban los niños a la escuela?", o: ["De ônibus", "De carro", "A pé"], r: 2,
+        x: "«Todos os dias, a gente **ia a pé** para a escola.»" },
+      { p: "O que a mãe fazia aos domingos?", es: "¿Qué hacía la mamá los domingos?", o: ["Rocoto recheado", "Pão de queijo", "Feijoada"], r: 0,
+        x: "«Aos domingos, ela **fazia rocoto recheado**.»" },
+      { p: "Por que a viagem para a praia era mais longa antes?", es: "¿Por qué el viaje a la playa era más largo antes?", o: ["Porque as estradas eram piores", "Porque a praia ficava em outro país", "Porque não tinha verão"], r: 0,
+        x: "«...porque **as estradas eram piores**.»" },
+      { p: "Complete: Hoje a cidade é ___ do que antes.", es: "Hoy la ciudad es más grande que antes.", o: ["mais grande", "maior", "mais maior"], r: 1,
+        x: "El comparativo de *grande* es **maior**: *a cidade é maior do que antes*. «Mais grande» no se usa." }
+    ]
+  },
+  {
+    id: "perdido", nivel: "Básico 3", icono: "🚇", titulo: "Perdido em São Paulo",
+    resumen: "Diego se pierde en la Avenida Paulista sin batería en el celular. Un señor le explica cómo llegar.",
+    temas: "direcciones · tratamiento (o senhor) · estar + gerundio · ter que", lecciones: ["direcoes", "tratamento", "gerundio", "terque"],
+    paginas: [
+      { f: "rua", h: "dia", c: [["👨🏽", 150, 198, 64], ["🗺️", 194, 172, 26], ["🪫", 110, 120, 22]], g: [["Onde eu estou?", 150, 40]],
+        t: [["O Diego **estava passeando** pela Avenida Paulista quando **percebeu** que **estava** perdido.", "Diego estaba paseando por la Avenida Paulista cuando se dio cuenta de que estaba perdido."],
+            ["O celular dele **estava** sem bateria, e ele **tinha que** chegar ao Mercado Municipal às três.", "Su celular estaba sin batería, y tenía que llegar al Mercado Municipal a las tres."]] },
+      { f: "parque", h: "dia", c: [["👴🏻", 262, 200, 62], ["📰", 298, 184, 24], ["👨🏽", 130, 202, 62]], g: [["Com licença, senhor!", 130, 40]],
+        t: [["Ele **viu** um senhor lendo o jornal num banco e perguntou:", "Vio a un señor leyendo el periódico en una banca y le preguntó:"],
+            ["— **Com licença**, **o senhor** sabe como eu chego ao Mercado Municipal?", "—Disculpe, ¿usted sabe cómo llego al Mercado Municipal?"]] },
+      { f: "rua", h: "dia", c: [["👴🏻", 250, 198, 62], ["👉", 298, 160, 26], ["👨🏽", 120, 198, 62]], g: [["Siga em frente e vire à direita!", 200, 30]],
+        t: [["— Claro, meu filho! Você **tem que** pegar o metrô.", "—¡Claro, hijo! Tienes que tomar el metro."],
+            ["**Siga em frente** até a esquina, **vire à direita** e **desça** a escada da estação.", "Sigue derecho hasta la esquina, dobla a la derecha y baja la escalera de la estación."],
+            ["Pegue a linha verde até Paraíso e depois a linha azul. Desça na estação São Bento.", "Toma la línea verde hasta Paraíso y luego la línea azul. Bájate en la estación São Bento."]] },
+      { f: "onibus", h: "dia", c: [["👨🏽", 76, 166, 56], ["👩🏾", 334, 166, 56]], g: [["Você também vai ao centro?", 250, 60]],
+        t: [["O Diego **agradeceu** e seguiu as instruções.", "Diego agradeció y siguió las instrucciones."],
+            ["No metrô, uma moça perguntou: — Você também **está indo** para o centro?", "En el metro, una chica le preguntó: —¿Tú también vas al centro?"],
+            ["— Estou, sim! **Estou indo** ao Mercadão.", "—¡Sí! Voy al Mercadão."]] },
+      { f: "feira", h: "dia", c: [["🥪", 200, 142, 40], ["👨🏽", 110, 216, 60], ["👩🏻", 280, 216, 56], ["👨🏿", 336, 216, 56]], g: [["Que sanduíche enorme!", 200, 24]],
+        t: [["Ele chegou às três **em ponto**. Os amigos dele **estavam esperando** perto da entrada.", "Llegó a las tres en punto. Sus amigos lo estaban esperando cerca de la entrada."],
+            ["Juntos, eles comeram o famoso sanduíche de mortadela: **o maior** que o Diego já viu na vida!", "Juntos comieron el famoso sándwich de mortadela: ¡el más grande que Diego ha visto en su vida!"]] },
+      { f: "rua", h: "noite", c: [["👨🏽", 180, 198, 64], ["📓", 220, 172, 24], ["✨", 120, 60, 20]], g: [["Que dia!", 180, 40]],
+        t: [["Depois, eles passearam pelo centro histórico e **tiraram** muitas fotos.", "Después pasearon por el centro histórico y tomaron muchas fotos."],
+            ["À noite, o Diego escreveu no diário: «Hoje **eu me perdi**, mas aprendi que os paulistanos são muito simpáticos!»", "En la noche, Diego escribió en su diario: «Hoy me perdí, ¡pero aprendí que los paulistanos son muy simpáticos!»"]] }
+    ],
+    vocab: [["perdido", "perdido"], ["passear", "pasear"], ["perceber", "darse cuenta"], ["sem bateria", "sin batería"], ["ter que", "tener que"],
+            ["com licença", "disculpe, con permiso"], ["seguir em frente", "seguir derecho"], ["virar à direita", "doblar a la derecha"], ["a esquina", "la esquina"],
+            ["descer", "bajar"], ["a linha", "la línea (del metro)"], ["a moça", "la chica, la señorita"], ["o Mercadão", "el Mercado Municipal de São Paulo"],
+            ["tirar fotos", "tomar fotos"], ["perder-se", "perderse"]],
+    gramatica: [
+      "**Estava passeando**, **estavam esperando**: *estar* en imperfeito + gerundio = «estaba paseando». Es la acción de fondo que estaba pasando.",
+      "**Estou indo ao Mercadão**: en Brasil se usa mucho *estar indo* para decir adónde vas en este momento.",
+      "**Tinha que chegar** = tenía que llegar. *Ter que* + infinitivo = obligación.",
+      "**O senhor sabe...?**: con un señor mayor o con un desconocido se usa *o senhor / a senhora* (como «usted»).",
+      "Direcciones: *siga em frente* (siga derecho), *vire à direita / à esquerda* (doble a la derecha / a la izquierda), *desça* (baje).",
+      "**O maior que já viu**: superlativo = *o maior*, *o melhor*, *o mais bonito*."
+    ],
+    preguntas: [
+      { p: "Por que o Diego não usou o celular para se orientar?", es: "¿Por qué Diego no usó el celular para ubicarse?", o: ["Porque estava sem bateria", "Porque não sabia usar", "Porque estava chovendo"], r: 0,
+        x: "«O celular dele **estava sem bateria**.»" },
+      { p: "Para onde ele tinha que ir?", es: "¿Adónde tenía que ir?", o: ["Para a Avenida Paulista", "Para o Mercado Municipal", "Para a praia"], r: 1,
+        x: "«...ele tinha que chegar **ao Mercado Municipal** às três.»" },
+      { p: "O que o senhor disse primeiro?", es: "¿Qué dijo primero el señor?", o: ["Vire à esquerda", "Que ele tinha que pegar o metrô", "Pegue um táxi"], r: 1,
+        x: "«Você **tem que pegar o metrô**.» Después le dio las direcciones." },
+      { p: "Em que estação ele tinha que descer?", es: "¿En qué estación tenía que bajar?", o: ["Paraíso", "São Bento", "Sé"], r: 1,
+        x: "«**Desça na estação São Bento**.» En Paraíso solo cambiaba de línea." },
+      { p: "O que eles comeram?", es: "¿Qué comieron?", o: ["Pastel de feira", "Sanduíche de mortadela", "Pão de queijo"], r: 1,
+        x: "«Juntos, eles comeram o famoso **sanduíche de mortadela**.»" }
+    ]
+  },
+  {
+    id: "jantar", nivel: "Básico 3", icono: "🍽️", titulo: "Um jantar especial",
+    resumen: "Carla y Paulo celebran diez años de casados en un restaurante. Llueve, y hay una sorpresa.",
+    temas: "el restaurante · perfeito e imperfeito · superlativos", lecciones: ["restaurante", "perfimperf", "comparativo"],
+    paginas: [
+      { f: "rua", h: "noite", lluvia: true, c: [["☂️", 178, 150, 52], ["👩🏻", 160, 200, 56], ["👨🏾", 208, 200, 56]],
+        t: [["**Estava chovendo** muito quando a Carla e o Paulo **chegaram** ao restaurante.", "Estaba lloviendo mucho cuando Carla y Paulo llegaron al restaurante."],
+            ["**Era** o aniversário de casamento deles: dez anos juntos!", "Era su aniversario de bodas: ¡diez años juntos!"]] },
+      { f: "restaurante", h: "noite", c: [["🤵🏽", 110, 208, 72], ["👩🏻", 256, 208, 56], ["👨🏾", 306, 208, 56]], g: [["Boa noite! Mesa para dois?", 130, 20]],
+        t: [["Um **garçom** muito educado abriu a porta: — Boa noite! Mesa para dois?", "Un mozo muy educado abrió la puerta: —¡Buenas noches! ¿Mesa para dos?"],
+            ["— Sim, por favor. **Fizemos** uma reserva em nome de Paulo Souza.", "—Sí, por favor. Hicimos una reserva a nombre de Paulo Souza."]] },
+      { f: "restaurante", h: "noite", c: [["👩🏻", 148, 152, 52], ["👨🏾", 254, 152, 52], ["📜", 200, 146, 22], ["🤵🏽", 348, 208, 62]], g: [["O que o senhor recomenda?", 150, 20]],
+        t: [["Eles se sentaram perto da janela, e o garçom **trouxe** o **cardápio**.", "Se sentaron cerca de la ventana, y el mozo trajo la carta."],
+            ["— O que o senhor recomenda? — perguntou a Carla.", "—¿Qué nos recomienda? —preguntó Carla."],
+            ["— A **moqueca** de camarão é a especialidade da casa. É **a melhor** da cidade!", "—La moqueca de camarones es la especialidad de la casa. ¡Es la mejor de la ciudad!"]] },
+      { f: "restaurante", h: "noite", c: [["🍲", 200, 148, 34], ["🦐", 232, 148, 20], ["🥤", 166, 148, 22], ["👩🏻", 126, 152, 52], ["👨🏾", 276, 152, 52]], g: [["Que delícia!", 200, 40]],
+        t: [["Eles pediram uma moqueca para dois e um suco de maracujá.", "Pidieron una moqueca para dos y un jugo de maracuyá."],
+            ["**Enquanto esperavam**, eles **lembravam** da primeira viagem juntos, para Cusco.", "Mientras esperaban, recordaban su primer viaje juntos, a Cusco."],
+            ["A moqueca **estava** deliciosa: quentinha, cheirosa e bem **temperada**.", "La moqueca estaba deliciosa: calientita, fragante y bien sazonada."]] },
+      { f: "restaurante", h: "noite", c: [["🎂", 200, 148, 38], ["🤵🏽", 340, 208, 62], ["🤵🏻", 60, 208, 62], ["👩🏻", 146, 152, 50], ["👨🏾", 254, 152, 50], ["🎉", 200, 92, 26]], g: [["Surpresa!", 200, 24]],
+        t: [["De **sobremesa**, o garçom **trouxe** um **bolo** com uma vela.", "De postre, el mozo trajo una torta con una vela."],
+            ["— Surpresa! **Parabéns** pelos dez anos! — disseram os garçons.", "—¡Sorpresa! ¡Felicidades por los diez años! —dijeron los mozos."],
+            ["O Paulo **combinou** tudo com o restaurante na semana anterior.", "Paulo coordinó todo con el restaurante la semana anterior."]] },
+      { f: "rua", h: "noite", c: [["👩🏻", 170, 200, 58], ["👨🏾", 226, 200, 58], ["🧾", 120, 120, 22], ["✨", 280, 60, 20]], g: [["Que noite linda!", 200, 40]],
+        t: [["No final, o Paulo pediu a **conta** e deixou uma boa **gorjeta**.", "Al final, Paulo pidió la cuenta y dejó una buena propina."],
+            ["Quando **saíram**, já **não estava chovendo**, e o céu **estava** cheio de estrelas.", "Cuando salieron, ya no estaba lloviendo, y el cielo estaba lleno de estrellas."]] }
+    ],
+    vocab: [["o garçom", "el mozo"], ["a reserva", "la reserva"], ["o cardápio", "la carta, el menú"], ["a moqueca", "la moqueca (guiso de pescado o mariscos con leche de coco)"],
+            ["o camarão", "el camarón"], ["a especialidade da casa", "la especialidad de la casa"], ["o maracujá", "el maracuyá"], ["temperado", "sazonado"],
+            ["a sobremesa", "el postre"], ["o bolo", "la torta, el queque"], ["a vela", "la vela"], ["parabéns", "felicidades"], ["combinar", "coordinar, ponerse de acuerdo"],
+            ["a conta", "la cuenta"], ["a gorjeta", "la propina"], ["o aniversário de casamento", "el aniversario de bodas"]],
+    gramatica: [
+      "**Estava chovendo quando chegaram**: el imperfeito (*estava chovendo*) es el fondo; el perfeito (*chegaram*) es lo que pasó en ese momento.",
+      "**Trouxe**: pasado de *trazer* (traer). Es irregular: *eu trouxe, ele trouxe, eles trouxeram*.",
+      "**A melhor da cidade**: el superlativo de *boa* es *a melhor*. Nunca «a mais boa».",
+      "**Enquanto esperavam** = mientras esperaban: *enquanto* + imperfeito para una acción que duraba.",
+      "**Sobremesa** es un falso amigo: en Brasil es el **postre** (en español, «sobremesa» es la conversación después de comer).",
+      "**Garçom** = mozo. En el restaurante, para llamarlo se dice *Por favor!* o *Moço!*"
+    ],
+    preguntas: [
+      { p: "Como estava o tempo quando eles chegaram?", es: "¿Cómo estaba el tiempo cuando llegaron?", o: ["Fazia sol", "Estava chovendo", "Estava nevando"], r: 1,
+        x: "«**Estava chovendo** muito quando a Carla e o Paulo chegaram.»" },
+      { p: "O que eles estavam comemorando?", es: "¿Qué estaban celebrando?", o: ["O aniversário da Carla", "O aniversário de casamento", "O Natal"], r: 1,
+        x: "«Era **o aniversário de casamento** deles: dez anos juntos!»" },
+      { p: "Qual é a especialidade da casa?", es: "¿Cuál es la especialidad de la casa?", o: ["Moqueca de camarão", "Feijoada", "Churrasco"], r: 0,
+        x: "«A **moqueca de camarão** é a especialidade da casa.»" },
+      { p: "O que o garçom trouxe de sobremesa?", es: "¿Qué trajo el mozo de postre?", o: ["Um sorvete", "Um bolo com uma vela", "Frutas"], r: 1,
+        x: "«De sobremesa, o garçom trouxe **um bolo com uma vela**.» *Bolo* = torta." },
+      { p: "Complete: Quando saíram, já não ___ chovendo.", es: "Cuando salieron, ya no estaba lloviendo.", o: ["estava", "esteve", "está"], r: 0,
+        x: "Es el fondo de la escena (una acción que duraba): imperfeito *estava* + gerundio." }
+    ]
+  },
+  // =============================== BÁSICO 4 ===============================
+  {
+    id: "ferias", nivel: "Básico 4", icono: "✈️", titulo: "As férias no Rio",
+    resumen: "Sofía y su hermano Andrés planean su primer viaje a Río de Janeiro: qué harán si hace sol y qué harán si llueve.",
+    temas: "futuro do presente · futuro do subjuntivo · levar y trazer · moneda", lecciones: ["futuro", "futsubj", "trazerlevar", "moeda"],
+    paginas: [
+      { f: "casa", h: "dia", c: [["👩🏽", 150, 208, 70], ["💻", 236, 176, 34], ["📅", 330, 148, 26]], g: [["Rio, aí vamos nós!", 150, 30]],
+        t: [["Faltam só duas semanas para as **férias**, e a Sofia já **está fazendo** planos.", "Faltan solo dos semanas para las vacaciones, y Sofía ya está haciendo planes."],
+            ["Em julho, ela e o irmão, Andrés, **viajarão** de Lima para o Rio de Janeiro.", "En julio, ella y su hermano Andrés viajarán de Lima a Río de Janeiro."],
+            ["**Será** a primeira vez deles no Brasil.", "Será la primera vez de ellos en Brasil."]] },
+      { f: "rua", h: "dia", tienda: "CÂMBIO", c: [["👨🏽", 120, 198, 62], ["👩🏽", 178, 198, 58], ["💵", 220, 160, 24], ["🪙", 240, 140, 18]], g: [["Soles por reais, por favor.", 150, 30]],
+        t: [["Antes da viagem, eles **trocarão** soles por reais numa casa de câmbio.", "Antes del viaje, cambiarán soles por reales en una casa de cambio."],
+            ["O Andrés **pesquisará** o câmbio em vários lugares, porque **há** muita diferença de preço.", "Andrés averiguará el tipo de cambio en varios lugares, porque hay mucha diferencia de precio."],
+            ["Eles **levarão** um pouco de dinheiro em espécie e **usarão** o cartão para o resto.", "Llevarán un poco de dinero en efectivo y usarán la tarjeta para lo demás."]] },
+      { f: "aeroporto", h: "dia", c: [["✈️", 300, 56, 40], ["👩🏾", 110, 200, 64], ["👩🏽", 230, 200, 58], ["👨🏽", 286, 200, 60], ["🧳", 334, 206, 34]], g: [["Levem protetor solar!", 110, 20]],
+        t: [["A mãe deles **ficará** em Lima e já deu muitos conselhos:", "Su mamá se quedará en Lima y ya les dio muchos consejos:"],
+            ["— **Levem** protetor solar e um casaco leve, porque no inverno carioca pode fazer um pouco de frio à noite.", "—Lleven bloqueador y una casaca ligera, porque en el invierno carioca puede hacer un poco de frío en la noche."],
+            ["— E me **tragam** uma **lembrancinha** do Rio!", "—¡Y tráiganme un recuerdito de Río!"]] },
+      { f: "rio", h: "dia", c: [["👩🏽", 150, 214, 52], ["👨🏽", 200, 214, 54], ["📸", 240, 192, 22]], g: [["Que vista!", 170, 60]],
+        t: [["No primeiro dia, eles **subirão** o Corcovado para ver o Cristo Redentor.", "El primer día, subirán el Corcovado para ver el Cristo Redentor."],
+            ["**Se fizer** sol, **irão** à praia de Ipanema à tarde.", "Si hace sol, irán a la playa de Ipanema en la tarde."],
+            ["**Se chover**, **visitarão** o Museu do Amanhã.", "Si llueve, visitarán el Museo del Mañana."]] },
+      { f: "rua", h: "noite", c: [["💃🏽", 150, 200, 62], ["🕺🏽", 230, 200, 62], ["🥁", 306, 206, 34], ["🎶", 190, 80, 24]], g: [["Samba na Lapa!", 190, 30]],
+        t: [["À noite, **quando estiverem** descansados, vão dançar samba na Lapa.", "En la noche, cuando estén descansados, van a bailar samba en Lapa."],
+            ["A Sofia **tirará** muitas fotos para postar nas redes sociais.", "Sofía tomará muchas fotos para publicar en las redes sociales."]] },
+      { f: "aeroporto", h: "tarde", letrero: "CHEGADAS", c: [["👩🏾", 120, 200, 64], ["🎁", 172, 186, 26], ["👩🏽", 240, 200, 58], ["👨🏽", 296, 200, 60], ["🧳", 344, 206, 32]], g: [["Trouxemos presentes!", 260, 30]],
+        t: [["Na volta, eles **trarão** chocolates e uma **camiseta** do Flamengo para a mãe.", "A la vuelta, traerán chocolates y un polo del Flamengo para su mamá."],
+            ["**Quando voltarem**, com certeza já **estarão** planejando a próxima viagem!", "Cuando vuelvan, ¡seguro ya estarán planeando el próximo viaje!"]] }
+    ],
+    vocab: [["as férias", "las vacaciones"], ["trocar dinheiro", "cambiar dinero"], ["a casa de câmbio", "la casa de cambio"], ["pesquisar", "averiguar, investigar"],
+            ["o dinheiro em espécie", "el dinero en efectivo"], ["o cartão", "la tarjeta"], ["o protetor solar", "el bloqueador"], ["o casaco", "la casaca"],
+            ["a lembrancinha", "el recuerdito"], ["carioca", "de Río de Janeiro"], ["tirar fotos", "tomar fotos"], ["postar", "publicar (en redes)"],
+            ["a camiseta", "el polo"], ["na volta", "a la vuelta"], ["o câmbio", "el tipo de cambio"]],
+    gramatica: [
+      "Futuro do presente: infinitivo + *-ei, -á, -emos, -ão*: *viajarão, trocarão, subirão*. Irregulares: *fazer → fará*, *trazer → trarão*, *dizer → dirá*.",
+      "Futuro do subjuntivo después de *se* y *quando*: *se fizer sol* (si hace sol), *se chover* (si llueve), *quando voltarem* (cuando vuelvan). En español usamos presente o subjuntivo; el portugués tiene esta forma especial.",
+      "**Levar** = llevar (de aquí para allá): *levem protetor*. **Trazer** = traer (de allá para acá): *me tragam uma lembrancinha*.",
+      "**Há muita diferença**: *haver* = existir («hay»). Va siempre en singular.",
+      "Palabras de Perú ↔ Brasil: bloqueador = *protetor solar* · casaca = *casaco* · polo = *camiseta*."
+    ],
+    preguntas: [
+      { p: "Para onde a Sofia e o Andrés vão viajar?", es: "¿Adónde van a viajar Sofía y Andrés?", o: ["Para São Paulo", "Para o Rio de Janeiro", "Para Salvador"], r: 1,
+        x: "«Em julho, ela e o irmão, Andrés, viajarão de Lima **para o Rio de Janeiro**.»" },
+      { p: "O que eles farão se chover?", es: "¿Qué harán si llueve?", o: ["Irão à praia", "Visitarão o Museu do Amanhã", "Ficarão no hotel"], r: 1,
+        x: "«**Se chover**, visitarão o Museu do Amanhã.» Si hace sol, irán a la playa." },
+      { p: "O que a mãe pediu para eles trazerem?", es: "¿Qué les pidió la mamá que le traigan?", o: ["Uma lembrancinha do Rio", "Chocolate suíço", "Fotos da praia"], r: 0,
+        x: "«E me tragam **uma lembrancinha do Rio**!»" },
+      { p: "Complete: Se ___ sol, irão à praia.", es: "Si hace sol, irán a la playa.", o: ["faz", "fizer", "fazer"], r: 1,
+        x: "Después de *se* (hablando del futuro) va el futuro do subjuntivo: *fazer → se eu/ele* ***fizer***." },
+      { p: "O que eles trarão para a mãe?", es: "¿Qué le traerán a la mamá?", o: ["Chocolates e uma camiseta do Flamengo", "Um casaco", "Protetor solar"], r: 0,
+        x: "«Na volta, eles trarão **chocolates e uma camiseta do Flamengo** para a mãe.»" }
+    ]
+  },
+  {
+    id: "carta", nivel: "Básico 4", icono: "💌", titulo: "A carta da vovó",
+    resumen: "Camila estudia lejos de casa y recibe una carta de su abuela, llena de consejos y de cariño.",
+    temas: "presente do subjuntivo · adverbios de intensidad · pronombres oblicuos", lecciones: ["subjuntivo", "intensidade", "obliquos", "expressoes"],
+    paginas: [
+      { f: "quarto", h: "dia", c: [["👩🏼", 120, 172, 58], ["✉️", 170, 150, 28]], g: [["Uma carta da vovó!", 130, 40]],
+        t: [["A Camila se mudou para Porto Alegre para estudar na universidade.", "Camila se mudó a Porto Alegre para estudiar en la universidad."],
+            ["Um dia, ela recebeu uma carta da avó, que mora no interior de Minas Gerais.", "Un día, recibió una carta de su abuela, que vive en el interior de Minas Gerais."],
+            ["A avó não usa celular, então sempre escreve cartas **à mão**.", "La abuela no usa celular, así que siempre escribe cartas a mano."]] },
+      { f: "casa", h: "tarde", c: [["👵🏻", 150, 208, 74], ["✍️", 206, 172, 26], ["📜", 240, 182, 28]], g: [["Querida Camila...", 160, 30]],
+        t: [["«Querida Camila, estou com muita **saudade** de você!", "«Querida Camila, ¡te extraño muchísimo!"],
+            ["**Espero que** você **esteja** bem e que **esteja** gostando da cidade.", "Espero que estés bien y que te esté gustando la ciudad."]] },
+      { f: "cozinha", h: "dia", c: [["🥗", 170, 148, 30], ["🍎", 206, 148, 24], ["🥛", 236, 148, 22], ["👩🏼", 316, 214, 60]], g: [["Coma bem, minha filha!", 140, 100]],
+        t: [["**É importante que** você **coma** bem e que **durma** pelo menos oito horas.", "Es importante que comas bien y que duermas por lo menos ocho horas."],
+            ["**Não quero que** você **fique** doente, porque aí no Sul o inverno é **bastante** frio.", "No quiero que te enfermes, porque allá en el Sur el invierno es bastante frío."]] },
+      { f: "escola", h: "dia", quadro: "Universidade", c: [["👩🏼", 110, 212, 60], ["👩🏻", 180, 212, 56], ["👨🏾", 244, 212, 58], ["🧉", 294, 196, 28]], g: [["Bora tomar um chimarrão?", 250, 136]],
+        t: [["Estude **bastante**, mas não estude **demais**: a vida também é para aproveitar.", "Estudia bastante, pero no estudies demasiado: la vida también es para disfrutar."],
+            ["Faça amigos, **convide-os** para um chimarrão e conheça a cultura gaúcha.", "Haz amigos, invítalos a un mate y conoce la cultura gaúcha."]] },
+      { f: "casa", h: "dia", c: [["👴🏻", 120, 208, 70], ["📻", 184, 180, 30], ["👵🏻", 276, 208, 70], ["🍯", 326, 182, 26]], g: [["Teimoso como uma mula!", 270, 30]],
+        t: [["Aqui está tudo bem. O seu avô continua **teimoso como uma mula** e não larga o rádio.", "Aquí está todo bien. Tu abuelo sigue terco como una mula y no suelta la radio."],
+            ["Eu fiz o doce de leite que você adora. Vou **mandá-lo** pelo correio na semana que vem.", "Hice el dulce de leche que te encanta. Te lo voy a mandar por correo la próxima semana."]] },
+      { f: "quarto", h: "noite", c: [["👩🏼", 130, 172, 58], ["💌", 184, 150, 28], ["❤️", 90, 100, 22]], g: [["Eu também te amo, vovó!", 150, 40]],
+        t: [["Me escreva quando puder. Um beijo **enorme** da sua avó, Lurdes.»", "Escríbeme cuando puedas. Un beso enorme de tu abuela, Lurdes.»"],
+            ["A Camila leu a carta duas vezes e ficou **emocionadíssima**.", "Camila leyó la carta dos veces y se emocionó muchísimo."],
+            ["Naquela mesma noite, ela respondeu: «Vovó, eu também **te** amo **muito**!»", "Esa misma noche respondió: «¡Abuelita, yo también te quiero mucho!»"]] }
+    ],
+    vocab: [["mudar-se", "mudarse"], ["o interior", "el interior (provincia, campo)"], ["à mão", "a mano"], ["a saudade", "extrañar a alguien"], ["aproveitar", "disfrutar, aprovechar"],
+            ["o chimarrão", "el mate caliente del sur de Brasil"], ["gaúcho", "del Rio Grande do Sul"], ["teimoso", "terco"], ["largar", "soltar"],
+            ["o doce de leite", "el dulce de leche (parecido al manjar blanco)"], ["o correio", "el correo"], ["na semana que vem", "la próxima semana"],
+            ["emocionado", "emocionado"], ["bora", "vamos (muy informal)"]],
+    gramatica: [
+      "Presente do subjuntivo después de *espero que*, *é importante que*, *não quero que*: *esteja, coma, durma, fique*. Igual que en español: «espero que estés», «es importante que comas».",
+      "Adverbios de intensidad: *muito* (muy, mucho), *bastante* (bastante), *demais* (demasiado), *-íssimo* (*emocionadíssima* = emocionadísima).",
+      "Pronombres oblicuos: *convide-os* (invítalos), *mandá-lo* (mandarlo). En la escritura formal van con guion; al hablar, los brasileños dicen *convida eles*, *vou mandar ele*.",
+      "**Quando puder** = cuando puedas: futuro do subjuntivo de *poder* después de *quando*.",
+      "**Teimoso como uma mula**: expresión para alguien muy terco, igual que en español."
+    ],
+    preguntas: [
+      { p: "Por que a avó escreve cartas?", es: "¿Por qué la abuela escribe cartas?", o: ["Porque ela não usa celular", "Porque ela é professora", "Porque a Camila pediu"], r: 0,
+        x: "«A avó **não usa celular**, então sempre escreve cartas à mão.»" },
+      { p: "O que a avó quer que a Camila faça?", es: "¿Qué quiere la abuela que haga Camila?", o: ["Que durma pelo menos oito horas", "Que volte para Minas", "Que trabalhe muito"], r: 0,
+        x: "«É importante que você coma bem e que **durma pelo menos oito horas**.»" },
+      { p: "Complete: É importante que você ___ bem.", es: "Es importante que comas bien.", o: ["come", "coma", "comer"], r: 1,
+        x: "Después de *é importante que* va el presente do subjuntivo: *comer → que você* ***coma***." },
+      { p: "O que a avó vai mandar pelo correio?", es: "¿Qué va a mandar la abuela por correo?", o: ["Um chimarrão", "Doce de leite", "Um rádio"], r: 1,
+        x: "«Eu fiz o **doce de leite** que você adora. Vou mandá-lo pelo correio.» *-lo* = el dulce de leche." },
+      { p: "Como a Camila ficou depois de ler a carta?", es: "¿Cómo se quedó Camila después de leer la carta?", o: ["Brava", "Emocionadíssima", "Cansada"], r: 1,
+        x: "«A Camila leu a carta duas vezes e ficou **emocionadíssima**.»" }
+    ]
+  },
+  {
+    id: "entrevista", nivel: "Básico 4", icono: "💼", titulo: "A entrevista de emprego",
+    resumen: "Andrés se muda a São Paulo y, después de seis meses buscando trabajo, tiene su gran entrevista.",
+    temas: "haver · pronombres oblicuos · subjuntivo · expresiones", lecciones: ["haver", "obliquos", "subjuntivo", "expressoes"],
+    paginas: [
+      { f: "quarto", h: "noite", c: [["👨🏽", 124, 172, 58], ["💻", 258, 150, 30], ["📧", 200, 100, 24]], g: [["Uma entrevista!", 130, 40]],
+        t: [["Depois das férias no Rio, o Andrés se apaixonou pelo Brasil e se mudou para São Paulo.", "Después de las vacaciones en Río, Andrés se enamoró de Brasil y se mudó a São Paulo."],
+            ["**Havia** seis meses que ele **estava procurando** emprego.", "Hacía seis meses que estaba buscando trabajo."],
+            ["Finalmente, uma empresa de tecnologia **o chamou** para uma entrevista.", "Por fin, una empresa de tecnología lo llamó para una entrevista."]] },
+      { f: "escritorio", h: "dia", c: [["👩🏾‍💼", 300, 210, 80], ["👨🏽‍💼", 130, 210, 80], ["🧑🏻‍💼", 60, 208, 52]], g: [["Pode aguardar um minutinho?", 270, 20]],
+        t: [["Na noite anterior, ele quase não dormiu: estava com **frio na barriga**!", "La noche anterior casi no durmió: ¡tenía mariposas en el estómago!"],
+            ["Ele chegou quinze minutos antes, de terno e gravata. Na recepção, **havia** mais cinco candidatos esperando.", "Llegó quince minutos antes, de terno y corbata. En la recepción había otros cinco candidatos esperando."],
+            ["A recepcionista sorriu: — Pode **aguardar** um minutinho? A gerente já vai **chamá-lo**.", "La recepcionista sonrió: —¿Puede esperar un minutito? La gerente ya lo va a llamar."]] },
+      { f: "escritorio", h: "dia", c: [["👩🏻‍💼", 300, 210, 80], ["👨🏽‍💼", 130, 210, 80], ["📄", 214, 136, 22]], g: [["Fale um pouco sobre você.", 280, 20]],
+        t: [["A gerente, a Dra. Helena, era simpática, mas **ia direto ao ponto**:", "La gerente, la Dra. Helena, era simpática, pero iba directo al grano:"],
+            ["— Fale um pouco sobre você e sobre a sua experiência.", "—Hable un poco de usted y de su experiencia."],
+            ["O Andrés **respirou fundo** e contou que trabalhou três anos numa empresa em Lima.", "Andrés respiró hondo y contó que trabajó tres años en una empresa en Lima."]] },
+      { f: "escritorio", h: "dia", c: [["👩🏻‍💼", 300, 210, 80], ["👨🏽‍💼", 130, 210, 80], ["🌎", 214, 92, 26]], g: [["Falo três idiomas!", 130, 30]],
+        t: [["— Por que devemos contratar você?", "—¿Por qué deberíamos contratarlo?"],
+            ["— Porque eu aprendo rápido, gosto de trabalhar em equipe e falo três idiomas: espanhol, inglês e português.", "—Porque aprendo rápido, me gusta trabajar en equipo y hablo tres idiomas: español, inglés y portugués."],
+            ["— Três idiomas? Isso é **muito** importante para nós, porque temos clientes em toda a América Latina.", "—¿Tres idiomas? Eso es muy importante para nosotros, porque tenemos clientes en toda América Latina."]] },
+      { f: "escritorio", h: "dia", c: [["🤝", 214, 150, 40], ["👩🏻‍💼", 300, 210, 80], ["👨🏽‍💼", 130, 210, 80]], g: [["Entraremos em contato.", 290, 20]],
+        t: [["No final, ela disse: — Gostei muito da conversa. **Entraremos em contato** até sexta-feira.", "Al final, dijo: —Me gustó mucho la conversación. Nos pondremos en contacto hasta el viernes."],
+            ["— **Espero que** vocês **me escolham**! — respondeu o Andrés, sorrindo.", "—¡Espero que me elijan! —respondió Andrés, sonriendo."],
+            ["Ele saiu do prédio cheio de esperança.", "Salió del edificio lleno de esperanza."]] },
+      { f: "casa", h: "dia", c: [["👨🏽", 150, 208, 70], ["📱", 204, 170, 26], ["🎉", 262, 80, 30], ["🥳", 310, 204, 50]], g: [["Consegui!", 150, 40]],
+        t: [["Na quinta-feira, o telefone tocou. Era a Dra. Helena:", "El jueves sonó el teléfono. Era la Dra. Helena:"],
+            ["— Parabéns, Andrés! Você foi aprovado. **Começará** na segunda-feira!", "—¡Felicidades, Andrés! Fuiste aprobado. ¡Empezarás el lunes!"],
+            ["Ele **ligou** para a Sofia na hora: — **Consegui**! Agora é que a aventura começa de verdade!", "Llamó a Sofía al instante: —¡Lo logré! ¡Ahora sí empieza la aventura de verdad!"]] }
+    ],
+    vocab: [["apaixonar-se por", "enamorarse de"], ["procurar emprego", "buscar trabajo"], ["a entrevista", "la entrevista"], ["o frio na barriga", "los nervios, mariposas en el estómago"],
+            ["o terno", "el terno"], ["a gravata", "la corbata"], ["o candidato", "el candidato"], ["aguardar", "esperar (formal)"], ["a gerente", "la gerente"],
+            ["ir direto ao ponto", "ir al grano"], ["respirar fundo", "respirar hondo"], ["contratar", "contratar"], ["trabalhar em equipe", "trabajar en equipo"],
+            ["entrar em contato", "ponerse en contacto"], ["o prédio", "el edificio"], ["conseguir", "lograr, conseguir"]],
+    gramatica: [
+      "**Haver** = existir, siempre en singular: *havia mais cinco candidatos* (había otros cinco candidatos). Con tiempo: *havia seis meses que...* = hacía seis meses que...",
+      "Pronombre oblicuo *o* (lo): *o chamou* (lo llamó), *vai chamá-lo* (lo va a llamar). Con infinitivo: *chamar* + *o* = *chamá-lo*.",
+      "**Espero que me escolham**: después de *espero que* va el subjuntivo (*escolher → escolham*).",
+      "Futuro formal: *entraremos em contato*, *começará*. Es típico de empresas. En el día a día se dice *vamos entrar em contato*, *vai começar*.",
+      "Expresiones: *frio na barriga* (nervios antes de algo importante), *ir direto ao ponto* (ir al grano), *respirar fundo* (respirar hondo)."
+    ],
+    preguntas: [
+      { p: "Há quanto tempo o Andrés procurava emprego?", es: "¿Hace cuánto tiempo buscaba trabajo Andrés?", o: ["Seis meses", "Três anos", "Quinze dias"], r: 0,
+        x: "«**Havia seis meses** que ele estava procurando emprego.» Tres años es lo que trabajó en Lima." },
+      { p: "Quantos candidatos havia na recepção, além dele?", es: "¿Cuántos candidatos había en la recepción, además de él?", o: ["Três", "Cinco", "Dez"], r: 1,
+        x: "«Na recepção, havia **mais cinco** candidatos esperando.»" },
+      { p: "Por que os três idiomas são importantes para a empresa?", es: "¿Por qué los tres idiomas son importantes para la empresa?", o: ["Porque têm clientes em toda a América Latina", "Porque a gerente é peruana", "Porque a empresa fica em Lima"], r: 0,
+        x: "«...porque temos **clientes em toda a América Latina**.»" },
+      { p: "O que significa «frio na barriga»?", es: "¿Qué significa «frio na barriga»?", o: ["Dor de barriga", "Nervosismo antes de algo importante", "Fome"], r: 1,
+        x: "*Frio na barriga* = los nervios (las «mariposas en el estómago») antes de algo importante." },
+      { p: "Quando ele começará a trabalhar?", es: "¿Cuándo empezará a trabajar?", o: ["Na sexta-feira", "Na quinta-feira", "Na segunda-feira"], r: 2,
+        x: "«Você foi aprovado. **Começará na segunda-feira**!» El jueves fue cuando lo llamaron." }
+    ]
+  }
+];
+
+// ---------- cuentos: lista, lectura y preguntas ----------
+const NIVEL_CUENTO = {
+  "Básico 1": "Cortitos: 2 o 3 frases por página, casi todo en presente.",
+  "Básico 2": "Un poco más largos: ya aparece el pasado (pretérito perfeito).",
+  "Básico 3": "Más largos: recuerdos con el imperfeito, comparaciones y direcciones.",
+  "Básico 4": "Los más largos: futuro, subjuntivo y expresiones del día a día."
+};
+const LEIDOS_CLAVE = "pt-c-leidos";
+const cuentosLeidos = () => { try { return JSON.parse(localStorage.getItem(LEIDOS_CLAVE) || "[]"); } catch (e) { return []; } };
+function marcarLeido(id) {
+  const l = cuentosLeidos();
+  if (!l.includes(id)) { l.push(id); localStorage.setItem(LEIDOS_CLAVE, JSON.stringify(l)); }
+}
+let cuento = null, cPag = 0, cRes = [], cLeyendo = false, cTurno = 0, cX = null;
+let cTrad = localStorage.getItem("pt-c-trad") !== "0";
+let cPron = localStorage.getItem("pt-c-pron") === "1";
+let cuentoFiltro = localStorage.getItem("pt-c-nivel") || "todos";
+const palabrasCuento = c => c.paginas.reduce((n, p) => n + p.t.reduce((m, [pt]) => m + sinMd(pt).split(/\s+/).length, 0), 0);
+const minCuento = c => Math.max(2, Math.round(palabrasCuento(c) / 70));
+const notaCuento = c => progreso["cuento-" + c.id];
+const cuentosHechos = () => CUENTOS.filter(c => (notaCuento(c) || 0) >= APROBADO).length;
+const siguienteCuento = () => CUENTOS[(CUENTOS.indexOf(cuento) + 1) % CUENTOS.length];
+
+// Botón segmentado de arriba: Práctica sin fin | Cuentos
+const htmlSubPractica = activo => `
+  <nav class="pestanas sub-practica" aria-label="Practicar">
+    <a class="${activo === "sinfin" ? "activa" : ""}" href="#/practica"><span>🚌</span>Práctica sin fin</a>
+    <a class="${activo === "cuentos" ? "activa" : ""}" href="#/cuentos"><span>📚</span>Cuentos para leer</a>
+  </nav>`;
+
+// ----- lista de cuentos -----
+function estadoCuento(c) {
+  const n = notaCuento(c);
+  if (n !== undefined) return `<span class="insignia ${n >= APROBADO ? "" : "gris"}">${n >= APROBADO ? "✓ " : ""}${n}%</span>`;
+  return cuentosLeidos().includes(c.id) ? `<span class="insignia gris">📖 Leído</span>` : `<span class="insignia nuevo">Nuevo</span>`;
+}
+const tarjetaCuento = c => `
+  <a class="cuento-card ${(notaCuento(c) || 0) >= APROBADO ? "hecha" : ""}" href="#/cuentos/${c.id}">
+    <div class="cc-portada">${escena(c.paginas[0], true)}<span class="cc-nivel">${esc(c.nivel)}</span></div>
+    <div class="cc-cuerpo">
+      <div class="cc-top"><span class="cc-ico">${c.icono}</span>${estadoCuento(c)}</div>
+      <h3>${esc(c.titulo)}</h3>
+      <p>${esc(c.resumen)}</p>
+      <small>📄 ${c.paginas.length} páginas · ⏱ ≈ ${minCuento(c)} min · ❓ ${c.preguntas.length} preguntas</small>
+    </div>
+  </a>`;
+function filtrarCuentos(n) {
+  cuentoFiltro = n;
+  localStorage.setItem("pt-c-nivel", n);
+  const y = window.scrollY;
+  pintarCuentos();
+  window.scrollTo(0, y);
+}
+function pintarCuentos() {
+  const niveles = [...new Set(CUENTOS.map(c => c.nivel))];
+  if (cuentoFiltro !== "todos" && !niveles.includes(cuentoFiltro)) cuentoFiltro = "todos";
+  const chips = [["todos", "Todos"]].concat(niveles.map(n => [n, n]))
+    .map(([id, t]) => `<button class="chip ${cuentoFiltro === id ? "activa" : ""}" onclick="filtrarCuentos('${esc(id)}')">${esc(t)}</button>`).join("");
+  const bloques = niveles.filter(n => cuentoFiltro === "todos" || n === cuentoFiltro).map(n => {
+    const cs = CUENTOS.filter(c => c.nivel === n), h = cs.filter(c => (notaCuento(c) || 0) >= APROBADO).length;
+    return `
+      <div class="nivel-cab"><h3>${esc(n)}</h3><span class="cuenta">${h} de ${cs.length} ✓</span>
+        <div class="barra-nivel"><div data-w="${Math.round(h / cs.length * 100)}"></div></div></div>
+      <p class="temas-clase c-nivel-txt">${esc(NIVEL_CUENTO[n] || "")}</p>
+      <div class="cuentos-grid">${cs.map(tarjetaCuento).join("")}</div>`;
+  }).join("");
+  $app.innerHTML = `
+    ${htmlSubPractica("cuentos")}
+    ${htmlCabeza("📚", "Cuentos para leer", "Historias cortas con dibujos, en portugués. Empiezan cortitas en el Básico 1 y se alargan nivel a nivel. Toca cualquier palabra para ver qué significa.")}
+    <div class="chips">${chips}</div>
+    ${bloques}`;
+  animarBarras($app);
+}
+
+// ----- leer un cuento -----
+function abrirCuento(c, pag) {
+  if (cuento !== c) cRes = c.preguntas.map(() => null);
+  cuento = c;
+  cPag = Math.max(0, Math.min(c.paginas.length, parseInt(pag, 10) || 0));
+  pintarCuento();
+}
+// Cada palabra se puede tocar; las palabras en **negrita** son las importantes del cuento
+function palabrasTocables(pt) {
+  return String(pt).split("**").map((parte, k) => parte.split(/([A-Za-zÀ-ÖØ-öø-ÿ0-9]+(?:-[A-Za-zÀ-ÖØ-öø-ÿ]+)*)/).map((s, j) =>
+    j % 2 ? `<span class="pal${k % 2 ? " clave" : ""}" onclick="verPalabra(this, event)">${esc(s)}</span>` : esc(s)).join("")).join("");
+}
+const htmlChipsCuento = () => {
+  const c = cuento, nota = notaCuento(c);
+  return [`📗 ${c.nivel}`, `📄 ${c.paginas.length} páginas`, `⏱ ≈ ${minCuento(c)} min`, `🧩 ${c.temas}`].map(t => `<span>${esc(t)}</span>`).join("") +
+    (nota !== undefined ? `<span class="${nota >= APROBADO ? "ok" : ""}">${nota >= APROBADO ? "✓ " : ""}Tu nota: ${nota}%</span>` : "");
+};
+function htmlPaginaCuento() {
+  const c = cuento, p = c.paginas[cPag], n = c.paginas.length;
+  const filas = p.t.map(([pt, es], i) => `
+    <div class="frase-c" data-i="${i}" onclick="verTraduccion(this)">
+      <button class="altavoz" onclick="leerFrase(${i}, event)" aria-label="Escuchar la frase">🔊</button>
+      <div class="fc-txt">
+        <p class="c-pt">${palabrasTocables(pt)}</p>
+        <div class="pron">🗣️ ${esc(pron(pt))}</div>
+        <p class="c-es">${esc(es)}</p>
+      </div>
+    </div>`).join("");
+  return `
+    <div class="c-herr">
+      <button class="chip ${cTrad ? "activa" : ""}" id="cBtnTrad" onclick="cambiarTradCuento()">💬 Traducción</button>
+      <button class="chip ${cPron ? "activa" : ""}" id="cBtnPron" onclick="cambiarPronCuento()">🗣️ Pronunciación</button>
+      <button class="chip" id="cBtnLeer" onclick="leerPagina()">🔊 Escuchar la página</button>
+    </div>
+    <div class="c-libro">
+      <div class="escena-marco" ontouchstart="cToque(event)" ontouchend="cSuelta(event)">
+        ${escena(p)}
+        <span class="c-num">${cPag + 1} / ${n}</span>
+      </div>
+      <div class="c-texto">
+        <div class="c-frases ${cTrad ? "" : "sin-trad"} ${cPron ? "con-pron" : ""}">${filas}</div>
+        <p class="c-ayuda" id="cAyuda">${textoAyudaCuento()}</p>
+      </div>
+    </div>`;
+}
+const textoAyudaCuento = () => `👆 Toca una palabra para ver qué significa${cTrad ? "" : " · toca una frase para ver su traducción"}.`;
+function htmlPreguntaCuento(q, i) {
+  const r = cRes[i], hecha = r !== null && r !== undefined;
+  return `
+    <div class="ej c-preg" id="cp${i}">
+      <div class="tipo">Pregunta ${i + 1} de ${cuento.preguntas.length}</div>
+      <div class="c-p-txt">
+        <button class="altavoz" data-pt="${esc(sinMd(q.p).replace(/___/g, "…"))}" onclick="hablar(this.dataset.pt)" aria-label="Escuchar la pregunta">🔊</button>
+        <div><div class="frase">${md(q.p)}</div><div class="trad">${esc(q.es)}</div></div>
+      </div>
+      <div class="opciones">${q.o.map((o, k) => `<button class="opcion ${hecha ? (k === q.r ? "bien" : k === r ? "mal" : "") : ""}" ${hecha ? "disabled" : ""} onclick="responderCuento(${i}, ${k})">${esc(o)}</button>`).join("")}</div>
+      ${hecha ? `<div class="res">${r === q.r ? "✅ ¡Correcto!" : `❌ La respuesta es: <strong>${esc(q.o[q.r])}</strong>`}<div class="explica">💡 ${md(q.x)}</div></div>` : ""}
+    </div>`;
+}
+function htmlMarcadorCuento() {
+  const ps = cuento.preguntas, hechas = cRes.filter(r => r !== null).length, bien = cRes.filter((r, i) => r === ps[i].r).length;
+  return hechas ? `✅ ${bien} de ${hechas} bien · faltan ${ps.length - hechas}` : `🧐 ¿Entendiste el cuento? Responde ${ps.length} preguntas sobre la historia.`;
+}
+function htmlFinalCuento() {
+  const ps = cuento.preguntas;
+  if (cRes.some(r => r === null)) return "";
+  const pct = Math.round(cRes.filter((r, i) => r === ps[i].r).length / ps.length * 100);
+  return `
+    <div class="resultado">
+      <div class="pct">${pct}%</div>
+      <p>${pct === 100 ? "🏆 ¡Perfecto! Entendiste todo el cuento." : pct >= APROBADO ? "🎉 ¡Muy bien! Entendiste el cuento." : "💪 Vuelve a leer el cuento con calma y prueba otra vez."}</p>
+      <div class="controles">
+        <button class="btn sec" onclick="repetirCuento()">↺ Leer otra vez</button>
+        <a class="btn" href="#/cuentos">📚 Ver todos los cuentos</a>
+      </div>
+    </div>`;
+}
+function htmlPreguntasCuento() {
+  return `
+    <div class="c-preguntas">
+      <div class="marcador" id="cMarcador">${htmlMarcadorCuento()}</div>
+      ${cuento.preguntas.map(htmlPreguntaCuento).join("")}
+      <div id="cFinal">${htmlFinalCuento()}</div>
+    </div>`;
+}
+function htmlExtrasCuento() {
+  const c = cuento, usados = new Set();
+  const lecs = (c.lecciones || []).map(id => LECCIONES.find(l => l.id === id)).filter(Boolean);
+  return `
+    <div class="caja"><h3>📖 Palabras del cuento</h3>
+      <div class="lista">${c.vocab.map(([pt, es]) => filaAudio(pt, es)).join("")}</div></div>
+    <div class="caja"><h3>🧩 La gramática del cuento</h3>
+      <ul class="c-gram">${c.gramatica.map(g => `<li>${conTerminos(md(g), usados)}</li>`).join("")}</ul>
+      ${lecs.length ? `<div class="c-lecs"><span>Repásala en:</span>${lecs.map(l => `<a class="mini" href="#/l/${l.id}">${l.icono} ${esc(l.titulo)}</a>`).join("")}</div>` : ""}</div>`;
+}
+function pintarCuento(dir) {
+  const c = cuento, n = c.paginas.length, enPreg = cPag >= n, sig = siguienteCuento();
+  const puntos = c.paginas.map((_, i) => `<button class="${i === cPag ? "activo" : i < cPag ? "visto" : ""}" onclick="irPaginaCuento(${i})" aria-label="Página ${i + 1}"></button>`).join("") +
+    `<button class="preg ${enPreg ? "activo" : ""}" onclick="irPaginaCuento(${n})" aria-label="Preguntas">?</button>`;
+  const nav = `
+    <div class="c-nav">
+      <button class="btn sec" onclick="irPaginaCuento(${cPag - 1})" ${cPag === 0 ? "disabled" : ""}>← <span class="txt-nav">Anterior</span></button>
+      <div class="c-puntos">${puntos}</div>
+      ${enPreg ? `<a class="btn" href="#/cuentos/${sig.id}"><span class="txt-nav">Siguiente cuento</span> →</a>`
+               : `<button class="btn" onclick="irPaginaCuento(${cPag + 1})">${cPag === n - 1 ? "Preguntas" : `<span class="txt-nav">Siguiente</span>`} →</button>`}
+    </div>`;
+  $app.innerHTML = `
+    <div class="migas"><a href="#/practica">Practicar</a><span class="sep">/</span><a href="#/cuentos">Cuentos</a><span class="sep">/</span><span>${esc(c.nivel)}</span></div>
+    ${htmlCabeza(c.icono, esc(c.titulo), esc(c.resumen))}
+    <div class="meta-chips" id="cChips">${htmlChipsCuento()}</div>
+    <div class="c-lector">
+      <div class="c-hoja ${dir ? (dir > 0 ? "c-pasa-der" : "c-pasa-izq") : ""}">${enPreg ? htmlPreguntasCuento() : htmlPaginaCuento()}</div>
+      ${nav}
+      ${enPreg ? htmlExtrasCuento() : ""}
+    </div>`;
+  if (enPreg) marcarLeido(c.id);
+}
+function irPaginaCuento(i) {
+  if (!cuento || i < 0 || i > cuento.paginas.length || i === cPag) return;
+  pararLectura();
+  cerrarTermino();
+  const dir = i > cPag ? 1 : -1;
+  cPag = i;
+  history.replaceState(null, "", `#/cuentos/${cuento.id}${i ? "/" + i : ""}`);
+  pintarCuento(dir);
+  pintarPanel();
+  const l = document.querySelector(".c-lector");
+  if (l && l.getBoundingClientRect().top < 0) l.scrollIntoView({ block: "start" });
+}
+function repetirCuento() {
+  cRes = cuento.preguntas.map(() => null);
+  irPaginaCuento(0);
+  window.scrollTo(0, 0);
+}
+function responderCuento(i, k) {
+  if (!cuento || cRes[i] !== null) return;
+  const q = cuento.preguntas[i];
+  cRes[i] = k;
+  marcarDia();
+  const caja = document.getElementById("cp" + i);
+  if (caja) caja.outerHTML = htmlPreguntaCuento(q, i);
+  const m = document.getElementById("cMarcador");
+  if (m) m.innerHTML = htmlMarcadorCuento();
+  hablar(q.o[q.r]);
+  if (cRes.every(r => r !== null)) {
+    const pct = Math.round(cRes.filter((r, j) => r === cuento.preguntas[j].r).length / cuento.preguntas.length * 100);
+    guardarNota("cuento-" + cuento.id, pct);
+    const f = document.getElementById("cFinal");
+    if (f) { f.innerHTML = htmlFinalCuento(); f.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+    const ch = document.getElementById("cChips");
+    if (ch) ch.innerHTML = htmlChipsCuento();
+  }
+}
+
+// ----- traducción, pronunciación y palabras -----
+function cambiarTradCuento() {
+  cTrad = !cTrad;
+  localStorage.setItem("pt-c-trad", cTrad ? "1" : "0");
+  const f = document.querySelector(".c-frases");
+  if (f) { f.classList.toggle("sin-trad", !cTrad); f.querySelectorAll(".frase-c.ver").forEach(x => x.classList.remove("ver")); }
+  const b = document.getElementById("cBtnTrad");
+  if (b) b.classList.toggle("activa", cTrad);
+  const a = document.getElementById("cAyuda");
+  if (a) a.textContent = textoAyudaCuento();
+}
+function cambiarPronCuento() {
+  cPron = !cPron;
+  localStorage.setItem("pt-c-pron", cPron ? "1" : "0");
+  const f = document.querySelector(".c-frases");
+  if (f) f.classList.toggle("con-pron", cPron);
+  const b = document.getElementById("cBtnPron");
+  if (b) b.classList.toggle("activa", cPron);
+}
+// Sin traducción: tocar una frase muestra (o esconde) su traducción
+function verTraduccion(fila) { if (!cTrad) fila.classList.toggle("ver"); }
+const SIN_FRASE = new Set("o a os as um uma de da do das dos em na no nas nos com e para pra por pelo pela que se me te ele ela eu".split(" "));
+const sinArticulo = s => s.toLowerCase().replace(/[!?.,¡¿]/g, "").trim().replace(/^(o|a|os|as|um|uma) /, "");
+// Nombres de personas de los cuentos (si la palabra está en mayúscula)
+const NOMBRES_CUENTOS = new Set("ana lúcia carlos rita pedro diego marta júlia marcos fátima sofia rosa mateus carla paulo andrés camila lurdes helena".split(" "));
+// Palabras de los cuentos que no están en el resto de la página (verbos conjugados, lugares de Brasil y del Perú…)
+const PALABRAS_CUENTOS = {
+  "zé": "apodo de *José*, muy común en Brasil. *Seu Zé* = «don Zé».", "redondo": "«redondo»", "delícia": "«delicia» · *Que delícia!* = ¡Qué rico!",
+  "salvador": "Salvador, capital del estado de Bahía (noreste de Brasil)", "bahia": "Bahía, estado del noreste de Brasil", "bolinha": "«bolita» (aquí, el nombre del perro)",
+  "arequipa": "Arequipa, ciudad del sur del Perú", "clientes": "«clientes»", "descansa": "«descansa» (verbo *descansar*)",
+  "fecha": "«cierra» (verbo *fechar*). ¡Ojo! No significa «fecha»: la fecha es *a data*.", "colorido": "«colorido»", "feirantes": "«los vendedores de la feria»",
+  "gritam": "«gritan» (verbo *gritar*)", "cheirosa": "«fragante, que huele rico»", "tradição": "«tradición»", "total": "«total» · *no total* = en total",
+  "gasta": "«gasta» (verbo *gastar*)", "volta": "«vuelve» (verbo *voltar*) · *na volta* = a la vuelta", "contente": "«contento, contenta»",
+  "peguei": "«tomé, agarré» (verbo *pegar*, pasado)", "enfermeira-chefe": "«jefa de enfermeras»", "apresentou": "«presentó» (verbo *apresentar*, pasado)",
+  "cuidei": "«cuidé» (verbo *cuidar*, pasado)", "juventude": "«juventud»", "pegou": "«tomó» (verbo *pegar*, pasado)", "ouviu": "«escuchó» (verbo *ouvir*, pasado)",
+  "desceu": "«bajó» (verbo *descer*, pasado)", "colocou": "«puso, metió» (verbo *colocar*, pasado)", "gritou": "«gritó» (verbo *gritar*, pasado)",
+  "alô": "«¿aló?» (al contestar el teléfono)", "achou": "«encontró» (verbo *achar*, pasado)", "devolveu": "«devolvió» (verbo *devolver*, pasado)",
+  "aliviada": "«aliviada»", "curitiba": "Curitiba, capital del estado de Paraná (sur de Brasil)", "misti": "el Misti, el volcán de Arequipa",
+  "ficava": "«quedaba» (verbo *ficar*, imperfeito)", "rocoto": "«rocoto» (el ají peruano)", "recheado": "«relleno»", "enchia": "«llenaba» (verbo *encher*, imperfeito)",
+  "mollendo": "Mollendo, playa del sur del Perú", "continua": "«sigue» (verbo *continuar*)", "passeando": "«paseando» (gerundio de *passear*)",
+  "paulista": "«de São Paulo». La *Avenida Paulista* es la avenida más famosa de la ciudad.", "percebeu": "«se dio cuenta» (verbo *perceber*, pasado)",
+  "municipal": "«municipal»", "perguntou": "«preguntó» (verbo *perguntar*, pasado)", "desça": "«baje» (verbo *descer*, una orden)",
+  "paraíso": "«paraíso» (aquí, el nombre de una estación del metro)", "bento": "*São Bento*: estación del metro en el centro de São Paulo",
+  "agradeceu": "«agradeció» (verbo *agradecer*, pasado)", "seguiu": "«siguió» (verbo *seguir*, pasado)", "mortadela": "«mortadela»",
+  "passearam": "«pasearon» (verbo *passear*, pasado)", "histórico": "«histórico»", "diário": "«diario»", "paulistanos": "«los de la ciudad de São Paulo»",
+  "educado": "«educado, amable»", "souza": "un apellido muy común en Brasil", "recomenda": "«recomienda» (verbo *recomendar*)",
+  "pediram": "«pidieron» (verbo *pedir*, pasado)", "esperavam": "«esperaban» (verbo *esperar*, imperfeito)", "lembravam": "«recordaban» (verbo *lembrar*, imperfeito)",
+  "cusco": "Cusco, ciudad del Perú", "quentinha": "«calientita»", "temperada": "«sazonada»", "combinou": "«coordinó, se puso de acuerdo» (verbo *combinar*, pasado)",
+  "anterior": "«anterior»", "final": "«final» · *no final* = al final · *ponto final* = paradero final", "faltam": "«faltan» (verbo *faltar*)",
+  "trocarão": "«cambiarán» (verbo *trocar*, futuro)", "pesquisará": "«averiguará» (verbo *pesquisar*, futuro)", "diferença": "«diferencia»", "resto": "«resto, lo demás»",
+  "ficará": "«se quedará» (verbo *ficar*, futuro)", "levem": "«lleven» (verbo *levar*, una orden a *vocês*)", "subirão": "«subirán» (verbo *subir*, futuro)",
+  "corcovado": "el Corcovado, el cerro donde está el Cristo Redentor", "cristo": "*Cristo Redentor*: la estatua más famosa de Río",
+  "redentor": "*Cristo Redentor*: la estatua más famosa de Río", "irão": "«irán» (verbo *ir*, futuro)", "ipanema": "Ipanema, playa famosa de Río de Janeiro",
+  "visitarão": "«visitarán» (verbo *visitar*, futuro)", "descansados": "«descansados»", "lapa": "Lapa, barrio de Río famoso por la samba",
+  "tirará": "«tomará (fotos)» (verbo *tirar*, futuro)", "redes": "«redes» · *redes sociais* = redes sociales", "sociais": "«sociales»",
+  "flamengo": "el Flamengo, el equipo de fútbol más popular de Brasil (es de Río)", "voltarem": "«vuelvan» (verbo *voltar*, futuro do subjuntivo)",
+  "estarão": "«estarán» (verbo *estar*, futuro)", "planejando": "«planeando» (gerundio de *planejar*)", "porto": "«puerto» · *Porto Alegre*: capital del Rio Grande do Sul",
+  "minas": "*Minas Gerais*: estado del sureste de Brasil", "gerais": "*Minas Gerais*: estado del sureste de Brasil", "querida": "«querida»",
+  "convide-os": "«invítalos» (verbo *convidar* + *os*)", "cultura": "«cultura»", "gaúcha": "«del Rio Grande do Sul»", "mula": "«mula»",
+  "adora": "«adora, le encanta» (verbo *adorar*)", "mandá-lo": "«mandarlo» (verbo *mandar* + *o*)", "beijo": "«beso»", "emocionadíssima": "«emocionadísima»",
+  "emprego": "«empleo, trabajo»", "finalmente": "«por fin»", "tecnologia": "«tecnología»", "dormiu": "«durmió» (verbo *dormir*, pasado)", "recepção": "«recepción»",
+  "candidatos": "«candidatos»", "minutinho": "«minutito»", "chamá-lo": "«llamarlo» (verbo *chamar* + *o*)", "dra": "«Dra.» (doctora)", "experiência": "«experiencia»",
+  "respirou": "«respiró» (verbo *respirar*, pasado) · *respirar fundo* = respirar hondo", "fundo": "«hondo» · *respirar fundo* = respirar hondo",
+  "américa": "«América» · *América Latina*", "latina": "«latina»", "entraremos": "«entraremos» (verbo *entrar*, futuro) · *entrar em contato* = ponerse en contacto",
+  "contato": "«contacto»", "escolham": "«elijan» (verbo *escolher*, subjuntivo)", "sorrindo": "«sonriendo» (gerundio de *sorrir*)", "esperança": "«esperanza»",
+  "aprovado": "«aprobado»", "começará": "«empezará» (verbo *começar*, futuro)", "aventura": "«aventura»"
+};
+function buscarPalabraCuento(w, frase) {
+  const k = w.toLowerCase();
+  const v = cuento ? cuento.vocab : [];
+  let hit = v.find(([pt]) => sinArticulo(pt) === k);
+  if (!hit && !SIN_FRASE.has(k)) {   // la palabra es parte de una expresión del cuento (ej.: «frio na barriga»)
+    const f = sinMd(frase).toLowerCase();
+    hit = v.find(([pt]) => { const b = sinArticulo(pt); return b.includes(" ") && b.split(/\s+/).includes(k) && f.includes(b); });
+  }
+  if (hit) return { pt: hit[0], es: esc(hit[1]) };
+  if (/^[A-ZÀ-Ý]/.test(w) && NOMBRES_CUENTOS.has(k)) return { pt: w, es: "un nombre de persona" };
+  if (PALABRAS_CUENTOS[k]) return { pt: w, es: md(PALABRAS_CUENTOS[k]) };
+  const d = dicc(), prueba = [k];
+  const sinCl = k.replace(/-(o|a|os|as|lo|la|los|las|me|te|se|nos|lhe|lhes)$/, "");
+  if (sinCl !== k) {
+    prueba.push(sinCl);
+    const fin = { "á": "a", "ê": "e", "é": "e", "í": "i" }[sinCl.slice(-1)];
+    if (fin) prueba.push(sinCl.slice(0, -1) + fin + "r");   // visitá-la → visitar
+  }
+  if (k.endsWith("s")) prueba.push(k.slice(0, -1));
+  if (k.endsWith("es")) prueba.push(k.slice(0, -2));
+  for (const x of prueba) if (d.has(x)) return { pt: x, es: md(d.get(x)) };
+  return null;
+}
+function verPalabra(el, ev) {
+  if (ev) ev.stopPropagation();
+  if (!cuento) return;
+  const w = el.textContent, fila = el.closest(".frase-c");
+  const [pt, es] = fila ? cuento.paginas[cPag].t[+fila.dataset.i] : ["", ""];
+  const r = buscarPalabraCuento(w, pt);
+  document.querySelectorAll(".pal.tocada").forEach(x => x.classList.remove("tocada"));
+  el.classList.add("tocada");
+  pararLectura();
+  hablar(w);
+  const palabra = r ? r.pt : w;
+  const hoja = document.getElementById("hoja");
+  hoja.innerHTML = `<button class="cerrar" onclick="cerrarTermino()" aria-label="Cerrar">✕</button>
+    <h4 class="h-palabra">🔤 ${esc(palabra)} <button class="altavoz" data-pt="${esc(palabra)}" onclick="hablar(this.dataset.pt)" aria-label="Escuchar">🔊</button></h4>
+    <div class="pron">🗣️ ${esc(pron(palabra))}</div>
+    <p>${r ? r.es : "Esta palabra todavía no está en el diccionario de la página (puede ser un nombre). Mira la traducción de la frase 👇"}</p>
+    ${pt ? `<div class="ej-termino">👉 ${md(pt)}<br><span class="es-frase">${esc(es)}</span></div>` : ""}`;
+  hoja.classList.add("visible");
+}
+
+// ----- escuchar -----
+function marcarFila(i) { document.querySelectorAll(".frase-c").forEach(f => f.classList.toggle("leyendo", +f.dataset.i === i)); }
+function pintarBotonLeer() {
+  const b = document.getElementById("cBtnLeer");
+  if (b) { b.classList.toggle("activa", cLeyendo); b.textContent = cLeyendo ? "⏹ Parar" : "🔊 Escuchar la página"; }
+}
+function pararLectura() {
+  cTurno++;
+  const habia = cLeyendo || document.querySelector(".frase-c.leyendo");
+  cLeyendo = false;
+  if (habia && "speechSynthesis" in window) speechSynthesis.cancel();
+  marcarFila(-1);
+  pintarBotonLeer();
+}
+function leerFrase(i, ev) {
+  if (ev) ev.stopPropagation();
+  pararLectura();
+  const tk = cTurno, listo = () => { if (tk === cTurno) marcarFila(-1); };
+  marcarFila(i);
+  hablar(sinMd(cuento.paginas[cPag].t[i][0]), { fin: listo, error: listo });
+}
+// Lee toda la página, frase por frase, marcando la que suena
+function leerPagina() {
+  if (cLeyendo) { pararLectura(); return; }
+  pararLectura();
+  cLeyendo = true;
+  pintarBotonLeer();
+  const tk = cTurno, t = cuento.paginas[cPag].t;
+  const terminar = () => { if (tk === cTurno) { cLeyendo = false; marcarFila(-1); pintarBotonLeer(); } };
+  const paso = i => {
+    if (tk !== cTurno) return;
+    if (i >= t.length) { terminar(); return; }
+    marcarFila(i);
+    const f = document.querySelector(`.frase-c[data-i="${i}"]`);
+    if (f && innerWidth < 900) f.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    hablar(sinMd(t[i][0]), { fin: () => setTimeout(() => paso(i + 1), 350), error: terminar });
+  };
+  paso(0);
+}
+
+// ----- pasar de página con las flechas o deslizando el dibujo -----
+document.addEventListener("keydown", e => {
+  if (!cuento || !location.hash.startsWith("#/cuentos/") || e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (e.key === "ArrowRight") irPaginaCuento(cPag + 1);
+  else if (e.key === "ArrowLeft") irPaginaCuento(cPag - 1);
+});
+function cToque(e) { const t = e.changedTouches[0]; cX = [t.clientX, t.clientY]; }
+function cSuelta(e) {
+  if (!cX) return;
+  const t = e.changedTouches[0], dx = t.clientX - cX[0], dy = t.clientY - cX[1];
+  cX = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) irPaginaCuento(cPag + (dx < 0 ? 1 : -1));
+}
+
+// ----- panel de la derecha y página de progreso -----
+function panelCuento() {
+  const c = cuento, nota = notaCuento(c), v = c.vocab;
+  const muestra = [...new Set([0, Math.floor(v.length / 3), Math.floor(2 * v.length / 3), v.length - 1])].map(i => v[i][0]);
+  const filas = [
+    ["Nivel", c.nivel],
+    ["Páginas", `${c.paginas.length} + ${c.preguntas.length} preguntas`],
+    ["Lectura", `≈ ${minCuento(c)} min · ${palabrasCuento(c)} palabras`],
+    ["Gramática", c.temas],
+    ["Tu nota", nota !== undefined ? `${nota}%` : "Responde las preguntas del final ✅"]
+  ];
+  return `<div class="p-card">
+      <div class="p-hero">${muestra.map((t, k) => `<span class="p-pill ${k === 1 ? "llena" : k === 2 ? "blanca" : ""}">${esc(t)}</span>`).join("")}</div>
+      <div class="p-filas">${filas.map(([a, b]) => `<div class="p-fila"><span>${a}</span><strong>${esc(b)}</strong></div>`).join("")}</div>
+    </div>${panelComoLeer()}`;
+}
+const panelComoLeer = () => `<div class="p-card"><div class="p-cuerpo">
+    <div class="p-eti">Cómo leer un cuento</div>
+    <ol class="p-pasos">
+      <li>Mira el dibujo y lee cada frase en voz alta.</li>
+      <li>Toca 🔊 para escuchar cómo se dice.</li>
+      <li>¿No sabes una palabra? Tócala y verás qué significa.</li>
+      <li>Cuando te sientas seguro, apaga la 💬 Traducción.</li>
+      <li>Al final, responde las preguntas.</li>
+    </ol>
+    <p class="p-tecla">⌨️ En la computadora, pasa de página con las flechas ← →.</p>
+  </div></div>`;
+function panelCuentos() {
+  const leidos = cuentosLeidos().filter(id => CUENTOS.some(c => c.id === id)).length;
+  return `<div class="p-card"><div class="p-cuerpo"><div class="p-eti">Tus cuentos</div>
+      <div class="p-filas" style="padding:6px 0 0">
+        <div class="p-fila"><span>Leídos</span><strong>${leidos} de ${CUENTOS.length}</strong></div>
+        <div class="p-fila"><span>Entendidos (70% o más)</span><strong>${cuentosHechos()} de ${CUENTOS.length}</strong></div>
+      </div></div></div>${panelComoLeer()}`;
+}
+function cajaCuentosProgreso() {
+  const niveles = [...new Set(CUENTOS.map(c => c.nivel))], h = cuentosHechos();
+  const mini = c => { const n = notaCuento(c); return `<a class="mini ${(n || 0) >= APROBADO ? "hecha" : ""}" href="#/cuentos/${c.id}">${c.icono} ${esc(c.titulo)}${n !== undefined ? ` · ${n}%` : ""}</a>`; };
+  return `<div class="caja">
+      <div class="nivel-cab" style="margin:0 0 6px"><h3>📚 Cuentos para leer</h3><span class="cuenta">${h} de ${CUENTOS.length} ✓</span>
+        <div class="barra-nivel"><div data-w="${Math.round(h / CUENTOS.length * 100)}"></div></div></div>
+      ${niveles.map(n => `<div class="fila-dia"><span class="dia-eti">${esc(n)}</span><div class="minis">${CUENTOS.filter(c => c.nivel === n).map(mini).join("")}</div></div>`).join("")}
+    </div>`;
 }
 
 // ---------- inicio ----------
