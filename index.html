@@ -2781,6 +2781,13 @@ const LECCIONES = [
         ej: [["Tu trouxeste o teu livro?", "¿Trajiste tu libro?"], ["Coloca tua camisa no meu carro.", "Pon tu camisa en mi auto."], ["Onde estão as tuas chaves?", "¿Dónde están tus llaves?"]],
         porque: "Es la tabla de tu clase. Fíjate: **seu** aparece para *você*, *ele* y *eles*. Por eso, para no confundir, se usa tanto *dele / dela / deles* y *de vocês*.",
         ojo: "Al hablar, muchos brasileños mezclan: dicen *você* pero usan **teu**: *Você trouxe teu livro?* Es informal, pero lo vas a oír mucho." },
+      { t: "Cuando el posesivo no habla de dueños",
+        facil: "Tu clase muestra que **meu, seu, minha** no siempre dicen de quién es algo. A veces expresan **cariño**, **respeto** o un número **aproximado**:",
+        tabla: { cab: ["Uso", "Português", "Español (Perú)"], filas: [
+          ["cariño", "Meu filho, vem cá!", "¡Hijito, ven!"], ["cariño", "Meu querido amigo...", "Mi querido amigo..."], ["respeto", "Minha senhora, por favor...", "Señora, por favor..."],
+          ["respeto", "Meu senhor, o seu troco.", "Señor, su vuelto."], ["aproximado", "Ele deve ter seus quarenta anos.", "Debe tener unos cuarenta años."]] },
+        porque: "**seus** + número = «unos», «más o menos»: *Ela deve ter **seus** trinta anos* = Debe tener **unos** treinta años. No dice que los años sean «suyos».",
+        ojo: "*Meu filho* o *minha filha* se le dice con cariño a cualquier persona más joven, ¡aunque no sea tu hijo! Es como nuestro «hijito»." },
       { t: "Más ejemplos", extra: true,
         ej: [["Minha irmã mora em Lima.", "Mi hermana vive en Lima."], ["Meus amigos são brasileiros.", "Mis amigos son brasileños."],
              ["Qual é o seu nome?", "¿Cuál es tu nombre?"], ["Nossa casa é pequena.", "Nuestra casa es pequeña."],
@@ -3188,6 +3195,570 @@ const LECCIONES = [
         explica: "**tênis** = zapatillas · **bacana** = bacán, chévere.", espanol: "«¡Qué zapatillas tan bacanes!» → *Que tênis bacana!*" },
       { tipo: "marcar", frase: "*Não sou mais atleta* significa:", opciones: ["Ya no soy atleta.", "No soy más que un atleta.", "Soy más atleta."], resp: 0, oir: "Não sou mais atleta.",
         explica: "**não... mais** = «ya no».", espanol: "«Ya no soy atleta» → *Não sou mais atleta.*" }
+    ]
+  },
+
+  // ---------------------------- Básico 1 · Día 4 ----------------------------
+  {
+    id: "padaria", grupo: "curso", icono: "🥖", titulo: "Na padaria: pão francês, pão de queijo e cafezinho",
+    intro: "La padaria es la panadería brasileña, pero es mucho más: ahí se toma el desayuno, se compra jamón y queso, y se pide un cafezinho en la barra. Aquí aprendes los verbos de tu clase para comprar (comprar, querer, gostar), el vocabulario con los nombres que usamos en el Perú y cómo pedir un café de forma educada o con confianza.",
+    apuntes: [
+      { t: "Tres verbos para la padaria: COMPRAR, QUERER, GOSTAR",
+        facil: "Son los tres verbos de tu clase. **comprar** y **gostar** son regulares (-AR): solo cambia la terminación. **querer** tiene una sorpresa: con *você / ele / ela* es **quer**, sin nada al final.",
+        tabla: { cab: ["", "COMPRAR", "QUERER", "GOSTAR"], filas: [
+          ["eu", "compro", "quero", "gosto"], ["você / ele / ela", "compra", "quer ★", "gosta"], ["nós", "compramos", "queremos", "gostamos"],
+          ["vocês / eles / elas", "compram", "querem", "gostam"], ["tu", "compras", "queres", "gostas"]] },
+        ej: [["Eu compro pão todo dia.", "Compro pan todos los días."], ["Você quer um café?", "¿Quieres un café?"],
+             ["A minha mãe quer dois pães franceses.", "Mi mamá quiere dos panes franceses."], ["Nós gostamos de pão de queijo.", "Nos gusta el pan de queso."],
+             ["Eles compram o pão na padaria da esquina.", "Ellos compran el pan en la panadería de la esquina."]],
+        porque: "★ **quer** es la forma que tu clase marca con asterisco: no se dice *quere*. Piensa en español: «quiere» → sin la *i* y sin la *e* del final → **quer**. Y con *eu*: «quiero» → **quero**, también sin la *i*.",
+        ojo: "**gostar** siempre lleva **de**: *Gosto **de** café* · *Ela gosta **do** pão de queijo dessa padaria*. Lo ves completo en la lección **Pasatiempos y el verbo GOSTAR**." },
+      { t: "Vocabulário de padaria",
+        facil: "La lista de tu clase, con el nombre que usamos en el Perú. Apréndela con su **o / a**, porque lo vas a necesitar para pedir: *um pão*, *uma broa*.",
+        tabla: { cab: ["Português", "Español (Perú)"], pron: [0], filas: [
+          ["o pão francês", "el pan francés"], ["o pão de forma", "el pan de molde"], ["a bisnaguinha", "el pancito de leche"], ["a broa de milho", "el pan de maíz"],
+          ["o pão de queijo", "el pan de queso (bolita de queso)"], ["o brioche", "el brioche (pan dulce y suave)"], ["o croissant", "el croissant"], ["a baguete", "la baguette"],
+          ["o bolo de fubá", "el queque de maíz"], ["o pudim de pão", "el pudín de pan"], ["o queijo prato", "el queso amarillo para sándwich"], ["o presunto", "el jamón"],
+          ["o misto-quente", "el sánguche mixto caliente"], ["a manteiga", "la mantequilla"], ["a margarina", "la margarina"], ["o açúcar", "el azúcar"],
+          ["o adoçante", "el endulzante"], ["o cafezinho", "el cafecito"], ["o café da manhã", "el desayuno"], ["o café da tarde", "el lonche"],
+          ["o forno", "el horno"], ["o pacote", "el paquete, la bolsa"], ["o pedaço", "el pedazo"]] },
+        porque: "**fubá** es la harina de maíz fina, y **milho** es el maíz (nuestro choclo es *o milho verde*). El **queijo prato** es el queso amarillo más común de Brasil, parecido al edam o al gouda.",
+        ojo: "Tu lista traduce con palabras de España: *presunto* = «jamón dulce», *misto quente* = «biquini», *bolo de fubá* = «pastel», *bisnaguinha* = «bollito», *café da tarde* = «merienda». En el Perú decimos **jamón**, **sánguche mixto**, **queque**, **pancito de leche** y **lonche**. Además, se escribe **misto-quente**, con guion." },
+      { t: "Um pão, dois pães: el plural en la padaria",
+        facil: "**pão** hace el plural en **-ães**: *um pão, dois pães*. Y cuando el nombre tiene dos o tres palabras, hay que ver **cuáles** cambian.",
+        tabla: { cab: ["Singular", "Plural"], pron: [0, 1], filas: [
+          ["o pão", "os pães"], ["o pão francês", "os pães franceses"], ["o pão de queijo", "os pães de queijo"], ["a broa de milho", "as broas de milho"],
+          ["o misto-quente", "os mistos-quentes"], ["o pãozinho", "os pãezinhos"]] },
+        porque: "Con **de** en el medio, solo cambia la **primera** palabra: *pães **de queijo***, igual que en español «panes de queso». Sin *de*, cambian las dos: *pães **franceses***, *mistos-**quentes***.",
+        ojo: "*pãozinho* (pancito) hace **pãezinhos**: primero el plural de *pão* (*pães*) y después el final *-zinhos*. En São Paulo, al pan francés le dicen justamente *pãozinho*." },
+      { t: "Cuánto quieres: cem gramas, um pacote, um pedaço",
+        facil: "En la padaria el jamón y el queso se piden **por gramos**; el pan, **por unidad** o por kilo; y el queque, por **pedazo**.",
+        tabla: { cab: ["Português", "Español (Perú)"], pron: [0], filas: [
+          ["cem gramas de presunto", "cien gramos de jamón"], ["duzentos gramas de queijo prato", "doscientos gramos de queso"], ["meio quilo de pão francês", "medio kilo de pan francés"],
+          ["seis pães franceses", "seis panes franceses"], ["um pacote de bisnaguinhas", "una bolsa de pancitos de leche"], ["um pedaço de bolo", "un pedazo de queque"],
+          ["uma fatia de bolo", "una tajada de queque"], ["um de cada", "uno de cada uno"]] },
+        ej: [["Me vê cem gramas de presunto e cem de queijo prato.", "Deme cien gramos de jamón y cien de queso."],
+             ["Quero um pacote de bisnaguinhas e um de pão de forma.", "Quiero una bolsa de pancitos de leche y una de pan de molde."],
+             ["Vou levar um pedaço de bolo de fubá para o meu pai.", "Voy a llevar un pedazo de queque de maíz para mi papá."]],
+        porque: "**grama** termina en -a, pero es **masculino**, como «el gramo»: *cem gramas*, *duzentos gramas* (no *duzentas*). *A grama*, en femenino, es el pasto.",
+        ojo: "En el Perú pedimos «un sol de pan». En Brasil el pan se pide por **unidad** (*seis pães*) o por **peso** (*meio quilo*)." },
+      { t: "Pedir un café: formal e informal",
+        facil: "Tu clase enseña cinco formas de pedir un café. Van de la más educada a la más relajada:",
+        tabla: { cab: ["Português", "Español (Perú)", "¿Cuándo?"], filas: [
+          ["Por favor, você poderia me trazer um café?", "Por favor, ¿podría traerme un café?", "formal"], ["Queria um café, por favor.", "Quisiera un café, por favor.", "formal"],
+          ["Eu quero um café.", "Quiero un café.", "informal"], ["Me vê um café.", "Deme un café.", "informal"], ["Um cafezinho!", "¡Un cafecito!", "con confianza"]] },
+        porque: "**Queria** aquí no habla del pasado: es la forma amable de pedir, como cuando en el Perú decimos «quería un café, por favor» o «quisiera». **poderia** = «podría». Y **me vê** (de *ver*) significa «deme».",
+        ojo: "En tu material dice *Ta com fome?* Se escribe **Tá com fome?**, con tilde (es *está* acortado), o completo: **Está com fome?**" },
+      { t: "Lo que dice el padeiro (y lo que respondes)",
+        facil: "Estas frases las vas a escuchar en cualquier padaria. Fíjate en los diminutivos **-inho / -inha**: son de cariño, como nuestro «calientito».",
+        tabla: { cab: ["Português", "Español (Perú)"], pron: [0], filas: [
+          ["O que a senhora vai querer?", "¿Qué va a llevar, señora?"], ["Mais alguma coisa?", "¿Algo más?"], ["Quer provar?", "¿Quiere probar?"],
+          ["Estão fresquinhos!", "¡Están fresquitos!"], ["Acabaram de sair do forno.", "Recién salieron del horno."], ["Bem quentinho, por favor.", "Bien calientito, por favor."],
+          ["Só isso, obrigado.", "Nada más, gracias."], ["Não precisa!", "¡No hace falta!"], ["Pode ser.", "Ya, está bien."], ["Quanto deu?", "¿Cuánto es? (¿cuánto salió?)"],
+          ["Deu quinze reais e quarenta.", "Salió quince reales con cuarenta."]] },
+        porque: "**acabar de** + verbo = «recién» + verbo: *Os pães acabaram de sair* = Los panes **recién** salieron (igual que «acaban de salir» en español). **Quanto deu?** viene de *dar*: «¿cuánto dio la cuenta?».",
+        ojo: "En tu diálogo dice *acabamos de **por** os pães no forno*. El verbo se escribe **pôr**, con acento, para no confundirlo con la preposición *por*." },
+      { t: "Diálogo: Rosa na padaria",
+        facil: "Rosa es peruana y vive en Belo Horizonte. Mira cómo usa todo lo anterior: pide por unidad y por gramos, prueba algo nuevo y paga.",
+        dialogo: [
+          ["Padeiro", "Bom dia! O que a senhora vai querer?", "¡Buenos días! ¿Qué va a llevar, señora?"],
+          ["Rosa", "Bom dia! Me vê seis pães franceses, por favor.", "¡Buenos días! Deme seis panes franceses, por favor."],
+          ["Padeiro", "Estão quentinhos, acabaram de sair do forno. Mais alguma coisa?", "Están calientitos, recién salieron del horno. ¿Algo más?"],
+          ["Rosa", "Sim, queria duzentos gramas de queijo prato.", "Sí, quisiera doscientos gramos de queso."],
+          ["Padeiro", "Fatiado?", "¿En tajadas?"],
+          ["Rosa", "Pode ser. E um pedaço de bolo de fubá.", "Ya, está bien. Y un pedazo de queque de maíz."],
+          ["Padeiro", "Quer provar o nosso pão de queijo? É mineiro de verdade!", "¿Quiere probar nuestro pan de queso? ¡Es de Minas de verdad!"],
+          ["Rosa", "Quero! Me vê dois. Quanto deu?", "¡Sí! Deme dos. ¿Cuánto es?"],
+          ["Padeiro", "Deu dezoito reais e cinquenta.", "Son dieciocho reales con cincuenta."],
+          ["Rosa", "Aqui está. Obrigada e bom dia!", "Aquí tiene. ¡Gracias y buen día!"]],
+        porque: "**Quero!** es un «sí»: en portugués se responde repitiendo el verbo. Y **mineiro** es de Minas Gerais, la tierra del pão de queijo (Belo Horizonte es su capital).",
+        ojo: "Rosa es mujer, por eso dice **obrigada**. Un hombre diría *obrigado*." },
+      { t: "Falsos amigos de la padaria",
+        facil: "Palabras que parecen español, pero en la padaria significan otra cosa:",
+        tabla: { cab: ["Português", "Significa", "Cuidado"], filas: [
+          ["a manteiga", "la mantequilla", "la manteca es *a banha*"], ["o presunto", "el jamón", "no es «presunto» (supuesto)"],
+          ["o bolo", "la torta, el queque", "no es una bola"], ["o pastel", "la empanada frita", "la torta de cumpleaños es *o bolo*"],
+          ["o biscoito · a bolacha", "la galleta", "el bizcochuelo es *o pão de ló*"], ["o lanche", "el sánguche, algo ligero", "nuestro lonche es *o café da tarde*"],
+          ["o salgado", "el bocadito salado (empanadita, etc.)", "también significa «salado»"], ["o doce", "el dulce", "*doze* (con z) es el número 12"]] },
+        porque: "El **pastel** brasileño es una masa fina frita, rellena de carne o queso, que se come en las ferias. Si quieres una torta, pide **um bolo**.",
+        ojo: "**fazer um lanche** = comer algo ligero. *Vamos fazer um lanche?* = ¿Comemos algo?" },
+      { t: "Você sabia? A padaria brasileira", extra: true,
+        facil: "En Brasil la padaria es un lugar para **quedarse**: mucha gente toma su desayuno en la barra antes de ir a trabajar.",
+        ej: [["O pão de queijo é de Minas Gerais e é feito com polvilho.", "El pan de queso es de Minas Gerais y se hace con almidón de yuca."],
+             ["Muitos brasileiros tomam café da manhã na padaria.", "Muchos brasileños toman desayuno en la panadería."],
+             ["O pão na chapa é pão francês com manteiga, tostado na chapa.", "El «pão na chapa» es pan francés con mantequilla, tostado en la plancha."],
+             ["O cafezinho é um café pequeno, forte e bem doce.", "El cafecito es un café pequeño, fuerte y bien dulce."],
+             ["Passa lá em casa para um café!", "¡Pasa por mi casa a tomar un café!"]],
+        porque: "El **polvilho** es almidón de yuca: por eso el pão de queijo no lleva trigo y queda elástico por dentro.",
+        ojo: "Invitar **para um café** es invitar a conversar, como nuestro «vamos por un cafecito». Y el *cafezinho* muchas veces se ofrece **gratis** en tiendas y oficinas." }
+    ],
+    resolver: {
+      p: "Para pedir en la padaria, tres preguntas:",
+      pasos: ["**Paso 1: ¿qué quieres?** Busca la palabra: jamón = **presunto**, mantequilla = **manteiga**, queque = **bolo**, pan de molde = **pão de forma**.",
+              "**Paso 2: ¿cuánto?** Pan por unidad (*um pão, dois **pães***), jamón y queso por **gramas** (masculino: *duzentos gramas*), queque por **pedaço**.",
+              "**Paso 3: ¿a quién le hablas?** Con respeto: **Queria...** o **Você poderia...?** Con confianza: **Me vê...** o **Eu quero...**"],
+      resueltos: [
+        { f: "Me vê quatro ___ franceses. (panes)", r: "pães", x: "Paso 2: *pão* en plural → **pães** (y *francês* → *franceses*).", es: "«Deme cuatro **panes** franceses.»" },
+        { f: "Quero duzentos ___ de presunto. (gramos)", r: "gramas", x: "Paso 2: «gramos» = **gramas**, y es masculino: *duzentos*.", es: "«Quiero doscientos **gramos** de jamón.»" },
+        { f: "Você passa ___ no meu pão? (mantequilla)", r: "manteiga", x: "Paso 1: ¡falso amigo! mantequilla = **manteiga**.", es: "«¿Me pones **mantequilla** en el pan?»" },
+        { f: "___ um café, por favor. (quisiera)", r: "Queria", x: "Paso 3: forma educada → **Queria** (como «quisiera»).", es: "«**Quisiera** un café, por favor.»" }],
+      consejos: ["**El truco:** con *de* en el medio solo cambia la primera palabra: *pães de queijo*. Sin *de*, cambian todas: *pães franceses*.",
+                 "**Resumen:** presunto = jamón · manteiga = mantequilla · bolo = queque · pastel = empanada frita · café da tarde = lonche · quer (no *quere*)."]
+    },
+    items: [
+      { pt: "a padaria", es: "la panadería" }, { pt: "o padeiro", es: "el panadero" }, { pt: "o pão francês", es: "el pan francés" }, { pt: "os pães", es: "los panes" },
+      { pt: "o pão de forma", es: "el pan de molde" }, { pt: "a bisnaguinha", es: "el pancito de leche" }, { pt: "a broa de milho", es: "el pan de maíz" },
+      { pt: "o pão de queijo", es: "el pan de queso" }, { pt: "o bolo de fubá", es: "el queque de maíz" }, { pt: "o pudim de pão", es: "el pudín de pan" },
+      { pt: "o queijo prato", es: "el queso amarillo (para sándwich)" }, { pt: "o presunto", es: "el jamón" }, { pt: "o misto-quente", es: "el sánguche mixto caliente" },
+      { pt: "a manteiga", es: "la mantequilla" }, { pt: "o adoçante", es: "el endulzante" }, { pt: "o açúcar", es: "el azúcar" }, { pt: "o cafezinho", es: "el cafecito" },
+      { pt: "o café da tarde", es: "el lonche" }, { pt: "o forno", es: "el horno" }, { pt: "o pacote", es: "el paquete, la bolsa" }, { pt: "o pedaço", es: "el pedazo" },
+      { pt: "a fatia", es: "la tajada" }, { pt: "quentinho", es: "calientito" }, { pt: "fresquinho", es: "fresquito" }, { pt: "Quanto deu?", es: "¿Cuánto salió?" },
+      { pt: "o pastel", es: "la empanada frita" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "Ela ___ um café com leite.", resp: ["quer"], pista: "querer",
+        explica: "*ela* → **quer**, sin -e al final (no *quere*).", espanol: "«Ella **quiere** un café con leche.»" },
+      { tipo: "completar", frase: "Eu ___ pão todo dia de manhã.", resp: ["compro"], pista: "comprar",
+        explica: "*eu* → **-o**: **compro**.", espanol: "«**Compro** pan todos los días en la mañana.»" },
+      { tipo: "completar", frase: "Nós ___ muito de pão de queijo.", resp: ["gostamos"], pista: "gostar",
+        explica: "*nós* → **-amos**: **gostamos** (y después, **de**).", espanol: "«Nos **gusta** mucho el pan de queso.»" },
+      { tipo: "completar", frase: "Me vê seis ___ franceses, por favor.", resp: ["pães"], pista: "panes",
+        explica: "*pão* → plural **pães**.", espanol: "«Deme seis **panes** franceses, por favor.»" },
+      { tipo: "completar", frase: "Quero cem ___ de presunto.", resp: ["gramas"], pista: "gramos",
+        explica: "«gramos» = **gramas** (masculino: *cem, duzentos gramas*).", espanol: "«Quiero cien **gramos** de jamón.»" },
+      { tipo: "completar", frase: "Um ___ de bolo de fubá, por favor.", resp: ["pedaço"], pista: "pedazo",
+        explica: "pedazo = **pedaço** (con ç).", espanol: "«Un **pedazo** de queque de maíz, por favor.»" },
+      { tipo: "completar", frase: "Você passa ___ no pão?", resp: ["manteiga"], pista: "mantequilla",
+        explica: "¡Falso amigo! mantequilla = **manteiga**.", espanol: "«¿Le pones **mantequilla** al pan?»" },
+      { tipo: "completar", frase: "Eu não uso açúcar, prefiro ___.", resp: ["adoçante"], pista: "endulzante",
+        explica: "endulzante = **adoçante** (de *doce*, dulce).", espanol: "«No uso azúcar, prefiero **endulzante**.»" },
+      { tipo: "completar", frase: "Os pães acabaram de sair do ___.", resp: ["forno"], pista: "horno",
+        explica: "horno = **forno**.", espanol: "«Los panes recién salieron del **horno**.»" },
+      { tipo: "completar", frase: "___ um café, por favor.", resp: [["Queria", "Gostaria de"]], pista: "quisiera (formal)",
+        explica: "La forma educada de pedir: **Queria** (también *Gostaria de*).", espanol: "«**Quisiera** un café, por favor.»" },
+      { tipo: "completar", frase: "Às cinco a gente toma o café da ___.", resp: ["tarde"], pista: "el lonche",
+        explica: "Nuestro lonche = **o café da tarde**. (El desayuno es *o café da manhã*.)", espanol: "«A las cinco tomamos **lonche**.»" },
+      { tipo: "marcar", frase: "«el jamón» se dice:", opciones: ["o presunto", "o jamão", "o suposto"], resp: 0, oir: "o presunto",
+        explica: "jamón = **presunto**. ¡Falso amigo!", espanol: "«el jamón» → *o presunto*" },
+      { tipo: "marcar", frase: "*Você quer um café?* — Respuesta corta para decir que sí:", opciones: ["Quero!", "Quer!", "Quiero!"], resp: 0, oir: "Quero!",
+        explica: "Se responde repitiendo el verbo con *eu*: **Quero!**", espanol: "«¡Sí, quiero!» → *Quero!*" },
+      { tipo: "marcar", frase: "*um pastel* en Brasil es:", opciones: ["una empanada frita", "una torta de cumpleaños", "un pastel de acelga"], resp: 0, oir: "um pastel",
+        explica: "El **pastel** brasileño es una empanada de masa fina, frita. La torta es **o bolo**.", espanol: "«una empanada frita» → *um pastel*" },
+      { tipo: "marcar", frase: "El plural de *pão de queijo* es:", opciones: ["pães de queijo", "pães de queijos", "pãos de queijo"], resp: 0, oir: "pães de queijo",
+        explica: "Con **de** en el medio, solo cambia la primera palabra: **pães** de queijo.", espanol: "«panes de queso» → *pães de queijo*" },
+      { tipo: "marcar", frase: "En la padaria, *Queria um café, por favor* significa:", opciones: ["Quisiera un café, por favor.", "Querré un café, por favor.", "Quiero mucho el café."], resp: 0,
+        oir: "Queria um café, por favor.", explica: "Al pedir, **queria** es la forma educada, como «quisiera».", espanol: "«Quisiera un café» → *Queria um café.*" },
+      { tipo: "marcar", frase: "*Me vê um pão de forma* significa:", opciones: ["Deme un pan de molde.", "Míreme el pan de molde.", "Me ve con pan de molde."], resp: 0,
+        oir: "Me vê um pão de forma.", explica: "Al pedir, **me vê** = «deme».", espanol: "«Deme un pan de molde» → *Me vê um pão de forma.*" },
+      { tipo: "marcar", frase: "*Os pães acabaram de sair* significa:", opciones: ["Los panes recién salieron.", "Los panes se acabaron.", "Los panes no salieron."], resp: 0,
+        oir: "Os pães acabaram de sair.", explica: "**acabar de** + verbo = «recién» (acabar de hacer algo).", espanol: "«Los panes recién salieron» → *Os pães acabaram de sair.*" },
+      { tipo: "marcar", frase: "«el queque de maíz» se dice:", opciones: ["o bolo de fubá", "o pastel de milho", "a bola de milho"], resp: 0, oir: "o bolo de fubá",
+        explica: "queque = **bolo** · harina de maíz = **fubá**.", espanol: "«el queque de maíz» → *o bolo de fubá*" },
+      { tipo: "marcar", frase: "*Quanto deu?* (al pagar) significa:", opciones: ["¿Cuánto es?", "¿Cuánto me diste?", "¿Cuánto das tú?"], resp: 0, oir: "Quanto deu?",
+        explica: "Al pagar, **Quanto deu?** = ¿cuánto es?, ¿cuánto salió la cuenta? (de *dar*).", espanol: "«¿Cuánto es?» → *Quanto deu?*" },
+      { tipo: "marcar", frase: "«doscientos gramos» se dice:", opciones: ["duzentos gramas", "duzentas gramas", "duzentos gramos"], resp: 0, oir: "duzentos gramas",
+        explica: "**grama** es masculino: **duzentos** gramas.", espanol: "«doscientos gramos» → *duzentos gramas*" }
+    ]
+  },
+  {
+    id: "familia", grupo: "curso", icono: "👨‍👩‍👧", titulo: "A família: pai, mãe, avô, avó, sogra, enteado...",
+    intro: "Para hablar de tu familia: los parientes de tu clase (de los papás a los suegros y los hijastros), la trampa de avô y avó, namorado y noivo, los posesivos con la familia y palabras de cariño como saudade.",
+    apuntes: [
+      { t: "A família de perto",
+        facil: "Casi todas las palabras se parecen al español. Aprende también el **plural**, porque se usa mucho: *os pais*, *os filhos*, *os irmãos*.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["a família", "la familia"], ["o pai · a mãe", "el papá · la mamá"], ["os pais", "los papás (padre y madre)"], ["o filho · a filha", "el hijo · la hija"],
+          ["os filhos", "los hijos"], ["o irmão · a irmã", "el hermano · la hermana"], ["os irmãos · as irmãs", "los hermanos · las hermanas"],
+          ["o marido · o esposo", "el esposo"], ["a esposa · a mulher", "la esposa"], ["o avô · a avó", "el abuelo · la abuela"], ["os avós", "los abuelos"],
+          ["o neto · a neta", "el nieto · la nieta"], ["os netos", "los nietos"]] },
+        porque: "Igual que en español, el **masculino plural** junta a hombres y mujeres: *os filhos* = hijos e hijas · *os irmãos* = hermanos y hermanas · *os pais* = papá y mamá.",
+        ojo: "**pais** (los papás) y **país** (el país) solo se diferencian por la tilde: *Meus pais moram no meu país* = Mis papás viven en mi país." },
+      { t: "Avô o avó: la tilde cambia todo",
+        facil: "**avô** (con **^**) es el abuelo y **avó** (con **´**) es la abuela. La tilde te dice cómo abrir la boca: **^** = boca más cerrada, como la *o* del español; **´** = boca bien abierta, como cuando dices «¡oh!».",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["o avô", "el abuelo"], ["a avó", "la abuela"], ["os avós", "los abuelos (él y ella)"], ["o vô · a vó", "el abue · la abue"],
+          ["o vovô · a vovó", "el abuelito · la abuelita"], ["o bisavô · a bisavó", "el bisabuelo · la bisabuela"]] },
+        porque: "Curioso: el plural de la pareja de abuelos se escribe **avós**, con la tilde de la abuela: *Os meus avós moram em Minas* = Mis abuelos (él y ella) viven en Minas.",
+        ojo: "**vô** y **vó** aparecen en tu material: así les dicen los nietos a sus abuelos, como nuestro «abue». Con cariño: *vovô* y *vovó*." },
+      { t: "Tíos, primos, suegros y cuñados",
+        facil: "La familia de más lejos. Las que más cuestan son **genro** y **nora** (yerno y nuera), porque no se parecen al español.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["o tio · a tia", "el tío · la tía"], ["o primo · a prima", "el primo · la prima"], ["o sobrinho · a sobrinha", "el sobrino · la sobrina"],
+          ["o cunhado · a cunhada", "el cuñado · la cuñada"], ["o sogro · a sogra", "el suegro · la suegra"], ["o genro · a nora", "el yerno · la nuera"],
+          ["o padrinho · a madrinha", "el padrino · la madrina"], ["o parente · os parentes", "el pariente · los parientes"]] },
+        porque: "La **nh** suena como nuestra **ñ**: *sobrinho* se dice «sobriño» y *madrinha*, «madriña». Y **cunhado** es «cuñado» con *nh* en vez de *ñ*.",
+        ojo: "Tu lista dice *Parente → Parientes*. Es **o parente** = el pariente, y **os parentes** = los parientes. ¡No confundas *parentes* (parientes) con *pais* (papás)!" },
+      { t: "Família nova: madrasta, padrasto, enteado",
+        facil: "Para las familias que se vuelven a formar. Fíjate: **madrasta** y **padrasto** tienen una *r* menos que en español.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["a madrasta", "la madrastra"], ["o padrasto · os padrastos", "el padrastro · los padrastros"], ["o enteado · a enteada", "el hijastro · la hijastra"],
+          ["o meio-irmão · a meia-irmã", "el medio hermano · la media hermana"], ["o filho único · a filha única", "el hijo único · la hija única"]] },
+        ej: [["O meu padrasto é muito legal.", "Mi padrastro es muy buena gente."], ["Ela tem dois enteados.", "Ella tiene dos hijastros."], ["Sou filha única.", "Soy hija única."]],
+        porque: "Español madras**tra** → portugués madras**ta**; padras**tro** → padras**to**. Y **enteado** (hijastro) no se parece nada: hay que memorizarlo.",
+        ojo: "**legal** en Brasil es «chévere» o «buena gente»: *O meu padrasto é legal* = Mi padrastro es buena gente." },
+      { t: "Namorado, noivo, marido: ¿en qué etapa están?",
+        facil: "Esta es una trampa para peruanos: en Brasil, **namorado** es el enamorado y **noivo** es el que ya se va a casar.",
+        tabla: { cab: ["Português", "Español (Perú)"], pron: [0], filas: [
+          ["o namorado · a namorada", "el enamorado · la enamorada"], ["namorar", "estar de enamorados"], ["o noivo · a noiva", "el novio · la novia (comprometidos, o en la boda)"],
+          ["ficar noivo", "comprometerse"], ["o marido · a esposa", "el esposo · la esposa"], ["solteiro · solteira", "soltero · soltera"], ["casado · casada", "casado · casada"],
+          ["divorciado · divorciada", "divorciado · divorciada"], ["viúvo · viúva", "viudo · viuda"]] },
+        ej: [["A minha irmã tem namorado.", "Mi hermana tiene enamorado."], ["Eles ficaram noivos em dezembro.", "Se comprometieron en diciembre."],
+             ["Ela é casada com um brasileiro.", "Ella está casada con un brasileño."]],
+        porque: "En el Perú «mi novio» y «mi enamorado» son casi lo mismo. En Brasil no: **noivo** es solo cuando ya hay compromiso o boda. Y se dice **casado com** (no «casado a»).",
+        ojo: "**mulher** es «mujer», pero *a minha mulher* es **mi esposa**. Para él se dice *o meu marido*." },
+      { t: "Posesivos con la familia",
+        facil: "Con la familia usas los posesivos todo el tiempo. Recuerda: concuerdan con el **pariente**, no con quien habla: un hombre dice *minha mãe* y una mujer dice *meu pai*.",
+        tabla: { cab: ["Persona", "Posesivo", "Ejemplo"], filas: [
+          ["eu", "meu(s) · minha(s)", "**minha** mãe · **meus** avós"], ["você", "seu(s) · sua(s) · de você", "**sua** irmã · a irmã **de você**"],
+          ["ele · ela", "dele · dela", "o pai **dele** · a filha **dela**"], ["nós", "nosso(s) · nossa(s)", "**nossa** família · **nossos** filhos"],
+          ["vocês", "seu(s) · sua(s) · de vocês", "a casa **de vocês**"], ["eles · elas", "deles · delas", "os netos **deles**"], ["tu", "teu(s) · tua(s)", "**teu** irmão · **tuas** primas"]] },
+        ej: [["Minha mãe se chama Rosa e meu pai se chama Jorge.", "Mi mamá se llama Rosa y mi papá se llama Jorge."], ["Meus avós moram no interior.", "Mis abuelos viven en provincia."],
+             ["A esposa dele é brasileira.", "La esposa de él es brasileña."], ["Nossa família é grande.", "Nuestra familia es grande."]],
+        porque: "En tu clase, *Sinto muito **sua** falta* queda confuso: ¿extraña a la persona a quien le escribe o a otra? Con **dele / dela** no hay duda: *Sinto muita falta **dela*** = La extraño mucho (a ella).",
+        ojo: "**no interior** = en provincia, fuera de la capital: *Meus avós moram no interior de Minas*." },
+      { t: "Saudade y otras palabras de cariño",
+        facil: "Palabras de tu material para hablar de la familia con cariño. La más famosa es **saudade**: extrañar a alguien que quieres.",
+        tabla: { cab: ["Português", "Español (Perú)"], pron: [0], filas: [
+          ["ter saudade de · estar com saudade de", "extrañar a"], ["sentir falta de", "extrañar, echar de menos"], ["Que saudade!", "¡Cómo te extraño! · ¡Qué nostalgia!"],
+          ["o mano · a mana", "el hermano · la hermana (de cariño)"], ["tomara que...", "ojalá que..."], ["meigo · meiga", "tierno · tierna, dulce"],
+          ["o jeitinho", "la manera, la maña"], ["o carinho", "el cariño"]] },
+        ej: [["Tenho muita saudade da minha avó.", "Extraño mucho a mi abuela."], ["Estou com saudade de você!", "¡Te extraño!"], ["Sinto falta dos meus pais.", "Extraño a mis papás."],
+             ["Tomara que o meu irmão venha no Natal.", "Ojalá que mi hermano venga en Navidad."], ["A minha sobrinha é muito meiga.", "Mi sobrina es muy tierna."]],
+        porque: "**saudade** siempre lleva **de**: *saudade **da** minha avó* (de + a), *saudade **de** você*. Y **tomara que** funciona como «ojalá que»: pide el verbo en subjuntivo (*venha* = venga).",
+        ojo: "**jeitinho** es *jeito* (manera) + -inho. El famoso *jeitinho brasileiro* es la maña para resolver cualquier problema." },
+      { t: "Preguntar y contar sobre tu familia",
+        facil: "Las preguntas más comunes sobre la familia y cómo responderlas:",
+        tabla: { cab: ["Português", "Español (Perú)"], pron: [0], filas: [
+          ["Você tem irmãos?", "¿Tienes hermanos?"], ["Tenho dois irmãos e uma irmã.", "Tengo dos hermanos y una hermana."], ["Não tenho irmãos, sou filho único.", "No tengo hermanos, soy hijo único."],
+          ["Quantos filhos vocês têm?", "¿Cuántos hijos tienen?"], ["Com quem você mora?", "¿Con quién vives?"], ["Moro com os meus pais.", "Vivo con mis papás."],
+          ["Você é casado?", "¿Eres casado?"], ["Meus pais estão casados há quarenta anos.", "Mis papás llevan cuarenta años casados."]] },
+        porque: "**há** + tiempo con un verbo en presente = «**llevar** + tiempo»: *Estão casados **há** 40 anos* = **Llevan** 40 años casados.",
+        ojo: "La traducción de tu material dice «están casados **hace** 40 años». En el Perú suena mejor «**llevan** 40 años casados». Y *sítio* no es «hacienda»: es una **casa de campo** o **chacra**. La hacienda grande es *a fazenda*." },
+      { t: "Minha família: un texto modelo", extra: true,
+        facil: "Un texto como el de José en tu clase, pero de una familia peruana. Fíjate en los posesivos y en los verbos en presente.",
+        ej: [["Meu nome é Lucía e tenho trinta anos.", "Me llamo Lucía y tengo treinta años."],
+             ["Moro em Lima com o meu marido, Jorge, e a nossa filha, Sofia.", "Vivo en Lima con mi esposo, Jorge, y nuestra hija, Sofía."],
+             ["Meus pais moram em Cusco e estão casados há trinta e cinco anos.", "Mis papás viven en Cusco y llevan treinta y cinco años casados."],
+             ["Tenho uma irmã mais velha, a Carmen, que é casada com um brasileiro.", "Tengo una hermana mayor, Carmen, que está casada con un brasileño."],
+             ["Eles moram em Recife e têm dois filhos, os meus sobrinhos Pedro e Bia.", "Viven en Recife y tienen dos hijos, mis sobrinos Pedro y Bia."],
+             ["Nas férias, vamos todos para a chácara dos meus sogros.", "En las vacaciones vamos todos a la chacra de mis suegros."],
+             ["Tenho muita saudade da minha irmã!", "¡Extraño mucho a mi hermana!"]],
+        porque: "**mais velha** = mayor (de edad) y **mais nova** = menor: *a minha irmã mais velha* = mi hermana mayor.",
+        ojo: "**a chácara** es casi nuestra palabra: una casa de campo con terreno, ¡una chacra!" }
+    ],
+    resolver: {
+      p: "Para los ejercicios de familia, piensa **el parentesco en español** y después fíjate en el **género**:",
+      pasos: ["**Paso 1:** resuelve el parentesco en español (la madre de mi esposo = mi **suegra**).",
+              "**Paso 2:** tradúcelo con cuidado: abuela = **avó** (´), abuelo = **avô** (^), yerno = **genro**, nuera = **nora**, hijastro = **enteado**.",
+              "**Paso 3:** el posesivo concuerda con el **pariente**: masculino → **meu / nosso**, femenino → **minha / nossa**; para *ele / ela*, **dele / dela** después."],
+      resueltos: [
+        { f: "A mãe da minha mãe é a minha ___.", r: "avó",
+          x: "Paso 1: la madre de mi madre = mi **abuela**. Paso 2: abuela = **avó**, con ´ (*avô*, con ^, es el abuelo).", es: "«La madre de mi madre es mi **abuela**.»" },
+        { f: "O marido da minha filha é o meu ___.", r: "genro",
+          x: "Paso 1: el esposo de mi hija = mi **yerno**. Paso 2: yerno = **genro**.", es: "«El esposo de mi hija es mi **yerno**.»" },
+        { f: "___ mãe se chama Rosa. (eu)", r: "Minha",
+          x: "Paso 3: *mãe* es **femenino** → **Minha**, ¡aunque lo diga un hombre!", es: "«**Mi** mamá se llama Rosa.»" },
+        { f: "O filho da minha esposa (não é meu filho) é o meu ___.", r: "enteado",
+          x: "Paso 1: el hijo de mi esposa que no es mío = mi **hijastro**. Paso 2: hijastro = **enteado**.", es: "«El hijo de mi esposa (no es mi hijo) es mi **hijastro**.»" }],
+      consejos: ["**El truco final:** el plural masculino junta a todos: *os pais* (papá y mamá), *os avós* (abuelo y abuela), *os filhos* (hijos e hijas).",
+                 "**Resumen:** avô = abuelo · avó = abuela · genro = yerno · nora = nuera · enteado = hijastro · namorado = enamorado · noivo = novio (comprometido) · parentes = parientes."]
+    },
+    items: [
+      { pt: "a mãe", es: "la mamá" }, { pt: "o pai", es: "el papá" }, { pt: "os pais", es: "los papás (padre y madre)" }, { pt: "o filho", es: "el hijo" },
+      { pt: "a filha", es: "la hija" }, { pt: "o irmão", es: "el hermano" }, { pt: "a irmã", es: "la hermana" }, { pt: "o avô", es: "el abuelo" },
+      { pt: "a avó", es: "la abuela" }, { pt: "os avós", es: "los abuelos" }, { pt: "o neto", es: "el nieto" }, { pt: "a neta", es: "la nieta" },
+      { pt: "o tio", es: "el tío" }, { pt: "a tia", es: "la tía" }, { pt: "o primo", es: "el primo" }, { pt: "a sobrinha", es: "la sobrina" },
+      { pt: "o cunhado", es: "el cuñado" }, { pt: "a sogra", es: "la suegra" }, { pt: "o genro", es: "el yerno" }, { pt: "a nora", es: "la nuera" },
+      { pt: "o enteado", es: "el hijastro" }, { pt: "a madrasta", es: "la madrastra" }, { pt: "o padrasto", es: "el padrastro" }, { pt: "o marido", es: "el esposo" },
+      { pt: "a esposa", es: "la esposa" }, { pt: "o namorado", es: "el enamorado" }, { pt: "o noivo", es: "el novio (comprometido)" }, { pt: "os parentes", es: "los parientes" },
+      { pt: "a saudade", es: "la nostalgia (extrañar)" }, { pt: "tomara que", es: "ojalá que" }, { pt: "meiga", es: "tierna, dulce" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "A mãe da minha mãe é a minha ___.", resp: ["avó"],
+        explica: "La madre de mi madre = mi **abuela** → **avó** (´, o abierta).", espanol: "«La madre de mi madre es mi **abuela**.»" },
+      { tipo: "completar", frase: "O irmão do meu pai é o meu ___.", resp: ["tio"],
+        explica: "El hermano de mi padre = mi **tío** → **tio** (sin tilde).", espanol: "«El hermano de mi padre es mi **tío**.»" },
+      { tipo: "completar", frase: "A filha do meu irmão é a minha ___.", resp: ["sobrinha"],
+        explica: "La hija de mi hermano = mi **sobrina** → **sobrinha** (nh = ñ).", espanol: "«La hija de mi hermano es mi **sobrina**.»" },
+      { tipo: "completar", frase: "A mãe do meu marido é a minha ___.", resp: ["sogra"],
+        explica: "La madre de mi esposo = mi **suegra** → **sogra**.", espanol: "«La madre de mi esposo es mi **suegra**.»" },
+      { tipo: "completar", frase: "A esposa do meu filho é a minha ___.", resp: ["nora"],
+        explica: "La esposa de mi hijo = mi **nuera** → **nora**.", espanol: "«La esposa de mi hijo es mi **nuera**.»" },
+      { tipo: "completar", frase: "O marido da minha irmã é o meu ___.", resp: ["cunhado"],
+        explica: "El esposo de mi hermana = mi **cuñado** → **cunhado** (nh = ñ).", espanol: "«El esposo de mi hermana es mi **cuñado**.»" },
+      { tipo: "completar", frase: "___ mãe se chama Rosa.", resp: ["Minha"], pista: "mi (eu)",
+        explica: "*mãe* es **femenino** → **Minha** (aunque lo diga un hombre).", espanol: "«**Mi** mamá se llama Rosa.»" },
+      { tipo: "completar", frase: "___ avós moram em Cusco.", resp: ["Meus"], pista: "mis (eu)",
+        explica: "*avós* es masculino plural (abuelo y abuela) → **Meus**.", espanol: "«**Mis** abuelos viven en Cusco.»" },
+      { tipo: "completar", frase: "A esposa ___ é brasileira.", resp: ["dele"], pista: "de él",
+        explica: "de + ele = **dele**, después del sustantivo.", espanol: "«La esposa **de él** es brasileña.»" },
+      { tipo: "completar", frase: "Tenho muita ___ da minha avó.", resp: ["saudade"], pista: "extrañar",
+        explica: "extrañar = **ter saudade de**.", espanol: "«**Extraño** mucho a mi abuela.»" },
+      { tipo: "completar", frase: "Meus pais estão casados ___ trinta anos.", resp: ["há"], pista: "llevan... (tiempo)",
+        explica: "**há** + tiempo = «llevan», «desde hace».", espanol: "«Mis papás **llevan** treinta años casados.»" },
+      { tipo: "marcar", frase: "¿Cuál significa **abuela**?", opciones: ["avó", "avô", "avós"], resp: 0, oir: "avó",
+        explica: "**avó** (´, o abierta) = abuela · **avô** (^) = abuelo · **avós** = abuelos.", espanol: "«la abuela» → *a avó*" },
+      { tipo: "marcar", frase: "*os meus pais* son:", opciones: ["mi papá y mi mamá", "mis países", "mis parientes"], resp: 0, oir: "os meus pais",
+        explica: "**os pais** = papá y mamá. *País* (con tilde) es el país; los parientes son *os parentes*.", espanol: "«mis papás» → *os meus pais*" },
+      { tipo: "marcar", frase: "«mi enamorado» se dice:", opciones: ["o meu namorado", "o meu noivo", "o meu enamorado"], resp: 0, oir: "o meu namorado",
+        explica: "enamorado = **namorado**. *noivo* es el novio comprometido (o el de la boda).", espanol: "«mi enamorado» → *o meu namorado*" },
+      { tipo: "marcar", frase: "*A minha mulher é professora* significa:", opciones: ["Mi esposa es profesora.", "Mi mamá es profesora.", "Mi hija es profesora."], resp: 0,
+        oir: "A minha mulher é professora.", explica: "**a minha mulher** = mi esposa.", espanol: "«Mi esposa es profesora» → *A minha mulher é professora.*" },
+      { tipo: "marcar", frase: "«el hijastro» se dice:", opciones: ["o enteado", "o filhastro", "o padrasto"], resp: 0, oir: "o enteado",
+        explica: "hijastro = **enteado**. *padrasto* es el padrastro.", espanol: "«el hijastro» → *o enteado*" },
+      { tipo: "marcar", frase: "«la madrastra» se dice:", opciones: ["a madrasta", "a madrastra", "a madrinha"], resp: 0, oir: "a madrasta",
+        explica: "**madrasta**, con una *r* menos que en español. *madrinha* es la madrina.", espanol: "«la madrastra» → *a madrasta*" },
+      { tipo: "marcar", frase: "*Tomara que a vovó venha!* significa:", opciones: ["¡Ojalá que venga la abuelita!", "¡Toma, que viene la abuelita!", "¡La abuelita ya vino!"], resp: 0,
+        oir: "Tomara que a vovó venha!", explica: "**tomara que** = ojalá que (+ subjuntivo: *venha*).", espanol: "«¡Ojalá que venga la abuelita!» → *Tomara que a vovó venha!*" },
+      { tipo: "marcar", frase: "*Sou filho único* significa:", opciones: ["No tengo hermanos.", "Soy el hijo mayor.", "Soy el único que vino."], resp: 0, oir: "Sou filho único.",
+        explica: "**filho único** = hijo único: no tiene hermanos.", espanol: "«Soy hijo único» → *Sou filho único.*" },
+      { tipo: "marcar", frase: "«mi hermana mayor» se dice:", opciones: ["a minha irmã mais velha", "a minha irmã mais nova", "a minha prima mais velha"], resp: 0,
+        oir: "a minha irmã mais velha", explica: "mayor (de edad) = **mais velha**. *mais nova* = menor.", espanol: "«mi hermana mayor» → *a minha irmã mais velha*" }
+    ]
+  },
+  {
+    id: "redes", grupo: "curso", icono: "📱", titulo: "Redes sociais: o meu perfil (informações pessoais)",
+    intro: "Tu clase usa el perfil de Tiago en una red social para repasar las informações pessoais y el presente. Aquí aprendes los datos de un perfil (cidade natal, idade, lazer...), a escribir tu «Sobre mim» con verbos en presente, y las palabras de las redes: curtir, compartilhar, seguir, marcar.",
+    apuntes: [
+      { t: "O perfil: as informações básicas",
+        facil: "Un perfil es como una ficha con tus datos. Estos son los campos del perfil de Tiago y los más comunes en cualquier red:",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["o nome · o sobrenome", "el nombre · el apellido"], ["a cidade natal", "la ciudad natal (donde naciste)"], ["a idade", "la edad"],
+          ["a data de nascimento", "la fecha de nacimiento"], ["o aniversário", "el cumpleaños"], ["o estado civil", "el estado civil"], ["os idiomas", "los idiomas"],
+          ["a profissão", "la profesión"], ["a educação · a formação", "la educación · los estudios"], ["o lazer", "el tiempo libre, la diversión"],
+          ["os esportes", "los deportes"], ["o time favorito", "el equipo favorito"], ["sobre mim", "sobre mí"]] },
+        porque: "**aniversário** es el **cumpleaños** (y también el aniversario de bodas): *Feliz aniversário!* = ¡Feliz cumpleaños! Y **o lazer** es todo lo que haces para divertirte: música, libros, películas, juegos.",
+        ojo: "**sobrenome** es el apellido. ¡*Apelido* es el apodo! Y en *Fortaleza – CE*, **CE** es el estado (Ceará): en Brasil los estados se escriben con dos letras, como SP (São Paulo) o RJ (Rio de Janeiro)." },
+      { t: "Preguntas para llenar el perfil",
+        facil: "Los mismos datos, en forma de pregunta. Así te los van a preguntar en una conversación:",
+        tabla: { cab: ["Português", "Español (Perú)"], pron: [0], filas: [
+          ["Qual é a sua cidade natal?", "¿Cuál es tu ciudad natal?"], ["Onde você nasceu?", "¿Dónde naciste?"], ["Quantos anos você tem?", "¿Cuántos años tienes?"],
+          ["Quando é o seu aniversário?", "¿Cuándo es tu cumpleaños?"], ["Qual é o seu estado civil?", "¿Cuál es tu estado civil?"], ["Que idiomas você fala?", "¿Qué idiomas hablas?"],
+          ["O que você faz no seu tempo livre?", "¿Qué haces en tu tiempo libre?"], ["Para que time você torce?", "¿De qué equipo eres hincha?"]] },
+        porque: "La edad va con **ter**, como en español: *Tenho vinte e oito anos*. Nunca *sou vinte e oito*.",
+        ojo: "**Onde você nasceu?** usa el pasado de *nascer* (nacer), con **sc**: *Nasci em Arequipa* = Nací en Arequipa." },
+      { t: "Sobre mim: todo en presente",
+        facil: "Tu clase pregunta qué tienen en común las palabras de Tiago: *sou, jogo, moro, trabalho, gosto, costumo, assisto*. La respuesta: todas son verbos en **presente** con **eu**, y casi todas terminan en **-o**.",
+        tabla: { cab: ["Tiago escribe", "Verbo", "Español"], filas: [
+          ["Sou cearense.", "ser", "Soy cearense (del Ceará)."], ["Jogo futebol com meus amigos.", "jogar", "Juego fútbol con mis amigos."],
+          ["Moro em Fortaleza.", "morar", "Vivo en Fortaleza."], ["Trabalho na Petrobras.", "trabalhar", "Trabajo en Petrobras."],
+          ["Gosto de ouvir música.", "gostar", "Me gusta escuchar música."], ["Não costumo ver televisão.", "costumar", "No suelo ver televisión."],
+          ["Só assisto a filmes de ação.", "assistir", "Solo veo películas de acción."]] },
+        porque: "Con **eu**, el presente regular termina en **-o** en los tres grupos: trabalh**o**, com**o**, assist**o**. Por eso escribir un «Sobre mim» es tan fácil. La excepción es *ser*: **sou**.",
+        ojo: "Tu material escribe *Petrobrás*, con tilde. Hoy la empresa se escribe **Petrobras**, sin tilde." },
+      { t: "El presente de tu clase: TRABALHAR, COMER, ASSISTIR",
+        facil: "Los tres grupos de verbos regulares, con la tabla de tu clase. Fíjate en **a gente** y en **tu**:",
+        tabla: { cab: ["", "TRABALHAR", "COMER", "ASSISTIR"], filas: [
+          ["eu", "trabalho", "como", "assisto"], ["você / ele / ela", "trabalha", "come", "assiste"], ["a gente", "trabalha", "come", "assiste"],
+          ["nós", "trabalhamos", "comemos", "assistimos"], ["vocês / eles / elas", "trabalham", "comem", "assistem"], ["tu", "trabalhas", "comes", "assistes"]] },
+        porque: "Es casi igual que en español: **-AR** → -o, -a, -amos, -am · **-ER** → -o, -e, -emos, -em · **-IR** → -o, -e, -imos, -em. Lo que cambia es el final de «ellos»: trabaj**an**, com**en** → *trabalh**am**, com**em***.",
+        ojo: "**a gente** (= nosotros) se conjuga como **ele**: *a gente trabalha*, nunca *a gente trabalhamos*." },
+      { t: "Los auxiliares: SER, ESTAR, TER",
+        facil: "Tu clase dice que los verbos irregulares cambian en la raíz o en la terminación. Los tres más importantes, con su tabla:",
+        tabla: { cab: ["", "SER", "ESTAR", "TER"], filas: [
+          ["eu", "sou", "estou", "tenho"], ["você / ele / ela / a gente", "é", "está", "tem"], ["nós", "somos", "estamos", "temos"],
+          ["vocês / eles / elas", "são", "estão", "têm"], ["tu", "és", "estás", "tens"]] },
+        porque: "**tem** (él tiene) y **têm** (ellos tienen) suenan casi igual: el **^** marca el plural. Lo ves con calma en la lección **Pronombres + SER, ESTAR y TER**.",
+        ojo: "Con **tu** la forma termina en **-s**: *és, estás, tens*, como en español «eres, estás, tienes»." },
+      { t: "Palabras del perfil de Tiago",
+        facil: "Las palabras que más cuestan del texto de tu clase, con ejemplos para ti:",
+        tabla: { cab: ["Português", "Español (Perú)"], pron: [0], filas: [
+          ["cearense", "del Ceará (como «arequipeño»)"], ["o torcedor · a torcedora", "el hincha · la hincha"], ["torcer para", "ser hincha de"], ["costumar + verbo", "soler + verbo"],
+          ["assistir a", "ver (una película, un partido)"], ["o noticiário", "el noticiero"], ["o filme de ficção científica", "la película de ciencia ficción"],
+          ["o baralho", "las cartas, la baraja"], ["o xadrez", "el ajedrez"], ["o forró", "el forró (baile del Nordeste)"], ["a MPB", "la música popular brasileña"]] },
+        ej: [["Sou torcedor do Flamengo.", "Soy hincha del Flamengo."], ["Eu torço para a seleção peruana.", "Soy hincha de la selección peruana."],
+             ["Não costumo acordar cedo aos domingos.", "No suelo despertarme temprano los domingos."], ["Assisto ao noticiário todas as noites.", "Veo el noticiero todas las noches."],
+             ["Nos fins de semana jogo xadrez com o meu avô.", "Los fines de semana juego ajedrez con mi abuelo."]],
+        porque: "**assistir a** es «ver» un espectáculo: *assistir a um filme*, *assistir **ao** jogo* (a + o). Al hablar, casi todos quitan el *a*: *assistir um filme*. ¡Y no es «asistir»! Solo *assistir **à** aula* es asistir a clase.",
+        ojo: "**torcer** es «torcer», pero en el fútbol es **hinchar**: *Para que time você torce?* = ¿De qué equipo eres hincha?" },
+      { t: "As redes sociais: curtir, seguir, compartilhar",
+        facil: "Las palabras de Instagram, Facebook o TikTok en portugués. Muchas vienen del inglés, igual que en el Perú:",
+        tabla: { cab: ["Português", "Español (Perú)"], pron: [0], filas: [
+          ["a rede social · as redes sociais", "la red social · las redes sociales"], ["o perfil · a foto de perfil", "el perfil · la foto de perfil"],
+          ["postar · a postagem", "publicar · la publicación"], ["curtir · a curtida", "dar like · el like"], ["comentar · o comentário", "comentar · el comentario"],
+          ["compartilhar", "compartir"], ["seguir · o seguidor", "seguir · el seguidor"], ["marcar", "etiquetar"], ["mandar mensagem", "mandar mensaje"],
+          ["o zap", "el WhatsApp"], ["tirar print", "tomar captura de pantalla"], ["a senha", "la contraseña"], ["excluir", "eliminar, borrar"]] },
+        ej: [["Curti a sua foto!", "¡Le di like a tu foto!"], ["Me marca na foto?", "¿Me etiquetas en la foto?"], ["Ela tem mil seguidores.", "Ella tiene mil seguidores."],
+             ["Me chama no zap!", "¡Escríbeme al WhatsApp!"], ["Esqueci a minha senha.", "Olvidé mi contraseña."]],
+        porque: "**curtir** también es «disfrutar»: *Curti muito a festa!* = ¡Disfruté mucho la fiesta! Y **compartilhar** tiene una sílaba más que «compartir».",
+        ojo: "En los mensajes, los brasileños escriben **kkkk** o **rsrs** (de *risos*, risas) para reírse: es nuestro «jajaja»." },
+      { t: "Escribe tu «Sobre mim»",
+        facil: "Un modelo de un peruano, en el mismo orden que Tiago: de dónde eres → dónde vives → trabajo → idiomas → gustos y costumbres.",
+        ej: [["Sou peruano, de Arequipa, mas moro em Lima.", "Soy peruano, de Arequipa, pero vivo en Lima."], ["Tenho vinte e nove anos e sou solteiro.", "Tengo veintinueve años y soy soltero."],
+             ["Sou engenheiro e trabalho numa empresa de mineração.", "Soy ingeniero y trabajo en una empresa minera."], ["Falo espanhol e estou aprendendo português.", "Hablo español y estoy aprendiendo portugués."],
+             ["Gosto de cozinhar e costumo correr aos domingos.", "Me gusta cocinar y suelo correr los domingos."], ["Não costumo ver televisão, só assisto a séries.", "No suelo ver televisión, solo veo series."],
+             ["Torço para a seleção peruana.", "Soy hincha de la selección peruana."]],
+        porque: "Todo va con **eu** y en presente. Solo *estou aprendendo* es distinto: es *estar* + gerúndio, para algo que estás haciendo estos días.",
+        ojo: "Se dice **sou engenheiro**, sin *um*: la profesión va sin artículo, igual que en español." }
+    ],
+    resolver: {
+      p: "Para escribir o completar un perfil, tres pasos:",
+      pasos: ["**Paso 1: ¿qué dato es?** ciudad natal = **cidade natal** · edad = **idade** · apellido = **sobrenome** · tiempo libre = **lazer**.",
+              "**Paso 2: ¿quién habla?** Si hablas de ti, el verbo va con **eu** y casi siempre termina en **-o**: *moro, trabalho, assisto* (pero *sou*).",
+              "**Paso 3: ¿el verbo pide algo?** *gostar **de***, *torcer **para***, *assistir **a***, *costumar* + verbo entero."],
+      resueltos: [
+        { f: "Eu ___ em Lima. (morar)", r: "moro", x: "Paso 2: *eu* → **-o**: **moro**.", es: "«**Vivo** en Lima.»" },
+        { f: "Não ___ ver televisão. (costumar)", r: "costumo", x: "Pasos 2 y 3: *eu* → **costumo** + verbo entero (*ver*).", es: "«No **suelo** ver televisión.»" },
+        { f: "Eu torço ___ o Flamengo.", r: "para", x: "Paso 3: ser hincha de un equipo = **torcer para**.", es: "«Soy hincha **del** Flamengo.»" },
+        { f: "A gente ___ muito. (trabalhar)", r: "trabalha", x: "Paso 2: *a gente* va como *ele* → **trabalha**.", es: "«Nosotros **trabajamos** mucho.»" }],
+      consejos: ["**El truco:** *sobrenome* = apellido · *apelido* = apodo · *aniversário* = cumpleaños.",
+                 "**Resumen:** eu trabalh**o**, com**o**, assist**o** · a gente trabalh**a** · tu trabalha**s** · curtir = dar like · compartilhar = compartir · marcar = etiquetar."]
+    },
+    items: [
+      { pt: "a rede social", es: "la red social" }, { pt: "o perfil", es: "el perfil" }, { pt: "a cidade natal", es: "la ciudad natal" }, { pt: "a idade", es: "la edad" },
+      { pt: "o sobrenome", es: "el apellido" }, { pt: "o aniversário", es: "el cumpleaños" }, { pt: "o estado civil", es: "el estado civil" }, { pt: "o lazer", es: "el tiempo libre, la diversión" },
+      { pt: "o time", es: "el equipo (de fútbol)" }, { pt: "o torcedor", es: "el hincha" }, { pt: "torcer para", es: "ser hincha de" }, { pt: "costumar", es: "soler" },
+      { pt: "assistir a", es: "ver (una película, un partido)" }, { pt: "o noticiário", es: "el noticiero" }, { pt: "o baralho", es: "las cartas, la baraja" },
+      { pt: "o xadrez", es: "el ajedrez" }, { pt: "postar", es: "publicar" }, { pt: "curtir", es: "dar like, disfrutar" }, { pt: "compartilhar", es: "compartir" },
+      { pt: "o seguidor", es: "el seguidor" }, { pt: "marcar", es: "etiquetar" }, { pt: "a senha", es: "la contraseña" }, { pt: "excluir", es: "eliminar, borrar" },
+      { pt: "tirar print", es: "tomar captura de pantalla" }, { pt: "o zap", es: "el WhatsApp" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "Eu ___ em Fortaleza.", resp: ["moro"], pista: "morar", explica: "*eu* → **-o**: **moro**.", espanol: "«**Vivo** en Fortaleza.»" },
+      { tipo: "completar", frase: "Eu ___ engenheiro.", resp: ["sou"], pista: "ser", explica: "*ser* con *eu* → **sou** (irregular).", espanol: "«**Soy** ingeniero.»" },
+      { tipo: "completar", frase: "Ela ___ na Petrobras.", resp: ["trabalha"], pista: "trabalhar", explica: "*ela* → **-a**: **trabalha**.", espanol: "«Ella **trabaja** en Petrobras.»" },
+      { tipo: "completar", frase: "Nós ___ a filmes de ação.", resp: ["assistimos"], pista: "assistir", explica: "*nós* + verbo en -IR → **-imos**: **assistimos**.", espanol: "«**Vemos** películas de acción.»" },
+      { tipo: "completar", frase: "Eles ___ muito peixe.", resp: ["comem"], pista: "comer", explica: "*eles* + -ER → **-em**: **comem**.", espanol: "«Ellos **comen** mucho pescado.»" },
+      { tipo: "completar", frase: "A gente ___ em casa hoje.", resp: ["está"], pista: "estar", explica: "*a gente* va como *ele* → **está**.", espanol: "«**Estamos** en casa hoy.»" },
+      { tipo: "completar", frase: "Eles ___ dois filhos.", resp: ["têm"], pista: "ter", explica: "*eles* → **têm**, con ^ (*ele tem*, sin ^).", espanol: "«Ellos **tienen** dos hijos.»" },
+      { tipo: "completar", frase: "Tu ___ de Lima?", resp: ["és"], pista: "ser", explica: "*tu* → **és**, con tilde (como «eres»).", espanol: "«¿**Eres** de Lima?»" },
+      { tipo: "completar", frase: "Não ___ ver televisão.", resp: ["costumo"], pista: "soler (eu)", explica: "«no suelo» = **não costumo** + verbo entero.", espanol: "«No **suelo** ver televisión.»" },
+      { tipo: "completar", frase: "Para que time você ___? — Para o Flamengo.", resp: ["torce"], pista: "ser hincha", explica: "ser hincha = **torcer para** → *você* **torce**.", espanol: "«¿De qué equipo **eres hincha**? — Del Flamengo.»" },
+      { tipo: "completar", frase: "Qual é o seu ___? — Silva.", resp: ["sobrenome"], pista: "apellido", explica: "apellido = **sobrenome**. *Apelido* es el apodo.", espanol: "«¿Cuál es tu **apellido**? — Silva.»" },
+      { tipo: "completar", frase: "Esqueci a minha ___ do Instagram.", resp: ["senha"], pista: "contraseña", explica: "contraseña = **senha**.", espanol: "«Olvidé mi **contraseña** de Instagram.»" },
+      { tipo: "marcar", frase: "*a cidade natal* es:", opciones: ["la ciudad donde naciste", "la ciudad de Navidad", "la ciudad donde vives"], resp: 0, oir: "a cidade natal",
+        explica: "**natal** = donde naciste (y *o Natal*, con mayúscula, es la Navidad).", espanol: "«la ciudad natal» → *a cidade natal*" },
+      { tipo: "marcar", frase: "«¿Cuándo es tu cumpleaños?» se dice:", opciones: ["Quando é o seu aniversário?", "Quando é o seu cumpleanos?", "Quando é o seu natal?"], resp: 0,
+        oir: "Quando é o seu aniversário?", explica: "cumpleaños = **aniversário**.", espanol: "«¿Cuándo es tu cumpleaños?» → *Quando é o seu aniversário?*" },
+      { tipo: "marcar", frase: "*curtir uma foto* es:", opciones: ["darle like a una foto", "cortar una foto", "curar una foto"], resp: 0, oir: "curtir uma foto",
+        explica: "**curtir** = dar like (y también «disfrutar»).", espanol: "«darle like a una foto» → *curtir uma foto*" },
+      { tipo: "marcar", frase: "«¿Me etiquetas en la foto?» se dice:", opciones: ["Me marca na foto?", "Me curte na foto?", "Me segue na foto?"], resp: 0, oir: "Me marca na foto?",
+        explica: "etiquetar (en una red) = **marcar**.", espanol: "«¿Me etiquetas en la foto?» → *Me marca na foto?*" },
+      { tipo: "marcar", frase: "*Assisto ao noticiário* significa:", opciones: ["Veo el noticiero.", "Trabajo en el noticiero.", "Ayudo en el noticiero."], resp: 0, oir: "Assisto ao noticiário.",
+        explica: "**assistir a** = ver un programa, una película, un partido.", espanol: "«Veo el noticiero» → *Assisto ao noticiário.*" },
+      { tipo: "marcar", frase: "*Sou cearense* quiere decir que Tiago es:", opciones: ["del Ceará", "de Cerro de Pasco", "cervecero"], resp: 0, oir: "Sou cearense.",
+        explica: "**cearense** = del estado del Ceará (Nordeste de Brasil), como «arequipeño» es de Arequipa.", espanol: "«Soy del Ceará» → *Sou cearense.*" },
+      { tipo: "marcar", frase: "*a gente* se conjuga como:", opciones: ["ele (a gente trabalha)", "nós (a gente trabalhamos)", "eles (a gente trabalham)"], resp: 0,
+        explica: "**a gente** = nosotros, pero el verbo va como **ele**: *a gente trabalha*.", espanol: "«nosotros trabajamos» → *a gente trabalha*" },
+      { tipo: "marcar", frase: "«¡Escríbeme al WhatsApp!» se dice:", opciones: ["Me chama no zap!", "Me chama na zap!", "Me chamo no zap!"], resp: 0, oir: "Me chama no zap!",
+        explica: "En Brasil al WhatsApp le dicen **o zap**. *Me chama* = escríbeme, háblame (*Me chamo* es «me llamo»).", espanol: "«¡Escríbeme al WhatsApp!» → *Me chama no zap!*" }
+    ]
+  },
+  {
+    id: "datas", grupo: "curso", icono: "🎉", titulo: "Datas comemorativas: Natal, São João, Dia das Mães...",
+    intro: "Las fechas especiales de Brasil (el calendario de tu clase) comparadas con las del Perú, y cómo decir una fecha en portugués: no dia 7 de setembro, em junho, no segundo domingo de maio. Con las frases para felicitar en cada fiesta.",
+    apuntes: [
+      { t: "Cómo decir una fecha",
+        facil: "Tres reglas: el día va con **no dia**, el mes con **de**, y el día 1 se dice **primeiro**.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["no dia 7 de setembro", "el 7 de septiembre"], ["em setembro", "en septiembre"], ["em 1º de janeiro (primeiro de janeiro)", "el primero de enero"],
+          ["no segundo domingo de maio", "el segundo domingo de mayo"], ["no Natal · na Páscoa · no Carnaval", "en Navidad · en Pascua · en Carnaval"],
+          ["Quando é o Natal? — É no dia 25 de dezembro.", "¿Cuándo es Navidad? — Es el 25 de diciembre."]] },
+        porque: "Solo el día **1** es ordinal: *1º de maio* se lee **primeiro** de maio. Los demás días van con el número normal: *dois de novembro*, *vinte e cinco de dezembro*.",
+        ojo: "Los **meses** van sin artículo (*em junho*), pero las **fiestas** lo llevan: *no Natal*, *na Páscoa*, *no Dia das Mães*." },
+      { t: "As datas comemorativas do Brasil",
+        facil: "El calendario de tu clase. Los días con ⭐ son **feriados nacionales**: no se trabaja en todo el país.",
+        tabla: { cab: ["Data", "Comemoração", "Español"], filas: [
+          ["1º de janeiro ⭐", "Ano-Novo", "Año Nuevo"], ["2 de fevereiro", "Dia de Iemanjá e de Nossa Senhora dos Navegantes", "Día de Yemayá y de la Virgen de los Navegantes"],
+          ["fevereiro ou março", "Carnaval", "Carnaval"], ["8 de março", "Dia Internacional da Mulher", "Día Internacional de la Mujer"],
+          ["19 de abril", "Dia dos Povos Indígenas", "Día de los Pueblos Indígenas"], ["21 de abril ⭐", "Tiradentes", "Tiradentes (mártir de la independencia)"],
+          ["1º de maio ⭐", "Dia do Trabalho", "Día del Trabajo"], ["2º domingo de maio", "Dia das Mães", "Día de la Madre"], ["12 de junho", "Dia dos Namorados", "Día de los Enamorados"],
+          ["13, 24 e 29 de junho", "Santo Antônio, São João e São Pedro", "San Antonio, San Juan y San Pedro"], ["20 de julho", "Dia do Amigo", "Día del Amigo"],
+          ["2º domingo de agosto", "Dia dos Pais", "Día del Padre"], ["22 de agosto", "Dia do Folclore", "Día del Folclore"], ["7 de setembro ⭐", "Dia da Independência", "Día de la Independencia"],
+          ["12 de outubro ⭐", "Nossa Senhora Aparecida e Dia das Crianças", "Virgen de Aparecida y Día del Niño"], ["15 de outubro", "Dia dos Professores", "Día del Maestro"],
+          ["2 de novembro ⭐", "Finados", "Día de los Difuntos"], ["15 de novembro ⭐", "Proclamação da República", "Proclamación de la República"],
+          ["20 de novembro ⭐", "Dia da Consciência Negra", "Día de la Conciencia Negra"], ["25 de dezembro ⭐", "Natal", "Navidad"]] },
+        porque: "**Nossa Senhora Aparecida** es la **padroeira** (la patrona) de Brasil. Y el Carnaval no es feriado oficial en todo el país, pero casi nadie trabaja.",
+        ojo: "Tu material dice **Dia do Índio**. Desde 2022 el nombre oficial es **Dia dos Povos Indígenas**. Y el **Dia da Consciência Negra** es feriado nacional desde 2024." },
+      { t: "Brasil y Perú: la misma fiesta, otra fecha",
+        facil: "Muchas fiestas existen en los dos países, pero no caen el mismo día. ¡Cuidado si tienes amigos brasileños!",
+        tabla: { cab: ["Fiesta", "Brasil", "Perú"], filas: [
+          ["Día de la Madre", "2º domingo de maio", "2.º domingo de mayo (¡igual!)"], ["Día del Padre", "2º domingo de agosto", "3.er domingo de junio"],
+          ["Día de los Enamorados", "12 de junho", "14 de febrero"], ["Día del Niño", "12 de outubro", "2.º domingo de abril"], ["Día del Maestro", "15 de outubro", "6 de julio"],
+          ["Independencia", "7 de setembro (1822)", "28 de julio (1821)"], ["San Juan", "24 de junho (festa junina)", "24 de junio (fiesta en la selva)"],
+          ["San Pedro y San Pablo", "29 de junho (festa junina)", "29 de junio (feriado)"], ["Los difuntos", "2 de novembro (feriado)", "1 de noviembre, Todos los Santos (feriado)"]] },
+        porque: "En Brasil el Día de los Enamorados es el **12 de junio**, la víspera de **Santo Antônio**, el santo casamentero. ¡El 14 de febrero allá casi no se celebra!",
+        ojo: "**Dia das Mães** y **Dia dos Pais** llevan el artículo en plural (*das, dos*): es el día de **las** madres y de **los** padres." },
+      { t: "As festas juninas",
+        facil: "En junio Brasil celebra a **Santo Antônio, São João y São Pedro** con las *festas juninas*: fogatas, bailes y mucha comida de maíz. Son enormes sobre todo en el **Nordeste**.",
+        tabla: { cab: ["Português", "Español (Perú)"], pron: [0], filas: [
+          ["a festa junina · o arraial", "la fiesta de junio"], ["a fogueira", "la fogata"], ["a quadrilha", "el baile en grupo de la fiesta"], ["o milho verde", "el choclo"],
+          ["a pamonha", "la humita"], ["a canjica", "el dulce de maíz blanco con leche"], ["o quentão", "el calientito (bebida caliente)"], ["a roupa caipira", "la ropa de campesino"]] },
+        ej: [["Vamos à festa junina da escola?", "¿Vamos a la fiesta de junio del colegio?"], ["Adoro pamonha e milho verde!", "¡Me encantan la humita y el choclo!"],
+             ["Em Campina Grande, o São João dura o mês inteiro.", "En Campina Grande, la fiesta de San Juan dura todo el mes."]],
+        porque: "La **pamonha** es casi nuestra **humita**: masa de choclo cocida dentro de la panca. Y el **quentão** es una bebida caliente con cachaça y kion, como nuestro calientito.",
+        ojo: "**junina** viene de *junho*: las fiestas de junio. Las que se hacen en julio se llaman *festas julinas*." },
+      { t: "Para felicitar",
+        facil: "Lo que se dice en cada fecha. Ojo: **Parabéns!** sirve para casi todo lo bueno.",
+        tabla: { cab: ["Português", "Español (Perú)"], pron: [0], filas: [
+          ["Feliz Natal!", "¡Feliz Navidad!"], ["Feliz Ano-Novo!", "¡Feliz Año Nuevo!"], ["Boas festas!", "¡Felices fiestas!"], ["Feliz aniversário! · Parabéns!", "¡Feliz cumpleaños!"],
+          ["Feliz Dia das Mães!", "¡Feliz Día de la Madre!"], ["Feliz Páscoa!", "¡Felices Pascuas!"], ["Bom feriado!", "¡Buen feriado!"], ["Bom Carnaval!", "¡Feliz Carnaval!"]] },
+        ej: [["Parabéns pela formatura!", "¡Felicitaciones por tu graduación!"], ["Hoje é o meu aniversário!", "¡Hoy es mi cumpleaños!"], ["Vamos emendar o feriado?", "¿Hacemos puente?"]],
+        porque: "**Parabéns!** es «¡felicidades!»: para cumpleaños, graduaciones, un trabajo nuevo... Y *parabéns **pela** formatura* = felicidades **por** la graduación (por + a = pela).",
+        ojo: "**o feriado** es el día feriado; **as férias** son las vacaciones. Y **emendar o feriado** es «hacer puente»: no trabajar el día que queda entre el feriado y el fin de semana." },
+      { t: "Fechas especiales en tu vida", extra: true,
+        facil: "Tu libro pregunta qué fechas son especiales para ti. Estas palabras te ayudan a responder:",
+        tabla: { cab: ["Português", "Español (Perú)"], pron: [0], filas: [
+          ["o aniversário de namoro", "el aniversario de enamorados"], ["o aniversário de casamento", "el aniversario de bodas"], ["a formatura", "la graduación"],
+          ["o batizado", "el bautizo"], ["as bodas de prata · de ouro", "las bodas de plata · de oro"], ["comemorar", "celebrar"], ["a véspera", "la víspera"]] },
+        ej: [["A data mais especial para mim é o aniversário de casamento dos meus pais.", "La fecha más especial para mí es el aniversario de bodas de mis papás."],
+             ["A minha formatura foi em dezembro.", "Mi graduación fue en diciembre."], ["No Peru, a data mais importante é a Independência, no dia 28 de julho.", "En el Perú, la fecha más importante es la Independencia, el 28 de julio."],
+             ["Na véspera de Natal, a minha família come peru e panetone.", "En Nochebuena, mi familia come pavo y panetón."]],
+        porque: "**comemorar** es el verbo para celebrar una fecha: *Comemoramos o Natal com a família*. Por eso se llaman **datas comemorativas**.",
+        ojo: "¡Cuidado!: **o Peru** es nuestro país, pero **o peru** (con minúscula) es el **pavo**. ¡En Navidad los brasileños también comen peru!" }
+    ],
+    resolver: {
+      p: "Para las preguntas de fechas, tres pasos:",
+      pasos: ["**Paso 1: ¿día, mes o fiesta?** día → **no dia** 7 · mes → **em** setembro · fiesta → **no** Natal, **na** Páscoa.",
+              "**Paso 2: ¿es el día 1?** Entonces va **primeiro** (1º): *primeiro de maio*. Los demás, con el número normal.",
+              "**Paso 3: ¿Brasil o Perú?** Algunas fiestas cambian de fecha: el Día del Padre, del Niño, del Maestro, de los Enamorados y la Independencia."],
+      resueltos: [
+        { f: "O Natal é ___ dia 25 de dezembro.", r: "no", x: "Paso 1: con el día → **no dia** (em + o).", es: "«La Navidad es **el** 25 de diciembre.»" },
+        { f: "O Carnaval é ___ fevereiro ou março.", r: "em", x: "Paso 1: con el mes → **em**, sin artículo.", es: "«El Carnaval es **en** febrero o marzo.»" },
+        { f: "O Dia do Trabalho é no dia ___ de maio.", r: "primeiro", x: "Paso 2: el día 1 → **primeiro** (1º).", es: "«El Día del Trabajo es el **primero** de mayo.»" },
+        { f: "No Brasil, o Dia dos Namorados é no dia 12 de ___.", r: "junho", x: "Paso 3: en Brasil no es en febrero: es el **12 de junho**, víspera de Santo Antônio.", es: "«En Brasil, el Día de los Enamorados es el 12 de **junio**.»" }],
+      consejos: ["**El truco:** feriado = día libre · férias = vacaciones · Parabéns! = ¡felicidades!",
+                 "**Resumen:** no dia 7 · em setembro · no Natal · 1º = primeiro · Dia das Mães (2º domingo de maio) · Dia dos Pais (2º domingo de agosto)."]
+    },
+    items: [
+      { pt: "o Natal", es: "la Navidad" }, { pt: "o Ano-Novo", es: "el Año Nuevo" }, { pt: "a Páscoa", es: "la Pascua" }, { pt: "o Carnaval", es: "el Carnaval" },
+      { pt: "o Dia das Mães", es: "el Día de la Madre" }, { pt: "o Dia dos Pais", es: "el Día del Padre" }, { pt: "o Dia dos Namorados", es: "el Día de los Enamorados" },
+      { pt: "o Dia das Crianças", es: "el Día del Niño" }, { pt: "o Dia dos Professores", es: "el Día del Maestro" }, { pt: "Finados", es: "el Día de los Difuntos" },
+      { pt: "o feriado", es: "el feriado" }, { pt: "as férias", es: "las vacaciones" }, { pt: "emendar o feriado", es: "hacer puente" }, { pt: "comemorar", es: "celebrar" },
+      { pt: "a data comemorativa", es: "la fecha festiva" }, { pt: "Parabéns!", es: "¡Felicidades!" }, { pt: "a formatura", es: "la graduación" },
+      { pt: "a festa junina", es: "la fiesta de junio" }, { pt: "a fogueira", es: "la fogata" }, { pt: "a pamonha", es: "la humita" }, { pt: "o milho verde", es: "el choclo" },
+      { pt: "a padroeira", es: "la patrona" }, { pt: "a véspera", es: "la víspera" }, { pt: "o peru", es: "el pavo" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "O Natal é no dia vinte e cinco de ___.", resp: ["dezembro"], pista: "diciembre", explica: "diciembre = **dezembro**.", espanol: "«La Navidad es el veinticinco de **diciembre**.»" },
+      { tipo: "completar", frase: "A Independência do Brasil é no dia sete de ___.", resp: ["setembro"], pista: "septiembre", explica: "septiembre = **setembro** (sin *p*).", espanol: "«La Independencia de Brasil es el siete de **septiembre**.»" },
+      { tipo: "completar", frase: "O Ano-Novo é no dia ___ de janeiro.", resp: ["primeiro"], pista: "1º", explica: "El día 1 se dice **primeiro** (1º).", espanol: "«El Año Nuevo es el **primero** de enero.»" },
+      { tipo: "completar", frase: "O Carnaval geralmente é ___ fevereiro.", resp: ["em"], pista: "en", explica: "Con el mes → **em**, sin artículo.", espanol: "«El Carnaval generalmente es **en** febrero.»" },
+      { tipo: "completar", frase: "Vou viajar ___ Páscoa.", resp: ["na"], pista: "en la", explica: "Las fiestas llevan artículo: *a Páscoa* → em + a = **na**.", espanol: "«Voy a viajar **en** Semana Santa.»" },
+      { tipo: "completar", frase: "No Brasil, o Dia dos ___ é no dia 12 de junho.", resp: ["Namorados"], pista: "enamorados", explica: "Día de los Enamorados = **Dia dos Namorados** (12 de junio, no 14 de febrero).", espanol: "«En Brasil, el Día de los **Enamorados** es el 12 de junio.»" },
+      { tipo: "completar", frase: "O Dia das ___ é no segundo domingo de maio.", resp: ["Mães"], pista: "madres", explica: "**Dia das Mães** = Día de la Madre (el mismo domingo que en el Perú).", espanol: "«El Día de la **Madre** es el segundo domingo de mayo.»" },
+      { tipo: "completar", frase: "Hoje é o seu aniversário? ___!", resp: ["Parabéns"], pista: "¡felicidades!", explica: "¡Felicidades! = **Parabéns!**", espanol: "«¿Hoy es tu cumpleaños? ¡**Felicidades**!»" },
+      { tipo: "completar", frase: "Na festa junina, a gente come ___ e milho verde.", resp: ["pamonha"], pista: "humita", explica: "humita = **pamonha**.", espanol: "«En la fiesta de junio comemos **humita** y choclo.»" },
+      { tipo: "completar", frase: "Segunda-feira é ___: não tem aula.", resp: ["feriado"], pista: "día feriado", explica: "feriado = **feriado**. (Las vacaciones son *as férias*.)", espanol: "«El lunes es **feriado**: no hay clases.»" },
+      { tipo: "completar", frase: "Nós ___ o Natal com toda a família.", resp: ["comemoramos"], pista: "celebrar (comemorar)", explica: "celebrar una fecha = **comemorar** → *nós* **comemoramos**.", espanol: "«**Celebramos** la Navidad con toda la familia.»" },
+      { tipo: "marcar", frase: "*o feriado* es:", opciones: ["el día feriado", "las vacaciones", "la feria"], resp: 0, oir: "o feriado",
+        explica: "**feriado** = día libre. Las vacaciones son **as férias**; la feria es **a feira**.", espanol: "«el feriado» → *o feriado*" },
+      { tipo: "marcar", frase: "En Brasil, el Día del Padre es:", opciones: ["el segundo domingo de agosto", "el tercer domingo de junio", "el 19 de marzo"], resp: 0,
+        explica: "En Brasil, **Dia dos Pais** = 2º domingo de agosto. En el Perú es el tercer domingo de junio.", espanol: "«el segundo domingo de agosto» → *no segundo domingo de agosto*" },
+      { tipo: "marcar", frase: "En Brasil, el Día del Niño (*Dia das Crianças*) es:", opciones: ["el 12 de octubre", "el segundo domingo de abril", "el 1 de junio"], resp: 0,
+        explica: "**Dia das Crianças** = 12 de outubro, el mismo día de Nossa Senhora Aparecida.", espanol: "«el 12 de octubre» → *no dia 12 de outubro*" },
+      { tipo: "marcar", frase: "*Vamos emendar o feriado?* significa:", opciones: ["¿Hacemos puente?", "¿Arreglamos el feriado?", "¿Cancelamos el feriado?"], resp: 0, oir: "Vamos emendar o feriado?",
+        explica: "**emendar o feriado** = hacer puente (juntar el feriado con el fin de semana).", espanol: "«¿Hacemos puente?» → *Vamos emendar o feriado?*" },
+      { tipo: "marcar", frase: "*Finados* (2 de novembro) es:", opciones: ["el Día de los Difuntos", "el Día de los Finalistas", "el fin de año"], resp: 0, oir: "Finados",
+        explica: "**Finados** = los difuntos: ese día se visita a los familiares en el cementerio.", espanol: "«el Día de los Difuntos» → *Finados*" },
+      { tipo: "marcar", frase: "«¡Feliz Navidad!» se dice:", opciones: ["Feliz Natal!", "Feliz Navidade!", "Feliz Natividade!"], resp: 0, oir: "Feliz Natal!",
+        explica: "Navidad = **Natal**.", espanol: "«¡Feliz Navidad!» → *Feliz Natal!*" },
+      { tipo: "marcar", frase: "*o peru* (con minúscula) es:", opciones: ["el pavo", "el Perú", "la pera"], resp: 0, oir: "o peru",
+        explica: "**o peru** = el pavo. Nuestro país es **o Peru**, con mayúscula.", espanol: "«el pavo» → *o peru*" },
+      { tipo: "marcar", frase: "La patrona de Brasil es:", opciones: ["Nossa Senhora Aparecida", "Santa Rosa de Lima", "Iemanjá"], resp: 0,
+        explica: "La **padroeira do Brasil** es **Nossa Senhora Aparecida** (12 de outubro).", espanol: "«la patrona de Brasil» → *a padroeira do Brasil*" },
+      { tipo: "marcar", frase: "Se dice *Dia dos Pais* (con **dos**) porque:", opciones: ["es el día de **los** padres (de + os)", "es un error: se dice *Dia do Pai*", "*dos* es el número 2"], resp: 0,
+        explica: "**dos** = de + os: el día **de los** padres. Igual *Dia **das** Mães* (de + as).", espanol: "«el Día del Padre» → *o Dia dos Pais*" }
     ]
   },
 
@@ -7201,48 +7772,6 @@ const LECCIONES = [
     ]
   },
   {
-    id: "familia", grupo: "extra", icono: "👨‍👩‍👧", titulo: "Familia",
-    intro: "Útil para responder 'Quem mora com você?'. Ojo con las tildes: avô (abuelo) y avó (abuela).",
-    apuntes: [
-      { t: "Posesivos",
-        tabla: { cab: ["", "Masculino", "Femenino"], filas: [["mi", "meu", "minha"], ["tu / su (de você)", "seu", "sua"], ["nuestro", "nosso", "nossa"]] },
-        ej: [["meu pai", "mi padre"], ["minha mãe", "mi madre"], ["Eu moro com a minha família.", "Vivo con mi familia."]],
-        porque: "El posesivo concuerda con la **cosa poseída**, no con el dueño: un hombre dice *minha mãe* porque *mãe* es femenino." }
-    ],
-    items: [
-      { pt: "mãe", es: "madre" }, { pt: "pai", es: "padre" }, { pt: "irmão", es: "hermano" }, { pt: "irmã", es: "hermana" },
-      { pt: "filho", es: "hijo" }, { pt: "filha", es: "hija" }, { pt: "avô", es: "abuelo" }, { pt: "avó", es: "abuela" },
-      { pt: "tio", es: "tío" }, { pt: "tia", es: "tía" }, { pt: "primo", es: "primo" }, { pt: "marido", es: "esposo" },
-      { pt: "esposa", es: "esposa" }, { pt: "namorado", es: "novio / enamorado" }
-    ],
-    resolver: {
-      p: "Para los ejercicios de familia, piensa **el parentesco en español** y luego fíjate en el **género**:",
-      pasos: ["**Paso 1:** resuelve el parentesco en español (la madre de mi madre = mi **abuela**).",
-              "**Paso 2:** tradúcelo (abuela = *avó*, tío = *tio*...).",
-              "**Paso 3:** el posesivo concuerda con la **persona de la familia**: masculino → **meu**, femenino → **minha**."],
-      resueltos: [
-        { f: "A mãe da minha mãe é a minha ___.", r: "avó",
-          x: "Paso 1: la madre de mi madre = mi **abuela**. Paso 2: abuela = **avó** (con ó abierta; *avô* con ô cerrada es abuelo)." },
-        { f: "___ mãe se chama Rosa.", r: "Minha",
-          x: "Paso 3: *mãe* es **femenino** → **minha**. ¡Aunque lo diga un hombre! El posesivo concuerda con *mãe*, no con quien habla." }],
-      consejos: ["**Resumen:** meu / minha (mi) · seu / sua (tu, su) · nosso / nossa (nuestro). Concuerdan con la cosa o persona poseída."]
-    },
-    ejercicios: [
-      { tipo: "completar", frase: "A mãe da minha mãe é a minha ___.", resp: ["avó"],
-        explica: "La madre de mi madre = mi **abuela** → **avó** (ó abierta)." },
-      { tipo: "completar", frase: "O irmão do meu pai é o meu ___.", resp: ["tio"],
-        explica: "El hermano de mi padre = mi **tío** → **tio** (igual que en español, sin tilde)." },
-      { tipo: "completar", frase: "___ mãe se chama Rosa.", resp: ["minha"], pista: "mi (femenino)",
-        explica: "*mãe* es **femenino** → **minha** (mi)." },
-      { tipo: "completar", frase: "___ irmão é alto.", resp: ["meu"], pista: "mi (masculino)",
-        explica: "*irmão* es **masculino** → **meu** (mi)." },
-      { tipo: "marcar", frase: "¿Cuál significa **abuela**?", opciones: ["avô", "avó"], resp: 1,
-        explica: "**avó** (ó abierta, acento agudo) = abuela · **avô** (ô cerrada) = abuelo." },
-      { tipo: "marcar", frase: "A filha da minha tia é a minha ___.", opciones: ["prima", "irmã", "sobrinha"], resp: 0,
-        explica: "La hija de mi tía = mi **prima** → **prima** (igual que en español)." }
-    ]
-  },
-  {
     id: "comida", grupo: "extra", icono: "🍽️", titulo: "Comida",
     intro: "El 'arroz com feijão' (arroz con frejoles) es la base de la comida brasileña.",
     apuntes: [
@@ -7353,7 +7882,10 @@ const CLASES = [
   { nivel: "Básico 1", dia: 3,
     temas: ["Projeto comida típica brasileira", "Pronomes possessivos", "Estudo de verbos", "Estudo de verbos 2",
             "Palavras interrogativas", "Atividade – filme Minhocas", "Pergunta de conversação 2"],
-    lecciones: ["posesivos", "verbostu", "interrogativas", "verbosreg"] },
+    lecciones: ["posesivos", "verbostu", "interrogativas"] },
+  { nivel: "Básico 1", dia: 4,
+    temas: ["Vocabulário de padaria em Português", "A família", "Redes sociais / informações pessoais", "Exame final", "Conhecendo o Brasil!"],
+    lecciones: ["padaria", "familia", "redes", "datas", "passatempos", "verbosreg"] },
   { nivel: "Básico 2", dia: 1,
     temas: ["A Fábula da Corrupção", "Os números em português", "Diálogo em dupla – Vamos praticar os números", "As horas",
             "Pronomes reflexivos", "Pronomes reflexivos / Desafio em duplas"],
@@ -9569,15 +10101,15 @@ function genTiempo() {
 }
 // Posesivos: [sustantivo, género, número, español]
 const COSAS_POSESIVO = [
-  ["carro", "m", "s", "carro"], ["casa", "f", "s", "casa"], ["livros", "m", "p", "libros"], ["canetas", "f", "p", "lapiceros"],
+  ["carro", "m", "s", "carro"], ["casa", "f", "s", "casa"], ["livros", "m", "p", "libros"], ["canetas", "f", "p", "lapiceros", "m"],
   ["nome", "m", "s", "nombre"], ["mãe", "f", "s", "mamá"], ["pai", "m", "s", "papá"], ["amigos", "m", "p", "amigos"],
   ["irmãs", "f", "p", "hermanas"], ["caderno", "m", "s", "cuaderno"], ["bolsa", "f", "s", "cartera"], ["filhos", "m", "p", "hijos"],
-  ["aula", "f", "s", "clase"], ["computadores", "m", "p", "computadoras"], ["havaianas", "f", "p", "sandalias"], ["professor", "m", "s", "profesor"]
+  ["aula", "f", "s", "clase"], ["computadores", "m", "p", "computadoras", "f"], ["havaianas", "f", "p", "sandalias"], ["professor", "m", "s", "profesor"]
 ];
 const POSESIVOS = { eu: ["meu", "minha", "meus", "minhas"], você: ["seu", "sua", "seus", "suas"], nós: ["nosso", "nossa", "nossos", "nossas"] };
 function genPosesivo(lista = COSAS_POSESIVO) {
-  const [cosa, g, n, es] = azar(lista);
-  const k = (g === "m" ? 0 : 1) + (n === "p" ? 2 : 0);
+  const [cosa, g, n, es, gEs = g] = azar(lista);   // gEs: género en español, si es distinto (o lapicero → a caneta)
+  const k = (g === "m" ? 0 : 1) + (n === "p" ? 2 : 0), kEs = (gEs === "m" ? 0 : 1) + (n === "p" ? 2 : 0);
   const genTxt = ["masculino singular", "femenino singular", "masculino plural", "femenino plural"][k];
   const art = ["o", "a", "os", "as"][k];
   if (Math.random() < 0.3) {
@@ -9587,14 +10119,15 @@ function genPosesivo(lista = COSAS_POSESIVO) {
     return { clave: `pos-${cosa}-${dueno}`, sub: `(${dueno}) · ${es}`, pregunta: `${art[0].toUpperCase() + art.slice(1)} ${cosa} ___.`,
              ...armar(correcta, ["dele", "dela", "deles", "delas", POSESIVOS.nós[k]]), oir: `${art[0].toUpperCase() + art.slice(1)} ${cosa} ${correcta}.`, escribible: true,
              explica: `Paso 1: (${dueno}) → **${correcta}** (de + ${dueno}). Va **después** del sustantivo y depende del **dueño**, no de *${cosa}*.`,
-             espanol: `«${["el", "la", "los", "las"][k]} ${es} **de ${{ ele: "él", ela: "ella", eles: "ellos", elas: "ellas" }[dueno]}**» → *${correcta}*.` };
+             espanol: `«${["el", "la", "los", "las"][kEs]} ${es} **de ${{ ele: "él", ela: "ella", eles: "ellos", elas: "ellas" }[dueno]}**» → *${correcta}*.` };
   }
   const dueno = azar(Object.keys(POSESIVOS));
   const correcta = POSESIVOS[dueno][k];
   return { clave: `pos-${cosa}-${dueno}`, sub: `(${dueno}) · ${es}`, pregunta: `${art[0].toUpperCase() + art.slice(1)} ___ ${cosa}.`,
            ...armar(correcta, POSESIVOS[dueno]), oir: `${art[0].toUpperCase() + art.slice(1)} ${correcta} ${cosa}.`, escribible: true,
            explica: `Paso 1: (${dueno}) → *${POSESIVOS[dueno][0]}*. Paso 2: *${cosa}* es **${genTxt}** → **${correcta}**.`,
-           espanol: dueno === "nós" ? `«${["nuestro", "nuestra", "nuestros", "nuestras"][k]} ${es}»: cambia igual que en español.`
+           espanol: dueno === "nós" ? (kEs === k ? `«${["nuestro", "nuestra", "nuestros", "nuestras"][k]} ${es}»: cambia igual que en español.`
+                                    : `«${["nuestro", "nuestra", "nuestros", "nuestras"][kEs]} ${es}»: ¡ojo! en español es ${gEs === "m" ? "masculino" : "femenino"}, pero *${cosa}* es ${g === "m" ? "masculino" : "femenino"} → **${correcta}**.`)
                                     : `«${dueno === "eu" ? (n === "p" ? "mis" : "mi") : (n === "p" ? "tus" : "tu")} ${es}»: en español no cambia con el género; en portugués sí → **${correcta}**.` };
 }
 function genHeterogenerico() {
@@ -9772,6 +10305,14 @@ const CATEGORIAS = [
   { id: "posesivos", t: "👜 Posesivos", g: [genPosesivo, genPosesivo, genPosesivo, () => genBanco(BANCO_POSESIVOS), () => genCurso(["posesivos"])] },
   { id: "preguntas", t: "❓ Preguntas (o que, onde, quem, qual)", g: [() => genInterrog(), () => genInterrog(), () => genInterrog(), () => genBanco(BANCO_INTERROG),
                                                                     () => genVocab(["interrogativas"]), () => genCurso(["interrogativas"])] },
+  { id: "padaria", t: "🥖 Padaria (pão, café, gramas)", g: [() => genPadaria(), () => genPadaria(), () => genPadaria(), () => genBanco(BANCO_PADARIA),
+                                                          () => genVocab(["padaria"]), () => genCurso(["padaria"])] },
+  { id: "familia", t: "👨‍👩‍👧 Família", g: [() => genFamilia(), () => genFamilia(), () => genFamilia(), () => genBanco(BANCO_FAMILIA),
+                                          () => genVocab(["familia"]), () => genCurso(["familia"])] },
+  { id: "perfil", t: "📱 Perfil y redes sociales", g: [() => genRedes(), () => genRedes(), () => genRedes(), () => genBanco(BANCO_REDES),
+                                                     () => genVocab(["redes"]), () => genCurso(["redes"])] },
+  { id: "datas", t: "🎉 Fechas especiales (Natal, São João)", g: [() => genDatas(), () => genDatas(), () => genDatas(), () => genBanco(BANCO_DATAS),
+                                                                () => genVocab(["datas"]), () => genCurso(["datas"])] },
   { id: "tiempos", t: "⏳ Presente, pasado, futuro", g: [genTiempo, genTiempo, genTiempo, () => genCurso(["verbosreg"])] },
   { id: "gustos", t: "🎨 Gustos", g: [() => genBanco(BANCO_GOSTOS), () => genBanco(BANCO_GOSTOS), () => genVocab(["passatempos"]), () => genCurso(["passatempos"])] },
   { id: "articulos", t: "📌 Artículos", g: [genArticulo, genArticulo, genContraccion, genContraccion, () => genCurso(["articulos"])] },
@@ -9843,7 +10384,8 @@ const CATEGORIA_DE_LECCION = {
   ordinais: "numeros", horas: "horas", reflexivos: "reflexivos", perfirreg: "pasado", preposicoes: "preposicoes",
   conjuncoes: "conectores", tudotodo: "tudotodo", modais: "modais",
   profissoes: "profissoes", perfcontar: "pasado", colores: "cores", frutas: "frutas",
-  moeda: "dinheiro", futuro: "futuro", trazerlevar: "trazer", verbostu: "verbos", interrogativas: "preguntas"
+  moeda: "dinheiro", futuro: "futuro", trazerlevar: "trazer", verbostu: "verbos", interrogativas: "preguntas",
+  padaria: "padaria", familia: "familia", redes: "perfil", datas: "datas"
 };
 
 // =====================================================================
@@ -10050,7 +10592,14 @@ conheces=conoces (con tu)|protegem=protegen|natureza=naturaleza|diriges=manejas 
 visitas=visitas|proteges=proteges (con tu)|protegemos=protegemos|antônia=Antônia (nombre)|favorito=favorito|esperou=esperó|aqueles=aquellos|confia=confía|
 bia=Bia (nombre)|moça=chica, muchacha|xadrez=a cuadros, ajedrez|quentão=quentão (bebida caliente de las fiestas de junio)|barraca=puesto, carpa|
 cearense=cearense (de Ceará)|bacana=bacán, chévere|atleta=atleta|e-mail=correo electrónico|aonde=adónde|sobrinhos=sobrinos|gastou=gastó|capital=capital|
-cafuné=caricia en el pelo|dura=dura|línguas=idiomas, lenguas|aquelas=aquellas`;
+cafuné=caricia en el pelo|dura=dura|línguas=idiomas, lenguas|aquelas=aquellas|
+bisnaguinhas=pancitos de leche|quentinhos=calientitos|queria=quería, quisiera|mineiro=de Minas Gerais|polvilho=almidón de yuca|chapa=plancha|tostado=tostado|
+pãezinhos=pancitos|mistos-quentes=mixtos calientes|pudins=pudines|pacotes=paquetes|bolos=queques, tortas|fubá=harina de maíz|broas=panes de maíz|pedaços=pedazos|
+gostas=te gusta (tu)|típico=típico|enteados=hijastros|única=única|ficaram=se quedaron, quedaron|noivos=novios (comprometidos)|casada=casada|casados=casados|
+velha=vieja, mayor|chácara=chacra, casa de campo|único=único|vovô=abuelito|melhore=mejore|casar=casarse|torço=hincho, soy hincha (torcer)|seleção=selección|
+noites=noches|curti=me gustó, le di like (curtir)|seguidores=seguidores|mineração=minería|séries=series|ação=acción|torce=hinchas, es hincha (torcer)|
+trabalhas=trabajas (tu)|assistes=ves (tu, assistir)|és=eres (tu)|jogas=juegas (tu)|consigo=puedo, consigo|tens=tienes (tu)|jogam=juegan|costumas=sueles (tu)|
+errada=equivocada, mal|inteiro=entero|parabéns=felicidades|data=fecha|especial=especial|casamento=boda, matrimonio|panetone=panetón|reúne=reúne`;
 let DICC = null;
 function dicc() {
   if (DICC) return DICC;
@@ -10387,7 +10936,9 @@ const FAMILIA_NOMES = [
   ["filha", "f", "s", "hija"], ["avô", "m", "s", "abuelo"], ["avó", "f", "s", "abuela"], ["tio", "m", "s", "tío"], ["tia", "f", "s", "tía"],
   ["primo", "m", "s", "primo"], ["prima", "f", "s", "prima"], ["marido", "m", "s", "esposo"], ["esposa", "f", "s", "esposa"],
   ["irmãos", "m", "p", "hermanos"], ["irmãs", "f", "p", "hermanas"], ["pais", "m", "p", "padres"], ["avós", "m", "p", "abuelos"],
-  ["filhos", "m", "p", "hijos"], ["primas", "f", "p", "primas"], ["tios", "m", "p", "tíos"], ["netos", "m", "p", "nietos"]
+  ["filhos", "m", "p", "hijos"], ["primas", "f", "p", "primas"], ["tios", "m", "p", "tíos"], ["netos", "m", "p", "nietos"],
+  ["sogra", "f", "s", "suegra"], ["cunhado", "m", "s", "cuñado"], ["sobrinhas", "f", "p", "sobrinas"], ["enteado", "m", "s", "hijastro"],
+  ["madrasta", "f", "s", "madrastra"], ["netas", "f", "p", "nietas"], ["sogros", "m", "p", "suegros"], ["madrinha", "f", "s", "madrina"]
 ];
 const FAMILIA_ACERTIJOS = [
   ["O pai do meu pai é o meu ___.", "avô", "el padre de mi padre es mi **abuelo**"],
@@ -10405,16 +10956,68 @@ const FAMILIA_ACERTIJOS = [
   ["O pai da minha esposa é o meu ___.", "sogro", "el padre de mi esposa es mi **suegro**"],
   ["O marido da minha irmã é o meu ___.", "cunhado", "el esposo de mi hermana es mi **cuñado**"],
   ["A esposa do meu irmão é a minha ___.", "cunhada", "la esposa de mi hermano es mi **cuñada**"],
-  ["O pai do meu avô é o meu ___.", "bisavô", "el padre de mi abuelo es mi **bisabuelo**"]
+  ["O pai do meu avô é o meu ___.", "bisavô", "el padre de mi abuelo es mi **bisabuelo**"],
+  ["A filha do meu irmão é a minha ___.", "sobrinha", "la hija de mi hermano es mi **sobrina**"],
+  ["O filho da minha irmã é o meu ___.", "sobrinho", "el hijo de mi hermana es mi **sobrino**"],
+  ["O marido da minha filha é o meu ___.", "genro", "el esposo de mi hija es mi **yerno**"],
+  ["A esposa do meu filho é a minha ___.", "nora", "la esposa de mi hijo es mi **nuera**"],
+  ["A nova esposa do meu pai é a minha ___.", "madrasta", "la nueva esposa de mi papá es mi **madrastra**"],
+  ["O novo marido da minha mãe é o meu ___.", "padrasto", "el nuevo esposo de mi mamá es mi **padrastro**"],
+  ["O filho do meu marido (não é meu filho) é o meu ___.", "enteado", "el hijo de mi esposo (que no es mío) es mi **hijastro**"],
+  ["A mãe da minha avó é a minha ___.", "bisavó", "la madre de mi abuela es mi **bisabuela**"],
+  ["O irmão do meu marido é o meu ___.", "cunhado", "el hermano de mi esposo es mi **cuñado**"],
+  ["Os pais do meu pai são os meus ___.", "avós", "los papás de mi papá son mis **abuelos**"],
+  ["Os filhos dos meus filhos são os meus ___.", "netos", "los hijos de mis hijos son mis **nietos**"],
+  ["Os pais da minha esposa são os meus ___.", "sogros", "los papás de mi esposa son mis **suegros**"]
+];
+// Piensa en español: [español, portugués, distractores, explicación]
+const FAMILIA_TRAMPAS = [
+  ["mis papás (padre y madre)", "os meus pais", ["os meus países", "os meus parentes", "os meus padres"], "papá y mamá = **os pais**. *Os parentes* son los parientes y *o padre* es el sacerdote."],
+  ["mi enamorado", "o meu namorado", ["o meu noivo", "o meu enamorado", "o meu marido"], "enamorado = **namorado**. *noivo* es el novio comprometido."],
+  ["mi novio (ya nos vamos a casar)", "o meu noivo", ["o meu namorado", "o meu novio", "o meu marido"], "novio comprometido = **noivo**. *namorado* es el enamorado."],
+  ["los parientes", "os parentes", ["os pais", "os parientes", "os parentos"], "parientes = **os parentes**. *Os pais* son los papás."],
+  ["el abuelo", "o avô", ["o avó", "a avô", "o abuelo"], "abuelo = **avô**, con ^ (o cerrada)."],
+  ["la abuela", "a avó", ["a avô", "o avó", "a abuela"], "abuela = **avó**, con ´ (o abierta)."],
+  ["los abuelos (él y ella)", "os avós", ["os avôs", "as avós", "os abuelos"], "La pareja de abuelos = **os avós**, con la tilde de la abuela."],
+  ["el yerno", "o genro", ["o yerno", "o gênero", "o neto"], "yerno = **genro**."],
+  ["la nuera", "a nora", ["a nuera", "a neta", "a nova"], "nuera = **nora**."],
+  ["el hijastro", "o enteado", ["o filhastro", "o padrasto", "o entendido"], "hijastro = **enteado**."],
+  ["la madrastra", "a madrasta", ["a madrastra", "a madrinha", "a madre"], "madrastra = **madrasta**, con una *r* menos."],
+  ["el padrastro", "o padrasto", ["o padrastro", "o padrinho", "o padre"], "padrastro = **padrasto**, con una *r* menos."],
+  ["extrañar a mi mamá", "ter saudade da minha mãe", ["estranhar a minha mãe", "extranhar a minha mãe", "ter saudade a minha mãe"], "extrañar = **ter saudade de** (o *sentir falta de*). *Estranhar* es «encontrar raro»."],
+  ["ojalá que venga", "tomara que venha", ["toma que venha", "ojalá que venha", "tomara que vem"], "ojalá que = **tomara que** + subjuntivo: *venha* (venga)."],
+  ["hijo único", "filho único", ["filho solo", "filho sozinho", "filho unido"], "hijo único = **filho único**."],
+  ["llevan 40 años casados", "estão casados há 40 anos", ["estão casados a 40 anos", "estão casados em 40 anos", "estão casados há 40 anos atrás"], "«llevar» + tiempo = **há** + tiempo (con *h* y sin *atrás*)."],
+  ["mi esposa (al hablar)", "a minha mulher", ["a minha muller", "a minha mulhera", "a minha esposo"], "*a minha mulher* = mi esposa (también *a minha esposa*)."],
+  ["mi hermana mayor", "a minha irmã mais velha", ["a minha irmã mais nova", "a minha irmã maiorzinha", "a minha irmã velhíssima"], "mayor (de edad) = **mais velha**; menor = *mais nova*."]
 ];
 function genFamilia() {
-  if (Math.random() < 0.6) return genPosesivo(FAMILIA_NOMES);
-  const [frase, resp, es] = azar(FAMILIA_ACERTIJOS);
-  return { clave: "fam-" + frase, sub: "¿Quién es?", pregunta: frase, ...armar(resp, FAMILIA_ACERTIJOS.map(x => x[1])),
-           oir: frase.replace("___", resp), escribible: true,
-           explica: `Paso 1: resuélvelo en español: ${es}. Paso 2: tradúcelo → **${resp}**.`,
-           espanol: `${cap(es)} → *${resp}*.` };
+  const r = Math.random();
+  if (r < 0.35) return genPosesivo(FAMILIA_NOMES);
+  if (r < 0.7) {
+    const [frase, resp, es] = azar(FAMILIA_ACERTIJOS);
+    return { clave: "fam-" + frase, sub: "¿Quién es?", pregunta: frase, ...armar(resp, FAMILIA_ACERTIJOS.map(x => x[1])),
+             oir: frase.replace("___", resp), escribible: true,
+             explica: `Paso 1: resuélvelo en español: ${es}. Paso 2: tradúcelo → **${resp}**.`,
+             espanol: `${cap(es)} → *${resp}*.` };
+  }
+  const [es, bien, malos, x] = azar(FAMILIA_TRAMPAS);
+  return { clave: `famtr-${es}`, sub: "Piensa en español", pregunta: `«${es}» se dice:`, ...armar(bien, malos), oir: bien, explica: x, espanol: `«${es}» → *${bien}*` };
 }
+const BANCO_FAMILIA = [
+  { f: "O pai da minha mãe é o meu ___.", o: ["avô", "avó", "tio"], r: 0, x: "el padre de mi madre = mi **abuelo** → **avô** (^).", es: "«El padre de mi madre es mi **abuelo**.»" },
+  { f: "Meus ___ moram no interior. (papá y mamá)", o: ["pais", "países", "parentes"], r: 0, x: "papá y mamá = **os pais**.", es: "«Mis **papás** viven en provincia.»" },
+  { f: "Eles ficaram ___: vão casar em maio.", o: ["noivos", "namorados", "casados"], r: 0, x: "comprometerse = **ficar noivo(s)**.", es: "«Se **comprometieron**: se casan en mayo.»" },
+  { f: "A esposa ___ é peruana. (de él)", o: ["dele", "dela", "seu"], r: 0, x: "de él = **dele**, después del sustantivo.", es: "«La esposa **de él** es peruana.»" },
+  { f: "___ avós moram em Cusco. (nós)", o: ["Nossos", "Nossas", "Nosso"], r: 0, x: "*avós* es masculino plural → **Nossos**.", es: "«**Nuestros** abuelos viven en Cusco.»" },
+  { f: "Estou com muita ___ de você!", o: ["saudade", "saudável", "saúde"], r: 0, x: "extrañar = **estar com saudade de**. *Saúde* es la salud.", es: "«¡Te extraño mucho!»" },
+  { f: "___ que o vovô melhore logo! (ojalá)", o: ["Tomara", "Ojalá", "Toma"], r: 0, x: "ojalá = **tomara**.", es: "«¡**Ojalá** que el abuelito se mejore pronto!»" },
+  { f: "*a minha nora* es:", o: ["mi nuera", "mi nieta", "mi novia"], r: 0, x: "**nora** = nuera.", es: "«mi nuera» → *a minha nora*" },
+  { f: "*o meu enteado* es:", o: ["mi hijastro", "mi padrastro", "mi ahijado"], r: 0, x: "**enteado** = hijastro. El ahijado es *o afilhado*.", es: "«mi hijastro» → *o meu enteado*" },
+  { f: "Moro com os meus pais e não tenho irmãos: sou filho ___.", o: ["único", "só", "sozinho"], r: 0, x: "hijo único = **filho único**.", es: "«Vivo con mis papás y no tengo hermanos: soy hijo **único**.»" },
+  { f: "Os meus avós estão casados ___ cinquenta anos.", o: ["há", "a", "em"], r: 0, x: "**há** + tiempo = «llevan» (desde hace).", es: "«Mis abuelos **llevan** cincuenta años casados.»" },
+  { f: "*A minha sobrinha é muito meiga* significa:", o: ["Mi sobrina es muy tierna.", "Mi sobrina es muy miedosa.", "Mi sobrina es muy mágica."], r: 0, x: "**meiga** = tierna, dulce.", es: "«Mi sobrina es muy tierna» → *A minha sobrinha é muito meiga.*" }
+];
 
 // Comida: género (con trampas) y vocabulario
 const COMIDAS = [
@@ -13309,6 +13912,299 @@ const BANCO_INTERROG = [
   { f: "*Que tênis legal!* significa:", o: ["¡Qué zapatillas tan chéveres!", "¡Qué partido de tenis!", "¡Qué legal es el tenis!"], r: 0, x: "**tênis** = zapatillas · **legal** = chévere.", es: "«¡Qué zapatillas tan chéveres!» → *Que tênis legal!*" }
 ];
 
+// ---------- Básico 1 · Día 4 ----------
+// Padaria: Perú → Brasil [español, portugués, distractores, explicación]
+const PADARIA_PERU = [
+  ["el jamón", "o presunto", ["o jamão", "o suposto", "o toucinho"], "jamón = **presunto**. ¡Falso amigo!"],
+  ["la mantequilla", "a manteiga", ["a manteca", "a banha", "a margarida"], "mantequilla = **manteiga**. La manteca es *a banha*."],
+  ["el queque", "o bolo", ["o pastel", "o queque", "a bola"], "queque, torta = **o bolo**. *O pastel* es una empanada frita."],
+  ["el pan de molde", "o pão de forma", ["o pão de molde", "o pão francês", "o pão de mola"], "pan de molde = **pão de forma**."],
+  ["el lonche", "o café da tarde", ["o lanche", "o almoço", "o café da manhã"], "nuestro lonche = **o café da tarde**. *O lanche* es un sánguche o algo ligero a cualquier hora."],
+  ["el desayuno", "o café da manhã", ["o almoço", "o café da tarde", "o jantar"], "desayuno = **o café da manhã**."],
+  ["el endulzante", "o adoçante", ["o adoçador", "o açúcar", "o dulçante"], "endulzante = **adoçante** (de *doce*, dulce)."],
+  ["el azúcar", "o açúcar", ["a açúcar", "o azúcar", "o adoçante"], "azúcar = **o açúcar**: masculino y con ç."],
+  ["el horno", "o forno", ["o horno", "o fogão", "o forro"], "horno = **forno**. *O fogão* es la cocina (el aparato)."],
+  ["el sánguche mixto caliente", "o misto-quente", ["o mixto caliente", "o quente-misto", "o biquíni"], "mixto caliente = **misto-quente**, con guion."],
+  ["el pancito de leche", "a bisnaguinha", ["o pãozão", "a broa", "o pão de forma"], "pancito de leche = **bisnaguinha**."],
+  ["el pan de queso", "o pão de queijo", ["o queijo de pão", "o pão queijado", "o pãozinho de queixo"], "pan de queso = **pão de queijo** (bolitas de Minas Gerais)."],
+  ["el queque de maíz", "o bolo de fubá", ["o pastel de milho", "o pudim de fubá", "a bola de milho"], "queque de maíz = **bolo de fubá** (fubá = harina de maíz)."],
+  ["la tajada (de queque)", "a fatia", ["a tajada", "a fita", "o pacote"], "tajada = **a fatia** (también *um pedaço*)."],
+  ["el cafecito", "o cafezinho", ["o cafecito", "o cafeteiro", "o cafezão"], "cafecito = **cafezinho** (café + -zinho)."],
+  ["la panadería", "a padaria", ["a panaderia", "a pastelaria", "a padeira"], "panadería = **padaria**. El panadero es *o padeiro*."],
+  ["la empanada frita (de la feria)", "o pastel", ["a empanada", "o bolo", "a coxinha"], "En Brasil, **o pastel** es una masa fina frita con relleno."]
+];
+// Verbos de la padaria: [infinitivo, formas pt (eu, ele, nós, eles, tu), formas es (yo, él, nosotros, ellos, tú)]
+const VERBOS_PADARIA = [
+  ["comprar", ["compro", "compra", "compramos", "compram", "compras"], ["compro", "compra", "compramos", "compran", "compras"]],
+  ["querer", ["quero", "quer", "queremos", "querem", "queres"], ["quiero", "quiere", "queremos", "quieren", "quieres"]],
+  ["gostar", ["gosto", "gosta", "gostamos", "gostam", "gostas"], ["gusto", "gusta", "gustamos", "gustan", "gustas"]]
+];
+// [sujeto pt, forma pt, forma es, sujeto es (vacío si no hace falta), «me gusta» en español]
+const SUJ_PADARIA = [["Eu", 0, 0, "", "Me gusta"], ["Você", 1, 4, "", "Te gusta"], ["Ela", 1, 1, "ella", "A ella le gusta"], ["A minha mãe", 1, 1, "mi mamá", "A mi mamá le gusta"],
+                     ["A gente", 1, 2, "", "Nos gusta"], ["Nós", 2, 2, "", "Nos gusta"], ["Eles", 3, 3, "ellos", "A ellos les gusta"], ["Os meus pais", 3, 3, "mis papás", "A mis papás les gusta"],
+                     ["Tu", 4, 4, "", "Te gusta"]];
+const COMP_PADARIA = {
+  comprar: [["pão francês todo dia", "pan francés todos los días"], ["cem gramas de presunto", "cien gramos de jamón"], ["um pacote de bisnaguinhas", "una bolsa de pancitos de leche"],
+            ["o pão na esquina", "el pan en la esquina"]],
+  querer: [["um cafezinho", "un cafecito"], ["dois pães de queijo", "dos panes de queso"], ["um pedaço de bolo", "un pedazo de queque"], ["um misto-quente", "un mixto caliente"]],
+  gostar: [["de pão de queijo", "el pan de queso"], ["de café sem açúcar", "el café sin azúcar"], ["do bolo da padaria", "el queque de la panadería"], ["de broa de milho", "el pan de maíz"]]
+};
+// Plurales: [singular, plural, distractores, explicación, español]
+const PLURAL_PADARIA = [
+  ["o pão", "os pães", ["os pãos", "os pões", "os panes"], "**pão** → **pães** (-ão → -ães, como *alemão → alemães*).", "los panes"],
+  ["o pão francês", "os pães franceses", ["os pães francês", "os pãos franceses", "os pão franceses"], "Sin *de* en el medio, cambian las dos palabras: **pães franceses**.", "los panes franceses"],
+  ["o pão de queijo", "os pães de queijo", ["os pães de queijos", "os pão de queijos", "os pãos de queijo"], "Con **de** en el medio, solo cambia la primera: **pães** de queijo.", "los panes de queso"],
+  ["a broa de milho", "as broas de milho", ["as broas de milhos", "as broa de milhos", "os broas de milho"], "Con **de** en el medio, solo cambia la primera: **broas** de milho.", "los panes de maíz"],
+  ["o bolo de fubá", "os bolos de fubá", ["os bolos de fubás", "os bolo de fubás", "as bolas de fubá"], "Con **de** en el medio, solo cambia la primera: **bolos** de fubá.", "los queques de maíz"],
+  ["o misto-quente", "os mistos-quentes", ["os misto-quentes", "os mistos-quente", "os misto-quente"], "Sin *de*, cambian las dos partes: **mistos-quentes**.", "los mixtos calientes"],
+  ["o pãozinho", "os pãezinhos", ["os pãozinhos", "os pãesinhos", "os pãezinho"], "Primero *pão → pães*, y después *-zinhos*: **pãezinhos**.", "los pancitos"],
+  ["o pudim de pão", "os pudins de pão", ["os pudims de pão", "os pudins de pães", "os pudim de pães"], "*pudim* → **pudins** (-m → -ns), y *de pão* no cambia.", "los pudines de pan"],
+  ["o pedaço de bolo", "os pedaços de bolo", ["os pedaços de bolos", "os pedaço de bolos", "as pedaças de bolo"], "Con **de** en el medio, solo cambia la primera: **pedaços** de bolo.", "los pedazos de queque"],
+  ["o pacote", "os pacotes", ["os pacotis", "os pacote", "as pacotes"], "Termina en vocal → se agrega **-s**: *pacotes*.", "los paquetes"]
+];
+// Frases de la padaria: [español, portugués, distractores, explicación]
+const FRASES_PADARIA = [
+  ["¿Podría traerme un café, por favor?", "Você poderia me trazer um café, por favor?", ["Você poderia me levar um café, por favor?", "Você poderia me tragar um café, por favor?", "Você puderia me trazer um café, por favor?"],
+   "podría = **poderia** · traer = **trazer** (*levar* es llevar)."],
+  ["Quisiera un café, por favor.", "Queria um café, por favor.", ["Quiseria um café, por favor.", "Quisiera um café, por favor.", "Queira um café, por favor."], "Al pedir, **Queria** = «quisiera»."],
+  ["Deme un café.", "Me vê um café.", ["Me vi um café.", "Me vai um café.", "Me vejo um café."], "Al pedir, **Me vê** = «deme»."],
+  ["¡Un cafecito!", "Um cafezinho!", ["Um cafecito!", "Uma cafezinha!", "Um cafézito!"], "cafecito = **cafezinho** (café + -zinho)."],
+  ["¿Algo más?", "Mais alguma coisa?", ["Algo mais coisa?", "Mais algo coisa?", "Alguma mais coisa?"], "¿Algo más? = **Mais alguma coisa?** (el *mais* va adelante)."],
+  ["Recién salieron del horno.", "Acabaram de sair do forno.", ["Recém saíram do horno.", "Acabaram sair do forno.", "Acabam de sair ao forno."], "«recién» + verbo = **acabar de** + verbo entero."],
+  ["Bien calientito, por favor.", "Bem quentinho, por favor.", ["Bem calientinho, por favor.", "Bem quentito, por favor.", "Bom quentinho, por favor."], "caliente = **quente**, y con cariño: **quentinho**."],
+  ["¿Cuánto es?", "Quanto deu?", ["Quanto dei?", "Quando deu?", "Quanto dá-me?"], "Al pagar: **Quanto deu?** (o *Quanto é?*)."],
+  ["Nada más, gracias.", "Só isso, obrigado.", ["Somente mais, obrigado.", "Só mais, obrigado.", "Sozinho, obrigado."], "nada más = **só isso**."],
+  ["Deme cien gramos de jamón.", "Me vê cem gramas de presunto.", ["Me vê cem gramas de jamão.", "Me vê cem gramos de presunto.", "Me vê cento gramas de presunto."],
+   "gramos = **gramas** · jamón = **presunto** · 100 justo = **cem**."],
+  ["Quiero doscientos gramos de queso.", "Quero duzentos gramas de queijo.", ["Quero duzentas gramas de queijo.", "Quero dozentos gramas de queijo.", "Quero duzentos gramos de queso."],
+   "**grama** es masculino: **duzentos** gramas."],
+  ["Un pedazo de queque, por favor.", "Um pedaço de bolo, por favor.", ["Um pedaço de pastel, por favor.", "Um pedazo de bolo, por favor.", "Uma pedaça de bolo, por favor."],
+   "pedazo = **pedaço** · queque = **bolo** (*pastel* es la empanada frita)."]
+];
+function genPadaria() {
+  const r = Math.random();
+  if (r < 0.3) {
+    const [suj, p, pe, sujEs, gustaEs] = azar(SUJ_PADARIA), [inf, f, fe] = azar(VERBOS_PADARIA), [comp, compEs] = azar(COMP_PADARIA[inf]);
+    const bien = f[p];
+    const trampa = inf === "querer" && p === 1 ? "quere" : fe[p];
+    const malos = [trampa, ...mezclar(f.filter(x => x !== bien))].filter(x => x !== bien);
+    const nota = inf === "querer" && p === 1 ? " Sin -e al final: no *quere*." : suj === "A gente" ? " *a gente* va como *ele*." : suj === "Tu" ? " Con *tu*: forma de *ele* + **s**." : "";
+    const es = inf === "gostar" ? `${gustaEs} ${compEs}` : `${cap((sujEs ? sujEs + " " : "") + fe[pe])} ${compEs}`;
+    return { clave: `padv-${inf}-${suj}-${comp}`, sub: `${inf} (presente)`, pregunta: `${suj} ___ ${comp}.`, ...armar(bien, [...new Set(malos)].slice(0, 3)),
+             oir: `${suj} ${bien} ${comp}.`, escribible: true,
+             explica: `*${inf}*: eu ${f[0]} · você/ele ${f[1]} · nós ${f[2]} · eles ${f[3]} · tu ${f[4]} → con *${suj.toLowerCase()}*: **${bien}**.${nota}`,
+             espanol: `«${es}.»` };
+  }
+  if (r < 0.55) {
+    const [es, bien, malos, x] = azar(PADARIA_PERU);
+    return { clave: `padperu-${es}`, sub: "En Perú decimos...", pregunta: `«${es}» se dice:`, ...armar(bien, malos), oir: bien, explica: x, espanol: `«${es}» → *${bien}*` };
+  }
+  if (r < 0.75) {
+    const [sing, plur, malos, x, es] = azar(PLURAL_PADARIA);
+    return { clave: `padplu-${sing}`, sub: "¿Cuál es el plural?", pregunta: `*${sing}* → ___`, ...armar(plur, malos), oir: plur, explica: x, espanol: `«${es}» → *${plur}*` };
+  }
+  const [es, bien, malos, x] = azar(FRASES_PADARIA);
+  return { clave: `padfr-${es}`, sub: "¿Cómo se dice en la padaria?", pregunta: `«${es}»`, ...armar(bien, malos), oir: bien, explica: x, espanol: `«${es}» → *${bien}*` };
+}
+const BANCO_PADARIA = [
+  { f: "Ela ___ um pão de queijo. (querer)", o: ["quer", "quere", "quero"], r: 0, x: "*ela* → **quer**, sin -e.", es: "«Ella **quiere** un pan de queso.»" },
+  { f: "Me vê quatro ___ franceses.", o: ["pães", "pãos", "panes"], r: 0, x: "*pão* → **pães**.", es: "«Deme cuatro **panes** franceses.»" },
+  { f: "Quero ___ gramas de presunto. (200)", o: ["duzentos", "duzentas", "dozentos"], r: 0, x: "*grama* es masculino → **duzentos** gramas.", es: "«Quiero **doscientos** gramos de jamón.»" },
+  { f: "Você passa ___ no meu pão? (mantequilla)", o: ["manteiga", "manteca", "margarida"], r: 0, x: "mantequilla = **manteiga**.", es: "«¿Me pones **mantequilla** en el pan?»" },
+  { f: "*um pastel de queijo* es:", o: ["una empanada frita de queso", "una torta de queso", "un pastel de acelga"], r: 0, x: "**pastel** = empanada frita. La torta es *o bolo*.", es: "«una empanada frita de queso» → *um pastel de queijo*" },
+  { f: "Eu tomo café da ___ às sete, antes do trabalho.", o: ["manhã", "tarde", "noite"], r: 0, x: "desayuno = **café da manhã**.", es: "«Tomo **desayuno** a las siete, antes del trabajo.»" },
+  { f: "Os pães ___ de sair do forno.", o: ["acabaram", "recém", "recentes"], r: 0, x: "«recién salieron» = **acabaram de sair**.", es: "«Los panes **recién** salieron del horno.»" },
+  { f: "«Quisiera un café, por favor» (formal):", o: ["Queria um café, por favor.", "Quisiera um café, por favor.", "Quiseria um café, por favor."], r: 0, x: "Forma educada: **Queria...**", es: "«Quisiera un café» → *Queria um café.*" },
+  { f: "Eu prefiro ___: não uso açúcar. (endulzante)", o: ["adoçante", "adoçador", "açúcar"], r: 0, x: "endulzante = **adoçante**.", es: "«Prefiero **endulzante**: no uso azúcar.»" },
+  { f: "Um ___ de bisnaguinhas, por favor. (bolsa)", o: ["pacote", "paquete", "bolso"], r: 0, x: "la bolsa (de pan) = **o pacote**.", es: "«Una **bolsa** de pancitos de leche, por favor.»" },
+  { f: "El plural de *misto-quente* es:", o: ["mistos-quentes", "misto-quentes", "mistos-quente"], r: 0, x: "Sin *de*, cambian las dos partes: **mistos-quentes**.", es: "«los mixtos calientes» → *os mistos-quentes*" },
+  { f: "*Quanto deu?* se dice cuando:", o: ["vas a pagar", "quieres probar algo", "te despides"], r: 0, x: "**Quanto deu?** = ¿cuánto es? (al pagar).", es: "«¿Cuánto es?» → *Quanto deu?*" },
+  { f: "O pão de queijo é típico de ___.", o: ["Minas Gerais", "Bahia", "Rio Grande do Sul"], r: 0, x: "El **pão de queijo** es de **Minas Gerais** (*mineiro*).", es: "«El pan de queso es típico de **Minas Gerais**.»" }
+];
+
+// Redes sociais e informações pessoais: [frase con ___ (— respuesta), palabra, español, distractores, explicación, válidas]
+const PERFIL_QA = [
+  ["Qual é a sua cidade ___? — Fortaleza.", "natal", "¿Cuál es tu ciudad natal? — Fortaleza.", ["nascimento", "nascida", "nascer"], "ciudad natal = **cidade natal**."],
+  ["Quantos anos você ___? — Vinte e oito.", "tem", "¿Cuántos años tienes? — Veintiocho.", ["é", "está", "há"], "La edad va con **ter**: *Quantos anos você tem?*"],
+  ["Qual é o seu ___? — Silva.", "sobrenome", "¿Cuál es tu apellido? — Silva.", ["apelido", "sobrenombre", "nomezinho"], "apellido = **sobrenome**. *Apelido* es el apodo."],
+  ["Qual é o seu estado ___? — Sou solteiro.", "civil", "¿Cuál es tu estado civil? — Soy soltero.", ["social", "pessoal", "familiar"], "estado civil = **estado civil**, igual que en español."],
+  ["Que ___ você fala? — Português e inglês.", "idiomas", "¿Qué idiomas hablas? — Portugués e inglés.", ["linguagens", "idiomos", "falas"], "idiomas = **idiomas** (o *línguas*).", ["idiomas", "línguas"]],
+  ["Para que time você ___? — Para o Flamengo.", "torce", "¿De qué equipo eres hincha? — Del Flamengo.", ["torcer", "hincha", "torço"], "ser hincha = **torcer para**: *você* **torce**."],
+  ["Quando é o seu ___? — No dia 15 de maio.", "aniversário", "¿Cuándo es tu cumpleaños? — El 15 de mayo.", ["cumpleanos", "natal", "nascimento"], "cumpleaños = **aniversário**."],
+  ["O que você faz no seu tempo ___? — Jogo xadrez.", "livre", "¿Qué haces en tu tiempo libre? — Juego ajedrez.", ["libre", "lazer", "vazio"], "tiempo libre = **tempo livre** (o *lazer*)."],
+  ["Onde você ___? — Nasci em Arequipa.", "nasceu", "¿Dónde naciste? — Nací en Arequipa.", ["nasce", "nasci", "nació"], "naciste = **nasceu** (pasado de *nascer*, con *sc*)."],
+  ["Qual é a sua ___? — Sou engenheiro.", "profissão", "¿Cuál es tu profesión? — Soy ingeniero.", ["profesión", "profição", "ofícia"], "profesión = **profissão** (con *ss*)."]
+];
+// Presente: [infinitivo, formas pt (eu, ele, nós, eles, tu), formas es (yo, él, nosotros, ellos, tú), complementos [pt, es], sin distractor en español]
+const VERBOS_REDES = [
+  ["trabalhar", ["trabalho", "trabalha", "trabalhamos", "trabalham", "trabalhas"], ["trabajo", "trabaja", "trabajamos", "trabajan", "trabajas"], [["num banco", "en un banco"], ["em casa", "en casa"]]],
+  ["comer", ["como", "come", "comemos", "comem", "comes"], ["como", "come", "comemos", "comen", "comes"], [["muito peixe", "mucho pescado"], ["às oito", "a las ocho"]]],
+  ["assistir", ["assisto", "assiste", "assistimos", "assistem", "assistes"], ["veo", "ve", "vemos", "ven", "ves"], [["a filmes de ação", "películas de acción"], ["ao noticiário", "el noticiero"]], true],
+  ["morar", ["moro", "mora", "moramos", "moram", "moras"], ["vivo", "vive", "vivimos", "viven", "vives"], [["em Fortaleza", "en Fortaleza"], ["perto da praia", "cerca de la playa"]], true],
+  ["jogar", ["jogo", "joga", "jogamos", "jogam", "jogas"], ["juego", "juega", "jugamos", "juegan", "juegas"], [["futebol", "fútbol"], ["xadrez", "ajedrez"]]],
+  ["costumar", ["costumo", "costuma", "costumamos", "costumam", "costumas"], ["suelo", "suele", "solemos", "suelen", "sueles"], [["correr aos domingos", "correr los domingos"], ["ver séries", "ver series"]]],
+  ["ser", ["sou", "é", "somos", "são", "és"], ["soy", "es", "somos", "son", "eres"], [["de Lima", "de Lima"], ["do Ceará", "del Ceará"]]],
+  ["estar", ["estou", "está", "estamos", "estão", "estás"], ["estoy", "está", "estamos", "están", "estás"], [["em casa", "en casa"], ["no trabalho", "en el trabajo"]]],
+  ["ter", ["tenho", "tem", "temos", "têm", "tens"], ["tengo", "tiene", "tenemos", "tienen", "tienes"], [["dois filhos", "dos hijos"], ["um cachorro", "un perro"]]]
+];
+// [sujeto pt, forma pt, forma es, sujeto es]
+const SUJ_REDES = [["Eu", 0, 0, ""], ["Você", 1, 4, ""], ["Ele", 1, 1, "él"], ["A Juliana", 1, 1, "Juliana"], ["A gente", 1, 2, ""], ["Nós", 2, 2, ""],
+                   ["Vocês", 3, 3, "ustedes"], ["Eles", 3, 3, "ellos"], ["Tu", 4, 4, ""]];
+// Perú → Brasil: [español, portugués, distractores, explicación]
+const REDES_PERU = [
+  ["dar like (a una foto)", "curtir", ["cortar", "curar", "cuidar"], "dar like = **curtir** (también «disfrutar»)."],
+  ["compartir (una publicación)", "compartilhar", ["compartir", "comparar", "compartimentar"], "compartir = **compartilhar**, con una sílaba más."],
+  ["etiquetar (en una foto)", "marcar", ["etiquetar", "rotular", "assinar"], "etiquetar a alguien en una red = **marcar**."],
+  ["publicar (en la red)", "postar", ["pastar", "posar", "apostar"], "publicar en una red = **postar**."],
+  ["el seguidor", "o seguidor", ["o seguinte", "o seguido", "o segurador"], "seguidor = **seguidor**, igual que en español."],
+  ["la contraseña", "a senha", ["a contrasenha", "o sinal", "a cena"], "contraseña = **a senha**."],
+  ["eliminar (un mensaje)", "excluir", ["eliminhar", "borrar", "excluar"], "eliminar = **excluir**. *Borrar* en portugués es «manchar»."],
+  ["tomar captura de pantalla", "tirar print", ["tomar print", "pegar tela", "tirar tela"], "captura de pantalla = **print**: *tirar print*."],
+  ["el WhatsApp", "o zap", ["o zapato", "o zapping", "o zíper"], "En Brasil al WhatsApp le dicen **zap** (o *zap-zap*)."],
+  ["el apellido", "o sobrenome", ["o apelido", "o sobrenombre", "o nomezinho"], "apellido = **sobrenome**. *Apelido* es el apodo."],
+  ["el apodo", "o apelido", ["o sobrenome", "o apodo", "o apelo"], "apodo = **apelido**. ¡Falso amigo!"],
+  ["el cumpleaños", "o aniversário", ["o cumpleano", "o nascimento", "a aniversária"], "cumpleaños = **aniversário**."],
+  ["el hincha", "o torcedor", ["o inchado", "o torcido", "o torneiro"], "hincha = **torcedor** (de *torcer*)."],
+  ["soler (hacer algo)", "costumar", ["soler", "acostar", "custar"], "soler = **costumar**: *Costumo correr* = Suelo correr. *Custar* es costar."],
+  ["el noticiero", "o noticiário", ["o noticiero", "a notícia", "o jornaleiro"], "noticiero = **noticiário**."],
+  ["el ajedrez", "o xadrez", ["o ajedrez", "o xarope", "a dama"], "ajedrez = **xadrez** (suena *shadrés*)."],
+  ["el tiempo libre", "o tempo livre", ["o tempo libre", "o lazer livre", "o tempo solto"], "tiempo libre = **tempo livre** (o *o lazer*)."]
+];
+// Frases: [frase, palabra, español, distractores, explicación]
+const FRASES_REDES = [
+  ["Eu assisto ___ noticiário todo dia.", "ao", "Veo el noticiero todos los días.", ["no", "do", "pelo"], "*assistir* **a** + *o noticiário* → **ao**."],
+  ["Para que time você torce? — Torço ___ o Flamengo.", "para", "¿De qué equipo eres hincha? — Del Flamengo.", ["com", "de", "em"], "ser hincha de = **torcer para**."],
+  ["Eu não ___ ver televisão.", "costumo", "No suelo ver televisión.", ["costumbro", "custo", "suelo"], "«no suelo» = **não costumo**."],
+  ["Sou ___ do Flamengo.", "torcedor", "Soy hincha del Flamengo.", ["hincha", "torcido", "torneiro"], "hincha = **torcedor**."],
+  ["Eu ___ a sua foto!", "curti", "¡Le di like a tu foto!", ["cortei", "curei", "cuidei"], "dar like = **curtir** → *eu* **curti** (pasado)."],
+  ["Me ___ na foto, por favor!", "marca", "¡Etiquétame en la foto, por favor!", ["curte", "segue", "etiquetas"], "etiquetar = **marcar**: *Me marca!*"],
+  ["Ela tem dez mil ___ no Instagram.", "seguidores", "Ella tiene diez mil seguidores en Instagram.", ["seguintes", "segurados", "seguidas"], "seguidores = **seguidores**."],
+  ["Esqueci a minha ___. Não consigo entrar!", "senha", "Olvidé mi contraseña. ¡No puedo entrar!", ["sinal", "cena", "contrasenha"], "contraseña = **senha**."],
+  ["Vou ___ essa mensagem: está errada.", "excluir", "Voy a eliminar ese mensaje: está mal.", ["eliminhar", "incluir", "excluar"], "eliminar = **excluir** (lo contrario de *incluir*)."],
+  ["Nas horas de ___, gosto de ler.", "lazer", "En mi tiempo libre me gusta leer.", ["laser", "lazar", "preguiça"], "tiempo libre, ocio = **lazer**."]
+];
+function genRedes() {
+  const r = Math.random();
+  if (r < 0.35) {
+    const [suj, p, pe, sujEs] = azar(SUJ_REDES), [inf, f, fe, comps, sinEs] = azar(VERBOS_REDES), [comp, compEs] = azar(comps);
+    const bien = f[p];
+    const malos = [...(sinEs ? [] : [fe[p]]), ...(suj === "A gente" ? [f[2]] : []), ...mezclar([...f])].filter(x => x !== bien);
+    const nota = suj === "A gente" ? " *a gente* va como *ele* (no *" + f[2] + "*)." : suj === "Tu" ? " Con *tu*, la forma termina en **-s**." : "";
+    return { clave: `redv-${inf}-${suj}-${comp}`, sub: `${inf} (presente)`, pregunta: `${suj} ___ ${comp}. (${inf})`, ...armar(bien, [...new Set(malos)].slice(0, 3)),
+             oir: `${suj} ${bien} ${comp}.`, escribible: true,
+             explica: `*${inf}*: eu ${f[0]} · você/ele ${f[1]} · nós ${f[2]} · eles ${f[3]} · tu ${f[4]} → con *${suj.toLowerCase()}*: **${bien}**.${nota}`,
+             espanol: `«${cap((sujEs ? sujEs + " " : "") + fe[pe])} ${compEs}.»` };
+  }
+  if (r < 0.55) {
+    const [frase, bien, es, malos, x, validas] = azar(PERFIL_QA);
+    return { clave: `perf-${frase}`, sub: "Informações pessoais", pregunta: frase, ...armar(bien, malos), oir: rellenar(frase, bien), escribible: true, validas: validas || [bien],
+             explica: x, espanol: `«${es}»` };
+  }
+  if (r < 0.8) {
+    const [es, bien, malos, x] = azar(REDES_PERU);
+    return { clave: `redperu-${es}`, sub: "En Perú decimos...", pregunta: `«${es}» se dice:`, ...armar(bien, malos), oir: bien, explica: x, espanol: `«${es}» → *${bien}*` };
+  }
+  const [frase, bien, es, malos, x] = azar(FRASES_REDES);
+  return { clave: `redfr-${frase}`, sub: "Redes y perfil", pregunta: frase, ...armar(bien, malos), oir: rellenar(frase, bien), escribible: true, explica: x, espanol: `«${es}»` };
+}
+const BANCO_REDES = [
+  { f: "Eu ___ na Petrobras. (trabalhar)", o: ["trabalho", "trabalha", "trabajo"], r: 0, x: "*eu* → **trabalho**.", es: "«**Trabajo** en Petrobras.»" },
+  { f: "A gente ___ às oito. (comer)", o: ["come", "comemos", "comem"], r: 0, x: "*a gente* va como *ele* → **come**.", es: "«**Comemos** a las ocho.»" },
+  { f: "Tu ___ em Fortaleza? (morar)", o: ["moras", "mora", "moro"], r: 0, x: "*tu* → **moras**.", es: "«¿**Vives** en Fortaleza?»" },
+  { f: "Vocês ___ futebol aos sábados? (jogar)", o: ["jogam", "joga", "jogamos"], r: 0, x: "*vocês* → **-am**: **jogam**.", es: "«¿**Juegan** fútbol los sábados?»" },
+  { f: "Eles ___ muitos amigos. (ter)", o: ["têm", "tem", "tenhem"], r: 0, x: "*eles* → **têm**, con ^.", es: "«Ellos **tienen** muchos amigos.»" },
+  { f: "*Não costumo ver televisão* significa:", o: ["No suelo ver televisión.", "No me acostumbro a la televisión.", "No cuesta ver televisión."], r: 0, x: "**costumar** = soler.", es: "«No suelo ver televisión» → *Não costumo ver televisão.*" },
+  { f: "*o sobrenome* es:", o: ["el apellido", "el apodo", "el sobrenombre"], r: 0, x: "**sobrenome** = apellido. El apodo es *apelido*.", es: "«el apellido» → *o sobrenome*" },
+  { f: "*Curti muito a festa!* significa:", o: ["¡Disfruté mucho la fiesta!", "¡Corté mucho en la fiesta!", "¡Me curé en la fiesta!"], r: 0, x: "**curtir** también es «disfrutar».", es: "«¡Disfruté mucho la fiesta!» → *Curti muito a festa!*" },
+  { f: "Nós ___ a séries à noite. (assistir)", o: ["assistimos", "assistemos", "assistamos"], r: 0, x: "-IR con *nós* → **-imos**: **assistimos**.", es: "«**Vemos** series en la noche.»" },
+  { f: "*o lazer* es:", o: ["el tiempo libre, la diversión", "el láser", "la lectura"], r: 0, x: "**lazer** = ocio, tiempo libre.", es: "«el tiempo libre» → *o lazer*" },
+  { f: "*Me chama no zap!* significa:", o: ["¡Escríbeme al WhatsApp!", "¡Llámame por mi nombre!", "¡Búscame en la zapatería!"], r: 0, x: "**zap** = WhatsApp; *me chama* = escríbeme.", es: "«¡Escríbeme al WhatsApp!» → *Me chama no zap!*" },
+  { f: "Tu ___ de onde? (ser)", o: ["és", "é", "eres"], r: 0, x: "*tu* → **és**.", es: "«¿De dónde **eres**?»" }
+];
+
+// Datas comemorativas: [comemoração, data pt, data es, nombre es]
+const DATAS_BR = [
+  ["o Natal", "no dia 25 de dezembro", "el 25 de diciembre", "la Navidad"], ["o Ano-Novo", "no dia 1º de janeiro", "el 1 de enero", "el Año Nuevo"],
+  ["o Dia do Trabalho", "no dia 1º de maio", "el 1 de mayo", "el Día del Trabajo"], ["a Independência do Brasil", "no dia 7 de setembro", "el 7 de septiembre", "la Independencia de Brasil"],
+  ["o Dia das Mães", "no segundo domingo de maio", "el segundo domingo de mayo", "el Día de la Madre"], ["o Dia dos Pais", "no segundo domingo de agosto", "el segundo domingo de agosto", "el Día del Padre"],
+  ["o Dia dos Namorados", "no dia 12 de junho", "el 12 de junio", "el Día de los Enamorados"], ["o Dia das Crianças", "no dia 12 de outubro", "el 12 de octubre", "el Día del Niño"],
+  ["o Dia dos Professores", "no dia 15 de outubro", "el 15 de octubre", "el Día del Maestro"], ["Finados", "no dia 2 de novembro", "el 2 de noviembre", "el Día de los Difuntos"],
+  ["a Proclamação da República", "no dia 15 de novembro", "el 15 de noviembre", "la Proclamación de la República"],
+  ["o Dia da Consciência Negra", "no dia 20 de novembro", "el 20 de noviembre", "el Día de la Conciencia Negra"], ["o feriado de Tiradentes", "no dia 21 de abril", "el 21 de abril", "el feriado de Tiradentes"],
+  ["o Dia dos Povos Indígenas", "no dia 19 de abril", "el 19 de abril", "el Día de los Pueblos Indígenas"], ["o Dia Internacional da Mulher", "no dia 8 de março", "el 8 de marzo", "el Día Internacional de la Mujer"],
+  ["o São João", "no dia 24 de junho", "el 24 de junio", "San Juan"], ["o Dia do Amigo", "no dia 20 de julho", "el 20 de julio", "el Día del Amigo"],
+  ["o Dia do Folclore", "no dia 22 de agosto", "el 22 de agosto", "el Día del Folclore"], ["o dia de Nossa Senhora Aparecida", "no dia 12 de outubro", "el 12 de octubre", "el día de la Virgen de Aparecida"]
+];
+// Brasil y Perú: [fiesta, fecha en Brasil, fecha en el Perú, distractores]
+const DATAS_PERU = [
+  ["el Día del Padre", "no segundo domingo de agosto", "el tercer domingo de junio", ["no terceiro domingo de junho", "no segundo domingo de maio", "no dia 19 de março"]],
+  ["el Día de los Enamorados", "no dia 12 de junho", "el 14 de febrero", ["no dia 14 de fevereiro", "no dia 13 de junho", "no dia 24 de junho"]],
+  ["el Día del Niño", "no dia 12 de outubro", "el segundo domingo de abril", ["no segundo domingo de abril", "no dia 1º de junho", "no dia 15 de outubro"]],
+  ["el Día del Maestro", "no dia 15 de outubro", "el 6 de julio", ["no dia 6 de julho", "no dia 12 de outubro", "no dia 15 de novembro"]],
+  ["la Independencia", "no dia 7 de setembro", "el 28 de julio", ["no dia 28 de julho", "no dia 15 de novembro", "no dia 21 de abril"]],
+  ["el Día de la Madre", "no segundo domingo de maio", "el segundo domingo de mayo (¡igual!)", ["no terceiro domingo de maio", "no dia 10 de maio", "no segundo domingo de agosto"]],
+  ["el día de los difuntos (feriado)", "no dia 2 de novembro", "el 1 de noviembre (Todos los Santos)", ["no dia 1º de novembro", "no dia 31 de outubro", "no dia 15 de novembro"]]
+];
+// Preposiciones de fecha: [frase, palabra, español, distractores, explicación]
+const DATA_PREP = [
+  ["O meu aniversário é ___ dia 3 de maio.", "no", "Mi cumpleaños es el 3 de mayo.", ["em", "na", "o"], "Con el día → **no dia** (em + o)."],
+  ["As aulas começam ___ março.", "em", "Las clases empiezan en marzo.", ["no", "na", "ao"], "Con el mes → **em**, sin artículo."],
+  ["Vamos viajar ___ Carnaval.", "no", "Vamos a viajar en Carnaval.", ["em", "na", "ao"], "Las fiestas llevan artículo: *o Carnaval* → **no**."],
+  ["___ Páscoa, a gente come chocolate.", "Na", "En Pascua comemos chocolate.", ["No", "Em", "À"], "*a Páscoa* → em + a = **Na**."],
+  ["A festa é ___ sábado.", "no", "La fiesta es el sábado.", ["em", "na", "ao"], "Con el día de la semana → **no** sábado."],
+  ["O Dia das Mães é ___ segundo domingo de maio.", "no", "El Día de la Madre es el segundo domingo de mayo.", ["em", "na", "ao"], "**no** segundo domingo (em + o)."],
+  ["O Dia do Trabalho é no dia ___ de maio.", "primeiro", "El Día del Trabajo es el primero de mayo.", ["um", "uno", "primo"], "El día 1 se dice **primeiro** (1º)."],
+  ["___ Natal, a família toda se reúne.", "No", "En Navidad se reúne toda la familia.", ["Em", "Na", "Ao"], "*o Natal* → em + o = **No**."],
+  ["Eu nasci ___ 1995.", "em", "Nací en 1995.", ["no", "na", "ao"], "Con el año → **em**, sin artículo."],
+  ["A Independência do Peru é no dia 28 de ___.", "julho", "La Independencia del Perú es el 28 de julio.", ["junho", "julio", "julhio"], "julio = **julho** (y junio = *junho*)."],
+  ["Segunda-feira é feriado: vamos ___ o feriado!", "emendar", "El lunes es feriado: ¡hagamos puente!", ["emendir", "ponter", "consertar"], "hacer puente = **emendar o feriado**."],
+  ["Na ___ de Natal, comemos peru.", "véspera", "En Nochebuena comemos pavo.", ["vespra", "vísperas", "vespa"], "víspera = **véspera**: *véspera de Natal* = Nochebuena."]
+];
+// Felicitar: [situación, frase, distractores, explicación]
+const FELICITAR = [
+  ["Es 25 de diciembre. Le dices a un amigo:", "Feliz Natal!", ["Feliz Navidade!", "Feliz Páscoa!", "Bom feriado de Natividade!"], "Navidad = **Natal**: *Feliz Natal!*"],
+  ["Es el cumpleaños de tu amiga. Le dices:", "Parabéns!", ["Feliz Natal!", "Bom feriado!", "Pêsames!"], "cumpleaños → **Parabéns!** (o *Feliz aniversário!*). *Pêsames* es «mi más sentido pésame»."],
+  ["Es el segundo domingo de mayo. Le dices a tu mamá:", "Feliz Dia das Mães!", ["Feliz Dia dos Pais!", "Feliz Dia de Mães!", "Feliz Dia das Crianças!"], "**Dia das Mães**, con *das* (de + as)."],
+  ["Tu amigo se graduó. Le dices:", "Parabéns pela formatura!", ["Parabéns para a formatura!", "Parabéns pela formadura!", "Parabéns pelo formatura!"], "felicidades por = **parabéns pela** (por + a): *a formatura* es femenino."],
+  ["Es medianoche del 31 de diciembre. Dices:", "Feliz Ano-Novo!", ["Feliz Natal!", "Feliz aniversário!", "Bom Carnaval!"], "Año Nuevo = **Ano-Novo**."],
+  ["El viernes es feriado. Al despedirte del trabajo dices:", "Bom feriado!", ["Boas férias de um dia!", "Feliz feriada!", "Bom férias!"], "**Bom feriado!** (las *férias* son las vacaciones)."],
+  ["Es domingo de Pascua. Dices:", "Feliz Páscoa!", ["Feliz Pascua!", "Feliz Pasca!", "Feliz Natal!"], "Pascua = **Páscoa**, con tilde."],
+  ["Es el segundo domingo de agosto, en Brasil. Le dices a tu papá:", "Feliz Dia dos Pais!", ["Feliz Dia das Mães!", "Feliz Dia de Pais!", "Feliz Dia dos Países!"], "**Dia dos Pais** = Día del Padre (en Brasil, en agosto)."]
+];
+function genDatas() {
+  const r = Math.random();
+  if (r < 0.3) {
+    const [nome, data, dataEs, nomeEs] = azar(DATAS_BR);
+    return { clave: `data-${nome}`, sub: "Datas comemorativas do Brasil", pregunta: `Quando é ${nome}? — É ___.`, ...armar(data, DATAS_BR.map(d => d[1])),
+             oir: `${cap(nome)} é ${data}.`, explica: `En Brasil, ${nomeEs} es **${data}**.`, espanol: `«¿Cuándo es ${nomeEs}? — Es ${dataEs}.»` };
+  }
+  if (r < 0.5) {
+    const [fiesta, bien, peru, malos] = azar(DATAS_PERU);
+    return { clave: `dataperu-${fiesta}`, sub: "Brasil y Perú", pregunta: `En Brasil, ${fiesta} es:`, ...armar(bien, malos), oir: bien,
+             explica: `En Brasil: **${bien}**. En el Perú: ${peru}.`, espanol: `En el Perú es ${peru}; en Brasil, *${bien}*.` };
+  }
+  if (r < 0.8) {
+    const [frase, bien, es, malos, x] = azar(DATA_PREP);
+    return { clave: `dataprep-${frase}`, sub: "Fechas: no, na, em", pregunta: frase, ...armar(bien, malos), oir: rellenar(frase, bien), escribible: true, explica: x, espanol: `«${es}»` };
+  }
+  const [sit, bien, malos, x] = azar(FELICITAR);
+  return { clave: `felic-${sit}`, sub: "¿Qué se dice?", pregunta: sit, ...armar(bien, malos), oir: bien, explica: x, espanol: `${sit} → *${bien}*` };
+}
+const BANCO_DATAS = [
+  { f: "*as férias* son:", o: ["las vacaciones", "los feriados", "las ferias"], r: 0, x: "**férias** = vacaciones · **feriado** = día feriado · **feira** = feria.", es: "«las vacaciones» → *as férias*" },
+  { f: "A Proclamação da República é no dia 15 de ___.", o: ["novembro", "noviembre", "setembro"], r: 0, x: "15 de **novembro** (1889).", es: "«La Proclamación de la República es el 15 de **noviembre**.»" },
+  { f: "O Dia dos ___ é no segundo domingo de agosto.", o: ["Pais", "Países", "Padres"], r: 0, x: "Día del Padre = **Dia dos Pais**.", es: "«El Día del **Padre** es el segundo domingo de agosto.»" },
+  { f: "*Dia dos Namorados* en Brasil es:", o: ["el 12 de junio", "el 14 de febrero", "el 24 de junio"], r: 0, x: "El **12 de junho**, víspera de Santo Antônio.", es: "«el Día de los Enamorados» → *o Dia dos Namorados* (12 de junho)" },
+  { f: "*a fogueira* es:", o: ["la fogata", "la fogonera", "el fuego artificial"], r: 0, x: "**fogueira** = fogata (de las festas juninas).", es: "«la fogata» → *a fogueira*" },
+  { f: "*a pamonha* se parece a nuestra:", o: ["humita", "papa a la huancaína", "mazamorra morada"], r: 0, x: "**pamonha** ≈ humita: masa de choclo envuelta en la panca.", es: "«la humita» → *a pamonha*" },
+  { f: "*Parabéns!* se dice:", o: ["para felicitar (cumpleaños, grados, logros)", "para despedirse", "para pedir perdón"], r: 0, x: "**Parabéns!** = ¡Felicidades!", es: "«¡Felicidades!» → *Parabéns!*" },
+  { f: "A padroeira do Brasil é Nossa Senhora ___.", o: ["Aparecida", "de Guadalupe", "do Carmo"], r: 0, x: "**Nossa Senhora Aparecida** (12 de outubro).", es: "«La patrona de Brasil es la Virgen de **Aparecida**.»" },
+  { f: "O Dia da Consciência Negra é feriado nacional desde:", o: ["2024", "1888", "1500"], r: 0, x: "Es feriado nacional desde **2024** (20 de novembro).", es: "«El Día de la Conciencia Negra es feriado nacional desde 2024.»" },
+  { f: "O Dia dos Povos Indígenas (antes, Dia do Índio) é no dia ___ de abril.", o: ["19", "21", "22"], r: 0, x: "**19 de abril**. Desde 2022 ya no se llama *Dia do Índio*.", es: "«El Día de los Pueblos Indígenas es el **19** de abril.»" },
+  { f: "*a véspera de Natal* es:", o: ["la Nochebuena (24 de diciembre)", "la Navidad (25 de diciembre)", "la víspera de Año Nuevo"], r: 0, x: "**véspera** = víspera: *a véspera de Natal* = el 24.", es: "«la Nochebuena» → *a véspera de Natal*" },
+  { f: "*A minha formatura foi em dezembro* significa:", o: ["Mi graduación fue en diciembre.", "Mi formación fue en diciembre.", "Mi fiesta de disfraces fue en diciembre."], r: 0, x: "**formatura** = graduación.", es: "«Mi graduación fue en diciembre» → *A minha formatura foi em dezembro.*" }
+];
+
 
 // Qué generadores usa cada tema (cada ronda: 100 preguntas distintas)
 const enCurso = (...ids) => Object.assign(() => genCurso(ids, true), { curso: true });   // repite los ejercicios del curso
@@ -13386,7 +14282,10 @@ const ENTRENAR = {
   reflexivos: [enCurso("reflexivos"), genReflexivo, genReflexivo, genReflexivo, () => genBanco(BANCO_REFLEXIVOS), () => genBanco(BANCO_REFLEXIVOS),
                enVocab("reflexivos"), enFrases("reflexivos")],
   colores: [enCurso("colores"), genCores, genCores, genCores, () => genBanco(BANCO_CORES), () => genBanco(BANCO_CORES), enVocab("colores"), enFrases("colores")],
-  familia: [enCurso("familia"), genFamilia, genFamilia, genFamilia, enVocab("familia")],
+  familia: [enCurso("familia"), genFamilia, genFamilia, genFamilia, () => genBanco(BANCO_FAMILIA), () => genBanco(BANCO_FAMILIA), enVocab("familia"), enFrases("familia")],
+  padaria: [enCurso("padaria"), genPadaria, genPadaria, genPadaria, () => genBanco(BANCO_PADARIA), () => genBanco(BANCO_PADARIA), enVocab("padaria"), enFrases("padaria")],
+  redes: [enCurso("redes"), genRedes, genRedes, genRedes, () => genBanco(BANCO_REDES), () => genBanco(BANCO_REDES), enVocab("redes"), enFrases("redes")],
+  datas: [enCurso("datas"), genDatas, genDatas, genDatas, () => genBanco(BANCO_DATAS), () => genBanco(BANCO_DATAS), enVocab("datas"), enFrases("datas")],
   comida: [enCurso("comida"), genComida, genComida, genComida, enVocab("comida"), enFrases("comida")],
   falsos: [enCurso("falsos"), genFalso, genFalso, genFalso, enVocab("falsos"), enFrases("falsos")]
 };
