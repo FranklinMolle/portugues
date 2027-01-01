@@ -1181,6 +1181,18 @@ const LECCIONES = [
           ["Ele **é** nervoso. (es así)", "Ele **está** nervoso. (ahora)"], ["Ela **é** alegre.", "Ela **está** alegre hoje."],
           ["O café **é** bom. (en general)", "O café **está** quente. (ahora)"], ["Eu **sou** professor.", "Eu **estou** cansado."]] },
         porque: "Con el mismo adjetivo, cambiar ser / estar cambia el sentido: *é nervoso* (es una persona nerviosa) vs. *está nervoso* (está nervioso en este momento)." },
+      { t: "SER o ESTAR: la pregunta clave",
+        facil: "Tu clase tiene un ejercicio para elegir **ser** o **estar**. Pregúntate: ¿la frase dice **qué es** algo (quién es, de dónde es, qué día o estación es) o **cómo o dónde está ahora**? Lo primero es **ser**; lo segundo, **estar**.",
+        tabla: { cab: ["SER", "ESTAR"], filas: [
+          ["**É** verão. (la estación)", "A Liana **está** na praia. (dónde, ahora)"], ["Hoje **é** meu aniversário. (la fecha)", "Eu **estou** feliz hoje. (cómo me siento)"],
+          ["O Bruno **é** estudante. (qué es)", "Ele **está** na universidade. (dónde)"], ["Nós **somos** de Lima. (origen)", "Nós **estamos** com sede. (tenemos sed)"],
+          ["A Débora **é** minha chefe.", "O Flávio **está** doente. (enfermo ahora)"]] },
+        ej: [["Em janeiro é verão em Lima.", "En enero es verano en Lima."], ["Hoje é meu aniversário!", "¡Hoy es mi cumpleaños!"], ["Estamos com fome.", "Tenemos hambre."],
+             ["A Ana está doente hoje.", "Ana está enferma hoy."], ["Meus avós são de Arequipa.", "Mis abuelos son de Arequipa."], ["Vocês estão jantando?", "¿Ustedes están cenando?"]],
+        porque: "Es igual que en español: *es verano, es mi cumpleaños, es estudiante* → **ser**; *está en la playa, está feliz, está enfermo* → **estar**. La única trampa: **estar com** fome / sede / dor de cabeça = **tener** hambre / sed / dolor de cabeza.",
+        consejos: ["*A Aline **é** bonita* = es bonita (siempre). *A Aline **está** bonita hoje* = hoy se ve bonita.",
+                   "*Ele **é** doente* sería que tiene una enfermedad de siempre. Para «hoy está enfermo», **está doente**.",
+                   "**Piensa en español:** si dirías «tengo hambre», en portugués es ***estou com** fome*."] },
       { t: "Verbo TER (tener, poseer)",
         tabla: { cab: ["Pronombre", "TER", "Español"], pron: [1], filas: [
           ["eu", "tenho", "yo tengo"], ["ele / ela / você", "tem", "él / ella tiene · tú tienes"], ["nós", "temos", "nosotros tenemos"],
@@ -1291,7 +1303,25 @@ const LECCIONES = [
       { tipo: "marcar", frase: "Tu ___ brasileiro? (ser, con *tu*)", opciones: ["és", "eres", "são"], resp: 0, oir: "Tu és brasileiro?",
         explica: "Con **tu**, el verbo *ser* es **és** (con tilde). *eres* es español. Al hablar, en Brasil muchos dicen *Tu **é**...* o, más común, *Você é...*", espanol: "«¿Tú eres brasileño?»" },
       { tipo: "marcar", frase: "*Vocês são irmãos?* En el Perú se traduce:", opciones: ["¿Ustedes son hermanos?", "¿Vosotros sois hermanos?"], resp: 0,
-        explica: "**vocês** = **ustedes**. «Vosotros» es de España; en el Perú no se usa." }
+        explica: "**vocês** = **ustedes**. «Vosotros» es de España; en el Perú no se usa." },
+      { tipo: "completar", frase: "Em janeiro ___ verão em Lima.", resp: ["é"], pista: "ser o estar (la estación)",
+        explica: "La **estación** del año va con **ser**: *é verão* (es verano), igual que en español.",
+        espanol: "«En enero **es** verano en Lima.»" },
+      { tipo: "completar", frase: "Hoje ___ meu aniversário!", resp: ["é"], pista: "ser o estar (la fecha)",
+        explica: "Qué día es, la fecha → **ser**: *hoje **é** meu aniversário*.",
+        espanol: "«¡Hoy **es** mi cumpleaños!»" },
+      { tipo: "completar", frase: "Nós ___ com fome.", resp: ["estamos"], pista: "«tenemos hambre»",
+        explica: "¡Trampa! «Tener hambre» = **estar com fome**. Con *nós* → **estamos**.",
+        espanol: "«**Tenemos** hambre.»" },
+      { tipo: "completar", frase: "A Carla ___ no escritório porque ___ advogada.", resp: ["está", "é"], pista: "estar (dónde) · ser (qué es)",
+        explica: "1) **Dónde** está ahora → **estar**: *está* no escritório. 2) **Qué es** (su profesión) → **ser**: *é advogada*.",
+        espanol: "«Carla **está** en la oficina porque **es** abogada.»" },
+      { tipo: "marcar", frase: "*Ana está enferma hoy* se dice:", opciones: ["A Ana está doente hoje.", "A Ana é doente hoje."], resp: 0, oir: "A Ana está doente hoje.",
+        explica: "Enferma **hoy** (algo del momento) → **estar**: *está doente*. *é doente* sería una enfermedad de siempre.",
+        espanol: "«Ana **está** enferma hoy.»" },
+      { tipo: "marcar", frase: "*Tengo sed* se dice:", opciones: ["Estou com sede.", "Tenho com sede.", "Sou com sede."], resp: 0, oir: "Estou com sede.",
+        explica: "«Tener sed / hambre» → **estar com** sede / fome: *Estou com sede*.",
+        espanol: "«**Tengo** sed.»" }
     ]
   },
   {
@@ -1577,11 +1607,11 @@ const LECCIONES = [
           ["**a** dor (el dolor)", "**o** leite (la leche)"], ["**a** viagem (el viaje)", "**o** nariz (la nariz)"],
           ["**a** mensagem (el mensaje)", "**o** massacre (la masacre)"], ["**a** porcentagem (el porcentaje)", "**o** costume (la costumbre)"],
           ["**a** cor (el color)", "**o** mel (la miel)"], ["**a** vodca (el vodka)", "**o** sal (la sal)"],
-          ["**a** árvore (el árbol)", "**o** legume (la legumbre)"], ["**a** segunda-feira (el lunes)", "**o** sangue (la sangre)"],
+          ["**a** árvore (el árbol)", "**o** legume (la verdura)"], ["**a** segunda-feira (el lunes)", "**o** sangue (la sangre)"],
           ["**a** ponte (el puente)", "**o** computador (la computadora)"]] },
         consejos: ["**Leite** es masculino (*o leite*) aunque en español es 'la leche'. Y **árvore** es femenino (*as árvores*) aunque en español es 'los árboles'. Hay que memorizar estas dos.",
                    "Las palabras que en español terminan en **-aje** (masculinas) en portugués terminan en **-agem** y son **femeninas**: *a viagem, a mensagem, a garagem*.",
-                   "Las que en español terminan en **-umbre** (femeninas) en portugués son **masculinas**: *o costume, o legume*.",
+                   "Las que en español terminan en **-umbre** (femeninas) en portugués son **masculinas**: *o costume, o cume*.",
                    "**Estudantes, cariocas, recepcionista** y **atendente** sirven para hombre y mujer: llevan *o / os* si es hombre y *a / as* si es mujer.",
                    "Los días de la semana también cambian: **a** segunda-feira (el lunes), porque *feira* es femenino. Solo *o sábado* y *o domingo* son masculinos."],
         porque: "Todas las palabras en **-agem** son **femeninas** (a viagem, a garagem), aunque en español *-aje* sea masculino. Es la inversión más común." }
@@ -1678,7 +1708,8 @@ const LECCIONES = [
         p: "Aunque el portugués y el español se parecen mucho, algunas palabras **cambian de género** al traducirse de un idioma al otro. Se llaman **heterogenéricos** y causan muchas confusiones.",
         ej: [["A viagem foi maravilhosa.", "El viaje fue maravilloso."], ["O leite está frio.", "La leche está fría."]],
         consejos: ["Aprende cada palabra **con su artículo**: no memorices *viagem*, memoriza **a viagem**.",
-                   "Hay patrones que se repiten (abajo): con ellos te ahorras memorizar la mitad de la lista."] },
+                   "Hay patrones que se repiten (abajo): con ellos te ahorras memorizar la mitad de la lista."],
+        ojo: "Tu material tiene tres errores en esta parte. 1) Dice *o gênero nem sempre é o mesmo que **em português***: como compara los dos idiomas, debería decir **em espanhol**. 2) *Calma que vou **explica**!* → **vou explicar** (después de *vou* va el verbo entero). 3) *palavras que mudam de gênero quando **traduzidos*** → **traduzidas**, porque *palavras* es femenino." },
       { t: "Masculino en español → FEMENINO en portugués",
         ej: [["A viagem foi ótima.", "El viaje fue excelente."], ["A cor do carro é azul.", "El color del auto es azul."],
              ["Tenho uma dor de cabeça.", "Tengo dolor de cabeza."], ["A ponte é muito longa.", "El puente es muy largo."]],
@@ -1689,16 +1720,18 @@ const LECCIONES = [
           ["el carruaje", "a carruagem"], ["el chantaje", "a chantagem"], ["el garaje", "a garagem"], ["el homenaje", "a homenagem"],
           ["el lenguaje", "a linguagem"], ["el mensaje", "a mensagem"], ["el paisaje", "a paisagem"], ["el tatuaje", "a tatuagem"], ["el viaje", "a viagem"]] },
         porque: "Todas las palabras en **-agem** son **femeninas**, aunque en español *-aje* sea masculino. Con esa sola regla ya cubres 10 palabras de la lista.",
-        ojo: "*El alma* en español en realidad es femenina (se dice *el* solo por el sonido: *el alma pura*). En portugués es **a alma**." },
+        ojo: "Tu material pone *el alma → a alma* entre las palabras que cambian de género, pero esta **no cambia**. En español *alma* es femenina: se dice *el* solo por el sonido, igual que *el agua* (*el alma pura*, *el agua fría*). En portugués también es femenina: **a alma**, **a água**." },
       { t: "Femenino en español → MASCULINO en portugués",
         ej: [["O leite está quente.", "La leche está caliente."], ["O sangue é vermelho.", "La sangre es roja."], ["O nariz dele é grande.", "La nariz de él es grande."],
              ["Tive um pesadelo horrível.", "Tuve una pesadilla horrible."]],
         tabla: { cab: ["Español", "Português"], pron: [1], filas: [
           ["la alarma", "o alarme"], ["la baraja", "o baralho"], ["la costumbre", "o costume"], ["la cumbre", "o cume"], ["la crema", "o creme"],
-          ["la leche", "o leite"], ["la legumbre, la verdura", "o legume"], ["la miel", "o mel"], ["la nariz", "o nariz"], ["la radio", "o rádio"],
+          ["la leche", "o leite"], ["la verdura (zanahoria, zapallo...)", "o legume"], ["la miel", "o mel"], ["la nariz", "o nariz"], ["la radio", "o rádio"],
           ["la sal", "o sal"], ["la sangre", "o sangue"], ["la sonrisa", "o sorriso"], ["la pesadilla", "o pesadelo"], ["la paradoja", "o paradoxo"],
           ["la protesta", "o protesto"], ["la señal", "o sinal"]] },
-        porque: "Lo que en español termina en **-umbre** es masculino en portugués: *o costume, o cume, o legume*. Y varias terminan en **-o** en portugués (*sorriso, pesadelo, protesto*), la terminación típica del masculino." },
+        porque: "Lo que en español termina en **-umbre** es masculino en portugués: *o costume, o cume*. Y varias terminan en **-o** en portugués (*sorriso, pesadelo, protesto*), la terminación típica del masculino.",
+        consejos: ["**o rádio** es el aparato; **a rádio** es la emisora: *Eu ouço a Rádio Globo no meu rádio* (escucho Radio Globo en mi radio)."],
+        ojo: "Tu material traduce *o legume* como «la legumbre» y, en otra hoja, como «la verdura». «La legumbre» es un **falso amigo**. En Brasil, **legume** es la verdura que no es de hoja: zanahoria, zapallo, pepino, berenjena. Las legumbres del español (frejoles, lentejas, garbanzos; en el Perú, *menestras*) se dicen **grãos** o **leguminosas**: *feijão, lentilha, grão-de-bico*. Las verduras de hoja son **verduras**: *alface, couve, espinafre*." },
       { t: "Verduras: ¿o o a?",
         tabla: { cab: ["Português", "Español"], pron: [0], filas: [
           ["o tomate", "el tomate"], ["a alface", "la lechuga"], ["o repolho", "el repollo, la col"], ["a couve-flor", "la coliflor"], ["o abacate", "la palta"]] },
@@ -1732,7 +1765,7 @@ const LECCIONES = [
       { pt: "a árvore", es: "el árbol" }, { pt: "a cor", es: "el color" }, { pt: "a dor", es: "el dolor" }, { pt: "a ponte", es: "el puente" },
       { pt: "a equipe", es: "el equipo" }, { pt: "a análise", es: "el análisis" }, { pt: "a caneta", es: "el lapicero" }, { pt: "a estante", es: "el estante" },
       { pt: "o leite", es: "la leche" }, { pt: "o mel", es: "la miel" }, { pt: "o sal", es: "la sal" }, { pt: "o sangue", es: "la sangre" },
-      { pt: "o nariz", es: "la nariz" }, { pt: "o sorriso", es: "la sonrisa" }, { pt: "o costume", es: "la costumbre" }, { pt: "o legume", es: "la legumbre" },
+      { pt: "o nariz", es: "la nariz" }, { pt: "o sorriso", es: "la sonrisa" }, { pt: "o costume", es: "la costumbre" }, { pt: "o legume", es: "la verdura (zanahoria, zapallo)" },
       { pt: "o alarme", es: "la alarma" }, { pt: "o creme", es: "la crema" }, { pt: "o pesadelo", es: "la pesadilla" }, { pt: "o sinal", es: "la señal" },
       { pt: "o cume", es: "la cumbre" }, { pt: "o protesto", es: "la protesta" }, { pt: "o rádio", es: "la radio" }, { pt: "o baralho", es: "la baraja" },
       { pt: "o tomate", es: "el tomate" }, { pt: "a alface", es: "la lechuga" }, { pt: "o repolho", es: "el repollo" },
@@ -1797,7 +1830,22 @@ const LECCIONES = [
       { tipo: "marcar", frase: "Plural de *razão*:", opciones: ["razões", "razãos", "razães"], resp: 0, explica: "Como *razones* → **-ões**.", oir: "razões" },
       { tipo: "marcar", frase: "Plural de *papel*:", opciones: ["papéis", "papeles", "papels"], resp: 0, explica: "-el → **-éis**.", oir: "papéis" },
       { tipo: "marcar", frase: "¿Qué frase muestra el género de *mel*?", opciones: ["O mel é delicioso.", "Gosto de mel."], resp: 0,
-        explica: "*Gosto de mel* no tiene artículo ni adjetivo: no se ve el género.", oir: "O mel é delicioso." }
+        explica: "*Gosto de mel* no tiene artículo ni adjetivo: no se ve el género.", oir: "O mel é delicioso." },
+      { tipo: "marcar", frase: "*El alma* en portugués es:", opciones: ["a alma", "o alma"], resp: 0, oir: "a alma",
+        explica: "**No cambia de género**: *alma* es femenina en los dos idiomas. En español se dice *el alma* solo por el sonido (como *el agua*), pero decimos *el alma pura*.",
+        espanol: "«el alma pura» (femenina) → *a alma pura*." },
+      { tipo: "marcar", frase: "En Brasil, el frejol y la lenteja son:", opciones: ["grãos", "legumes"], resp: 0, oir: "Feijão e lentilha são grãos.",
+        explica: "¡Falso amigo! **legume** es la verdura tipo zanahoria o zapallo. Las menestras (frejol, lenteja, garbanzo) son **grãos** o *leguminosas*.",
+        espanol: "«El frejol y la lenteja son menestras» → *Feijão e lentilha são grãos*." },
+      { tipo: "marcar", frase: "Eu ouço ___ Rádio Globo (la emisora) no carro.", opciones: ["a", "o"], resp: 0, oir: "Eu ouço a Rádio Globo no carro.",
+        explica: "**a rádio** = la emisora; **o rádio** = el aparato. Aquí es la emisora → **a** Rádio Globo.",
+        espanol: "«Escucho Radio Globo en el auto.»" },
+      { tipo: "completar", frase: "São palavras que mudam de gênero quando ___.", resp: ["traduzidas"], pista: "traduzido (concuerda con palavras)",
+        explica: "*palavras* es **femenino plural** → traduzid**o** → **traduzidas**. (Tu material dice *traduzidos*: es un error).",
+        espanol: "«Son palabras que cambian de género cuando se **traducen**.»" },
+      { tipo: "completar", frase: "Calma que eu vou ___!", resp: ["explicar"], pista: "explicar, después de vou",
+        explica: "**ir + verbo entero** (infinitivo): *vou explicar* = voy a explicar. Tu material dice *vou explica*: falta la **r**.",
+        espanol: "«¡Calma, que te voy a **explicar**!»" }
     ]
   },
   {
@@ -1816,7 +1864,8 @@ const LECCIONES = [
         ej: [["o dia", "el día"], ["a semana", "la semana"], ["o dia da semana", "el día de la semana"]],
         lista: ["De **segunda a sexta** son **femeninos**: *a segunda-feira* (porque *feira* es femenino).",
                 "**Sábado** y **domingo** son **masculinos**: *o sábado, o domingo*."],
-        porque: "Por eso decimos **na** segunda (em + a) pero **no** sábado (em + o)." },
+        porque: "Por eso decimos **na** segunda (em + a) pero **no** sábado (em + o).",
+        ojo: "Tu material dice *Dias é masculino*: debería ser **Dia é masculino**, en singular, como *semana é feminino*. Después escribe *Así que diremos* en español; en portugués sería **Então, dizemos**. Y la pregunta *são masculinos ou femininos?* quedó sin respuesta: aquí arriba la tienes." },
       { t: "Exemplos com dias da semana",
         ej: [["Não tem nada interessante na TV no domingo.", "No hay nada interesante en la tele el domingo."],
              ["Todo mundo odeia segunda-feira.", "Todo el mundo odia el lunes."],
@@ -1825,7 +1874,7 @@ const LECCIONES = [
              ["O que você fez na quinta-feira passada?", "¿Qué hiciste el jueves pasado?"],
              ["Sexta-feira é dia de beber caipirinhas!", "¡El viernes es día de tomar caipiriñas!"],
              ["Eu gosto de relaxar no sábado.", "Me gusta relajarme el sábado."]],
-        ojo: "En el material aparecen *Domingo* y *Sábado* con mayúscula en medio de la frase. Según la regla del mismo curso, ahí van en **minúscula**." },
+        ojo: "En el material aparecen *Domingo*, *Sábado* y *Vídeo* con mayúscula en medio de la frase. Según la regla del mismo curso, ahí van en **minúscula**. Las traducciones también tienen errores. *Miercoles en la tarde ella visitara el centro de la cuidad* → **El miércoles en la tarde ella va a visitar el centro de la ciudad**. *Cada martes hay Vídeo Dica nueva* mezcla portugués (*dica* = consejo) → **Cada martes hay un video nuevo**." },
       { t: "Hábitos: aos domingos, às segundas", extra: true,
         p: "Para lo que haces **cada** semana se usa **a + artículo**:",
         tabla: { cab: ["Se junta", "Resultado", "Ejemplo"], pron: [1], filas: [
@@ -1841,7 +1890,7 @@ const LECCIONES = [
           ["julho", "julio"], ["agosto", "agosto"], ["setembro", "septiembre"], ["outubro", "octubre"], ["novembro", "noviembre"], ["dezembro", "diciembre"]] },
         consejos: ["Los meses también van con **minúscula** (salvo al empezar la frase).", "Los meses **no llevan artículo**: *em janeiro, em março*."] },
       { t: "Exemplos com os meses",
-        ej: [["Janeiro é o primeiro mês do ano. Em janeiro, comemoramos o Dia da Fraternidade Universal.", "Enero es el primer mes del año. En enero celebramos el Día de la Fraternidad Universal."],
+        ej: [["Janeiro é o primeiro mês do ano. Em janeiro, comemoramos o Dia da Confraternização Universal.", "Enero es el primer mes del año. En enero celebramos el Día de la Confraternidad Universal (Año Nuevo)."],
              ["Fevereiro é o mês em que celebramos a maior festa do mundo no Rio de Janeiro, o Carnaval.", "Febrero es el mes en que celebramos la fiesta más grande del mundo en Río: el Carnaval."],
              ["Março é o mês da mulher.", "Marzo es el mes de la mujer."], ["Abril é o mês da Páscoa.", "Abril es el mes de la Pascua."],
              ["Maio é o mês das noivas.", "Mayo es el mes de las novias."], ["Junho é o mês em que se inicia o inverno no Brasil.", "Junio es el mes en que empieza el invierno en Brasil."],
@@ -1852,7 +1901,10 @@ const LECCIONES = [
              ["Novembro é o mês em que celebramos a Proclamação da República.", "Noviembre es el mes en que celebramos la Proclamación de la República."],
              ["Dezembro é o mês em que se inicia o verão no Brasil.", "Diciembre es el mes en que empieza el verano en Brasil."]],
         porque: "Como Perú, Brasil está en el **hemisferio sur**: el verano empieza en diciembre y el invierno en junio.",
-        ojo: "El material dice *Em agosto, no Brasil, é o mês dos pais*. Es más natural sin *Em*: **Agosto, no Brasil, é o mês dos pais**, porque *agosto* es el sujeto de la frase." },
+        consejos: ["La **Páscoa** (Pascua) no siempre cae en abril: cambia cada año, y en 2027 cae el **28 de marzo**. El **Carnaval** es unos 47 días antes, así que puede caer en febrero o en marzo (en 2027 es el 9 de febrero).",
+                   "**Dia das Mães**: segundo domingo de mayo, igual que en el Perú. **Dia dos Pais**: segundo domingo de **agosto** (en el Perú es en junio).",
+                   "Otras fechas de Brasil: **Independência** el 7 de septiembre, **Dia das Crianças** el 12 de octubre y **Proclamação da República** el 15 de noviembre."],
+        ojo: "El material dice *Em agosto, no Brasil, é o mês dos pais*. Es más natural sin *Em*: **Agosto, no Brasil, é o mês dos pais**, porque *agosto* es el sujeto de la frase. Además, el feriado del 1.º de enero en Brasil se llama **Confraternização Universal**, no *Fraternidade Universal*." },
       { t: "Expressões úteis para a semana",
         tabla: { cab: ["Português", "Español"], pron: [0], filas: [
           ["dia", "día"], ["semana", "semana"], ["fim de semana", "fin de semana"], ["dia útil", "día laborable"],
@@ -2010,7 +2062,23 @@ const LECCIONES = [
       { tipo: "marcar", frase: "*sexta-feira* es:", opciones: ["jueves", "viernes", "sábado"], resp: 1,
         explica: "Cuenta desde el domingo: *sexta* = 6.º día → **viernes**." },
       { tipo: "marcar", frase: "*ontem* significa:", opciones: ["hoy", "mañana", "ayer"], resp: 2,
-        explica: "*hoje* = hoy · *amanhã* = mañana · **ontem** = ayer." }
+        explica: "*hoje* = hoy · *amanhã* = mañana · **ontem** = ayer." },
+      { tipo: "marcar", frase: "¿Cuál está bien?", opciones: ["Dia é masculino.", "Dias é masculino."], resp: 0, oir: "Dia é masculino.",
+        explica: "Con **é** (singular) va la palabra en singular: **Dia é masculino**, igual que *semana é feminino*. (Tu material dice *Dias é*).",
+        espanol: "«**Día** es masculino.»" },
+      { tipo: "marcar", frase: "El feriado del 1.º de enero en Brasil se llama:", opciones: ["Confraternização Universal", "Fraternidade Universal", "Independência"], resp: 0,
+        oir: "Confraternização Universal",
+        explica: "El **1.º de enero** es el *Dia da Confraternização Universal* (Año Nuevo). La Independencia es el 7 de septiembre.",
+        espanol: "«Día de la Confraternidad Universal» = Año Nuevo." },
+      { tipo: "marcar", frase: "La *Páscoa* (Pascua) cae:", opciones: ["en marzo o en abril, según el año", "siempre en abril"], resp: 0,
+        explica: "La Pascua **cambia de fecha** cada año: en 2027 cae el **28 de marzo**. Por eso *Abril é o mês da Páscoa* no siempre se cumple.",
+        espanol: "«Pascua» → *Páscoa*: en 2027, el 28 de marzo." },
+      { tipo: "completar", frase: "O Dia dos Pais no Brasil é em ___.", resp: ["agosto"], pista: "mes (en el Perú es en junio)",
+        explica: "En Brasil el **Dia dos Pais** es el segundo domingo de **agosto** (en el Perú, en junio).",
+        espanol: "«El Día del Padre en Brasil es en **agosto**.»" },
+      { tipo: "completar", frase: "Na quarta-feira à tarde eu ___ visitar o centro da cidade.", resp: ["vou"], pista: "ir (futuro: ir + verbo)",
+        explica: "«**Voy** a visitar» → **ir + infinitivo**, sin *a*: *eu **vou** visitar*. Con *eu*, *ir* es **vou**.",
+        espanol: "«El miércoles en la tarde **voy** a visitar el centro de la ciudad.»" }
     ]
   },
 
@@ -2151,7 +2219,24 @@ const LECCIONES = [
         ej: [["Eu quero um café, por favor.", "Quiero un café, por favor."], ["Eu leio um livro por semana.", "Leo un libro por semana."],
              ["Eu ouço música no ônibus.", "Escucho música en el bus."], ["Eu durmo oito horas por noite.", "Duermo ocho horas por noche."],
              ["Eu não sei.", "No sé."]],
-        porque: "Casi siempre la irregularidad está en **eu**: *quero, posso, vejo, leio, ouço, durmo, digo, sei*. Las demás personas se parecen al modelo regular." }
+        porque: "Casi siempre la irregularidad está en **eu**: *quero, posso, vejo, leio, ouço, durmo, digo, sei*. Las demás personas se parecen al modelo regular." },
+      { t: "Palabras del texto «Na escola»",
+        facil: "En tu clase leíste la historia de Pelezinho y sus amigos en la escuela. Aquí están las palabras y frases que más te sirven, todas con verbos en presente.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["Que legal! / Que máximo!", "¡Qué chévere! / ¡Qué bacán!"], ["jogar bola", "jugar fútbol, pelotear"], ["Tem aula de dança?", "¿Hay clase de baile?"],
+          ["A Amazônia fica no Norte.", "La Amazonía queda en el Norte."], ["No Sul faz frio.", "En el Sur hace frío."], ["levar", "llevar"],
+          ["contar para alguém", "contarle a alguien"], ["ensinar", "enseñar"], ["sonhar com", "soñar con"], ["estar com saudade", "extrañar"],
+          ["ter vontade de", "tener ganas de"], ["Acho que...", "Creo que..."], ["a geladeira", "la refrigeradora"], ["o armário", "el ropero, el armario"],
+          ["a mala", "la maleta"]] },
+        ej: [["Pelezinho leva seus novos amigos para a escola.", "Pelezinho lleva a sus nuevos amigos a la escuela."],
+             ["A professora explica que a Amazônia fica na região Norte.", "La profesora explica que la Amazonía queda en la región Norte."],
+             ["Kim sonha com o Museu do Futebol.", "Kim sueña con el Museo del Fútbol."], ["Evita está com muita saudade dos avós.", "Evita extraña mucho a sus abuelos."],
+             ["Nós temos vontade de ir a Lisboa.", "Tenemos ganas de ir a Lisboa."], ["Acho que vocês vão gostar!", "¡Creo que les va a gustar!"],
+             ["Na geladeira da minha casa tem leite e frutas.", "En la refrigeradora de mi casa hay leche y frutas."]],
+        porque: "**ficar** tiene dos sentidos: «quedarse» (*fico em casa*) y, con lugares, «**quedar, estar ubicado**» (*Brasília fica no Centro-Oeste*). Y fíjate en que «extrañar» y «tener ganas» no se traducen palabra por palabra: ***estar com saudade***, ***ter vontade de***.",
+        consejos: ["Las 5 **regiões do Brasil**: Norte, Nordeste, Centro-Oeste, Sudeste e Sul. Brasília (la capital) queda en el Centro-Oeste; Río y São Paulo, en el Sudeste.",
+                   "**sonhar com** + cosa = soñar con algo (*sonho com a praia*); **sonhar em** + verbo = soñar con hacer algo (*sonho em conhecer o Rio*).",
+                   "**jogar bola** es jugar fútbol de forma informal, como una pichanga: *Vamos jogar bola no parque?*"] }
     ],
     items: [
       { pt: "trabalhar", es: "trabajar" }, { pt: "comer", es: "comer" }, { pt: "partir", es: "partir, salir" }, { pt: "beber", es: "beber, tomar" },
@@ -2160,7 +2245,10 @@ const LECCIONES = [
       { pt: "cozinhar", es: "cocinar" }, { pt: "fazer", es: "hacer" }, { pt: "ir", es: "ir" }, { pt: "querer", es: "querer" },
       { pt: "poder", es: "poder" }, { pt: "ver", es: "ver" }, { pt: "ler", es: "leer" }, { pt: "ouvir", es: "oír, escuchar" },
       { pt: "dormir", es: "dormir" }, { pt: "saber", es: "saber" }, { pt: "sempre", es: "siempre" }, { pt: "nunca", es: "nunca" },
-      { pt: "às vezes", es: "a veces" }, { pt: "duas vezes por semana", es: "dos veces por semana" }, { pt: "o relatório", es: "el informe" }
+      { pt: "às vezes", es: "a veces" }, { pt: "duas vezes por semana", es: "dos veces por semana" }, { pt: "o relatório", es: "el informe" },
+      { pt: "levar", es: "llevar" }, { pt: "ensinar", es: "enseñar" }, { pt: "sonhar com", es: "soñar con" }, { pt: "estar com saudade", es: "extrañar" },
+      { pt: "ter vontade de", es: "tener ganas de" }, { pt: "a geladeira", es: "la refrigeradora" }, { pt: "o armário", es: "el ropero" },
+      { pt: "a mala", es: "la maleta" }, { pt: "Que legal!", es: "¡Qué chévere!" }, { pt: "jogar bola", es: "jugar fútbol" }
     ],
     resolver: {
       p: "Todos los ejercicios de conjugar se resuelven con los mismos **4 pasos** (los de la tabla «Ejemplo paso a paso»):",
@@ -2231,7 +2319,29 @@ const LECCIONES = [
       { tipo: "marcar", frase: "Eu ___ (ver) o pôr do sol.", opciones: ["vejo", "veo", "vê"], resp: 0,
         explica: "*ver* es irregular con *eu*: **vejo** (en español «veo»). *vê* es la forma de *ele*." },
       { tipo: "marcar", frase: "Eu ___ (poder) ajudar.", opciones: ["posso", "podo", "pode"], resp: 0,
-        explica: "*poder* es irregular con *eu*: **posso** (en español «puedo»). Las demás son regulares: pode, podemos, podem." }
+        explica: "*poder* es irregular con *eu*: **posso** (en español «puedo»). Las demás son regulares: pode, podemos, podem." },
+      { tipo: "marcar", frase: "*A Amazônia fica na região Norte* significa:", opciones: ["La Amazonía queda en la región Norte", "La Amazonía se queda en la región Norte"], resp: 0,
+        oir: "A Amazônia fica na região Norte.",
+        explica: "Con **lugares**, *ficar* = **quedar, estar ubicado**: *Brasília fica no Centro-Oeste*. «Quedarse» es cuando una persona no se va: *fico em casa*.",
+        espanol: "«La Amazonía **queda** en la región Norte.»" },
+      { tipo: "marcar", frase: "Kim sonha ___ o Museu do Futebol.", opciones: ["com", "em", "de"], resp: 0, oir: "Kim sonha com o Museu do Futebol.",
+        explica: "**sonhar com** + cosa = soñar con algo. Con un verbo se usa **em**: *sonho em conhecer o Rio*.",
+        espanol: "«Kim sueña **con** el Museo del Fútbol.»" },
+      { tipo: "completar", frase: "Evita ___ com muita saudade dos avós.", resp: ["está"], pista: "estar",
+        explica: "«extrañar» = **estar com saudade**. *Evita* = ela → **está**.",
+        espanol: "«Evita **extraña** mucho a sus abuelos.»" },
+      { tipo: "completar", frase: "Nós temos ___ de ir a Lisboa.", resp: ["vontade"], pista: "ganas",
+        explica: "«tener ganas de» = **ter vontade de**: *temos vontade de viajar*.",
+        espanol: "«Tenemos **ganas** de ir a Lisboa.»" },
+      { tipo: "marcar", frase: "*la refrigeradora* se dice:", opciones: ["a geladeira", "o armário", "a mala"], resp: 0, oir: "a geladeira",
+        explica: "**a geladeira** = la refrigeradora. *o armário* = el ropero; *a mala* = la maleta.",
+        espanol: "«la refrigeradora» → *a geladeira*." },
+      { tipo: "completar", frase: "A professora ___ a lição para as crianças.", resp: ["explica"], pista: "explicar",
+        explica: "*a professora* = ela; *explicar* (-AR) → explic + **a** = **explica**.",
+        espanol: "«La profesora **explica** la lección a los niños.»" },
+      { tipo: "completar", frase: "Pelezinho ___ os amigos para a escola.", resp: ["leva"], pista: "levar",
+        explica: "*Pelezinho* = ele; *levar* (-AR) → lev + **a** = **leva** («lleva»).",
+        espanol: "«Pelezinho **lleva** a sus amigos a la escuela.»" }
     ]
   },
   {
@@ -2458,7 +2568,8 @@ const LECCIONES = [
              ["Ele gosta de pescar?", "¿A él le gusta pescar?"], ["Não, ele não gosta de pescar. Ele gosta de meditar.", "No, no le gusta pescar. Le gusta meditar."]],
         consejos: ["Respuesta corta, muy brasileña: — Você gosta de dançar? — **Gosto!** / — **Não gosto.**",
                    "Para decir que te encanta: **adorar** (sin *de*): *Eu adoro surfar!*",
-                   "Para decir que no te gusta nada: *Não gosto **nada** de correr.*"] },
+                   "Para decir que no te gusta nada: *Não gosto **nada** de correr.*"],
+        ojo: "En el material la respuesta dice *Sim eu gosto de*: falta la coma después de *sim* → **Sim, eu gosto de...** (igual que «Sí, me gusta»). Y el título sale como *Negativo & Interrogativo / Afirmativo & Interrogativo*, repitiendo *interrogativo*: son tres tipos de frase, **afirmativa, negativa e interrogativa**." },
       { t: "Mi tiempo libre: un texto modelo", extra: true,
         ej: [["No meu tempo livre, eu gosto de ouvir música e de andar de bicicleta.", "En mi tiempo libre me gusta escuchar música y montar bicicleta."],
              ["Aos sábados eu vou à academia e às vezes faço ioga.", "Los sábados voy al gimnasio y a veces hago yoga."],
@@ -2547,7 +2658,10 @@ const LECCIONES = [
       { tipo: "marcar", frase: "*Eu adoro dançar* significa:", opciones: ["Me encanta bailar", "Adoro a los bailarines"], resp: 0,
         explica: "**adorar** + verbo = encantar: *Eu adoro dançar* = Me encanta bailar. (Sin *de*)." },
       { tipo: "marcar", frase: "*Tomar fotos* se dice:", opciones: ["tirar fotos", "tomar fotos", "pegar fotos"], resp: 0, oir: "tirar fotos",
-        explica: "En portugués las fotos se **tiran**: **tirar fotos**." }
+        explica: "En portugués las fotos se **tiran**: **tirar fotos**." },
+      { tipo: "marcar", frase: "¿Cuál está bien escrita?", opciones: ["Sim, eu gosto de pintar.", "Sim eu gosto de pintar."], resp: 0, oir: "Sim, eu gosto de pintar.",
+        explica: "Después de **Sim** (y de **Não**) va una **coma**, igual que en español. Tu material la olvidó: *Sim eu gosto de*.",
+        espanol: "«Sí, me gusta pintar.»" }
     ]
   },
 
@@ -2609,7 +2723,7 @@ const LECCIONES = [
              ["Eu imprimo os documentos no escritório.", "Imprimo los documentos en la oficina."], ["Ele insiste em pagar.", "Él insiste en pagar."],
              ["Vocês discutem muito!", "¡Ustedes discuten mucho!"], ["Eu não desisto nunca!", "¡Yo nunca me rindo!"],
              ["Nós curtimos muito a viagem.", "Disfrutamos mucho el viaje."]],
-        ojo: "En el material, *Vocês confundem* aparece traducido como *Vosotros confundís* (español de España). En Latinoamérica *vocês* es **ustedes**: *Ustedes confunden*." },
+        ojo: "En el material, *Vocês confundem* aparece traducido como *Vosotros confundís* (español de España). En Latinoamérica *vocês* es **ustedes**: *Ustedes confunden*. En la misma frase, *todo lo que hablo* suena raro: aquí *falar* significa **decir** → *todo lo que **digo***. Y *la puerta del **coche*** → en el Perú, **del auto** (en portugués, *carro*)." },
       { t: "Los ejemplos del curso en PASADO", extra: true,
         p: "Varios ejemplos del curso no están en presente sino en **pasado** (*pretérito perfeito*). Así se forma con verbos regulares:",
         tabla: { cab: ["Pronombre", "‑AR (falar)", "‑ER (comer)", "‑IR (partir)"], pron: [1, 2, 3], filas: [
@@ -2632,7 +2746,7 @@ const LECCIONES = [
              ["Amanhã nós comeremos feijoada no restaurante!", "¡Mañana comeremos feijoada en el restaurante!"]],
         porque: "Es igual que en español: habla**ré**, habla**rá**, habla**remos**. Solo cambia *-rán* por **-rão**.",
         consejos: ["Al hablar, los brasileños casi siempre usan **ir + infinitivo**: *Vou falar* en vez de *falarei*. El futuro simple suena más formal o escrito."],
-        ojo: "El material dice *amanhã a noite*. Lo correcto es **amanhã à noite** (a + a, con crase)." },
+        ojo: "El material dice *Nós assistiremos o filme amanhã a noite*. Primero: **amanhã à noite**, con crase (a + a). Segundo: en la norma, *assistir* con el sentido de «ver» lleva **a** → *assistiremos **ao** filme*. Al hablar, en Brasil se oye mucho *assistir o filme*; en un examen, usa **ao**." },
       { t: "¿Cómo sé qué pronombre va? Mira la terminación",
         p: "El ejercicio del curso pide poner el pronombre correcto. La pista está en el **final del verbo**:",
         tabla: { cab: ["Si el verbo termina en...", "Es...", "Ejemplos"], filas: [
@@ -2755,7 +2869,18 @@ const LECCIONES = [
       { tipo: "marcar", frase: "*Você lembra de mim?* significa:", opciones: ["¿Te acuerdas de mí?", "¿Me alumbras?"], resp: 0,
         explica: "**lembrar** = recordar, acordarse: *Você lembra de mim?* = ¿Te acuerdas de mí?" },
       { tipo: "marcar", frase: "*Liga a TV!* significa:", opciones: ["¡Prende la tele!", "¡Amarra la tele!"], resp: 0,
-        explica: "**ligar** = encender (la TV, la luz) y también llamar por teléfono (*ligar para alguém*)." }
+        explica: "**ligar** = encender (la TV, la luz) y también llamar por teléfono (*ligar para alguém*)." },
+      { tipo: "marcar", frase: "En la norma escrita: Nós assistiremos ___ filme amanhã à noite.", opciones: ["ao", "o"], resp: 0,
+        oir: "Nós assistiremos ao filme amanhã à noite.",
+        explica: "*assistir* con el sentido de **ver** lleva **a** en la norma: *assistir **ao** filme* (a + o). Al hablar se oye *assistir o filme*, pero en un examen usa **ao**.",
+        espanol: "«Veremos la película mañana en la noche.»" },
+      { tipo: "completar", frase: "Nós vamos sair amanhã ___ noite.", resp: ["à"], pista: "a + a (crase)",
+        explica: "«en la noche» = ***à** noite*: a + a = **à**, con acento grave (crase). Tu material escribe *amanhã a noite*, sin el acento.",
+        espanol: "«Vamos a salir mañana **en la** noche.»" },
+      { tipo: "marcar", frase: "*Vocês confundem tudo que eu falo* se traduce:", opciones: ["Ustedes confunden todo lo que digo.", "Vosotros confundís todo lo que hablo."], resp: 0,
+        oir: "Vocês confundem tudo que eu falo.",
+        explica: "En el Perú, *vocês* = **ustedes** (*vosotros* es de España). Y aquí *falar* es **decir**: «todo lo que digo».",
+        espanol: "«Ustedes confunden todo lo que **digo**.»" }
     ]
   },
 
@@ -2945,12 +3070,25 @@ const LECCIONES = [
              ["Tu vais ao cinema hoje?", "¿Vas al cine hoy?"], ["Eles vão estudar à noite.", "Ellos van a estudiar en la noche."]],
         porque: "Piensa en español: «tú estudi**as**, tú hac**es**, tú v**as**» → *tu estuda**s**, tu faze**s**, tu vai**s***. Ojo con *fazer*: *ele faz*, pero ***tu fazes*** (vuelve la **e**).",
         ojo: "En Lima decimos «tú», pero en casi todo Brasil se usa **você** (con la forma de *ele*: *você estuda*). **Tu** se oye en el Sur, en el Nordeste y en Portugal. Al hablar, mucha gente dice *tu vai*, sin -s: es informal." },
+      { t: "1ª, 2ª e 3ª pessoa do singular e do plural",
+        facil: "Tu clase pide cosas como «verbo *ir*, 2ª pessoa do singular». Es un código para decir **quién**. La 1ª persona es **quien habla** (yo), la 2ª persona es **a quien le hablas** (tú) y la 3ª persona es **de quien hablas** (él, ella). **Singular** = una persona; **plural** = varias.",
+        tabla: { cab: ["Pessoa", "Singular", "Plural"], filas: [
+          ["1ª (quien habla)", "eu", "nós"], ["2ª (a quien le hablas)", "tu", "vós (ya no se usa)"], ["3ª (de quien hablas)", "ele / ela / você", "eles / elas / vocês"]] },
+        lista: ["**ir, 2ª pessoa do singular** → *tu **vais***", "**fazer, 1ª pessoa do singular** → *eu **faço***",
+                "**estudar, 3ª pessoa do singular** → *ele / ela / você **estuda***", "**fazer, 3ª pessoa do plural** → *eles / vocês **fazem***",
+                "**ir, 1ª pessoa do plural** → *nós **vamos***"],
+        ej: [["Tu vais à praia hoje?", "¿Vas a la playa hoy?"], ["Eu faço o almoço.", "Yo hago el almuerzo."], ["Ela estuda à noite.", "Ella estudia en la noche."],
+             ["Eles fazem exercícios.", "Ellos hacen ejercicios."], ["Nós vamos ao cinema.", "Vamos al cine."]],
+        porque: "**você** significa «tú», pero se conjuga como *ele*, así que para la gramática es **3ª persona**. Lo mismo pasa con *vocês* y con *a gente*: son 3ª persona, aunque *a gente* signifique «nosotros». En español pasa igual con *usted*: quiere decir «tú con respeto», pero va como *él* (usted **es**).",
+        consejos: ["**Fique atento (de tu clase):** la 2ª persona del plural, **vós**, ya no se usa al hablar; solo aparece en textos antiguos y religiosos. Para «ustedes» se usa **vocês** (3ª persona del plural)."] },
       { t: "Más verbos con TU",
         facil: "Los verbos que más vas a oír con **tu**. Casi todos siguen el truco «ele + s»:",
         tabla: { cab: ["Verbo", "ele / você", "tu", "Español"], filas: [
           ["ser", "é", "**és**", "eres"], ["estar", "está", "estás", "estás"], ["ter", "tem", "**tens**", "tienes"], ["vir", "vem", "**vens**", "vienes"],
-          ["querer", "quer", "**queres**", "quieres"], ["poder", "pode", "podes", "puedes"], ["comer", "come", "comes", "comes"], ["partir", "parte", "partes", "partes"]] },
-        ej: [["Tu és peruano?", "¿Eres peruano?"], ["Tu tens irmãos?", "¿Tienes hermanos?"], ["Tu vens comigo?", "¿Vienes conmigo?"], ["Tu queres um café?", "¿Quieres un café?"]],
+          ["querer", "quer", "**queres**", "quieres"], ["poder", "pode", "podes", "puedes"], ["comer", "come", "comes", "comes"], ["partir", "parte", "partes", "partes"],
+          ["gostar", "gosta", "gostas", "te gusta"]] },
+        ej: [["Tu és peruano?", "¿Eres peruano?"], ["Tu tens irmãos?", "¿Tienes hermanos?"], ["Tu vens comigo?", "¿Vienes conmigo?"], ["Tu queres um café?", "¿Quieres un café?"],
+             ["Tu estás na escola?", "¿Estás en el colegio?"], ["Tu gostas de dançar?", "¿Te gusta bailar?"]],
         porque: "Los raros: ***tu és*** (eres), ***tu tens*** (tienes) y ***tu vens*** (vienes): la *m* de *tem / vem* se vuelve **ns**. Y *quer* recupera la **e**: *tu quer**es***." },
       { t: "MORAR, PROTEGER y RECEBER",
         facil: "Los tres verbos de *Estudo de verbos 2*. Son **regulares**; solo *proteger* cambia una letra con **eu**:",
@@ -3064,7 +3202,25 @@ const LECCIONES = [
       { tipo: "marcar", frase: "*receber* es un verbo:", opciones: ["-ER (2ª conjugação)", "-IR (3ª conjugação)", "-AR (1ª conjugação)"], resp: 0,
         explica: "En español «recibir» es -IR, pero en portugués **receber** es -ER: *nós recebemos*.", espanol: "«recibimos» → *recebemos*" },
       { tipo: "marcar", frase: "«El domingo monto bicicleta» se dice:", opciones: ["No domingo eu ando de bicicleta.", "No domingo eu monto bicicleta.", "O domingo eu ando em bicicleta."], resp: 0,
-        oir: "No domingo eu ando de bicicleta.", explica: "«montar bicicleta» = **andar de bicicleta**; «el domingo» = **no domingo**.", espanol: "«montar bicicleta» → *andar de bicicleta*" }
+        oir: "No domingo eu ando de bicicleta.", explica: "«montar bicicleta» = **andar de bicicleta**; «el domingo» = **no domingo**.", espanol: "«montar bicicleta» → *andar de bicicleta*" },
+      { tipo: "completar", frase: "Tu ___ de dançar?", resp: ["gostas"], pista: "gostar con tu",
+        explica: "**ele gosta + s** → **tu gostas** («¿te gusta bailar?»).",
+        espanol: "«¿Te **gusta** bailar?»" },
+      { tipo: "marcar", frase: "La *1ª pessoa do singular* es:", opciones: ["eu", "tu", "nós"], resp: 0, oir: "eu",
+        explica: "La **1ª persona** es quien habla, y **singular** es uno solo → **eu** (yo). *nós* es la 1ª persona del plural.",
+        espanol: "1ª persona del singular = «yo»." },
+      { tipo: "marcar", frase: "Verbo *ir*, 2ª pessoa do singular:", opciones: ["tu vais", "você vai", "nós vamos"], resp: 0, oir: "tu vais",
+        explica: "La **2ª persona** es a quien le hablas: **tu**. Con tu: *ele vai* + **s** → **tu vais**. *você vai* significa lo mismo, pero para la gramática *você* es 3ª persona.",
+        espanol: "«tú **vas**»." },
+      { tipo: "marcar", frase: "Verbo *fazer*, 3ª pessoa do plural:", opciones: ["eles fazem", "nós fazemos", "ele faz"], resp: 0, oir: "eles fazem",
+        explica: "**3ª persona** = de quien hablas; **plural** = varios → **eles / elas / vocês fazem**.",
+        espanol: "«ellos **hacen**»." },
+      { tipo: "marcar", frase: "*você* es, para la gramática:", opciones: ["3ª pessoa", "2ª pessoa", "1ª pessoa"], resp: 0,
+        explica: "*você* significa «tú», pero **se conjuga como ele** (*você estuda*): por eso es **3ª persona**, como *usted* en español.",
+        espanol: "como «usted **es**» (se conjuga como «él»)." },
+      { tipo: "marcar", frase: "A Leila estuda ___ com ele.", opciones: ["português", "Português"], resp: 0, oir: "A Leila estuda português com ele.",
+        explica: "Los **idiomas** van con **minúscula** en medio de la frase, igual que en español: *português, espanhol, inglês*. (Un ejercicio de tu clase escribe *Português*).",
+        espanol: "«Leila estudia **portugués** con él.»" }
     ]
   },
 
@@ -9215,15 +9371,15 @@ const CLASES = [
     lecciones: ["saludos", "presentarse", "alfabeto", "serestar", "verbosar", "descripciones", "articulos"] },
   { nivel: "Básico 1", dia: 2,
     temas: ["Gênero dos substantivos", "Dias da semana e meses do ano", "Minha rotina é assim", "Estudo de verbos 1",
-            "Estudo de verbos 2", "Prática", "Compreensão de texto"],
-    lecciones: ["genero", "dias", "presente"] },
+            "Estudo de verbos 2", "Prática", "Compreensão de texto", "Exame parcial"],
+    lecciones: ["genero", "dias", "presente", "passatempos", "ir", "verbosreg", "serestar", "verbostu"] },
   { nivel: "Básico 1", dia: 3,
     temas: ["Projeto comida típica brasileira", "Pronomes possessivos", "Estudo de verbos", "Estudo de verbos 2",
             "Palavras interrogativas", "Atividade – filme Minhocas", "Pergunta de conversação 2"],
     lecciones: ["posesivos", "verbostu", "interrogativas"] },
   { nivel: "Básico 1", dia: 4,
     temas: ["Vocabulário de padaria em Português", "A família", "Redes sociais / informações pessoais", "Exame final", "Conhecendo o Brasil!"],
-    lecciones: ["padaria", "familia", "redes", "datas", "passatempos", "verbosreg"] },
+    lecciones: ["padaria", "familia", "redes", "datas"] },
   { nivel: "Básico 2", dia: 1,
     temas: ["A Fábula da Corrupção", "Os números em português", "Diálogo em dupla – Vamos praticar os números", "As horas",
             "Pronomes reflexivos", "Pronomes reflexivos / Desafio em duplas"],
@@ -9373,7 +9529,7 @@ const FACIL = {
   // Género y plural
   "Heterogenéricos: ¿qué son?": "El **género** dice si una palabra es masculina (*el, o*) o femenina (*la, a*). Un **heterogenérico** es una palabra que **cambia de género** al pasar al portugués: *el árbol* → *a árvore*. Es como si se cambiara de equipo.",
   "Masculino en español → FEMENINO en portugués": "Estas palabras son masculinas en español pero **femeninas** en portugués. Truco: todas las que terminan en **-agem** son femeninas (*a viagem, a mensagem*).",
-  "Femenino en español → MASCULINO en portugués": "Y estas son al revés: femeninas en español y **masculinas** en portugués. Truco: las que terminan en **-ume** son masculinas (*o costume, o legume*).",
+  "Femenino en español → MASCULINO en portugués": "Y estas son al revés: femeninas en español y **masculinas** en portugués. Truco: las que terminan en **-ume** son masculinas (*o costume, o cume*).",
   "Verduras: ¿o o a?": "Las verduras también tienen sus trampas: *la palta* es **o abacate** (masculino), mientras que *la lechuga* es **a alface** (femenino, igual que en español).",
   "Juego del curso: frases que muestran el género": "Para que se vea si una palabra es masculina o femenina, la frase necesita un **artículo** (*o / a*) y una palabra que cambie según el género (*delicioso / deliciosa*).",
   "O plural das palavras": "**Plural** es cuando hay **más de uno**: *una casa → dos casas*. Casi siempre se agrega **-s**, igual que en español. Las palabras en *-ão* tienen tres formas, y el truco es pensar el plural en español.",
@@ -9384,7 +9540,7 @@ const FACIL = {
   "Exemplos com dias da semana": "Frases para ver los días en acción. Fíjate en la palabrita antes del día: *na* segunda (femenino), *no* domingo (masculino).",
   "Hábitos: aos domingos, às segundas": "Para algo que haces **todas las semanas**, se dice *aos domingos* («a los domingos»), *às segundas*. En español decimos «**los** domingos juego fútbol»; en portugués, «**a los** domingos».",
   "Meses do ano": "Los meses se parecen mucho al español: *janeiro, fevereiro, março*... Se escriben con minúscula y van sin artículo: *em março* = en marzo.",
-  "Exemplos com os meses": "Cada frase te cuenta algo de Brasil en ese mes (el Carnaval en febrero, la Pascua en abril). Úsalas para recordar los meses.",
+  "Exemplos com os meses": "Cada frase te cuenta algo de Brasil en ese mes (el Carnaval casi siempre en febrero, la Pascua en marzo o abril). Úsalas para recordar los meses.",
   "Expressões úteis para a semana": "Frases cortas para hablar de tu semana: *fim de semana* (fin de semana), *semana que vem* (la semana que viene). Apréndelas como frases completas.",
   "Exemplos das expressões": "Mira cómo se usan esas expresiones dentro de frases reales.",
   "¿Todo dia o o dia todo?": "*todo dia* = cada día (todos los días). *o dia todo* = el día entero, completo. ¡El orden de las palabras cambia el significado!",
@@ -10014,6 +10170,9 @@ const GLOSARIO = [
   { id: "sujeto", t: "Sujeto", f: "sujetos?",
     d: "Es **quién hace la acción**. Para encontrarlo, pregúntale «¿quién?» al verbo. En *Ana come pan*: ¿quién come? Ana → Ana es el sujeto.",
     ej: "*Eu falo.* (sujeto: eu) · *Nós comemos.* (sujeto: nós)" },
+  { id: "persona", t: "Persona (1ª, 2ª, 3ª)", f: "(?:1ª|2ª|3ª|primera|tercera) (?:persona|pessoa)s?|personas? gramatical(?:es)?",
+    d: "Un código para decir **quién** hace la acción. La 1ª persona es quien habla (*eu*, *nós*), la 2ª persona es a quien le hablas (*tu*, *vós*) y la 3ª persona es de quien hablas (*ele, ela, eles*). Ojo: *você* y *vocês* se conjugan como *ele* y *eles*, así que son 3ª persona.",
+    ej: "*ir*, 2ª pessoa do singular → *tu vais*" },
   { id: "infinitivo", t: "Infinitivo", f: "infinitivos?",
     d: "Es el verbo **sin conjugar**, tal como aparece en el diccionario. En español termina en *-ar, -er, -ir* (*hablar, comer, vivir*), y en portugués también (*falar, comer, partir*).",
     ej: "*falar* (hablar) · *beber* · *abrir*" },
@@ -11173,7 +11332,7 @@ const SUSTANTIVOS = [
   ["nariz", "narizes", "m", "nariz", "en portugués es masculino"], ["sal", null, "m", "sal", "en portugués es masculino"],
   ["mel", null, "m", "miel", "en portugués es masculino"], ["sangue", null, "m", "sangre", "en portugués es masculino"],
   ["costume", "costumes", "m", "costumbre", "las palabras en **-ume** (español *-umbre*) son masculinas"],
-  ["legume", "legumes", "m", "legumbre", "las palabras en **-ume** (español *-umbre*) son masculinas"],
+  ["legume", "legumes", "m", "verdura", "en portugués es masculino (y ojo: no es «legumbre», es la verdura como la zanahoria)"],
   ["mapa", "mapas", "m", "mapa", "termina en -a pero es masculino"], ["dia", "dias", "m", "día", "termina en -a pero es masculino"],
   ["problema", "problemas", "m", "problema", "termina en -a pero es masculino"]
 ];
@@ -11206,7 +11365,7 @@ const HETEROGENERICOS = [
   ["coragem", null, "f", "el coraje"], ["costume", "costumes", "m", "la costumbre"], ["creme", "cremes", "m", "la crema"],
   ["desordem", null, "f", "el desorden"], ["dor", "dores", "f", "el dolor"], ["equipe", "equipes", "f", "el equipo"],
   ["estante", "estantes", "f", "el estante"], ["garagem", "garagens", "f", "el garaje"], ["homenagem", "homenagens", "f", "el homenaje"],
-  ["leite", null, "m", "la leche"], ["legume", "legumes", "m", "la legumbre"], ["linguagem", "linguagens", "f", "el lenguaje"],
+  ["leite", null, "m", "la leche"], ["legume", "legumes", "m", "la verdura"], ["linguagem", "linguagens", "f", "el lenguaje"],
   ["mel", null, "m", "la miel"], ["mensagem", "mensagens", "f", "el mensaje"], ["nariz", "narizes", "m", "la nariz"],
   ["paisagem", "paisagens", "f", "el paisaje"], ["ponte", "pontes", "f", "el puente"], ["tatuagem", "tatuagens", "f", "el tatuaje"],
   ["viagem", "viagens", "f", "el viaje"], ["rádio", "rádios", "m", "la radio"], ["sal", null, "m", "la sal"],
@@ -11859,7 +12018,7 @@ tomava=tomaba|bela=bella|jogador=jugador|bonita=bonita|bonito=bonito|interesses=
 malho=hago ejercicio (verbo malhar)|joga=juega (verbo jogar)|jogo=juego|jogamos=jugamos|tiro=saco (verbo tirar)|tira=saca (verbo tirar)|
 presentes=regalos|longa=larga|longo=largo|hospital=hospital|segundo=segundo|antiga=antigua|antigo=antiguo|comemoramos=celebramos|celebramos=celebramos|
 celebra=celebra|marcar=marcar|relatórios=informes|doce=dulce|carta=carta|meditar=meditar|ligo=llamo por teléfono (verbo ligar)|crescem=crecen|
-atividades=actividades|pequena=pequeña|pequenas=pequeñas|cima=encima (em cima de = encima de)|céu=cielo|larga=ancha|sanduíche=sándwich|última=última|
+atividades=actividades|pequena=pequeña|pequenas=pequeñas|cima=encima (em cima de: encima de)|céu=cielo|larga=ancha|sanduíche=sándwich|última=última|
 último=último|linda=linda|lindo=lindo|ofereceu=ofreció|guarda=policía, guardia|terminei=terminé|dentes=dientes|caro=caro|molho=salsa|
 engenheiro=ingeniero|basquete=básquet|médica=médica|fria=fría|cansados=cansados|educação=educación|castanhos=castaños|tatuagens=tatuajes|
 entra=entra|quartos=cuartos|sala=sala|planos=planes|arquitetos=arquitectos|almoçamos=almorzamos|maduro=maduro|fresca=fresca|limão=limón|cheia=llena|
@@ -11949,11 +12108,11 @@ marie=Marie (nombre)|josé=José (nombre)|juliana=Juliana (nombre)|copacabana=Co
 prefere=prefiere (verbo preferir)|tentei=intenté (verbo tentar)|consegui=pude, logré (verbo conseguir)|história=historia|joão=João (nombre; en español, Juan)|
 engordando=engordando|clima=clima, tiempo|estiver=esté (se estiver: si está)|tiver=tenga (se tiver: si tiene)|der=dé (se der: si se puede, si se da)|
 passou=pasó; aprobó (passar no exame)|existo=existo|mudar=mudar, cambiar (mudar-se: mudarse)|dormi=dormí|fizer=haga (se fizer sol: si hace sol)|rindo=riendo|
-perdeu=perdió|doente=enfermo, enferma|quê=qué (por quê?: ¿por qué?)|quiser=quiera (se você quiser: si quieres)|sambar=bailar samba|liguei=llamé (verbo ligar)|
+perdeu=perdió|quê=qué (por quê?: ¿por qué?)|quiser=quiera (se você quiser: si quieres)|sambar=bailar samba|liguei=llamé (verbo ligar)|
 quebrou=se rompió, se malogró|fechado=cerrado|fechadas=cerradas|triste=triste|respondeu=respondió|hambúrguer=hamburguesa|ocupam=ocupan|direito=derecho|
 direitos=derechos|levou=llevó|terminou=terminó|pediu=pidió|acabei=acabé (acabei de: acabo de)|colégio=colegio|houve=hubo|estragou=malogró, arruinó (verbo estragar)|
 leis=leyes|proteger=proteger|ignoram=ignoran|ingressos=entradas, boletos|contar=contar|contou=contó|gastei=gasté|ganharam=ganaron, recibieron|perdi=perdí|
-carteira=billetera (carteira de motorista: brevete)|pronto=listo|convidamos=invitamos|devo=debo|devem=deben|deve=debe|devemos=debemos|
+carteira=billetera (carteira de motorista: brevete)|convidamos=invitamos|devo=debo|devem=deben|deve=debe|devemos=debemos|
 devia=deberías (consejo); debía|procurar=buscar (¡no es «procurar»!)|universidade=universidad|surf=surf|pretendo=tengo pensado (verbo pretender)|
 pretende=tiene pensado (verbo pretender)|pretendemos=tenemos pensado (verbo pretender)|pretendem=tienen pensado (verbo pretender)|cansada=cansada|
 machuquei=me lastimé (verbo machucar)|sabem=saben|sabemos=sabemos|gripe=gripe|ensinou=enseñó|resfriado=resfriado|banheiro=baño|
@@ -11961,7 +12120,7 @@ pedro=Pedro|ana=Ana|carlos=Carlos|ayrton=Ayrton|garçons=mozos|cabeleireira=pelu
 construiu=construyó|cano=caño, tubo|canos=caños, tubos|engenharia=ingeniería|consultório=consultorio|famosa=famosa|novelas=telenovelas|vendedora=vendedora|
 engenheira=ingeniera|encanadora=gasfitera|encanadoras=gasfiteras|encanadores=gasfiteros|arquiteto=arquitecto|arquiteta=arquitecta|arquitetas=arquitectas|
 cozinheiros=cocineros|examina=examina|doentes=enfermos|receita=receta|remédios=medicinas, remedios|traz=trae|carteiro=cartero|cantora=cantante (mujer)|
-cantoras=cantantes (mujeres)|desenha=dibuja, diseña|prédios=edificios|constrói=construye|paredes=paredes|ensina=enseña|atores=actores|diretora=directora|
+cantoras=cantantes (mujeres)|desenha=dibuja, diseña|prédios=edificios|constrói=construye|paredes=paredes|atores=actores|diretora=directora|
 cuida=cuida|cabeleireiros=peluqueros|enfermeiro=enfermero|recepcionistas=recepcionistas|médicos=médicos|prepara=prepara|vendedoras=vendedoras|
 hóspedes=huéspedes|entrada=entrada|engenheiros=ingenieros|pintora=pintora|tradutores=traductores|serve=sirve|mecânica=mecánica|advogadas=abogadas|
 bombeira=bombera|defende=defiende|tribunal=juzgado, tribunal|diretor=director|dentistas=dentistas|enfermeiras=enfermeras|mecânicos=mecánicos|
@@ -12015,7 +12174,7 @@ venda=venda (subjuntivo de vender); venta|peço=pido|abram=abran|gostem=les gust
 estejamos=estemos|saiba=sepa|disso=de eso|capaz=capaz|seja=sea|cheguem=lleguen|fique=se quede (subjuntivo de ficar)|pague=pague|entreguemos=entreguemos|
 comece=empiece|proíbe=prohíbe|bebam=tomen (subjuntivo de beber)|ligue=llame (subjuntivo de ligar)|venham=vengan|durmam=duerman|queiram=quieran|viaje=viaje|
 veja=vea|possa=pueda|pena=pena|traga=traiga|más=malas|atrase=se atrase|receio=temo|dê=dé (subjuntivo de dar)|acorde=despierte (subjuntivo de acordar)|
-levante=levántese (subjuntivo de levantar)|atrasados=atrasados|certo=cierto, correcto|vontade=ganas|ajudo=ayudo|entenda=entienda|goste=le guste (subjuntivo de gostar)|
+levante=levántese (subjuntivo de levantar)|atrasados=atrasados|certo=cierto, correcto|ajudo=ayudo|entenda=entienda|goste=le guste (subjuntivo de gostar)|
 página=página|grave=grave|estejam=estén|trabalhe=trabaje|estudem=estudien|compremos=compremos|passagens=pasajes|decidam=decidan|comam=coman|pede=pide|
 compre=compre|aprenda=aprenda|possível=posible|aprendam=aprendan|chefe=jefe|exige=exige|saiam=salgan|verduras=verduras|tragam=traigan|sejam=sean|
 pontuais=puntuales|explica=explica|explique=explique|almocem=almuercen|vejam=vean|saiamos=salgamos|conheça=conozca|ponhamos=pongamos|façam=hagan|
@@ -12058,7 +12217,8 @@ assassino=asesino|assediador=acosador|garotinho=niñito|animado=animado|vila=pue
 pegue=toma (verbo pegar)|apague=apaga (verbo apagar)|ah=ah|adaptando=adaptando|estrangeiros=extranjeros|gordinho=gordito|cariocas=de Río de Janeiro|
 atendente=persona que atiende, dependiente|projetos=proyectos|cofre=caja fuerte|sorrisos=sonrisas|paradoxos=paradojas|pontes=puentes|cumes=cumbres|
 alarmes=alarmas|alfaces=lechugas|estantes=estantes|homenagens=homenajes|linguagens=lenguajes|baralhos=barajas|abacates=paltas|rádios=radios|
-pesadelos=pesadillas|equipes=equipos|chantagens=chantajes|protestos=protestas|análises=análisis`;
+pesadelos=pesadillas|equipes=equipos|chantagens=chantajes|protestos=protestas|análises=análisis|
+alemão=alemán|lentilha=lenteja|lentilhas=lentejas|grãos=granos, menestras|grão=grano|mudam=cambian|muda=cambia|gênero=género|gêneros=géneros|traduzidas=traducidas|traduzido=traducido|explicar=explicar|curta=corta|pacífico=pacífico|ligado=prendido, conectado|pronta=lista|caipirinhas=caipiriñas|belo=bello|organizar=organizar|agenda=agenda|corrido=ajetreado, con mucho que hacer|desenham=dibujan|sentimos=sentimos|acabam=terminan|acaba=termina|finzinho=finalcito|masculino=masculino|feminino=femenino|confraternização=confraternidad|ferve=hierve|trens=trenes|central=central|região=región|regiões=regiones|programação=programación|beija=besa|memória=memoria|manhãs=mañanas|percebo=me doy cuenta|confundem=confunden|yakisoba=yakisoba (fideos japoneses)|chorei=lloré|pega=toma, agarra|apago=borro, apago|enjoo=me mareo|pelezinho=Pelezinho (nombre)|kim=Kim (nombre)|evita=Evita (nombre)|gustavo=Gustavo (nombre)|paulo=Paulo (nombre)|leila=Leila (nombre)|carla=Carla (nombre)|mala=maleta|saudade=nostalgia, añoranza (estar com saudade: extrañar)|sonha=sueña|sonhar=soñar|sede=sed|emissora=emisora|pronto=listo|vontade=ganas|ensina=enseña|doente=enfermo, enferma`;
 let DICC = null;
 function dicc() {
   if (DICC) return DICC;
