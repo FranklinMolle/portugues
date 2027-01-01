@@ -969,8 +969,11 @@
   .o-recuerda summary { cursor: pointer; font-weight: 700; color: var(--tinta); }
   .o-recuerda ul { margin: 8px 0 2px; padding-left: 22px; }
   .o-recuerda li { margin: 4px 0; }
+  .o-mas-t { margin: 14px 0 8px; font-size: .98rem; color: var(--tinta); }
+  .o-mas-t:first-of-type { margin-top: 8px; }
+  .o-robo .fila { border-left: 3px solid var(--verde-vivo); }
   /* juegos */
-  .o-j-tabs { margin-top: 0; }
+  .o-j-tabs { margin-top: 0; flex-wrap: wrap; overflow-x: visible; }
   .o-j-caja { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); padding: 16px; box-shadow: var(--sombra); }
   .j-emp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   .j-col { display: flex; flex-direction: column; gap: 8px; }
@@ -21605,6 +21608,571 @@ const TEORIA_O = {
   }
 };
 
+// ---------- curso en orden: más ejemplos y práctica (día a día + tu trabajo con robots) ----------
+// dia / robo: ejemplos [pt, es] · pdia / probo: preguntas de práctica { p, es, o, r, x } (como las del reto)
+const EXTRA_O = {
+  u01: {
+    dia: [["Bom dia, mãe!", "¡Buenos días, mamá!"], ["O pão está quente.", "El pan está caliente."], ["A cidade é bonita.", "La ciudad es bonita."]],
+    robo: [["o robô de inspeção", "el robot de inspección"], ["a câmera do robô", "la cámara del robot"], ["a tubulação de gás", "la tubería de gas"], ["o trabalho com placas", "el trabajo con placas"]],
+    pdia: [
+      { p: "¿Cómo suena **nh** en *vinho*?", o: ["como «n»", "como «ñ»", "como «nj»"], r: 1, x: "**nh** = ñ: *vinho* suena «víñu»." },
+      { p: "¿Cómo suena el final de *cidade*?", o: ["«-dade»", "«-dadyi»", "«-dada»"], r: 1, x: "**de** al final suena «dyi»: «sidádyi»." },
+      { p: "¿Cómo suena **ão** en *pão*?", o: ["«pao», en dos partes", "«paun», por la nariz", "«pan», como en español"], r: 1, x: "**ão** es un solo sonido por la nariz: «paun»." }
+    ],
+    probo: [
+      { p: "¿Cómo suena **-ção** en *inspeção* (inspección)?", o: ["«sao»", "«sáun», por la nariz", "«sión», como en español"], r: 1, x: "**-ção** suena «sáun» por la nariz: *inspeção* = «inspesáun»." },
+      { p: "¿Cómo suena **lh** en *trabalho*?", o: ["como la «ll» de «millón»", "como una «l»", "como una «j»"], r: 0, x: "**lh** = «lli»: *trabalho* = «trabállu»." },
+      { p: "¿Cómo suena la **r** de *robô*?", o: ["como la r de «cara»", "como una j suave", "como una l"], r: 1, x: "La **r** del inicio suena como una j suave: «jobô»." }
+    ]
+  },
+  u02: {
+    dia: [["Boa tarde, professora!", "¡Buenas tardes, profesora!"], ["Oi, tudo bem? — Tudo ótimo!", "Hola, ¿qué tal? —¡Todo genial!"], ["Desculpa! Com licença!", "¡Perdón! ¡Con permiso!"]],
+    robo: [["Bom dia, equipe! Tudo bem?", "¡Buenos días, equipo! ¿Todo bien?"], ["Obrigado pela ajuda com a placa!", "¡Gracias por la ayuda con la placa!"], ["Com licença, posso entrar no laboratório?", "Con permiso, ¿puedo entrar al laboratorio?"], ["Até amanhã! Bom trabalho!", "¡Hasta mañana! ¡Buen trabajo!"]],
+    pdia: [
+      { p: "Complete: ___ noite, até amanhã!", es: "¡Buenas noches, hasta mañana!", o: ["Bom", "Boa", "Bem"], r: 1, x: "*noite* es femenino: **boa** noite." },
+      { p: "Complete: Oi! Tudo ___?", es: "¡Hola! ¿Qué tal?", o: ["bem", "bom", "boa"], r: 0, x: "**Tudo bem?** = ¿qué tal?" },
+      { p: "Te dicen *Obrigado!* ¿Qué respondes?", o: ["De nada!", "Bom dia!", "Tchau!"], r: 0, x: "Se responde **De nada!**, como en español." }
+    ],
+    probo: [
+      { p: "Complete: ___ dia, equipe!", es: "¡Buenos días, equipo!", o: ["Bom", "Boa", "Bons"], r: 0, x: "*dia* es masculino y va en singular: **bom** dia." },
+      { p: "Una ingeniera le agradece a su compañero por revisar la placa. ¿Qué dice?", o: ["Obrigado!", "Obrigada!", "De nada!"], r: 1, x: "Depende de quién habla: ella dice **obrigada**." },
+      { p: "Quieres pasar entre tus compañeros del laboratorio. ¿Qué dices?", o: ["Com licença.", "De nada.", "Boa tarde."], r: 0, x: "**Com licença** = con permiso." }
+    ]
+  },
+  u03: {
+    dia: [["Eu me chamo Ana e sou de Cusco.", "Me llamo Ana y soy de Cusco."], ["Ele é do Chile e mora em Lima.", "Él es de Chile y vive en Lima."], ["Muito prazer! — O prazer é meu.", "¡Mucho gusto! —El gusto es mío."]],
+    robo: [["Eu sou engenheiro de robótica.", "Soy ingeniero de robótica."], ["Eu trabalho com robôs de inspeção.", "Trabajo con robots de inspección."], ["Eu projeto placas de circuito.", "Diseño placas de circuito."], ["A minha empresa é do Peru.", "Mi empresa es del Perú."]],
+    pdia: [
+      { p: "Complete: Eu sou ___ Peru.", es: "Soy del Perú.", o: ["de", "do", "da"], r: 1, x: "*de* + *o Peru* = **do**." },
+      { p: "Complete: Eu moro ___ Arequipa.", es: "Vivo en Arequipa.", o: ["em", "de", "do"], r: 0, x: "**morar em** + lugar = vivir en." },
+      { p: "Complete: Ela é ___.", es: "Ella es brasileña.", o: ["brasileiro", "brasileira", "brasilera"], r: 1, x: "En femenino y con **ei**: *brasileira*." }
+    ],
+    probo: [
+      { p: "Complete: Eu sou ___ de robótica.", es: "Soy ingeniero de robótica.", o: ["engenheiro", "ingeniero", "engenhero"], r: 0, x: "«Ingeniero» se dice **engenheiro**, con **nh** y **ei**." },
+      { p: "Complete: O robô é ___ Brasil.", es: "El robot es de Brasil.", o: ["do", "da", "de"], r: 0, x: "*o Brasil* → **do** Brasil." },
+      { p: "Te presentan a un cliente nuevo. ¿Qué dices?", o: ["Muito prazer!", "Muito obrigado!", "Tchau!"], r: 0, x: "Al conocer a alguien: **Muito prazer!**" }
+    ]
+  },
+  u04: {
+    dia: [["São três cafés, por favor.", "Son tres cafés, por favor."], ["Quanto é a água? — É um real.", "¿Cuánto es el agua? —Es un real."], ["O pão custa dois reais.", "El pan cuesta dos reales."]],
+    robo: [["O robô tem quatro rodas.", "El robot tiene cuatro ruedas."], ["O robô tem duas câmeras.", "El robot tiene dos cámaras."], ["São seis servomotores.", "Son seis servomotores."], ["Quanto custa o sensor? — Quinze reais.", "¿Cuánto cuesta el sensor? —Quince reales."]],
+    pdia: [
+      { p: "¿Cómo se dice 16?", o: ["dez e seis", "dezesseis", "dezaseis"], r: 1, x: "Va todo junto: **dezesseis**." },
+      { p: "Complete: O café ___ três reais.", es: "El café cuesta tres reales.", o: ["custa", "quanto", "é um"], r: 0, x: "**custar** = costar: *custa*." },
+      { p: "Complete: ___ um real.", es: "Es un real.", o: ["São", "É", "Está"], r: 1, x: "Con 1 va **é**; desde 2, **são**." }
+    ],
+    probo: [
+      { p: "Complete: O robô tem ___ câmeras.", es: "El robot tiene dos cámaras.", o: ["dois", "duas", "dos"], r: 1, x: "*câmera* es femenina: **duas** câmeras." },
+      { p: "Complete: São ___ servomotores.", es: "Son dos servomotores.", o: ["dois", "duas", "dos"], r: 0, x: "*servomotor* es masculino: **dois**." },
+      { p: "¿Qué número es *quatorze*?", o: ["4", "14", "40"], r: 1, x: "**quatorze** (o *catorze*) = 14." }
+    ]
+  },
+  u05: {
+    dia: [["Eu queria uma água sem gás.", "Quería un agua sin gas."], ["Me vê dois cafés, por favor?", "¿Me da dos cafés, por favor?"], ["Mais um suco, por favor.", "Un jugo más, por favor."]],
+    robo: [["Eu queria um ferro de solda, por favor.", "Quería un cautín, por favor."], ["Me vê dez resistores?", "¿Me da diez resistencias?"], ["Eu queria uma bateria nova.", "Quería una batería nueva."], ["Mais um cabo USB, por favor.", "Un cable USB más, por favor."]],
+    pdia: [
+      { p: "Complete: Eu ___ um café, por favor.", es: "Quería un café, por favor.", o: ["queria", "quiero", "quería"], r: 0, x: "Lo amable: **Eu queria…**" },
+      { p: "Complete: Eu queria ___ água.", es: "Quería un agua.", o: ["um", "uma", "uno"], r: 1, x: "*água* es femenina: **uma**." },
+      { p: "Complete: A ___, por favor.", es: "La cuenta, por favor.", o: ["conta", "cuenta", "conto"], r: 0, x: "**a conta** = la cuenta." }
+    ],
+    probo: [
+      { p: "Complete: Eu queria um ___ de solda.", es: "Quería un cautín.", o: ["ferro", "fierro", "ferra"], r: 0, x: "El cautín es **o ferro de solda**." },
+      { p: "Complete: Mais ___ cabo, por favor.", es: "Un cable más, por favor.", o: ["um", "uma", "uno"], r: 0, x: "*cabo* es masculino: **mais um**." },
+      { p: "En la tienda de electrónica te entregan los sensores y te dicen «Aqui está». ¿Qué respondes?", o: ["Obrigado!", "Aqui está!", "A conta!"], r: 0, x: "Cuando te entregan algo: **Obrigado!**" }
+    ]
+  },
+  u06: {
+    dia: [["Onde fica o banheiro?", "¿Dónde queda el baño?"], ["Quando é a festa?", "¿Cuándo es la fiesta?"], ["Quem é a sua professora?", "¿Quién es tu profesora?"]],
+    robo: [["Onde está o robô?", "¿Dónde está el robot?"], ["Qual é o problema da placa?", "¿Cuál es el problema de la placa?"], ["Quanto custa o servomotor?", "¿Cuánto cuesta el servomotor?"], ["Por que a câmera não funciona?", "¿Por qué no funciona la cámara?"]],
+    pdia: [
+      { p: "Complete: ___ fica a estação?", es: "¿Dónde queda la estación?", o: ["Onde", "Quando", "Quem"], r: 0, x: "Lugar → **onde**." },
+      { p: "Complete: ___ é ele?", es: "¿Quién es él?", o: ["O que", "Quem", "Qual"], r: 1, x: "Persona → **quem**." },
+      { p: "Complete: — Por que você estuda português? — ___ eu trabalho com brasileiros.", es: "—¿Por qué estudias portugués? —Porque trabajo con brasileños.", o: ["Por que", "Porque", "Por quê"], r: 1, x: "Para responder: **porque**, junto." }
+    ],
+    probo: [
+      { p: "Complete: ___ custa a câmera?", es: "¿Cuánto cuesta la cámara?", o: ["Quanto", "Quando", "Como"], r: 0, x: "Precio → **quanto**." },
+      { p: "Complete: ___ é o problema do robô?", es: "¿Cuál es el problema del robot?", o: ["Qual", "Quem", "Onde"], r: 0, x: "**Qual** = cuál." },
+      { p: "Tu colega brasileño habla muy rápido al explicarte el programa. ¿Qué dices?", o: ["Mais devagar, por favor.", "Muito prazer.", "Cadê?"], r: 0, x: "**Mais devagar, por favor** = más despacio, por favor." }
+    ]
+  },
+  u07: {
+    dia: [["A árvore é grande.", "El árbol es grande."], ["O leite é bom.", "La leche es buena."], ["Uma viagem ao Brasil!", "¡Un viaje a Brasil!"]],
+    robo: [["o robô, a câmera e o sensor", "el robot, la cámara y el sensor"], ["a placa e o servomotor", "la placa y el servomotor"], ["uma tubulação de aço", "una tubería de acero"], ["a mensagem do cliente", "el mensaje del cliente"]],
+    pdia: [
+      { p: "Complete: ___ leite", es: "la leche", o: ["o", "a", "um"], r: 0, x: "*leite* es masculino: **o** leite." },
+      { p: "Complete: ___ viagem", es: "el viaje", o: ["o", "a", "um"], r: 1, x: "Las palabras en **-agem** son femeninas: **a** viagem." },
+      { p: "Complete: ___ casas", es: "las casas", o: ["as", "os", "a"], r: 0, x: "Femenino plural: **as**." }
+    ],
+    probo: [
+      { p: "Complete: ___ câmera do robô", es: "la cámara del robot", o: ["a", "o", "um"], r: 0, x: "*câmera* es femenina: **a**." },
+      { p: "Complete: ___ sensor novo", es: "un sensor nuevo", o: ["um", "uma", "uns"], r: 0, x: "*sensor* es masculino: **um**." },
+      { p: "Complete: ___ mensagem do cliente", es: "el mensaje del cliente", o: ["a", "o", "um"], r: 0, x: "Las palabras en **-agem** son femeninas: **a** mensagem." }
+    ]
+  },
+  u08: {
+    dia: [["Os pães estão quentes.", "Los panes están calientes."], ["As flores são bonitas.", "Las flores son bonitas."], ["Dois hotéis no centro.", "Dos hoteles en el centro."]],
+    robo: [["dois robôs de inspeção", "dos robots de inspección"], ["as placas e os sensores", "las placas y los sensores"], ["três tubulações", "tres tuberías"], ["os motores e os cabos", "los motores y los cables"]],
+    pdia: [
+      { p: "Complete: os ___ da padaria", es: "los panes de la panadería", o: ["pãos", "pães", "pões"], r: 1, x: "Panes → **pães**." },
+      { p: "Complete: os ___ do zoológico", es: "los animales del zoológico", o: ["animals", "animais", "animales"], r: 1, x: "**-l** → **-is**." },
+      { p: "Complete: os ___ e as mulheres", es: "los hombres y las mujeres", o: ["homems", "homens", "homenes"], r: 1, x: "**-m** → **-ns**." }
+    ],
+    probo: [
+      { p: "Complete: dois ___ e uma câmera", es: "dos sensores y una cámara", o: ["sensors", "sensores", "sensoris"], r: 1, x: "Termina en **-r**: se agrega **-es**." },
+      { p: "Complete: as ___ de gás", es: "las tuberías de gas", o: ["tubulaçãos", "tubulações", "tubulaçães"], r: 1, x: "Las palabras en **-ção** hacen el plural en **-ções**." },
+      { p: "Complete: dois ___ de inspeção", es: "dos robots de inspección", o: ["robôs", "robôes", "robôns"], r: 0, x: "Termina en vocal: se agrega **-s**." }
+    ]
+  },
+  u09: {
+    dia: [["Nós somos do Peru.", "Somos del Perú."], ["Ela é médica.", "Ella es médica."], ["Vocês são irmãos?", "¿Ustedes son hermanos?"]],
+    robo: [["Eu sou engenheiro eletrônico.", "Soy ingeniero electrónico."], ["O robô é de inspeção.", "El robot es de inspección."], ["A placa é pequena.", "La placa es pequeña."], ["Os servomotores são japoneses.", "Los servomotores son japoneses."]],
+    pdia: [
+      { p: "Complete: Nós ___ amigos.", es: "Somos amigos.", o: ["somos", "são", "sou"], r: 0, x: "*nós* → **somos**." },
+      { p: "Complete: Ela é ___.", es: "Ella es médica.", o: ["médica", "uma médica", "a médica"], r: 0, x: "La profesión va sin *uma*." },
+      { p: "Complete: Você ___ de Lima?", es: "¿Eres de Lima?", o: ["és", "é", "são"], r: 1, x: "*você* va como *ele*: **é**." }
+    ],
+    probo: [
+      { p: "Complete: Eu ___ engenheiro.", es: "Soy ingeniero.", o: ["sou", "é", "estou"], r: 0, x: "*eu* → **sou**." },
+      { p: "Complete: O robô ___ novo.", es: "El robot es nuevo.", o: ["sou", "é", "são"], r: 1, x: "*o robô* = *ele* → **é**." },
+      { p: "Complete: As câmeras ___ boas.", es: "Las cámaras son buenas.", o: ["é", "são", "somos"], r: 1, x: "En plural → **são**." }
+    ]
+  },
+  u10: {
+    dia: [["Eu estou cansado hoje.", "Estoy cansado hoy."], ["A sopa está fria.", "La sopa está fría."], ["Onde você está? — Estou em casa.", "¿Dónde estás? —Estoy en casa."]],
+    robo: [["O robô está dentro da tubulação.", "El robot está dentro de la tubería."], ["A bateria está fraca.", "La batería está baja."], ["A câmera está suja.", "La cámara está sucia."], ["Os engenheiros estão no laboratório.", "Los ingenieros están en el laboratorio."]],
+    pdia: [
+      { p: "Complete: Eu ___ com fome.", es: "Tengo hambre.", o: ["tenho", "estou", "sou"], r: 1, x: "En Brasil: **estou com fome**." },
+      { p: "Complete: Nós ___ cansados.", es: "Estamos cansados.", o: ["somos", "estamos", "estão"], r: 1, x: "Cansado es cómo estás ahora → **estamos**." },
+      { p: "Complete: Eles ___ em São Paulo.", es: "Ellos están en São Paulo.", o: ["estão", "estam", "são"], r: 0, x: "El plural de *estar* es **estão**." }
+    ],
+    probo: [
+      { p: "Complete: O robô ___ dentro do tubo.", es: "El robot está dentro del tubo.", o: ["é", "está", "estão"], r: 1, x: "Dónde está ahora → **estar**." },
+      { p: "Complete: A placa ___ verde.", es: "La placa es verde.", o: ["é", "está", "estou"], r: 0, x: "Un color que no cambia → **ser**." },
+      { p: "Complete: A bateria ___ fraca.", es: "La batería está baja.", o: ["é", "está", "são"], r: 1, x: "Cómo está ahora (puede cambiar) → **estar**." }
+    ]
+  },
+  u11: {
+    dia: [["A minha casa é pequena e bonita.", "Mi casa es pequeña y bonita."], ["Ele é alto e simpático.", "Él es alto y simpático."], ["O filme é muito chato.", "La película es muy aburrida."]],
+    robo: [["O robô é pequeno e leve.", "El robot es pequeño y liviano."], ["A placa é verde e retangular.", "La placa es verde y rectangular."], ["Os cabos vermelhos são positivos.", "Los cables rojos son positivos."], ["A câmera nova é muito boa.", "La cámara nueva es muy buena."]],
+    pdia: [
+      { p: "Complete: a camiseta ___", es: "el polo blanco", o: ["branco", "branca", "brancos"], r: 1, x: "*camiseta* es femenina: **branca**." },
+      { p: "Complete: Elas são ___.", es: "Ellas son altas.", o: ["alto", "altas", "altos"], r: 1, x: "Femenino plural: **altas**." },
+      { p: "¿Qué significa *O professor é chato*?", o: ["El profesor es bajito.", "El profesor es aburrido.", "El profesor es chato de nariz."], r: 1, x: "**chato** = aburrido, pesado." }
+    ],
+    probo: [
+      { p: "Complete: A placa é ___.", es: "La placa es pequeña.", o: ["pequeno", "pequena", "pequenas"], r: 1, x: "*placa* es femenina: **pequena**." },
+      { p: "Complete: Os sensores são ___.", es: "Los sensores son nuevos.", o: ["novo", "novas", "novos"], r: 2, x: "Masculino plural: **novos**." },
+      { p: "Complete: o cabo ___", es: "el cable negro", o: ["preto", "negro", "preta"], r: 0, x: "«Negro», para cosas, es **preto**." }
+    ]
+  },
+  u12: {
+    dia: [["Eu tenho dois irmãos.", "Tengo dos hermanos."], ["Quantos anos você tem? — Tenho trinta e dois.", "¿Cuántos años tienes? —Tengo treinta y dos."], ["Tem farmácia aqui perto?", "¿Hay una farmacia aquí cerca?"]],
+    robo: [["O robô tem seis rodas.", "El robot tiene seis ruedas."], ["A placa tem quarenta componentes.", "La placa tiene cuarenta componentes."], ["Tem um vazamento na tubulação.", "Hay una fuga en la tubería."], ["Nós temos três protótipos.", "Tenemos tres prototipos."]],
+    pdia: [
+      { p: "Complete: Eu ___ vinte e cinco anos.", es: "Tengo veinticinco años.", o: ["sou", "tenho", "tem"], r: 1, x: "La edad va con **ter**: *tenho*." },
+      { p: "Complete: ___ pão?", es: "¿Hay pan?", o: ["Tem", "Têm", "Tenho"], r: 0, x: "«Hay» = **tem**." },
+      { p: "¿Cómo se dice 45?", o: ["quarenta cinco", "quarenta e cinco", "quatro e cinco"], r: 1, x: "Decena + **e** + unidad: *quarenta e cinco*." }
+    ],
+    probo: [
+      { p: "Complete: O robô ___ quatro rodas.", es: "El robot tiene cuatro ruedas.", o: ["tem", "têm", "é"], r: 0, x: "*o robô* = *ele* → **tem**." },
+      { p: "Complete: Os robôs ___ câmeras.", es: "Los robots tienen cámaras.", o: ["tem", "têm", "temos"], r: 1, x: "En plural → **têm**, con el gorrito." },
+      { p: "Complete: ___ uma rachadura no tubo.", es: "Hay una grieta en el tubo.", o: ["Tem", "Está", "É"], r: 0, x: "«Hay» = **tem**. *a rachadura* = la grieta." }
+    ]
+  },
+  u13: {
+    dia: [["A minha mãe é de Arequipa.", "Mi mamá es de Arequipa."], ["O nosso avô tem oitenta anos.", "Nuestro abuelo tiene ochenta años."], ["Esta é a casa dela.", "Esta es su casa (de ella)."]],
+    robo: [["Este é o meu robô.", "Este es mi robot."], ["A nossa equipe é pequena.", "Nuestro equipo es pequeño."], ["Esta placa é dele.", "Esta placa es de él."], ["O projeto dela é ótimo.", "Su proyecto (de ella) es excelente."]],
+    pdia: [
+      { p: "Complete: ___ mãe", es: "mi mamá", o: ["o meu", "a minha", "a meu"], r: 1, x: "*mãe* es femenina: **a minha**." },
+      { p: "Complete: os ___ irmãos", es: "mis hermanos", o: ["meus", "minhas", "meu"], r: 0, x: "Masculino plural: **meus**." },
+      { p: "Complete: o carro ___", es: "su carro (de ella)", o: ["dela", "dele", "sua"], r: 0, x: "De ella → **dela**, después de la cosa." }
+    ],
+    probo: [
+      { p: "Complete: ___ equipe", es: "nuestro equipo", o: ["o nosso", "a nossa", "nossos"], r: 1, x: "En portugués *equipe* es femenina: **a nossa** equipe." },
+      { p: "Complete: o projeto ___", es: "su proyecto (de él)", o: ["dele", "dela", "deles"], r: 0, x: "De él → **dele**." },
+      { p: "Complete: Este é ___ robô.", es: "Este es mi robot.", o: ["a minha", "o meu", "os meus"], r: 1, x: "*robô* es masculino: **o meu**." }
+    ]
+  },
+  u14: {
+    dia: [["Nós estudamos português à noite.", "Estudiamos portugués de noche."], ["Ela mora perto do mercado.", "Ella vive cerca del mercado."], ["Você fala inglês?", "¿Hablas inglés?"]],
+    robo: [["Eu projeto placas de circuito.", "Diseño placas de circuito."], ["O robô inspeciona a tubulação.", "El robot inspecciona la tubería."], ["Nós testamos o servomotor.", "Probamos el servomotor."], ["Os engenheiros programam o robô.", "Los ingenieros programan el robot."]],
+    pdia: [
+      { p: "Complete: Eu ___ em Lima.", es: "Vivo en Lima.", o: ["moro", "mora", "moramos"], r: 0, x: "*eu* → **-o**: *moro*." },
+      { p: "Complete: Vocês ___ português?", es: "¿Ustedes hablan portugués?", o: ["fala", "falam", "falamos"], r: 1, x: "*vocês* → **-am**: *falam*." },
+      { p: "Complete: Ela não ___ no sábado.", es: "Ella no trabaja el sábado.", o: ["trabalho", "trabalha", "trabalham"], r: 1, x: "*ela* → **-a**: *trabalha*." }
+    ],
+    probo: [
+      { p: "Complete: Eu ___ placas de circuito.", es: "Diseño placas de circuito.", o: ["projeto", "projeta", "projetam"], r: 0, x: "*projetar* = diseñar. Con *eu*: **projeto**." },
+      { p: "Complete: O robô ___ a tubulação.", es: "El robot inspecciona la tubería.", o: ["inspeciono", "inspeciona", "inspecionam"], r: 1, x: "*o robô* = *ele* → **-a**." },
+      { p: "Complete: Nós ___ o programa hoje.", es: "Probamos el programa hoy.", o: ["testamos", "testam", "testo"], r: 0, x: "*nós* → **-amos**: *testamos*." }
+    ]
+  },
+  u15: {
+    dia: [["Eu gosto de café com leite.", "Me gusta el café con leche."], ["Ela gosta da praia.", "A ella le gusta la playa."], ["Você gosta de dançar?", "¿Te gusta bailar?"]],
+    robo: [["Eu gosto de programar.", "Me gusta programar."], ["Ele gosta do robô novo.", "A él le gusta el robot nuevo."], ["Nós gostamos de testar protótipos.", "Nos gusta probar prototipos."], ["Você gosta da câmera nova?", "¿Te gusta la cámara nueva?"]],
+    pdia: [
+      { p: "Complete: Eu gosto ___ Brasil.", es: "Me gusta Brasil.", o: ["de", "do", "da"], r: 1, x: "*o Brasil* → **do** Brasil." },
+      { p: "Complete: Nós ___ de viajar.", es: "Nos gusta viajar.", o: ["gosta", "gostamos", "gostam"], r: 1, x: "*nós* → **gostamos**." },
+      { p: "Te dicen *Eu não gosto de frio*. ¿Cómo dices «yo tampoco»?", o: ["Eu também!", "Eu também não.", "Eu não também."], r: 1, x: "«Tampoco» = **também não**." }
+    ],
+    probo: [
+      { p: "Complete: Eu gosto ___ programar.", es: "Me gusta programar.", o: ["de", "do", "a"], r: 0, x: "Con un verbo: **gosto de** + verbo." },
+      { p: "Complete: Ela gosta ___ câmera nova.", es: "A ella le gusta la cámara nueva.", o: ["de", "da", "do"], r: 1, x: "*de* + *a câmera* = **da**." },
+      { p: "Complete: Os engenheiros ___ do projeto.", es: "A los ingenieros les gusta el proyecto.", o: ["gosta", "gostam", "gostamos"], r: 1, x: "*eles* → **gostam**." }
+    ]
+  },
+  u16: {
+    dia: [["Eu como arroz todo dia.", "Como arroz todos los días."], ["Vocês bebem café?", "¿Ustedes toman café?"], ["A loja abre às nove.", "La tienda abre a las nueve."]],
+    robo: [["O sensor mede a temperatura.", "El sensor mide la temperatura."], ["A câmera transmite o vídeo.", "La cámara transmite el video."], ["Nós escrevemos o código em C.", "Escribimos el código en C."], ["Os motores recebem energia da bateria.", "Los motores reciben energía de la batería."]],
+    pdia: [
+      { p: "Complete: Eu ___ muita água.", es: "Tomo mucha agua.", o: ["bebo", "bebe", "bebem"], r: 0, x: "*eu* → **-o**: *bebo*." },
+      { p: "Complete: Nós ___ a porta.", es: "Abrimos la puerta.", o: ["abremos", "abrimos", "abrem"], r: 1, x: "-IR con *nós*: **-imos**." },
+      { p: "Complete: Ela ___ televisão à noite.", es: "Ella ve televisión de noche.", o: ["assiste", "atende", "assisto"], r: 0, x: "«Ver la tele» = **assistir**: *ela assiste*." }
+    ],
+    probo: [
+      { p: "Complete: Nós ___ o código em Python.", es: "Escribimos el código en Python.", o: ["escrevemos", "escrevimos", "escrevem"], r: 0, x: "-ER con *nós*: **-emos**." },
+      { p: "Complete: A câmera ___ o vídeo.", es: "La cámara transmite el video.", o: ["transmite", "transmitimos", "transmito"], r: 0, x: "*ela* → **-e**: *transmite*." },
+      { p: "Complete: Os motores ___ energia da bateria.", es: "Los motores reciben energía de la batería.", o: ["recebe", "recebem", "recebemos"], r: 1, x: "*eles* → **-em**: *recebem*." }
+    ]
+  },
+  u17: {
+    dia: [["A aula é na terça às sete.", "La clase es el martes a las siete."], ["Que horas são? — São dez e meia.", "¿Qué hora es? —Son las diez y media."], ["Eu almoço ao meio-dia.", "Almuerzo al mediodía."]],
+    robo: [["A reunião é na segunda às nove.", "La reunión es el lunes a las nueve."], ["A inspeção começa às oito da manhã.", "La inspección empieza a las ocho de la mañana."], ["O teste do robô é na quinta-feira.", "La prueba del robot es el jueves."], ["A bateria dura duas horas.", "La batería dura dos horas."]],
+    pdia: [
+      { p: "¿Qué día es *quarta-feira*?", o: ["martes", "miércoles", "jueves"], r: 1, x: "Se cuenta desde el domingo: **quarta** = miércoles." },
+      { p: "Complete: São três e ___.", es: "Son las tres y media.", o: ["meio", "meia", "média"], r: 1, x: "«Y media» = **e meia**." },
+      { p: "Complete: Eu trabalho ___ oito horas.", es: "Trabajo a las ocho.", o: ["às", "as", "a"], r: 0, x: "¿A qué hora? → **às** (a + as)." }
+    ],
+    probo: [
+      { p: "Complete: A inspeção começa ___ uma hora.", es: "La inspección empieza a la una.", o: ["às", "à", "a"], r: 1, x: "La una es singular: **à** uma." },
+      { p: "Complete: A reunião é ___ segunda.", es: "La reunión es el lunes.", o: ["no", "na", "em o"], r: 1, x: "*a segunda(-feira)* es femenina: **na** segunda." },
+      { p: "El robot trabaja hasta las 17:00. En el trabajo, ¿cómo se dice esa hora?", o: ["dezessete horas", "sete da tarde", "dezesete horas"], r: 0, x: "En el trabajo se usa el reloj de 24 horas: **dezessete horas** (o *cinco da tarde*)." }
+    ]
+  },
+  u18: {
+    dia: [["Eu vou ao mercado no sábado.", "Voy al mercado el sábado."], ["Você quer um café?", "¿Quieres un café?"], ["Hoje faz muito calor.", "Hoy hace mucho calor."]],
+    robo: [["Posso testar o robô agora?", "¿Puedo probar el robot ahora?"], ["Nós vamos ao laboratório.", "Vamos al laboratorio."], ["O robô faz a inspeção sozinho.", "El robot hace la inspección solo."], ["Você quer ver as imagens da câmera?", "¿Quieres ver las imágenes de la cámara?"]],
+    pdia: [
+      { p: "Complete: Nós ___ à praia.", es: "Vamos a la playa.", o: ["vamos", "vão", "vou"], r: 0, x: "*nós* → **vamos**." },
+      { p: "Complete: Eu ___ o jantar.", es: "Hago la cena.", o: ["fazo", "faço", "faz"], r: 1, x: "*fazer* con *eu*: **faço**." },
+      { p: "Complete: No inverno faz ___.", es: "En invierno hace frío.", o: ["frio", "calor", "sol"], r: 0, x: "**faz frio** = hace frío. *o inverno* = el invierno." }
+    ],
+    probo: [
+      { p: "Complete: ___ testar o robô agora?", es: "¿Puedo probar el robot ahora?", o: ["Posso", "Pode", "Podo"], r: 0, x: "*poder* con *eu*: **posso**." },
+      { p: "Complete: Vocês ___ ver as imagens?", es: "¿Ustedes quieren ver las imágenes?", o: ["quer", "querem", "queremos"], r: 1, x: "*vocês* → **querem**." },
+      { p: "Complete: O técnico vai ___ laboratório.", es: "El técnico va al laboratorio.", o: ["ao", "à", "a o"], r: 0, x: "*a* + *o laboratório* = **ao**." }
+    ]
+  },
+  u19: {
+    dia: [["Eu acordo às seis e tomo banho.", "Me despierto a las seis y me baño."], ["Depois, eu tomo café com a minha família.", "Después desayuno con mi familia."], ["À noite, eu me deito cedo.", "En la noche me acuesto temprano."]],
+    robo: [["Primeiro, eu ligo o computador.", "Primero prendo la computadora."], ["Depois, eu verifico a bateria do robô.", "Después reviso la batería del robot."], ["Em seguida, eu coloco o robô dentro do tubo.", "Luego meto el robot dentro del tubo."], ["Finalmente, eu escrevo o relatório.", "Finalmente escribo el informe."]],
+    pdia: [
+      { p: "Complete: Eu ___ às seis.", es: "Me despierto a las seis.", o: ["acordo", "me acordo", "acorda"], r: 0, x: "«Despertarse» = **acordar**, sin *me*." },
+      { p: "Complete: Ela ___ veste rápido.", es: "Ella se viste rápido.", o: ["se", "me", "nos"], r: 0, x: "*ela* → **se**." },
+      { p: "Complete: Eu ___ às onze.", es: "Duermo a las once.", o: ["dormo", "durmo", "dorme"], r: 1, x: "*dormir* con *eu*: **durmo**." }
+    ],
+    probo: [
+      { p: "Complete: ___, eu verifico a bateria.", es: "Primero reviso la batería.", o: ["Primeiro", "Finalmente", "Depois"], r: 0, x: "«Primero» = **primeiro**." },
+      { p: "Complete: ___, eu escrevo o relatório.", es: "Finalmente escribo el informe.", o: ["Primeiro", "Finalmente", "Em seguida"], r: 1, x: "«Finalmente» = **finalmente**." },
+      { p: "¿Qué significa *o relatório*?", o: ["el reloj", "el informe", "el relato"], r: 1, x: "**o relatório** = el informe, el reporte. «Reloj» es *o relógio*." }
+    ]
+  },
+  u20: {
+    dia: [["A padaria fica na esquina.", "La panadería queda en la esquina."], ["O banco fica perto da praça.", "El banco queda cerca de la plaza."], ["Eu estou no hotel.", "Estoy en el hotel."]],
+    robo: [["O robô está no tubo.", "El robot está en el tubo."], ["A câmera fica na frente do robô.", "La cámara va adelante del robot."], ["A bateria fica embaixo da placa.", "La batería va debajo de la placa."], ["O laboratório fica ao lado da fábrica.", "El laboratorio queda al lado de la fábrica."]],
+    pdia: [
+      { p: "Complete: Eu moro ___ centro.", es: "Vivo en el centro.", o: ["no", "na", "em o"], r: 0, x: "*em* + *o* = **no**." },
+      { p: "Complete: A farmácia fica perto ___ banco.", es: "La farmacia queda cerca del banco.", o: ["do", "da", "de o"], r: 0, x: "*de* + *o* = **do**." },
+      { p: "Complete: ___ fica o hotel?", es: "¿Dónde queda el hotel?", o: ["Onde", "Quando", "Quem"], r: 0, x: "**Onde fica…?** = ¿dónde queda…?" }
+    ],
+    probo: [
+      { p: "Complete: O robô está ___ tubulação.", es: "El robot está en la tubería.", o: ["no", "na", "nas"], r: 1, x: "*em* + *a* = **na**." },
+      { p: "Complete: A bateria fica embaixo ___ placa.", es: "La batería va debajo de la placa.", o: ["do", "da", "de"], r: 1, x: "*de* + *a* = **da**." },
+      { p: "Complete: O laboratório fica ao lado ___ fábrica.", es: "El laboratorio queda al lado de la fábrica.", o: ["da", "do", "na"], r: 0, x: "*ao lado de* + *a fábrica* = **ao lado da**." }
+    ]
+  },
+  u21: {
+    dia: [["Siga reto e vire à direita.", "Siga recto y voltee a la derecha."], ["A farmácia fica na segunda esquina.", "La farmacia queda en la segunda esquina."], ["Atravesse a rua no sinal.", "Cruce la calle en el semáforo."]],
+    robo: [["O robô vira à esquerda na curva do tubo.", "El robot gira a la izquierda en la curva del tubo."], ["Siga em frente uns dez metros.", "Siga recto unos diez metros."], ["O laboratório fica no segundo andar, à direita.", "El laboratorio queda en el segundo piso, a la derecha."], ["Vire o servomotor para a esquerda.", "Gira el servomotor a la izquierda."]],
+    pdia: [
+      { p: "Complete: Vire ___ direita.", es: "Voltee a la derecha.", o: ["à", "a", "na"], r: 0, x: "«A la derecha» = **à direita** (a + a)." },
+      { p: "Complete: A padaria fica na ___ esquina.", es: "La panadería queda en la primera esquina.", o: ["primeira", "primeiro", "primer"], r: 0, x: "*esquina* es femenina: **primeira**." },
+      { p: "¿Qué es *o sinal* cuando te dan direcciones?", o: ["el semáforo", "una señal de la cruz", "el paradero"], r: 0, x: "**o sinal** (o *semáforo*) = el semáforo." }
+    ],
+    probo: [
+      { p: "Complete: O robô vira ___ esquerda na curva.", es: "El robot gira a la izquierda en la curva.", o: ["à", "a", "na"], r: 0, x: "**à esquerda** = a la izquierda." },
+      { p: "Complete: O laboratório fica no ___ andar.", es: "El laboratorio queda en el segundo piso.", o: ["segundo", "segunda", "dois"], r: 0, x: "*andar* (piso) es masculino: **segundo**." },
+      { p: "Manejas el carrito robot a distancia y quieres que vaya recto. ¿Qué le dices a tu compañero?", o: ["Siga reto!", "Vire à direita!", "Atravesse!"], r: 0, x: "**Siga reto** (o *em frente*) = siga recto." }
+    ]
+  },
+  u22: {
+    dia: [["Eu vou ao trabalho de ônibus.", "Voy al trabajo en bus."], ["Onde fica o ponto de ônibus?", "¿Dónde queda el paradero?"], ["Quanto tempo demora até o centro?", "¿Cuánto demora hasta el centro?"]],
+    robo: [["Eu levo o robô para a obra de carro.", "Llevo el robot a la obra en carro."], ["O técnico vai de metrô para a fábrica.", "El técnico va en metro a la fábrica."], ["Quanto tempo demora a inspeção? — Duas horas.", "¿Cuánto demora la inspección? —Dos horas."], ["O robô desce pelo tubo e depois sobe.", "El robot baja por el tubo y después sube."]],
+    pdia: [
+      { p: "Complete: Eu vou ___ ônibus.", es: "Voy en bus.", o: ["de", "em o", "a"], r: 0, x: "Transporte: **de** ônibus, **de** metrô." },
+      { p: "Complete: Eu vou ao mercado a ___.", es: "Voy al mercado a pie.", o: ["pé", "pie", "pés"], r: 0, x: "Caminando: **a pé**." },
+      { p: "Complete: Eu ___ do ônibus no centro.", es: "Me bajo del bus en el centro.", o: ["desço", "subo", "pego"], r: 0, x: "«Bajar» = **descer**: *eu desço*." }
+    ],
+    probo: [
+      { p: "Complete: Eu levo o robô ___ carro.", es: "Llevo el robot en carro.", o: ["de", "a", "por"], r: 0, x: "El medio de transporte va con **de**." },
+      { p: "Complete: O robô ___ pelo tubo.", es: "El robot baja por el tubo.", o: ["desce", "sobe", "pega"], r: 0, x: "**descer** = bajar · *subir* = subir." },
+      { p: "Complete: Quanto tempo ___ a inspeção?", es: "¿Cuánto demora la inspección?", o: ["demora", "tarda", "custa"], r: 0, x: "**Quanto tempo demora?** = ¿cuánto demora?" }
+    ]
+  },
+  u23: {
+    dia: [["Quanto custa esta camisa? — Cento e vinte reais.", "¿Cuánto cuesta esta camisa? —Ciento veinte reales."], ["Posso provar?", "¿Me lo puedo probar?"], ["Tem em outra cor?", "¿Lo tiene en otro color?"]],
+    robo: [["A câmera custa quinhentos reais.", "La cámara cuesta quinientos reales."], ["Mil resistores por cem reais.", "Mil resistencias por cien reales."], ["O osciloscópio custa dois mil e trezentos reais.", "El osciloscopio cuesta dos mil trescientos reales."], ["Vou levar duzentas peças.", "Voy a llevar doscientas piezas."]],
+    pdia: [
+      { p: "¿Cómo se dice 100?", o: ["cem", "cento", "cien"], r: 0, x: "100 justo = **cem**. Desde el 101: *cento e um*." },
+      { p: "Complete: ___ pessoas", es: "doscientas personas", o: ["duzentas", "duzentos", "dozentas"], r: 0, x: "*pessoa* es femenina: **duzentas**." },
+      { p: "¿Cómo se lee **R$ 15,50**?", o: ["quinze reais e cinquenta centavos", "quinze pesos e meio", "cinquenta e quinze reais"], r: 0, x: "Primero los **reais**, después los **centavos**." }
+    ],
+    probo: [
+      { p: "Complete: A placa custa ___ e cinquenta reais.", es: "La placa cuesta ciento cincuenta reales.", o: ["cento", "cem", "cen"], r: 0, x: "Más de 100: **cento e…**" },
+      { p: "Complete: Vou levar ___ peças.", es: "Voy a llevar quinientas piezas.", o: ["quinhentas", "quinhentos", "cincocentas"], r: 0, x: "500 = **quinhentos**; con *peças* (femenino): **quinhentas**." },
+      { p: "¿Cómo se dice 1000?", o: ["mil", "um mil", "mile"], r: 0, x: "Como en español: **mil**, sin *um*." }
+    ]
+  },
+  u24: {
+    dia: [["Uma mesa para dois, por favor.", "Una mesa para dos, por favor."], ["Eu vou querer o frango com arroz.", "Voy a querer el pollo con arroz."], ["Pode me trazer a conta?", "¿Me puede traer la cuenta?"]],
+    robo: [["Uma mesa para a equipe, por favor. Somos seis.", "Una mesa para el equipo, por favor. Somos seis."], ["O garçom usa um tablet para anotar o pedido.", "El mozo usa una tableta para anotar el pedido."], ["No Japão, tem restaurantes com robôs garçons.", "En Japón hay restaurantes con robots meseros."], ["Um robô leva os pratos até a mesa.", "Un robot lleva los platos hasta la mesa."]],
+    pdia: [
+      { p: "Complete: Eu vou ___ uma salada.", es: "Voy a querer una ensalada.", o: ["querer", "quer", "quero"], r: 0, x: "Después de *vou* va el verbo entero: **vou querer**." },
+      { p: "Complete: Pode me ___ a conta?", es: "¿Me puede traer la cuenta?", o: ["trazer", "traer", "trago"], r: 0, x: "«Traer» = **trazer**." },
+      { p: "¿Qué es *a sobremesa*?", o: ["el postre", "el mantel", "la charla después de comer"], r: 0, x: "**sobremesa** = postre." }
+    ],
+    probo: [
+      { p: "Complete: Uma mesa para a ___, por favor.", es: "Una mesa para el equipo, por favor.", o: ["equipe", "equipo", "equipa"], r: 0, x: "En Brasil: **a equipe**." },
+      { p: "Complete: O ___ é um robô!", es: "¡El mozo es un robot!", o: ["garçom", "mozo", "garção"], r: 0, x: "«Mozo» = **garçom**." },
+      { p: "Complete: Para ___, um café.", es: "Para mí, un café.", o: ["mim", "eu", "me"], r: 0, x: "Después de *para*: **mim**." }
+    ]
+  },
+  u25: {
+    dia: [["Ontem eu trabalhei até tarde.", "Ayer trabajé hasta tarde."], ["Ela comprou pão na padaria.", "Ella compró pan en la panadería."], ["Nós jantamos em casa.", "Cenamos en casa."]],
+    robo: [["Ontem eu soldei a placa nova.", "Ayer soldé la placa nueva."], ["O robô inspecionou cem metros de tubo.", "El robot inspeccionó cien metros de tubo."], ["Nós testamos o servomotor e funcionou.", "Probamos el servomotor y funcionó."], ["Eu programei a câmera e gostei do resultado.", "Programé la cámara y me gustó el resultado."]],
+    pdia: [
+      { p: "Complete: Ontem eu ___ muito.", es: "Ayer trabajé mucho.", o: ["trabalhei", "trabalhou", "trabalhé"], r: 0, x: "*eu* en pasado: **-ei**." },
+      { p: "Complete: Ela ___ um bolo.", es: "Ella preparó un pastel.", o: ["preparou", "preparei", "preparó"], r: 0, x: "*ela* en pasado: **-ou**." },
+      { p: "Complete: Eu ___ tarde.", es: "Llegué tarde.", o: ["cheguei", "chegei", "chegou"], r: 0, x: "Para que suene «gue»: *cheg-* + **-uei**." }
+    ],
+    probo: [
+      { p: "Complete: Ontem eu ___ a placa.", es: "Ayer soldé la placa.", o: ["soldei", "soldou", "soldé"], r: 0, x: "*eu* → **-ei**: *soldei*." },
+      { p: "Complete: O robô ___ o tubo inteiro.", es: "El robot inspeccionó todo el tubo.", o: ["inspecionou", "inspecionei", "inspecionó"], r: 0, x: "*ele* → **-ou**." },
+      { p: "Complete: Eu ___ o código às oito.", es: "Empecé el código a las ocho.", o: ["comecei", "começei", "começou"], r: 0, x: "Antes de **e** la **ç** pierde la colita: *comecei*." }
+    ]
+  },
+  u26: {
+    dia: [["Eu comi feijoada no sábado.", "Comí feijoada el sábado."], ["Ela saiu cedo de casa.", "Ella salió temprano de casa."], ["Vocês dormiram bem?", "¿Ustedes durmieron bien?"]],
+    robo: [["O sensor não respondeu.", "El sensor no respondió."], ["Eu escrevi o relatório da inspeção.", "Escribí el informe de la inspección."], ["A câmera descobriu uma trinca no tubo.", "La cámara descubrió una grieta en el tubo."], ["Nós recebemos as placas da fábrica.", "Recibimos las placas de la fábrica."]],
+    pdia: [
+      { p: "Complete: Eu ___ um suco.", es: "Tomé un jugo.", o: ["bebi", "bebeu", "bebí"], r: 0, x: "-ER con *eu*: **-i**, sin tilde." },
+      { p: "Complete: Ela ___ às sete.", es: "Ella salió a las siete.", o: ["saiu", "saí", "salió"], r: 0, x: "*sair* con *ela*: **saiu**." },
+      { p: "Complete: Eles ___ tarde.", es: "Ellos durmieron tarde.", o: ["dormiram", "dormiu", "durmiram"], r: 0, x: "-IR con *eles*: **-iram**." }
+    ],
+    probo: [
+      { p: "Complete: O motor não ___.", es: "El motor no respondió.", o: ["respondeu", "respondi", "respondió"], r: 0, x: "-ER con *ele*: **-eu**." },
+      { p: "Complete: Eu ___ o relatório ontem.", es: "Escribí el informe ayer.", o: ["escrevi", "escreveu", "escribi"], r: 0, x: "*escrever* con *eu*: **escrevi**." },
+      { p: "Complete: Nós ___ as peças hoje.", es: "Recibimos las piezas hoy.", o: ["recebemos", "recebimos", "receberam"], r: 0, x: "-ER con *nós*: **-emos**." }
+    ]
+  },
+  u27: {
+    dia: [["Eu fui ao cinema ontem.", "Fui al cine ayer."], ["Ela fez o jantar.", "Ella hizo la cena."], ["O que você disse?", "¿Qué dijiste?"]],
+    robo: [["Eu fiz o projeto da placa.", "Hice el diseño de la placa."], ["Nós fomos à obra com o robô.", "Fuimos a la obra con el robot."], ["Eu tive um problema com o servomotor.", "Tuve un problema con el servomotor."], ["Eu vi uma trinca nas imagens da câmera.", "Vi una grieta en las imágenes de la cámara."]],
+    pdia: [
+      { p: "Complete: Ontem eu ___ à praia.", es: "Ayer fui a la playa.", o: ["fui", "foi", "ia"], r: 0, x: "*ir* con *eu*: **fui**." },
+      { p: "Complete: Ela ___ um bolo.", es: "Ella hizo un pastel.", o: ["fez", "fiz", "fazeu"], r: 0, x: "*fazer* con *ela*: **fez**." },
+      { p: "Complete: Eu não ___ ir.", es: "No pude ir.", o: ["pude", "pôde", "podi"], r: 0, x: "*poder* con *eu*: **pude**." }
+    ],
+    probo: [
+      { p: "Complete: Eu ___ um problema com o motor.", es: "Tuve un problema con el motor.", o: ["tive", "teve", "tenhei"], r: 0, x: "*ter* con *eu*: **tive**." },
+      { p: "Complete: O cliente ___ ao laboratório.", es: "El cliente vino al laboratorio.", o: ["veio", "vim", "vinhou"], r: 0, x: "*vir* con *ele*: **veio**." },
+      { p: "Complete: Eu ___ a trinca na câmera.", es: "Vi la grieta en la cámara.", o: ["vi", "viu", "vei"], r: 0, x: "*ver* con *eu*: **vi**." }
+    ]
+  },
+  u28: {
+    dia: [["Eu cheguei a Lima há dois anos.", "Llegué a Lima hace dos años."], ["Ontem à noite choveu muito.", "Anoche llovió mucho."], ["Primeiro eu tomei café, depois saí.", "Primero desayuné, después salí."]],
+    robo: [["Nós testamos o robô há uma semana.", "Probamos el robot hace una semana."], ["Em março, nós projetamos a placa nova.", "En marzo diseñamos la placa nueva."], ["Primeiro o robô entrou no tubo, depois a câmera ligou.", "Primero el robot entró al tubo, después la cámara se prendió."], ["De repente, o sinal da câmera caiu. Por isso, paramos.", "De repente se cayó la señal de la cámara. Por eso paramos."]],
+    pdia: [
+      { p: "Complete: Eu cheguei ___ três dias.", es: "Llegué hace tres días.", o: ["há", "hace", "em"], r: 0, x: "«Hace» + tiempo = **há**." },
+      { p: "Complete: Eu nasci ___ 1990.", es: "Nací en 1990.", o: ["em", "no", "na"], r: 0, x: "Con años y meses: **em**." },
+      { p: "Complete: Fui ao médico ___ semana passada.", es: "Fui al médico la semana pasada.", o: ["na", "no", "em a"], r: 0, x: "*a semana* → **na** semana passada." }
+    ],
+    probo: [
+      { p: "Complete: O robô parou ___ dez minutos.", es: "El robot se detuvo hace diez minutos.", o: ["há", "hace", "em"], r: 0, x: "**há** + tiempo = hace." },
+      { p: "Complete: A bateria acabou. ___, o robô parou.", es: "La batería se acabó. Por eso, el robot se detuvo.", o: ["Por isso", "Porque", "Enquanto"], r: 0, x: "«Por eso» = **por isso**." },
+      { p: "Complete: ___ sábado, nós testamos o robô.", es: "El sábado probamos el robot.", o: ["No", "Na", "Em o"], r: 0, x: "*o sábado* → **no** sábado." }
+    ]
+  },
+  u29: {
+    dia: [["Quando eu era criança, eu brincava na rua.", "Cuando era niño, jugaba en la calle."], ["A minha avó fazia pão todo domingo.", "Mi abuela hacía pan todos los domingos."], ["Nós morávamos perto do mar.", "Vivíamos cerca del mar."]],
+    robo: [["Antes, os técnicos entravam nos tubos.", "Antes, los técnicos entraban a los tubos."], ["Quando eu era criança, eu desmontava os brinquedos.", "De niño desarmaba los juguetes."], ["O primeiro robô era grande e pesado.", "El primer robot era grande y pesado."], ["A câmera antiga tinha pouca resolução.", "La cámara antigua tenía poca resolución."]],
+    pdia: [
+      { p: "Complete: Quando eu ___ criança, eu morava em Piura.", es: "Cuando era niño, vivía en Piura.", o: ["era", "fui", "estava"], r: 0, x: "Para describir el pasado: **era**." },
+      { p: "Complete: Nós ___ futebol todo dia.", es: "Jugábamos fútbol todos los días.", o: ["jogávamos", "brincávamos", "jogaram"], r: 0, x: "Un deporte es **jogar**; con *nós*: **-ávamos**." },
+      { p: "Complete: Ela ___ muito bonita.", es: "Ella era muy bonita.", o: ["era", "foi", "tinha"], r: 0, x: "Describir cómo era algo: **era**." }
+    ],
+    probo: [
+      { p: "Complete: Antes, o robô ___ com fio.", es: "Antes, el robot funcionaba con cable.", o: ["funcionava", "funcionou", "funcionia"], r: 0, x: "-AR con *ele*: **-ava**." },
+      { p: "Complete: A câmera antiga ___ pouca luz.", es: "La cámara antigua tenía poca luz.", o: ["tinha", "teve", "tenia"], r: 0, x: "*ter* en imperfeito: **tinha**." },
+      { p: "Complete: Quando eu era criança, eu ___ carrinhos.", es: "De niño armaba carritos.", o: ["montava", "montei", "montia"], r: 0, x: "Lo que hacías siempre: **-ava**." }
+    ]
+  },
+  u30: {
+    dia: [["Eu dormia quando o telefone tocou.", "Yo dormía cuando sonó el teléfono."], ["Chovia muito e nós ficamos em casa.", "Llovía mucho y nos quedamos en casa."], ["Enquanto ela cozinhava, eu lavava a louça.", "Mientras ella cocinaba, yo lavaba los platos."]],
+    robo: [["O robô andava no tubo quando a câmera desligou.", "El robot avanzaba en el tubo cuando la cámara se apagó."], ["Eu soldava a placa quando o chefe chegou.", "Yo soldaba la placa cuando llegó el jefe."], ["Enquanto o robô inspecionava, nós víamos as imagens.", "Mientras el robot inspeccionaba, nosotros veíamos las imágenes."], ["Estava escuro no tubo, por isso ligamos a luz.", "Estaba oscuro en el tubo, por eso prendimos la luz."]],
+    pdia: [
+      { p: "Complete: Eu ___ quando você ligou.", es: "Yo dormía cuando llamaste.", o: ["dormia", "dormi", "dormiu"], r: 0, x: "El fondo (lo que pasaba): **imperfeito**." },
+      { p: "Complete: Chovia quando nós ___.", es: "Llovía cuando salimos.", o: ["saímos", "saíamos", "saíram"], r: 0, x: "La acción que pasó y terminó: **perfeito**." },
+      { p: "Complete: ___ ela cozinhava, eu lia.", es: "Mientras ella cocinaba, yo leía.", o: ["Enquanto", "Depois", "Por isso"], r: 0, x: "Dos cosas a la vez: **enquanto** + imperfeito." }
+    ],
+    probo: [
+      { p: "Complete: O robô ___ no tubo quando a bateria acabou.", es: "El robot avanzaba en el tubo cuando se acabó la batería.", o: ["andava", "andou", "anda"], r: 0, x: "El fondo: **imperfeito** (*andava*)." },
+      { p: "Complete: Eu soldava a placa quando o chefe ___.", es: "Yo soldaba la placa cuando llegó el jefe.", o: ["chegou", "chegava", "chego"], r: 0, x: "Lo que pasó de golpe: **perfeito** (*chegou*)." },
+      { p: "¿Qué significa *ligar o robô*?", o: ["prender el robot", "amarrar el robot", "armar el robot"], r: 0, x: "**ligar** = prender (y también llamar por teléfono)." }
+    ]
+  },
+  u31: {
+    dia: [["Amanhã eu vou visitar a minha mãe.", "Mañana voy a visitar a mi mamá."], ["Nós vamos viajar no ano que vem.", "Vamos a viajar el próximo año."], ["Vai chover mais tarde.", "Va a llover más tarde."]],
+    robo: [["Amanhã nós vamos testar o protótipo.", "Mañana vamos a probar el prototipo."], ["Eu vou trocar a bateria do robô.", "Voy a cambiar la batería del robot."], ["O robô vai inspecionar o tubo daqui a uma hora.", "El robot va a inspeccionar el tubo dentro de una hora."], ["Na semana que vem, eu vou projetar a placa nova.", "La próxima semana voy a diseñar la placa nueva."]],
+    pdia: [
+      { p: "Complete: Amanhã eu ___ estudar.", es: "Mañana voy a estudiar.", o: ["vou", "vou a", "vai"], r: 0, x: "**vou** + verbo, sin *a*." },
+      { p: "Complete: Eles ___ jantar fora.", es: "Ellos van a cenar afuera.", o: ["vão", "vai", "vamos"], r: 0, x: "*eles* → **vão**." },
+      { p: "Complete: Eu vou viajar ___ dois meses.", es: "Voy a viajar dentro de dos meses.", o: ["daqui a", "há", "em a"], r: 0, x: "«Dentro de» (futuro) = **daqui a**." }
+    ],
+    probo: [
+      { p: "Complete: Nós vamos ___ o robô amanhã.", es: "Vamos a probar el robot mañana.", o: ["testar", "a testar", "testamos"], r: 0, x: "*vamos* + verbo entero, sin *a*." },
+      { p: "Complete: O robô ___ entrar no tubo agora.", es: "El robot va a entrar al tubo ahora.", o: ["vai", "vai a", "vão"], r: 0, x: "*o robô* = *ele* → **vai**." },
+      { p: "Complete: ___ semana que vem, eu vou soldar a placa.", es: "La próxima semana voy a soldar la placa.", o: ["Na", "No", "Em"], r: 0, x: "*a semana* → **na** semana que vem." }
+    ]
+  },
+  u32: {
+    dia: [["Estou cozinhando o almoço.", "Estoy cocinando el almuerzo."], ["Está chovendo lá fora.", "Está lloviendo afuera."], ["Tô chegando!", "¡Ya estoy llegando!"]],
+    robo: [["O robô está entrando no tubo.", "El robot está entrando al tubo."], ["A câmera está gravando tudo.", "La cámara está grabando todo."], ["Estou soldando os conectores.", "Estoy soldando los conectores."], ["O programa está rodando.", "El programa está corriendo."]],
+    pdia: [
+      { p: "Complete: Ela está ___ TV.", es: "Ella está viendo tele.", o: ["assistindo", "assistiendo", "assiste"], r: 0, x: "-IR: quita la **-r** y pon **-ndo**." },
+      { p: "Complete: Estou ___ agora.", es: "Estoy comiendo ahora.", o: ["comendo", "comiendo", "como"], r: 0, x: "*comer* → *come* + **-ndo** = *comendo*." },
+      { p: "Complete: Nós ___ estudando.", es: "Estamos estudiando.", o: ["estamos", "somos", "vamos"], r: 0, x: "**estar** + -ndo: *estamos estudando*." }
+    ],
+    probo: [
+      { p: "Complete: O robô está ___ no tubo.", es: "El robot está entrando al tubo.", o: ["entrando", "entriendo", "entra"], r: 0, x: "*entrar* → **entrando**." },
+      { p: "Complete: A câmera está ___ o vídeo.", es: "La cámara está grabando el video.", o: ["gravando", "grabando", "gravendo"], r: 0, x: "«Grabar» = **gravar** → *gravando*." },
+      { p: "Complete: O motor está ___ muito.", es: "El motor se está calentando mucho.", o: ["esquentando", "esquentendo", "esquenta"], r: 0, x: "«Calentarse» = **esquentar** → *esquentando*." }
+    ]
+  },
+  u33: {
+    dia: [["Eu tenho que acordar cedo.", "Tengo que levantarme temprano."], ["Preciso de um guarda-chuva.", "Necesito un paraguas."], ["Aqui não pode fumar.", "Aquí no se puede fumar."]],
+    robo: [["Temos que limpar a lente da câmera.", "Tenemos que limpiar el lente de la cámara."], ["O robô precisa de uma bateria nova.", "El robot necesita una batería nueva."], ["Você deve usar luvas no laboratório.", "Debes usar guantes en el laboratorio."], ["É proibido ligar o robô sem a tampa.", "Está prohibido prender el robot sin la tapa."]],
+    pdia: [
+      { p: "Complete: Eu tenho ___ trabalhar.", es: "Tengo que trabajar.", o: ["que", "a", "por"], r: 0, x: "**ter que** + verbo." },
+      { p: "Complete: Eu preciso ___ ajuda.", es: "Necesito ayuda.", o: ["de", "a", "por"], r: 0, x: "Con una cosa: **precisar de**." },
+      { p: "Complete: Aqui não ___ estacionar.", es: "Aquí no se puede estacionar.", o: ["pode", "tem", "precisa de"], r: 0, x: "«No se puede» = **não pode**." }
+    ],
+    probo: [
+      { p: "Complete: O robô precisa ___ uma bateria nova.", es: "El robot necesita una batería nueva.", o: ["de", "a", "que"], r: 0, x: "Con una cosa: **precisa de**." },
+      { p: "Complete: Nós temos ___ limpar a câmera.", es: "Tenemos que limpiar la cámara.", o: ["que", "a", "por"], r: 0, x: "**ter que** + verbo." },
+      { p: "Complete: Você ___ usar óculos de proteção.", es: "Debes usar lentes de protección.", o: ["deve", "tem", "precisa de"], r: 0, x: "Un consejo: **dever** + verbo." }
+    ]
+  },
+  u34: {
+    dia: [["O Brasil é maior que o Peru.", "Brasil es más grande que el Perú."], ["O meu irmão é mais alto do que eu.", "Mi hermano es más alto que yo."], ["Este café é melhor.", "Este café es mejor."]],
+    robo: [["O robô novo é mais rápido que o antigo.", "El robot nuevo es más rápido que el antiguo."], ["Esta câmera é melhor do que a outra.", "Esta cámara es mejor que la otra."], ["A placa nova é menor e mais leve.", "La placa nueva es más pequeña y más liviana."], ["Esse tubo é o mais longo da obra.", "Ese tubo es el más largo de la obra."]],
+    pdia: [
+      { p: "Complete: Lima é ___ que Cusco.", es: "Lima es más grande que Cusco.", o: ["maior", "mais grande", "mais maior"], r: 0, x: "Nunca «mais grande»: **maior**." },
+      { p: "Complete: O filme é ___ que o livro.", es: "La película es peor que el libro.", o: ["pior", "mais mau", "pioro"], r: 0, x: "«Peor» = **pior**." },
+      { p: "Complete: Este bolo está ___!", es: "¡Este pastel está buenísimo!", o: ["gostosíssimo", "muito gostosíssimo", "mais gostoso"], r: 0, x: "**-íssimo** ya significa «muy, muy»: no lleva *muito*." }
+    ],
+    probo: [
+      { p: "Complete: O robô novo é mais rápido ___ o antigo.", es: "El robot nuevo es más rápido que el antiguo.", o: ["que", "como", "de"], r: 0, x: "**mais** + adjetivo + **(do) que**." },
+      { p: "Complete: Esta câmera é ___ do que a outra.", es: "Esta cámara es mejor que la otra.", o: ["melhor", "mais boa", "mais melhor"], r: 0, x: "Nunca «mais bom»: **melhor**." },
+      { p: "Complete: Este é o tubo mais ___ da obra.", es: "Este es el tubo más largo de la obra.", o: ["longo", "largo", "longuíssimo"], r: 0, x: "«Largo» = **longo**. Ojo: *largo* en portugués es «ancho»." }
+    ]
+  },
+  u35: {
+    dia: [["Eu gostaria de um café, por favor.", "Me gustaría un café, por favor."], ["Amanhã choverá no sul.", "Mañana lloverá en el sur."], ["Você poderia me ajudar?", "¿Podrías ayudarme?"]],
+    robo: [["A empresa apresentará o robô na feira.", "La empresa presentará el robot en la feria."], ["Eu gostaria de ver o relatório da inspeção.", "Me gustaría ver el informe de la inspección."], ["Você poderia revisar o esquema da placa?", "¿Podrías revisar el esquemático de la placa?"], ["O novo robô fará inspeções em tubos pequenos.", "El nuevo robot hará inspecciones en tubos pequeños."]],
+    pdia: [
+      { p: "Complete: Eu ___ de um suco, por favor.", es: "Me gustaría un jugo, por favor.", o: ["gostaria", "gostarei", "gosto"], r: 0, x: "Lo más amable: **gostaria de**." },
+      { p: "Complete: Amanhã ___ sol.", es: "Mañana hará sol.", o: ["fará", "fazerá", "faz"], r: 0, x: "*fazer* es irregular: **farei, fará**." },
+      { p: "Complete: Você ___ fechar a janela?", es: "¿Podrías cerrar la ventana?", o: ["poderia", "podria", "poderiu"], r: 0, x: "Infinitivo + **-ia**: *poderia*." }
+    ],
+    probo: [
+      { p: "Complete: A empresa ___ o robô na feira.", es: "La empresa presentará el robot en la feria.", o: ["apresentará", "apresentarei", "apresentaria"], r: 0, x: "*ela* en futuro: infinitivo + **-á**." },
+      { p: "Complete: Eu ___ de ver o relatório.", es: "Me gustaría ver el informe.", o: ["gostaria", "gostarei", "gostarí"], r: 0, x: "«Me gustaría» = **gostaria**." },
+      { p: "Complete: O robô ___ a inspeção amanhã.", es: "El robot hará la inspección mañana.", o: ["fará", "fazerá", "fazrá"], r: 0, x: "*fazer* → **fará**." }
+    ]
+  },
+  u36: {
+    dia: [["A gente vai à praia amanhã.", "Mañana vamos a la playa."], ["O senhor quer um café?", "¿Usted quiere un café?"], ["Moço, quanto custa?", "Joven, ¿cuánto cuesta?"]],
+    robo: [["A gente testa o robô toda segunda.", "Probamos el robot todos los lunes."], ["O senhor gostaria de ver a demonstração?", "¿Le gustaría ver la demostración?"], ["Vocês já viram o carrinho robô?", "¿Ustedes ya vieron el carrito robot?"], ["A senhora pode assinar o relatório?", "¿Usted puede firmar el informe, señora?"]],
+    pdia: [
+      { p: "Complete: A gente ___ muito.", es: "Nosotros trabajamos mucho.", o: ["trabalha", "trabalhamos", "trabalham"], r: 0, x: "**a gente** va con el verbo de *ele*: *trabalha*." },
+      { p: "Quieres ayudar, con respeto, a una señora mayor en la calle. ¿Qué dices?", o: ["A senhora precisa de ajuda?", "Tu precisa de ajuda?", "Vocês precisa de ajuda?"], r: 0, x: "Con respeto: **a senhora**." },
+      { p: "Complete: Vocês ___ de Lima?", es: "¿Ustedes son de Lima?", o: ["são", "é", "somos"], r: 0, x: "**vocês** va con el verbo de *eles*: *são*." }
+    ],
+    probo: [
+      { p: "Complete: A gente ___ o robô toda segunda.", es: "Probamos el robot todos los lunes.", o: ["testa", "testamos", "testam"], r: 0, x: "**a gente** + verbo de *ele*: *testa*." },
+      { p: "Le presentas el robot al gerente del cliente, un señor mayor. ¿Qué dices?", o: ["O senhor gostaria de ver o robô?", "Tu quer ver o robô?", "Vocês quer ver o robô?"], r: 0, x: "Con respeto: **o senhor** + *gostaria*." },
+      { p: "Complete: A gente ___ um problema com a câmera.", es: "Tenemos un problema con la cámara.", o: ["tem", "temos", "têm"], r: 0, x: "**a gente tem** = tenemos." }
+    ]
+  },
+  u37: {
+    dia: [["Eu vi ele ontem.", "Lo vi ayer."], ["Me ajuda, por favor?", "¿Me ayudas, por favor?"], ["Eu te ligo mais tarde.", "Te llamo más tarde."]],
+    robo: [["Eu liguei o robô e testei ele.", "Prendí el robot y lo probé."], ["Me passa o ferro de solda?", "¿Me pasas el cautín?"], ["Você pode vir comigo ao laboratório?", "¿Puedes venir conmigo al laboratorio?"], ["A placa? Eu vou soldar amanhã.", "¿La placa? La voy a soldar mañana."]],
+    pdia: [
+      { p: "Complete: ___ ajuda, por favor!", es: "¡Ayúdame, por favor!", o: ["Me", "Mim", "Comigo"], r: 0, x: "**me** va antes del verbo: *Me ajuda!*" },
+      { p: "Complete: Você quer ir ___?", es: "¿Quieres ir conmigo?", o: ["comigo", "com mim", "com eu"], r: 0, x: "«Conmigo» = **comigo**." },
+      { p: "Complete: Eu ___ ligo amanhã.", es: "Te llamo mañana.", o: ["te", "ti", "você"], r: 0, x: "**te** va antes del verbo: *Eu te ligo*." }
+    ],
+    probo: [
+      { p: "Complete: ___ passa o cabo, por favor?", es: "¿Me pasas el cable, por favor?", o: ["Me", "Mim", "Eu"], r: 0, x: "Al hablar: **Me passa…?**" },
+      { p: "Complete: A câmera? Eu vi ___ na mesa.", es: "¿La cámara? La vi en la mesa.", o: ["ela", "la", "lhe"], r: 0, x: "Al hablar: *Eu vi **ela*** (al escribir: *Eu a vi*)." },
+      { p: "Complete: Você pode testar o robô ___?", es: "¿Puedes probar el robot conmigo?", o: ["comigo", "com mim", "com eu"], r: 0, x: "«Conmigo» = **comigo**." }
+    ]
+  },
+  u38: {
+    dia: [["Espero que você goste.", "Espero que te guste."], ["Tomara que faça sol amanhã!", "¡Ojalá haga sol mañana!"], ["Talvez ela venha hoje.", "Tal vez ella venga hoy."]],
+    robo: [["Espero que o robô funcione bem.", "Espero que el robot funcione bien."], ["Tomara que a bateria dure até o final.", "Ojalá la batería dure hasta el final."], ["É importante que a placa esteja limpa.", "Es importante que la placa esté limpia."], ["Talvez a câmera precise de mais luz.", "Tal vez la cámara necesite más luz."]],
+    pdia: [
+      { p: "Complete: Espero que você ___ bem.", es: "Espero que estés bien.", o: ["esteja", "está", "estea"], r: 0, x: "*estar* es irregular: **esteja**." },
+      { p: "Complete: Tomara que não ___!", es: "¡Ojalá no llueva!", o: ["chova", "chove", "chuva"], r: 0, x: "**tomara que** + subjuntivo: *chova*." },
+      { p: "Complete: Talvez eu ___ amanhã.", es: "Tal vez viaje mañana.", o: ["viaje", "viajo", "viajei"], r: 0, x: "*viajo* sin **-o** + **-e** = *viaje*." }
+    ],
+    probo: [
+      { p: "Complete: Espero que o motor ___.", es: "Espero que el motor funcione.", o: ["funcione", "funciona", "funcioni"], r: 0, x: "-AR en subjuntivo: **-e**." },
+      { p: "Complete: Tomara que o cliente ___ do robô.", es: "Ojalá al cliente le guste el robot.", o: ["goste", "gosta", "gosti"], r: 0, x: "*gosto* sin **-o** + **-e** = *goste*." },
+      { p: "Complete: É importante que a solda ___ boa.", es: "Es importante que la soldadura sea buena.", o: ["seja", "é", "sea"], r: 0, x: "*ser* en subjuntivo: **seja**." }
+    ]
+  },
+  u39: {
+    dia: [["Se você quiser, a gente sai hoje.", "Si quieres, salimos hoy."], ["Quando eu chegar, eu te ligo.", "Cuando llegue, te llamo."], ["Se der, eu vou.", "Si se puede, voy."]],
+    robo: [["Quando o robô sair do tubo, a gente desliga.", "Cuando el robot salga del tubo, lo apagamos."], ["Se a câmera achar uma trinca, o programa vai parar.", "Si la cámara encuentra una grieta, el programa se va a detener."], ["Assim que a placa chegar, eu começo a soldar.", "Apenas llegue la placa, empiezo a soldar."], ["Se der tempo, a gente testa o servomotor hoje.", "Si da tiempo, probamos el servomotor hoy."]],
+    pdia: [
+      { p: "Complete: Se você ___, me liga.", es: "Si puedes, llámame.", o: ["puder", "pode", "poder"], r: 0, x: "*puderam* sin **-ram** + **-r** = *puder*." },
+      { p: "Complete: Quando eu ___ em casa, eu te aviso.", es: "Cuando llegue a casa, te aviso.", o: ["chegar", "chego", "chegue"], r: 0, x: "Después de *quando* (futuro): **chegar**, no *chegue*." },
+      { p: "Complete: Se ___, eu vou.", es: "Si se puede, voy.", o: ["der", "dar", "dá"], r: 0, x: "**Se der** = si se puede." }
+    ],
+    probo: [
+      { p: "Complete: Quando o robô ___ do tubo, a gente desliga.", es: "Cuando el robot salga del tubo, lo apagamos.", o: ["sair", "saia", "sai"], r: 0, x: "*quando* + futuro: **sair**." },
+      { p: "Complete: Se o cliente ___ amanhã, a gente mostra o robô.", es: "Si el cliente viene mañana, le mostramos el robot.", o: ["vier", "vem", "venha"], r: 0, x: "*vieram* sin **-ram** + **-r** = *vier*." },
+      { p: "Complete: Assim que a placa ___, eu começo.", es: "Apenas llegue la placa, empiezo.", o: ["chegar", "chegue", "chega"], r: 0, x: "*assim que* + futuro: **chegar**." }
+    ]
+  },
+  u40: {
+    dia: [["Beleza? — Beleza!", "¿Todo bien? —¡Todo bien!"], ["Valeu pela ajuda!", "¡Gracias por la ayuda!"], ["Tô com fome, bora comer?", "Tengo hambre, ¿vamos a comer?"]],
+    robo: [["O robô tá na oficina.", "El robot está en el taller."], ["Bora testar o robô?", "¿Vamos a probar el robot?"], ["Nossa! A câmera pegou uma trinca enorme!", "¡Guau! ¡La cámara captó una grieta enorme!"], ["Esse tubo é largo, né?", "Ese tubo es ancho, ¿no?"]],
+    pdia: [
+      { p: "¿Qué es *a oficina* en Brasil?", o: ["el taller", "la oficina", "la fábrica"], r: 0, x: "Falso amigo: **oficina** = taller. La oficina es *o escritório*." },
+      { p: "Complete: ___ pela ajuda!", es: "¡Gracias por la ayuda!", o: ["Valeu", "Beleza", "Bora"], r: 0, x: "**Valeu!** = ¡gracias! (informal)." },
+      { p: "¿Qué significa *Bora?*", o: ["¿Vamos?", "¿Bueno?", "¿Ahora?"], r: 0, x: "**bora** viene de *vamos embora*: ¡vamos!" }
+    ],
+    probo: [
+      { p: "Tu jefe dice *Leva o robô pra oficina*. ¿A dónde lo llevas?", o: ["al taller", "a la oficina", "a la obra"], r: 0, x: "**oficina** = taller." },
+      { p: "El técnico dice *O tubo é largo*. ¿Qué significa?", o: ["El tubo es ancho.", "El tubo es largo.", "El tubo es viejo."], r: 0, x: "Falso amigo: **largo** = ancho. «Largo» es *longo* o *comprido*." },
+      { p: "Complete: O robô ___ no laboratório.", es: "El robot está en el laboratorio.", o: ["tá", "é", "tô"], r: 0, x: "Al hablar: **tá** = *está*." }
+    ]
+  }
+};
+
 // ---------- curso en orden: progreso ----------
 const ORDEN_CLAVE = "pt-orden", RELOJ_CLAVE = "pt-o-reloj";
 let ordenP = (() => { try { return JSON.parse(localStorage.getItem(ORDEN_CLAVE) || "{}") || {}; } catch (e) { return {}; } })();
@@ -21711,9 +22279,15 @@ function crearRepaso() {
   if (!us.length) return null;
   const qs = [], usados = new Set();
   for (let k = 0; k < 10; k++) {
-    const u = us[k % us.length], tipo = Math.floor(k / us.length) % 3;
+    // Se turnan 4 tipos: palabra → español, palabra → portugués, frase y una pregunta de práctica (día a día o tu trabajo)
+    const u = us[k % us.length], tipo = us.length === 1 ? k % 4 : (k + Math.floor(k / us.length)) % 4;
+    const P = [...(extraDe(u).pdia || []), ...(extraDe(u).probo || [])].filter(x => !usados.has(x.p));
     let q;
-    if (tipo === 2) {
+    if (tipo === 3 && P.length) {
+      const x = azar(P);
+      usados.add(x.p);
+      q = Object.assign(qEscrita(x), { t: (extraDe(u).probo || []).includes(x) ? "🤖 Tu trabajo" : "🏠 Día a día" });
+    } else if (tipo === 2) {
       const f = mezclar([...u.frases]).find(x => !usados.has(x[0])) || u.frases[0];
       usados.add(f[0]);
       q = qFrase(f, u.frases);
@@ -21748,6 +22322,7 @@ const bienO = S => S.res.filter((r, i) => r === S.qs[i].r).length;
 function htmlMarcO(tipo) {
   const S = oQ[tipo], hechas = S.res.filter(r => r !== null).length, n = S.qs.length;
   if (tipo === "reto") return hechas ? `✅ ${bienO(S)} de ${hechas} bien · faltan ${n - hechas} · necesitas 4 de 5 para pasar` : "🎯 5 preguntas. Para pasar necesitas 4 de 5; con 5 de 5 ganas ⭐⭐⭐.";
+  if (tipo === "prac" && !hechas) return `✍️ ${n} preguntas para practicar. Si fallas, lee la explicación 💡: aquí se aprende sin castigo.`;
   return hechas ? `✅ ${bienO(S)} de ${hechas} bien · faltan ${n - hechas}` : `🧠 ${n} preguntas de repaso.`;
 }
 function responderO(tipo, i, k) {
@@ -21764,6 +22339,7 @@ function responderO(tipo, i, k) {
   if (S.res.every(r => r !== null)) {
     if (tipo === "reto") guardarReto();
     if (tipo === "rep") guardarRep();
+    if (tipo === "prac" && oJuego && oJuego.hecho.length > 3) { oJuego.hecho[3] = true; pintarJuego(); }
     const f = document.getElementById("oFin-" + tipo);
     if (f) { f.innerHTML = htmlFinO(tipo); f.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
     pintarPanel();
@@ -21809,6 +22385,11 @@ function htmlFinO(tipo) {
           <ul>${teoriaDe(ant).resumen.map(x => `<li>${md(x)}</li>`).join("")}</ul></details>` : ""}
         <button class="btn peq" onclick="irPaso(1)">🌉 Seguir al puente →</button></div>`;
   }
+  if (tipo === "prac") return `
+      <div class="o-aviso ${bien >= n - 1 ? "ok" : ""}">
+        <p>${bien === n ? "🏆 ¡Perfecto!" : bien >= n - 2 ? "👍 ¡Muy bien!" : "💪 Vas bien. Repasa la regla y prueba otra vez."} ${bien} de ${n} bien.</p>
+        <div class="controles izq"><button class="btn sec peq" onclick="otraPractica()">↺ Practicar otra vez</button><button class="btn sec peq" onclick="irPaso(3)">📘 Ver la regla</button></div>
+      </div>`;
   if (tipo === "reto") {
     const f = S.fin || {}, u = unidad, sig = ORDEN[uIdx(u) + 1], cs = f.est ? cuentosDe(u) : [];
     const ultima = !sig && f.est;
@@ -22113,6 +22694,12 @@ function htmlReglaO() {
         ${a.ojo ? `<div class="ojo">⚠️ <strong>Ojo:</strong> ${mdT(a.ojo)}</div>` : ""}
       </div>`;
     }).join("") +
+    ((extraDe(u).dia || extraDe(u).robo) ? `
+      <div class="apunte o-extra o-mas">
+        ${cabeza("➕", "Más ejemplos")}
+        ${extraDe(u).dia ? `<h4 class="o-mas-t">🏠 Del día a día</h4><div class="lista">${extraDe(u).dia.map(([pt, es]) => filaO(pt, es)).join("")}</div>` : ""}
+        ${extraDe(u).robo ? `<h4 class="o-mas-t">🤖 En tu trabajo: robots, placas y tuberías</h4><div class="lista o-robo">${extraDe(u).robo.map(([pt, es]) => filaO(pt, es)).join("")}</div>` : ""}
+      </div>` : "") +
     (T.pasos ? `
       <div class="apunte o-extra">
         ${cabeza("🪜", "Paso a paso")}
@@ -22138,28 +22725,52 @@ function htmlReglaO() {
     `</div>`;
 }
 
-// Paso 5: juegos (emparejar → escuchar → ordenar la frase)
+// Paso 5: juegos (emparejar → escuchar → ordenar la frase → practicar la regla)
+const extraDe = u => (u && EXTRA_O[u.id]) || {};
+const conPractica = u => !!((extraDe(u).pdia || []).length + (extraDe(u).probo || []).length);
+// Frases para ordenar: 2 de la unidad + 1 de tu trabajo (si hay una corta)
+function frasesOrdenar(u) {
+  const rob = (extraDe(u).robo || []).filter(f => f[0].split(" ").length <= 9 && !/[()\/—]/.test(f[0]));
+  return rob.length ? mezclar([...mezclar([...u.frases]).slice(0, 2), azar(rob)]) : mezclar([...u.frases]).slice(0, 3);
+}
 function nuevoJuego() {
   const u = unidad, pal = mezclar([...u.pal]);
   return {
-    k: 0, hecho: [false, false, false],
+    k: 0, hecho: conPractica(u) ? [false, false, false, false] : [false, false, false],
     em: { pares: pal.slice(0, 5), izq: mezclar([0, 1, 2, 3, 4]), der: mezclar([0, 1, 2, 3, 4]), ok: [], sel: null, mal: null, errores: 0 },
     es: { rondas: mezclar([...u.pal]).slice(0, 5).map(it => ({ it, op: mezclar([it, ...mezclar(u.pal.filter(x => x !== it)).slice(0, 2)]) })), i: 0, bien: 0, res: null, ver: false },
-    or: { frases: mezclar([...u.frases]).slice(0, 3), i: 0, bien: 0, puesto: [], fichas: null, res: null, intento: false }
+    or: { frases: frasesOrdenar(u), i: 0, bien: 0, puesto: [], fichas: null, res: null, intento: false }
   };
 }
 function htmlJuego() {
   if (!oJuego) oJuego = nuevoJuego();
-  const J = oJuego, nombres = ["🧩 Emparejar", "👂 Escuchar", "🔀 Ordenar la frase"];
+  const J = oJuego, nombres = ["🧩 Emparejar", "👂 Escuchar", "🔀 Ordenar la frase", "✍️ Practicar la regla"].slice(0, J.hecho.length);
   const tabs = `<div class="chips o-j-tabs">${nombres.map((t, k) => `<button class="chip ${J.k === k ? "activa" : ""}" onclick="cambiarJuego(${k})">${J.hecho[k] ? "✓ " : `${k + 1}. `}${t}</button>`).join("")}</div>`;
   const fin = J.hecho.every(Boolean) ? `
-    <div class="o-aviso ok"><p>🎉 ¡Terminaste los 3 juegos!</p>
+    <div class="o-aviso ok"><p>🎉 ¡Terminaste los ${J.hecho.length} juegos!</p>
       <div class="controles izq"><button class="btn sec peq" onclick="reiniciarJuegos()">↺ Jugar otra vez</button><button class="btn peq" onclick="irPaso(5)">📖 Ir a la historia →</button></div></div>` : "";
-  return tabs + `<div class="o-j-caja">${[htmlEmparejar, htmlEscuchar, htmlOrdenar][J.k]()}</div>` + fin;
+  return tabs + `<div class="o-j-caja">${[htmlEmparejar, htmlEscuchar, htmlOrdenar, htmlPractica][J.k]()}</div>` + fin;
 }
 function pintarJuego() { const c = document.getElementById("oJuego"); if (c) c.innerHTML = htmlJuego(); }
 function cambiarJuego(k) { if (!oJuego) return; oJuego.k = k; pintarJuego(); if (k === 1) oirRonda(); }
-function reiniciarJuegos() { oJuego = nuevoJuego(); pintarJuego(); }
+function reiniciarJuegos() { oJuego = nuevoJuego(); delete oQ.prac; pintarJuego(); }
+// Juego 4: preguntas para usar la regla (3 del día a día y 3 de tu trabajo)
+function crearPractica(u) {
+  const E = extraDe(u);
+  const qs = mezclar([
+    ...(E.pdia || []).map(q => Object.assign(qEscrita(q), { t: "🏠 Día a día" })),
+    ...(E.probo || []).map(q => Object.assign(qEscrita(q), { t: "🤖 Tu trabajo" }))]);
+  return { qs, res: qs.map(() => null) };
+}
+function htmlPractica() {
+  if (!oQ.prac) oQ.prac = crearPractica(unidad);
+  return `
+    <p class="o-txt">✍️ Usa la regla de esta unidad en frases nuevas: unas del día a día y otras de tu trabajo con robots, placas y tuberías.</p>
+    <div class="marcador" id="oMarc-prac">${htmlMarcO("prac")}</div>
+    <div class="o-pregs">${oQ.prac.qs.map((_, i) => htmlPregO("prac", i)).join("")}</div>
+    <div id="oFin-prac">${htmlFinO("prac")}</div>`;
+}
+function otraPractica() { oQ.prac = crearPractica(unidad); pintarJuego(); }
 function htmlEmparejar() {
   const E = oJuego.em, listo = E.ok.length === E.pares.length;
   const b = (lado, i) => {
@@ -22243,7 +22854,8 @@ function prepFrase() {
 }
 function htmlOrdenar() {
   const O = oJuego.or;
-  if (O.i >= O.frases.length) return `<div class="res j-listo">✅ ¡Listo! ${O.bien} de ${O.frases.length} frases a la primera.</div>`;
+  if (O.i >= O.frases.length) return `<div class="res j-listo">✅ ¡Listo! ${O.bien} de ${O.frases.length} frases a la primera.
+    ${oJuego.hecho.length > 3 && !oJuego.hecho[3] ? `<button class="btn peq" onclick="cambiarJuego(3)">Siguiente juego →</button>` : ""}</div>`;
   if (!O.fichas) prepFrase();
   const F = O.frases[O.i], tok = fichasDe(F);
   return `
