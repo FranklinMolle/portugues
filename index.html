@@ -5,376 +5,705 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Português">
-<meta name="theme-color" content="#0b7a3e">
+<meta name="theme-color" content="#ffffff">
 <title>Aprende Portugués Básico</title>
 <script>
   // Aplica el tema antes de dibujar la página (evita el parpadeo blanco de noche)
   // Tema claro por defecto; el oscuro solo si el usuario lo elige con el botón
   document.documentElement.dataset.tema = localStorage.getItem("pt-tema-elegido") || "claro";
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
+  /* =====================================================================
+     ESTILO «PRACTICE LAB» EN VERDE: fondo blanco, tarjetas redondeadas,
+     barra de íconos a la izquierda (computadora) o abajo (celular)
+     ===================================================================== */
   :root {
     color-scheme: light;
-    --verde: #0b7a3e;
-    --verde-claro: #e6f4ec;
-    --amarillo: #ffd23f;
-    --amarillo-claro: #fff8e1;
-    --azul: #1d3c8f;          /* texto azul */
-    --azul-fondo: #1d3c8f;    /* fondos azules con texto blanco */
-    --texto: #1f2933;
-    --gris: #6b7785;
-    --fondo: #f5f7f6;
-    --tarjeta: #fff;          /* fondo de tarjetas */
-    --suave: #e3e8e5;         /* botones secundarios, pestañas */
-    --borde: #dde3e0;
-    --pron: #8a5a00;          /* guía de pronunciación */
+    --verde: #15803d;          /* botones y fondos verdes con texto blanco */
+    --verde-hover: #116b33;
+    --verde-vivo: #22a55b;     /* degradados y detalles */
+    --verde-txt: #12763a;      /* texto verde */
+    --verde-claro: #e7f6ed;    /* fondo verde suave (seleccionado) */
+    --verde-suave: #f2faf5;    /* fondo verde muy suave */
+    --verde-borde: #cde9d8;
+    --amarillo: #f5b700;
+    --amarillo-claro: #fff7df;
+    --azul: #0f6b36;           /* antes azul: ahora verde oscuro (notas, enlaces, explicaciones) */
+    --azul-fondo: #15803d;
+    --tinta: #0d2418;          /* títulos */
+    --texto: #1c2b23;
+    --gris: #5b6b63;
+    --fondo: #ffffff;
+    --fondo-2: #f5f8f6;        /* rieles de pestañas, filas dentro de tarjetas */
+    --tarjeta: #ffffff;
+    --suave: #eef3f0;          /* botones secundarios */
+    --borde: #e2e9e5;
+    --pron: #8a5a00;           /* guía de pronunciación */
     --bien-fuerte: #c8ecd6;
-    --blanco: #fff;           /* texto sobre fondos de color */
+    --blanco: #fff;            /* texto sobre fondos de color */
     --error: #c62828;
     --error-claro: #fdecea;
-    --casi: #e0a800;
+    --casi: #c99400;
     --casi-claro: #fff6d6;
-    --celeste: #eaf1ff;       /* fondo de "En palabras simples" */
-    --radio: 14px;
+    --celeste: #eef9f2;        /* fondo de «En palabras simples» */
+    --radio: 18px;
+    --sombra: 0 1px 2px rgba(13,36,24,.04), 0 4px 14px rgba(13,36,24,.05);
+    --sombra-alta: 0 2px 6px rgba(13,36,24,.06), 0 16px 34px rgba(13,36,24,.10);
+    --riel: 84px;
   }
   :root[data-tema="oscuro"] {
     color-scheme: dark;
-    --verde: #12924d;
-    --verde-claro: #1c3328;
+    --verde: #178a47;
+    --verde-hover: #1c9d52;
+    --verde-vivo: #2fb56a;
+    --verde-txt: #52d18a;
+    --verde-claro: #173326;
+    --verde-suave: #122019;
+    --verde-borde: #245139;
     --amarillo-claro: #352d14;
-    --azul: #9db8ff;
-    --azul-fondo: #2b4a9e;
-    --texto: #e4ebe7;
-    --gris: #9aa8a0;
-    --fondo: #101613;
-    --tarjeta: #1b231f;
-    --suave: #2a3530;
-    --borde: #36433c;
+    --azul: #8fdcb2;
+    --azul-fondo: #178a47;
+    --tinta: #eef5f1;
+    --texto: #dde7e1;
+    --gris: #9aaba2;
+    --fondo: #0d1310;
+    --fondo-2: #141c18;
+    --tarjeta: #121a16;
+    --suave: #1d2823;
+    --borde: #25322b;
     --pron: #e8b864;
     --bien-fuerte: #23573a;
     --error: #ef6b6b;
     --error-claro: #3b1e1e;
     --casi: #f0c040;
     --casi-claro: #3a3015;
-    --celeste: #1a2540;
+    --celeste: #142a1e;
+    --sombra: 0 1px 2px rgba(0,0,0,.3);
+    --sombra-alta: 0 10px 30px rgba(0,0,0,.45);
   }
   a { color: var(--azul); }
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: var(--fondo);
     color: var(--texto);
-    line-height: 1.45;
+    line-height: 1.5;
     -webkit-tap-highlight-color: transparent;
   }
+  button, input { font-family: inherit; }
+  h1, h2, h3, h4 { color: var(--tinta); letter-spacing: -.01em; }
+
+  /* ---------- barra de íconos (computadora) ---------- */
+  .riel { display: none; }
+  .riel-logo, .marca-logo {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 46px; height: 46px; border-radius: 14px; color: #fff; font-weight: 800; font-size: 1.35rem;
+    background: linear-gradient(145deg, var(--verde-vivo), var(--verde)); text-decoration: none;
+    box-shadow: 0 6px 16px rgba(21,128,61,.35);
+  }
+  .marca-logo { width: 34px; height: 34px; border-radius: 11px; font-size: 1.05rem; box-shadow: 0 3px 10px rgba(21,128,61,.3); }
+  .riel-item, .abajo a {
+    display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none;
+    color: var(--tinta); font-size: .78rem; font-weight: 600; border-radius: 14px; transition: background .15s, color .15s;
+  }
+  .riel-item svg, .abajo svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .riel-item:hover { background: var(--fondo-2); }
+  .riel-item.activo, .abajo a.activo { color: var(--verde-txt); }
+  .riel-item.activo { background: var(--verde-claro); }
+
+  /* ---------- barra de arriba ---------- */
   header {
-    background: var(--verde);
-    color: var(--blanco);
-    padding: calc(14px + env(safe-area-inset-top)) 18px 16px;
+    background: var(--tarjeta); color: var(--tinta); border-bottom: 1px solid var(--borde);
+    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
     position: sticky; top: 0; z-index: 10;
   }
-  .barra-top { display: flex; align-items: center; gap: 10px; }
-  header h1 { font-size: 1.25rem; margin: 0; flex: 1; }
+  .barra-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  header h1 { font-size: 1.08rem; margin: 0; flex: 1; display: flex; align-items: center; gap: 10px; font-weight: 800; white-space: nowrap; }
   .btn-icono {
-    background: rgba(255,255,255,.18); color: var(--blanco); border: 0;
-    border-radius: 10px; padding: 8px 12px; font-size: .95rem; cursor: pointer;
+    background: var(--tarjeta); color: var(--tinta); border: 1px solid var(--borde);
+    border-radius: 12px; padding: 7px 11px; font-size: .9rem; font-weight: 600; cursor: pointer; transition: background .15s;
   }
+  .btn-icono:hover { background: var(--fondo-2); }
+  .progreso { order: 9; flex-basis: 100%; display: flex; align-items: center; gap: 10px; font-size: .8rem; color: var(--gris); font-weight: 600; margin-top: 8px; }
+  .progreso span { white-space: nowrap; }
+  .barra { flex: 1; background: var(--suave); border-radius: 99px; height: 7px; overflow: hidden; }
+  .barra > div { background: linear-gradient(90deg, var(--verde-vivo), var(--verde)); height: 100%; border-radius: 99px; transition: width .6s ease; }
   @media (max-width: 420px) {
-    header h1 { font-size: 1.05rem; white-space: nowrap; }
-    .btn-icono { padding: 7px 9px; font-size: .88rem; }
+    header h1 { font-size: .98rem; gap: 8px; }
+    .btn-icono { padding: 6px 9px; font-size: .85rem; }
+    .txt-vel { display: none; }
   }
-  .progreso { margin-top: 10px; font-size: .85rem; }
-  .barra { background: rgba(255,255,255,.25); border-radius: 99px; height: 8px; margin-top: 5px; overflow: hidden; }
-  .barra > div { background: var(--amarillo); height: 100%; transition: width .4s; }
-  main { max-width: 720px; margin: 0 auto; padding: 16px 14px 60px; }
+  main { max-width: 760px; margin: 0 auto; padding: 18px 14px calc(96px + env(safe-area-inset-bottom)); }
 
-  .seccion { font-size: 1.05rem; margin: 18px 0 10px; }
+  /* ---------- barra de abajo (celular) ---------- */
+  .abajo {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(5, 1fr);
+    background: var(--tarjeta); border-top: 1px solid var(--borde); padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 18px rgba(13,36,24,.06);
+  }
+  .abajo a { padding: 4px 0; font-size: .7rem; }
+  .abajo a svg { width: 22px; height: 22px; }
+  .abajo a.activo svg { background: var(--verde-claro); border-radius: 10px; padding: 2px; width: 30px; height: 24px; }
+
+  /* ---------- encabezado de cada pantalla ---------- */
+  .migas { font-size: .84rem; color: var(--gris); font-weight: 600; margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .migas a { color: var(--gris); text-decoration: none; }
+  .migas a:hover { color: var(--verde-txt); }
+  .migas .sep { opacity: .5; }
+  .cabeza { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+  .cabeza-ico {
+    flex: none; width: 60px; height: 60px; border-radius: 18px; background: var(--verde-claro);
+    display: flex; align-items: center; justify-content: center; font-size: 1.9rem;
+  }
+  .cabeza h2 { margin: 2px 0 4px; font-size: 2rem; line-height: 1.15; font-weight: 800; letter-spacing: -.02em; }
+  .cabeza-sub { margin: 0; color: var(--gris); font-size: 1.02rem; }
+  @media (max-width: 560px) {
+    .cabeza { gap: 12px; }
+    .cabeza-ico { width: 48px; height: 48px; border-radius: 14px; font-size: 1.5rem; }
+    .cabeza h2 { font-size: 1.45rem; }
+    .cabeza-sub { font-size: .95rem; }
+  }
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+  .meta-chips span {
+    font-size: .8rem; font-weight: 600; color: var(--tinta); background: var(--fondo-2); border: 1px solid var(--borde);
+    border-radius: 99px; padding: 4px 11px;
+  }
+  .meta-chips span.ok { background: var(--verde-claro); border-color: var(--verde-borde); color: var(--verde-txt); }
+  .volver { background: none; border: 0; color: var(--verde-txt); font-size: .95rem; font-weight: 600; padding: 4px 0; cursor: pointer; }
+  .intro { background: var(--verde-suave); border: 1px solid var(--verde-borde); border-radius: 14px; padding: 12px 14px; margin: 10px 0 14px; font-size: .95rem; }
+
+  /* ---------- secciones y tarjetas de lecciones ---------- */
+  .seccion { font-size: 1.15rem; margin: 26px 0 12px; font-weight: 800; }
   .seccion:first-child { margin-top: 0; }
-  .sub-seccion { font-weight: 400; color: var(--gris); font-size: .8rem; }
-  .seccion.nivel { font-size: 1rem; color: var(--verde); margin-top: 16px; }
-  .seccion.clase { font-size: .9rem; margin: 14px 0 10px; padding-left: 10px; border-left: 3px solid var(--verde); }
-  .temas-clase { font-size: .8rem; color: var(--gris); margin: -4px 0 10px 13px; line-height: 1.4; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .sub-seccion { font-weight: 500; color: var(--gris); font-size: .8rem; }
+  .seccion-cab { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 30px 0 10px; scroll-margin-top: calc(var(--alto-header, 70px) + 12px); }
+  .seccion-cab h2 { margin: 0; font-size: 1.4rem; font-weight: 800; }
+  .seccion-cab small { color: var(--gris); font-weight: 500; }
+  .nivel-cab { display: flex; align-items: center; gap: 12px; margin: 26px 0 8px; flex-wrap: wrap; }
+  .nivel-cab h3 { margin: 0; font-size: .82rem; text-transform: uppercase; letter-spacing: .14em; color: var(--gris); font-weight: 800; }
+  .nivel-cab .cuenta { font-size: .8rem; color: var(--verde-txt); font-weight: 700; }
+  .barra-nivel { flex: 1; min-width: 80px; height: 6px; border-radius: 99px; background: var(--suave); overflow: hidden; }
+  .barra-nivel > div { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--verde-vivo), var(--verde)); transition: width .9s ease; }
+  .dia-cab { display: flex; align-items: baseline; gap: 10px; margin: 16px 0 10px; flex-wrap: wrap; }
+  .dia-eti { font-size: .78rem; font-weight: 800; color: var(--verde-txt); background: var(--verde-claro); border-radius: 99px; padding: 3px 11px; white-space: nowrap; }
+  .temas-clase { font-size: .8rem; color: var(--gris); margin: 0; line-height: 1.45; flex: 1; min-width: 200px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; }
   .tarjeta-leccion {
-    background: var(--tarjeta); border-radius: var(--radio); padding: 16px 14px;
-    box-shadow: 0 1px 3px rgba(0,0,0,.08); cursor: pointer; position: relative;
-    border: 2px solid transparent; transition: transform .1s;
+    display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--texto);
+    background: var(--tarjeta); border-radius: var(--radio); padding: 14px 14px 12px; border: 1px solid var(--borde);
+    box-shadow: var(--sombra); cursor: pointer; position: relative; transition: transform .18s ease, box-shadow .18s ease, border-color .18s;
   }
-  .tarjeta-leccion:active { transform: scale(.97); }
-  .tarjeta-leccion.hecha { border-color: var(--verde); }
-  .tarjeta-leccion .ico { font-size: 2rem; }
-  .tarjeta-leccion h3 { margin: 6px 0 2px; font-size: 1rem; }
-  .tarjeta-leccion small { color: var(--gris); display: block; }
+  .tarjeta-leccion:hover { transform: translateY(-3px); box-shadow: var(--sombra-alta); border-color: var(--verde-borde); }
+  .tarjeta-leccion:active { transform: scale(.98); }
+  .tarjeta-leccion.hecha { border-color: var(--verde-borde); background: linear-gradient(180deg, var(--verde-suave), var(--tarjeta) 60%); }
+  .tl-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+  .tarjeta-leccion .ico, .tl-ico {
+    width: 44px; height: 44px; border-radius: 13px; background: var(--verde-claro); font-size: 1.45rem;
+    display: flex; align-items: center; justify-content: center; flex: none;
+  }
+  .tarjeta-leccion h3 { margin: 2px 0 0; font-size: .98rem; line-height: 1.25; font-weight: 700; }
+  .tarjeta-leccion small { color: var(--gris); display: block; font-size: .78rem; }
+  .tl-barra { height: 5px; border-radius: 99px; background: var(--suave); overflow: hidden; margin-top: auto; }
+  .tarjeta-leccion small + .tl-barra, .tarjeta-leccion h3 + .tl-barra { margin-top: 8px; }
+  .tl-barra > div { height: 100%; width: 0; background: var(--verde-vivo); border-radius: 99px; transition: width .9s ease; }
   .insignia {
-    position: absolute; top: 10px; right: 10px; background: var(--verde); color: var(--blanco);
-    font-size: .75rem; border-radius: 99px; padding: 2px 8px;
+    background: var(--verde); color: var(--blanco); font-size: .72rem; font-weight: 700; border-radius: 99px; padding: 2px 8px; white-space: nowrap;
   }
-  .repaso { background: var(--azul-fondo); color: var(--blanco); }
-  .repaso small { color: #cfd8f5; }
+  .insignia.gris { background: var(--suave); color: var(--tinta); }
+  .repaso { background: linear-gradient(145deg, var(--verde), var(--verde-vivo)); color: var(--blanco); border-color: transparent; }
+  .repaso h3 { color: #fff; }
+  .repaso small { color: rgba(255,255,255,.88); }
+  .repaso .tl-ico { background: rgba(255,255,255,.2); }
+  .repaso .insignia { background: #fff; color: #0f6e34; }
+  .repaso:hover { border-color: transparent; }
 
-  .volver { background: none; border: 0; color: var(--verde); font-size: 1rem; padding: 4px 0; cursor: pointer; }
-  .intro { background: var(--verde-claro); border-radius: var(--radio); padding: 12px 14px; margin: 10px 0 14px; font-size: .95rem; }
+  /* ---------- portada ---------- */
+  .hero {
+    position: relative; overflow: hidden; border-radius: 24px; padding: 26px 26px 24px; color: #fff;
+    background: linear-gradient(135deg, #0f6e34 0%, #15803d 40%, #25a85d 100%);
+    display: flex; align-items: center; gap: 20px; box-shadow: 0 14px 34px rgba(21,128,61,.28);
+  }
+  .hero::before, .hero::after {
+    content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.09); pointer-events: none;
+  }
+  .hero::before { width: 260px; height: 260px; right: -60px; top: -110px; }
+  .hero::after { width: 180px; height: 180px; right: 140px; bottom: -120px; }
+  .hero-txt { flex: 1; position: relative; z-index: 1; min-width: 0; }
+  .hero-eti { display: inline-block; font-size: .78rem; font-weight: 700; background: rgba(255,255,255,.16); border-radius: 99px; padding: 4px 12px; }
+  .hero h2 { color: #fff; font-size: 2rem; margin: 10px 0 4px; font-weight: 800; letter-spacing: -.02em; }
+  .hero h2 small { font-size: .95rem; font-weight: 500; opacity: .85; }
+  .hero p { margin: 0 0 16px; opacity: .95; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn.blanco { background: #fff; color: #0f6e34; }
+  .btn.blanco:hover { background: #f0faf4; }
+  .btn.vidrio { background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+  .btn.vidrio:hover { background: rgba(255,255,255,.26); }
+  .hero-lado { position: relative; z-index: 1; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .78rem; font-weight: 700; }
+  .hero-lado .anillo { animation: flotar 6s ease-in-out infinite; }
+  @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @media (max-width: 560px) {
+    .hero { padding: 18px 16px; border-radius: 20px; display: block; }
+    .hero h2 { font-size: 1.5rem; margin-right: 70px; }
+    .hero-eti { margin-right: 70px; }
+    .hero-lado { position: absolute; top: 14px; right: 12px; }
+    .hero-lado span { display: none; }
+    .hero-lado .anillo { width: 64px; height: 64px; }
+    .hero-btns .btn { flex: 1 1 auto; }
+  }
+  .anillo circle { fill: none; stroke-width: 9; }
+  .anillo .fondo-anillo { stroke: rgba(255,255,255,.25); }
+  .anillo .valor { stroke: #fff; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 1.1s ease; }
+  .anillo text { fill: #fff; font-weight: 800; font-size: 21px; text-anchor: middle; dominant-baseline: central; font-family: inherit; }
+  .anillo.verde .fondo-anillo { stroke: var(--suave); }
+  .anillo.verde .valor { stroke: var(--verde-vivo); }
+  .anillo.verde text { fill: var(--tinta); }
+  .accesos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; }
+  .acceso {
+    display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--texto); background: var(--tarjeta);
+    border: 1px solid var(--borde); border-radius: var(--radio); padding: 14px 16px; box-shadow: var(--sombra);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s;
+  }
+  .acceso:hover { transform: translateY(-2px); box-shadow: var(--sombra-alta); border-color: var(--verde-borde); }
+  .acceso .a-ico { flex: none; width: 46px; height: 46px; border-radius: 14px; background: var(--verde-claro); display: flex; align-items: center; justify-content: center; font-size: 1.45rem; }
+  .acceso h3 { margin: 0; font-size: 1rem; font-weight: 700; }
+  .acceso small { color: var(--gris); display: block; line-height: 1.35; }
+  .acceso .flecha { margin-left: auto; color: var(--verde-txt); font-weight: 800; }
+  .palabra-dia {
+    display: flex; align-items: center; gap: 14px; background: var(--verde-suave); border: 1px solid var(--verde-borde);
+    border-radius: var(--radio); padding: 14px 16px;
+  }
+  .palabra-dia .pd-eti { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--verde-txt); }
+  .palabra-dia .pd-pt { font-size: 1.25rem; font-weight: 800; color: var(--tinta); }
+  .palabra-dia .pd-es { color: var(--gris); }
+
+  /* ---------- pestañas (botón segmentado) ---------- */
   .pestanas {
     display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px;
-    background: var(--suave); padding: 4px; border-radius: 12px; margin-bottom: 14px;
+    background: var(--verde-suave); border: 1px solid var(--verde-borde); padding: 5px; border-radius: 16px; margin-bottom: 18px;
   }
   .pestanas button {
-    border: 0; background: none; padding: 7px 2px; border-radius: 9px; cursor: pointer;
-    color: var(--texto); font-size: .72rem; display: flex; flex-direction: column; align-items: center; gap: 1px;
+    border: 0; background: none; padding: 8px 2px; border-radius: 12px; cursor: pointer; font-weight: 600;
+    color: var(--tinta); font-size: .72rem; display: flex; flex-direction: column; align-items: center; gap: 1px; transition: background .15s, color .15s, box-shadow .15s;
   }
   .pestanas button span { font-size: 1.15rem; }
-  .pestanas button.activa { background: var(--tarjeta); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  .pestanas button:hover { background: rgba(255,255,255,.55); }
+  .pestanas button.activa { background: var(--tarjeta); color: var(--verde-txt); font-weight: 800; box-shadow: 0 1px 3px rgba(13,36,24,.12), 0 4px 10px rgba(13,36,24,.06); }
+  @media (min-width: 640px) {
+    .pestanas button { flex-direction: row; justify-content: center; gap: 7px; font-size: .95rem; padding: 11px 6px; }
+    .pestanas button span { font-size: 1.05rem; }
+  }
 
+  /* ---------- filas con audio ---------- */
   .lista { display: flex; flex-direction: column; gap: 8px; }
   .fila {
-    display: flex; align-items: center; gap: 12px; background: var(--tarjeta);
-    border-radius: 12px; padding: 12px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.06);
+    display: flex; align-items: center; gap: 12px; background: var(--tarjeta); border: 1px solid var(--borde);
+    border-radius: 14px; padding: 12px; cursor: pointer; transition: border-color .15s, background .15s, transform .12s;
   }
-  .fila:active { background: var(--verde-claro); }
+  .fila:hover { border-color: var(--verde-borde); }
+  .fila:active { background: var(--verde-claro); transform: scale(.99); }
   .altavoz {
     flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0;
-    background: var(--verde-claro); font-size: 1.1rem; cursor: pointer;
+    background: var(--verde-claro); font-size: 1.05rem; cursor: pointer; transition: transform .15s, background .15s;
   }
-  .fila .quien { font-size: .78rem; font-weight: 700; color: var(--azul); text-transform: uppercase; letter-spacing: .5px; }
-  .fila .pt { font-weight: 600; font-size: 1.05rem; }
+  .altavoz:hover { transform: scale(1.08); background: var(--bien-fuerte); }
+  .fila .quien { font-size: .74rem; font-weight: 800; color: var(--verde-txt); text-transform: uppercase; letter-spacing: .08em; }
+  .fila .pt { font-weight: 700; font-size: 1.05rem; color: var(--tinta); }
   .fila .es { color: var(--gris); }
   .pron { font-size: .88rem; color: var(--pron); font-style: italic; }
   .nota { font-size: .82rem; color: var(--azul); margin-top: 2px; }
 
-  /* Teoría */
+  /* ---------- teoría ---------- */
   .apunte {
-    background: var(--tarjeta); border-radius: var(--radio); padding: 14px 16px;
-    margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    background: var(--tarjeta); border-radius: var(--radio); padding: 18px 18px; border: 1px solid var(--borde);
+    margin-bottom: 14px; box-shadow: var(--sombra);
   }
-  .apunte h3 { margin: 0 0 6px; color: var(--verde); font-size: 1.05rem; }
-  .apunte p { margin: 6px 0; }
-  .apunte ul { margin: 6px 0; padding-left: 20px; }
-  .apunte li { margin: 3px 0; }
-  .apunte .lista { margin-top: 8px; gap: 6px; }
-  .apunte .fila { box-shadow: none; background: var(--fondo); padding: 8px 10px; }
+  .apunte h3 { margin: 0 0 10px; color: var(--tinta); font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; line-height: 1.3; }
+  .apunte h3 .num {
+    flex: none; font-size: .8rem; font-weight: 800; color: var(--verde-txt); background: var(--verde-claro);
+    border-radius: 9px; padding: 3px 8px; letter-spacing: .04em;
+  }
+  .apunte h3 .h-txt { flex: 1; min-width: 0; }
+  .apunte p { margin: 8px 0; }
+  .apunte ul { margin: 8px 0; padding-left: 22px; }
+  .apunte li { margin: 4px 0; }
+  .apunte li::marker { color: var(--verde-vivo); }
+  .apunte .lista { margin-top: 10px; gap: 6px; }
+  .apunte .fila { border: 0; background: var(--fondo-2); padding: 8px 10px; }
   .apunte .fila .pt { font-size: 1rem; }
-  .apunte .altavoz { width: 34px; height: 34px; font-size: .95rem; }
+  .apunte .altavoz { width: 34px; height: 34px; font-size: .9rem; background: var(--tarjeta); }
   .etiqueta-extra {
-    font-size: .68rem; background: var(--azul-fondo); color: var(--blanco); border-radius: 99px;
-    padding: 2px 8px; margin-left: 6px; vertical-align: middle; font-weight: 600; white-space: nowrap;
+    font-size: .68rem; background: var(--amarillo-claro); color: var(--pron); border: 1px solid #f3dc9b; border-radius: 99px;
+    padding: 2px 9px; font-weight: 700; white-space: nowrap;
   }
-  .porque, .ojo, .consejo { border-radius: 8px; padding: 8px 12px; margin-top: 10px; font-size: .92rem; }
+  :root[data-tema="oscuro"] .etiqueta-extra { border-color: #5a4a1a; }
+  .porque, .ojo, .consejo { border-radius: 12px; padding: 10px 14px; margin-top: 12px; font-size: .93rem; }
   .porque { background: var(--amarillo-claro); border-left: 4px solid var(--amarillo); }
-  .consejo { background: var(--verde-claro); border-left: 4px solid var(--verde); }
+  .consejo { background: var(--verde-suave); border: 1px solid var(--verde-borde); }
   .consejo ul { margin: 4px 0 0; }
   td .pron { font-size: .85rem; }
   .ojo { background: var(--error-claro); border-left: 4px solid var(--error); }
-  /* "En palabras simples" y palabras de gramática que se pueden tocar */
-  .facil { background: var(--celeste); border-left: 4px solid var(--azul); border-radius: 8px; padding: 8px 12px; margin: 6px 0 8px; }
-  .termino { border-bottom: 2px dotted var(--azul); cursor: pointer; }
-  .termino:hover { background: var(--celeste); }
+  /* «En palabras simples» y palabras de gramática que se pueden tocar */
+  .facil { background: var(--celeste); border-left: 4px solid var(--verde-vivo); border-radius: 12px; padding: 10px 14px; margin: 6px 0 10px; }
+  .termino { border-bottom: 2px dotted var(--verde-vivo); cursor: pointer; }
+  .termino:hover { background: var(--verde-claro); }
   #hoja {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--tarjeta); color: var(--texto);
-    border-top: 4px solid var(--azul); box-shadow: 0 -6px 24px rgba(0,0,0,.2); padding: 14px 18px calc(18px + env(safe-area-inset-bottom));
+    border-top: 4px solid var(--verde-vivo); box-shadow: 0 -6px 24px rgba(0,0,0,.2); padding: 16px 18px calc(18px + env(safe-area-inset-bottom));
     max-height: 60vh; overflow-y: auto; transform: translateY(calc(100% + 40px)); visibility: hidden;
-    transition: transform .2s, visibility .2s; border-radius: 14px 14px 0 0;
+    transition: transform .25s ease, visibility .25s; border-radius: 20px 20px 0 0;
   }
   #hoja.visible { transform: none; visibility: visible; }
-  #hoja h4 { margin: 0 34px 6px 0; color: var(--azul); font-size: 1.05rem; }
+  #hoja h4 { margin: 0 34px 6px 0; color: var(--verde-txt); font-size: 1.05rem; }
   #hoja p { margin: 6px 0; }
-  #hoja .cerrar { position: absolute; top: 8px; right: 10px; border: 0; background: var(--suave); color: var(--texto); width: 32px; height: 32px; border-radius: 50%; font-size: 1rem; cursor: pointer; }
-  #hoja .ej-termino { background: var(--fondo); border-radius: 8px; padding: 6px 10px; font-size: .93rem; }
-  @media (min-width: 900px) { #hoja { left: auto; right: 24px; bottom: 24px; width: 440px; border-radius: 14px; border: 1px solid var(--borde); border-top: 4px solid var(--azul); } }
-  .glosario .apunte h3 { color: var(--azul); }
-  .glosario-buscar { width: 100%; padding: 10px 14px; border: 1px solid var(--borde); border-radius: 10px; font-size: 1rem; background: var(--tarjeta); color: var(--texto); margin: 8px 0 12px; }
-  .resuelto { background: var(--fondo); border-radius: 10px; padding: 10px 12px; margin-top: 8px; border-left: 4px solid var(--verde); }
-  .resuelto .r-frase { font-weight: 600; }
+  #hoja .cerrar { position: absolute; top: 10px; right: 12px; border: 0; background: var(--suave); color: var(--texto); width: 32px; height: 32px; border-radius: 50%; font-size: 1rem; cursor: pointer; }
+  #hoja .ej-termino { background: var(--fondo-2); border-radius: 10px; padding: 7px 11px; font-size: .93rem; }
+  @media (min-width: 900px) { #hoja { left: auto; right: 24px; bottom: 24px; width: 440px; border-radius: 20px; border: 1px solid var(--borde); border-top: 4px solid var(--verde-vivo); } }
+  .glosario .apunte h3 { color: var(--verde-txt); }
+  .glosario-buscar, .buscar {
+    width: 100%; padding: 12px 16px; border: 1px solid var(--borde); border-radius: 14px; font-size: 1rem;
+    background: var(--tarjeta); color: var(--texto); margin: 4px 0 14px; transition: border-color .15s, box-shadow .15s;
+  }
+  .glosario-buscar:focus, .buscar:focus { outline: none; border-color: var(--verde-vivo); box-shadow: 0 0 0 4px var(--verde-claro); }
+  .resuelto { background: var(--fondo-2); border-radius: 12px; padding: 10px 12px; margin-top: 8px; border-left: 4px solid var(--verde-vivo); }
+  .resuelto .r-frase { font-weight: 700; }
   .resuelto .r-exp { margin: 5px 0; font-size: .93rem; }
   .resuelto .r-resp { display: flex; align-items: center; gap: 8px; font-size: .93rem; }
-  .resuelto .altavoz { width: 32px; height: 32px; font-size: .9rem; }
-  .tabla-wrap { overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 6px 0; }
-  th, td { border: 1px solid var(--borde); padding: 6px 8px; text-align: left; vertical-align: top; }
-  th { background: var(--verde-claro); }
+  .resuelto .altavoz { width: 32px; height: 32px; font-size: .88rem; background: var(--tarjeta); }
+  .tabla-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: 12px; margin: 10px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { border-bottom: 1px solid var(--borde); border-right: 1px solid var(--borde); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th:last-child, td:last-child { border-right: 0; }
+  tr:last-child td { border-bottom: 0; }
+  th { background: var(--verde-suave); color: var(--tinta); font-weight: 700; font-size: .86rem; }
+  tr:hover td { background: var(--fondo-2); }
   @media (max-width: 480px) {
-    .apunte { padding: 12px 10px; }
+    .apunte { padding: 14px 12px; }
     table { font-size: .82rem; }
-    th, td { padding: 5px 5px; }
+    th, td { padding: 6px 6px; }
   }
 
-  /* Tarjetas */
+  /* ---------- tarjetas para voltear ---------- */
   .flash {
-    background: var(--tarjeta); border-radius: 20px; min-height: 230px; padding: 24px;
+    background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 24px; min-height: 240px; padding: 26px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,.1); cursor: pointer; user-select: none;
+    text-align: center; box-shadow: var(--sombra-alta); cursor: pointer; user-select: none; transition: background .25s, transform .15s;
   }
-  .flash .grande { font-size: 1.8rem; font-weight: 700; }
+  .flash:active { transform: scale(.99); }
+  .flash .grande { font-size: 1.9rem; font-weight: 800; color: var(--tinta); }
   .flash .ayuda { color: var(--gris); font-size: .85rem; margin-top: 14px; }
-  .flash.volteada { background: var(--verde-claro); }
-  .controles { display: flex; gap: 8px; margin-top: 14px; justify-content: center; flex-wrap: wrap; }
+  .flash.volteada { background: linear-gradient(160deg, var(--verde-claro), var(--tarjeta)); border-color: var(--verde-borde); animation: girar .35s ease; }
+  @keyframes girar { from { transform: perspective(700px) rotateY(-70deg); opacity: .4; } to { transform: none; opacity: 1; } }
+  .controles { display: flex; gap: 8px; margin-top: 16px; justify-content: center; flex-wrap: wrap; }
   .controles.izq { justify-content: flex-start; margin-top: 10px; }
   .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
     border: 0; border-radius: 12px; padding: 12px 18px; font-size: 1rem; cursor: pointer;
-    background: var(--verde); color: var(--blanco); font-weight: 600;
+    background: var(--verde); color: var(--blanco); font-weight: 700; transition: background .15s, transform .1s, box-shadow .15s;
   }
-  .btn.sec { background: var(--suave); color: var(--texto); }
+  .btn:hover { background: var(--verde-hover); }
+  .btn:active { transform: scale(.97); }
+  .btn.sec { background: var(--tarjeta); color: var(--tinta); border: 1px solid var(--borde); }
+  .btn.sec:hover { background: var(--fondo-2); }
   .btn.peq { padding: 8px 14px; font-size: .9rem; }
-  .contador { text-align: center; color: var(--gris); margin-top: 10px; font-size: .9rem; }
+  .contador { text-align: center; color: var(--gris); margin-top: 10px; font-size: .9rem; font-weight: 600; }
 
-  /* Ejercicios */
+  /* ---------- ejercicios ---------- */
   .marcador {
-    background: var(--azul-fondo); color: var(--blanco); border-radius: 12px;
-    padding: 10px 14px; margin-bottom: 12px; font-size: .92rem;
+    background: var(--verde-claro); color: var(--verde-txt); border: 1px solid var(--verde-borde); border-radius: 14px;
+    padding: 11px 14px; margin-bottom: 12px; font-size: .92rem; font-weight: 700;
   }
-  .ej { background: var(--tarjeta); border-radius: 12px; padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-  .ej .tipo { font-size: .8rem; color: var(--gris); margin-bottom: 4px; }
-  .ej .frase { font-size: 1.1rem; line-height: 2.1; }
+  .ej { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px; padding: 16px; box-shadow: var(--sombra); }
+  .ej .tipo { font-size: .78rem; color: var(--gris); margin-bottom: 4px; font-weight: 600; }
+  .ej .frase { font-size: 1.1rem; line-height: 2.1; color: var(--tinta); }
   .ej .trad { font-size: .85rem; color: var(--gris); }
   .ej .opciones { margin-top: 8px; }
-  .hueco-txt { color: var(--verde); font-weight: 700; letter-spacing: 1px; }
+  .hueco-txt { color: var(--verde-txt); font-weight: 800; letter-spacing: 1px; }
   input.hueco {
     font-size: 16px; font-family: inherit; color: var(--texto); text-align: center;
-    border: 0; border-bottom: 2px solid var(--verde); background: var(--verde-claro);
-    border-radius: 6px 6px 0 0; padding: 3px 6px; margin: 0 3px; max-width: 100%;
+    border: 0; border-bottom: 2px solid var(--verde-vivo); background: var(--verde-suave);
+    border-radius: 8px 8px 0 0; padding: 3px 6px; margin: 0 3px; max-width: 100%; transition: background .2s;
   }
+  input.hueco:focus { outline: none; background: var(--verde-claro); }
   input.hueco:disabled { opacity: 1; -webkit-text-fill-color: var(--texto); }
-  input.hueco.bien { background: var(--bien-fuerte); }
-  input.hueco.mal { border-color: var(--error); background: var(--error-claro); }
+  input.hueco.bien { background: var(--bien-fuerte); animation: pop .35s ease; }
+  input.hueco.mal { border-color: var(--error); background: var(--error-claro); animation: temblar .35s ease; }
   input.hueco.casi { border-color: var(--casi); background: var(--casi-claro); }
   .res { margin-top: 8px; font-size: .95rem; }
   .res .explica { color: var(--azul); font-size: .88rem; margin-top: 4px; }
   .res .tu-resp { color: var(--error); font-size: .88rem; margin-top: 4px; }
   .res .palabras { color: var(--gris); font-size: .84rem; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--borde); }
-  .barra-ent { height: 6px; background: var(--suave); border-radius: 99px; overflow: hidden; margin: -4px 0 12px; }
-  .barra-ent > div { height: 100%; background: var(--verde); }
-  .res .aviso { color: var(--casi); }
+  .barra-ent { height: 7px; background: var(--suave); border-radius: 99px; overflow: hidden; margin: -4px 0 14px; }
+  .barra-ent > div { height: 100%; background: linear-gradient(90deg, var(--verde-vivo), var(--verde)); border-radius: 99px; transition: width .4s ease; }
+  .res .aviso { color: var(--casi); font-weight: 600; }
 
-  /* Quiz */
-  .pregunta { background: var(--tarjeta); border-radius: var(--radio); padding: 18px; text-align: center; margin-bottom: 12px; }
-  .pregunta .tipo { color: var(--gris); font-size: .85rem; }
-  .pregunta .grande { font-size: 1.5rem; font-weight: 700; margin: 6px 0; }
+  /* ---------- quiz ---------- */
+  .pregunta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); padding: 22px 18px; text-align: center; margin-bottom: 12px; box-shadow: var(--sombra); }
+  .pregunta .tipo { color: var(--gris); font-size: .85rem; font-weight: 600; }
+  .pregunta .grande { font-size: 1.55rem; font-weight: 800; margin: 8px 0; color: var(--tinta); }
   .opciones { display: flex; flex-direction: column; gap: 8px; }
   .opcion {
-    background: var(--tarjeta); border: 2px solid var(--borde); border-radius: 12px; padding: 14px;
-    font-size: 1rem; text-align: left; cursor: pointer; color: var(--texto);
+    background: var(--tarjeta); border: 1.5px solid var(--borde); border-radius: 14px; padding: 14px 16px;
+    font-size: 1rem; text-align: left; cursor: pointer; color: var(--texto); font-weight: 600; transition: border-color .15s, background .15s, transform .1s;
   }
+  .opcion:not(:disabled):hover { border-color: var(--verde-vivo); background: var(--verde-suave); }
+  .opcion:not(:disabled):active { transform: scale(.99); }
   .opcion:disabled { opacity: 1; color: var(--texto); cursor: default; }
-  .opcion.bien { border-color: var(--verde); background: var(--verde-claro); }
-  .opcion.mal { border-color: var(--error); background: var(--error-claro); }
-  .resultado { text-align: center; background: var(--tarjeta); border-radius: var(--radio); padding: 26px 18px; }
-  .resultado .pct { font-size: 3rem; font-weight: 800; color: var(--verde); }
-  footer { text-align: center; color: var(--gris); font-size: .8rem; margin-top: 30px; }
+  .opcion.bien { border-color: var(--verde-vivo); background: var(--verde-claro); animation: pop .35s ease; }
+  .opcion.mal { border-color: var(--error); background: var(--error-claro); animation: temblar .35s ease; }
+  @keyframes pop { 0% { transform: scale(1); } 45% { transform: scale(1.025); } 100% { transform: scale(1); } }
+  @keyframes temblar { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  .resultado { text-align: center; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 22px; padding: 28px 18px; box-shadow: var(--sombra); }
+  .resultado .pct { font-size: 3.2rem; font-weight: 800; color: var(--verde-txt); animation: pop .5s ease; }
+  footer { text-align: center; color: var(--gris); font-size: .8rem; margin-top: 34px; }
 
-  /* Práctica sin fin */
-  .practica-card {
-    background: linear-gradient(135deg, var(--verde), #13a356); color: var(--blanco); border-radius: var(--radio);
-    padding: 16px; cursor: pointer; display: flex; align-items: center; gap: 14px; box-shadow: 0 3px 10px rgba(11,122,62,.3);
-  }
-  .practica-card .ico { font-size: 2.4rem; }
-  .practica-card h3 { margin: 0; font-size: 1.1rem; }
-  .practica-card small { opacity: .9; }
-  .practica-card.glosario-card { background: var(--tarjeta); color: var(--texto); border: 2px solid var(--azul); box-shadow: none; margin-top: 10px; padding: 12px 16px; }
-  .practica-card.glosario-card h3 { color: var(--azul); }
-  .practica-card.glosario-card .ico { font-size: 2rem; }
-  .chips { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 6px; margin: 10px 0 4px; -webkit-overflow-scrolling: touch; }
+  /* ---------- práctica sin fin ---------- */
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; margin: 8px 0 6px; -webkit-overflow-scrolling: touch; }
   .chip {
-    flex: none; border: 0; border-radius: 99px; padding: 8px 12px; background: var(--suave);
-    color: var(--texto); font-size: .85rem; cursor: pointer;
+    flex: none; border: 1px solid var(--borde); border-radius: 99px; padding: 8px 14px; background: var(--tarjeta);
+    color: var(--tinta); font-size: .86rem; font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s, color .15s;
   }
-  .chip.activa { background: var(--verde); color: var(--blanco); font-weight: 600; }
-  .modo { display: flex; gap: 6px; margin-bottom: 10px; }
-  .stats {
-    display: flex; justify-content: space-between; background: var(--azul-fondo); color: var(--blanco);
-    border-radius: 12px; padding: 9px 14px; font-size: .9rem; margin-bottom: 10px;
+  .chip:hover { border-color: var(--verde-borde); background: var(--verde-suave); }
+  .chip.activa { background: var(--verde); border-color: var(--verde); color: var(--blanco); font-weight: 700; }
+  .modo { display: inline-flex; gap: 4px; margin-bottom: 12px; background: var(--verde-suave); border: 1px solid var(--verde-borde); border-radius: 14px; padding: 4px; }
+  .modo .chip { border: 0; background: none; }
+  .modo .chip.activa { background: var(--tarjeta); color: var(--verde-txt); box-shadow: 0 1px 3px rgba(13,36,24,.12); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .stats span {
+    background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 9px 10px; text-align: center;
+    font-size: .9rem; font-weight: 700; color: var(--tinta);
   }
   .btn-escuchar {
-    font-size: 2rem; width: 80px; height: 80px; border-radius: 50%; border: 0; margin: 6px auto;
-    background: var(--verde-claro); cursor: pointer; display: block;
+    font-size: 2rem; width: 84px; height: 84px; border-radius: 50%; border: 0; margin: 6px auto;
+    background: var(--verde-claro); cursor: pointer; display: block; transition: transform .15s; animation: latido 2.4s ease-in-out infinite;
   }
+  .btn-escuchar:hover { transform: scale(1.06); }
+  @keyframes latido { 0%, 100% { box-shadow: 0 0 0 0 rgba(34,165,91,.35); } 50% { box-shadow: 0 0 0 12px rgba(34,165,91,0); } }
   .escribir { display: flex; gap: 8px; align-items: center; }
-  .escribir input.hueco { flex: 1; font-size: 18px; padding: 10px; border-radius: 10px 10px 0 0; }
-  .pr-res { background: var(--tarjeta); border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
-  .pr-res .frase-oir { font-weight: 600; margin-top: 6px; }
+  .escribir input.hueco { flex: 1; font-size: 18px; padding: 11px; border-radius: 12px 12px 0 0; }
+  .pr-res { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 16px; padding: 13px 15px; margin-top: 10px; }
+  .pr-res .frase-oir { font-weight: 700; margin-top: 6px; }
   .pr-res .trad { color: var(--gris); font-size: .9rem; }
-  .btn.ancho { width: 100%; padding: 16px; font-size: 1.1rem; }
+  .btn.ancho { width: 100%; padding: 16px; font-size: 1.08rem; }
 
-  /* Menú lateral con todo el contenido */
+  /* ---------- lección anterior / siguiente ---------- */
+  .nav-lec { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 26px; }
+  .nav-lec a {
+    display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--tinta); background: var(--tarjeta);
+    border: 1px solid var(--borde); border-radius: 16px; padding: 12px 16px; transition: border-color .15s, transform .15s, box-shadow .15s;
+  }
+  .nav-lec a:hover { border-color: var(--verde-borde); transform: translateY(-2px); box-shadow: var(--sombra); }
+  .nav-lec small { color: var(--gris); font-weight: 600; font-size: .78rem; }
+  .nav-lec strong { font-size: .95rem; }
+  .nav-lec .sig { text-align: right; grid-column: 2; }
+
+  /* ---------- progreso ---------- */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+  .tile { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); padding: 14px 16px; box-shadow: var(--sombra); }
+  .tile .t-ico { font-size: 1.4rem; }
+  .tile strong { display: block; font-size: 1.6rem; font-weight: 800; color: var(--tinta); line-height: 1.2; margin-top: 4px; }
+  .tile small { color: var(--gris); font-size: .8rem; line-height: 1.3; display: block; }
+  .tile a { font-size: .82rem; font-weight: 700; color: var(--verde-txt); }
+  .caja { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); padding: 18px; box-shadow: var(--sombra); margin-top: 14px; }
+  .caja h3 { margin: 0 0 12px; font-size: 1.05rem; font-weight: 800; }
+  .calendario { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; max-width: 300px; }
+  .calendario .cal-dia { font-size: .72rem; color: var(--gris); text-align: center; font-weight: 700; }
+  .cal { aspect-ratio: 1; border-radius: 8px; background: var(--suave); }
+  .cal.on { background: linear-gradient(145deg, var(--verde-vivo), var(--verde)); }
+  .cal.hoy { outline: 2px solid var(--verde-vivo); outline-offset: 2px; }
+  .cal.fut { background: transparent; border: 1px dashed var(--borde); }
+  .fila-dia { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--borde); flex-wrap: wrap; }
+  .fila-dia:first-of-type { border-top: 0; }
+  .fila-dia .dia-eti { flex: none; }
+  .minis { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  .mini {
+    font-size: .8rem; font-weight: 600; text-decoration: none; color: var(--tinta); background: var(--fondo-2);
+    border: 1px solid var(--borde); border-radius: 99px; padding: 3px 10px; transition: border-color .15s;
+  }
+  .mini:hover { border-color: var(--verde-borde); }
+  .mini.hecha { background: var(--verde-claro); border-color: var(--verde-borde); color: var(--verde-txt); }
+
+  /* ---------- panel de la derecha (pantallas anchas) ---------- */
+  .panel { display: none; }
+  .p-card { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 22px; overflow: hidden; margin-bottom: 14px; box-shadow: var(--sombra); }
+  .p-hero {
+    background: linear-gradient(180deg, var(--verde-vivo) 0%, #8fdcb0 55%, var(--tarjeta) 100%);
+    padding: 26px 18px 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  }
+  :root[data-tema="oscuro"] .p-hero { background: linear-gradient(180deg, #178a47 0%, #1c4a31 60%, var(--tarjeta) 100%); }
+  .p-pill {
+    background: var(--verde-claro); color: var(--verde-txt); border-radius: 14px; padding: 7px 14px; font-weight: 700;
+    font-size: 1rem; box-shadow: 0 2px 8px rgba(13,36,24,.08); max-width: 100%; overflow-wrap: anywhere;
+  }
+  .p-pill.blanca { background: var(--tarjeta); color: var(--tinta); border: 1px solid var(--borde); }
+  .p-pill.llena { background: var(--verde); color: #fff; }
+  .panel.entrando .p-pill { animation: subir .5s ease both; }
+  .panel.entrando .p-pill:nth-child(2) { animation-delay: .1s; }
+  .panel.entrando .p-pill:nth-child(3) { animation-delay: .2s; }
+  .panel.entrando .p-pill:nth-child(4) { animation-delay: .3s; }
+  .p-filas { padding: 4px 18px 8px; }
+  .p-fila { display: flex; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--borde); font-size: .9rem; }
+  .p-fila:first-child { border-top: 0; }
+  .p-fila span { color: var(--gris); flex: none; }
+  .p-fila strong { text-align: right; color: var(--tinta); font-weight: 700; }
+  .p-cuerpo { padding: 16px 18px; }
+  .p-eti { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--verde-txt); }
+  .p-titulo { font-weight: 800; font-size: 1.05rem; color: var(--tinta); margin: 6px 0 10px; display: flex; justify-content: space-between; gap: 10px; }
+  .p-titulo small { color: var(--gris); font-weight: 600; font-size: .82rem; }
+  .btn.contorno { width: 100%; background: var(--tarjeta); color: var(--tinta); border: 1px solid var(--borde); border-radius: 99px; }
+  .btn.contorno:hover { background: var(--verde-suave); border-color: var(--verde-borde); }
+  .p-indice a { display: flex; gap: 10px; align-items: baseline; padding: 6px 8px; border-radius: 10px; color: var(--tinta); text-decoration: none; font-size: .86rem; cursor: pointer; }
+  .p-indice a:hover { background: var(--fondo-2); }
+  .p-indice .num { flex: none; font-size: .74rem; font-weight: 800; color: var(--verde-txt); min-width: 20px; }
+  .semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; font-size: .72rem; color: var(--gris); font-weight: 700; }
+  .semana .cal { margin-top: 4px; }
+
+  /* ---------- menú lateral con todo el contenido ---------- */
   .menu {
-    background: var(--tarjeta); border-right: 1px solid var(--borde); padding: 12px 10px 40px;
+    background: var(--tarjeta); border-right: 1px solid var(--borde); padding: 18px 12px 40px;
     overflow-y: auto; font-size: .92rem;
   }
-  .menu a { display: flex; align-items: center; gap: 8px; color: var(--texto); text-decoration: none; border-radius: 8px; cursor: pointer; }
-  .menu .m-item { padding: 8px 10px; margin: 1px 0; }
-  .menu .m-item:hover, .menu .m-sub a:hover { background: var(--verde-claro); }
-  .menu .m-item.activo { background: var(--verde-claro); font-weight: 700; color: var(--verde); }
-  .menu .m-ico { flex: none; width: 1.4em; text-align: center; }
+  .menu a { display: flex; align-items: center; gap: 10px; color: var(--tinta); text-decoration: none; border-radius: 12px; cursor: pointer; }
+  .menu .m-cab { padding: 4px 10px 6px; }
+  .menu .m-cab h2 { margin: 0; font-size: 1.75rem; font-weight: 800; letter-spacing: -.02em; }
+  .menu .m-cab small { color: var(--gris); font-weight: 600; font-size: .8rem; display: block; margin: 2px 0 8px; }
+  .menu .m-item { padding: 6px 8px; margin: 2px 0; font-weight: 600; transition: background .15s, color .15s; }
+  .menu .m-item:hover, .menu .m-sub a:hover { background: var(--fondo-2); }
+  .menu .m-item.activo { background: var(--verde-claro); color: var(--verde-txt); font-weight: 800; }
+  .menu .m-ico {
+    flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--fondo-2);
+    display: flex; align-items: center; justify-content: center; font-size: 1.05rem; transition: background .15s;
+  }
+  .menu .m-item.activo .m-ico { background: var(--tarjeta); box-shadow: 0 0 0 2px var(--verde-vivo); }
   .menu .m-txt { flex: 1; line-height: 1.3; }
-  .menu .m-check { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #1f9d55; color: #fff;
-                   font-size: .75rem; display: flex; align-items: center; justify-content: center; }
-  .menu .m-titulo { font-weight: 700; color: var(--gris); font-size: .78rem; text-transform: uppercase; letter-spacing: .6px;
-                    margin: 16px 10px 6px; padding-top: 12px; border-top: 1px solid var(--borde); }
+  .menu .m-check { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--verde-vivo); color: #fff;
+                   font-size: .72rem; display: flex; align-items: center; justify-content: center; }
+  .menu .m-titulo { font-weight: 800; color: var(--gris); font-size: .74rem; text-transform: uppercase; letter-spacing: .14em;
+                    margin: 22px 10px 8px; }
   .menu .m-flecha { flex: none; width: 1.2em; text-align: center; color: var(--gris); }
-  .menu .m-nivel { font-weight: 700; color: var(--verde); font-size: .88rem; margin: 10px 10px 2px; }
-  .menu .m-clase { font-weight: 700; font-size: .8rem; margin: 8px 10px 2px 16px; }
-  .menu .m-dia { margin-left: 16px; border-left: 2px solid var(--borde); padding-left: 4px; }
+  .menu .m-nivel { font-weight: 800; color: var(--gris); font-size: .74rem; text-transform: uppercase; letter-spacing: .14em; margin: 20px 10px 4px; }
+  .menu .m-clase { display: inline-block; font-weight: 800; font-size: .72rem; color: var(--verde-txt); background: var(--verde-claro);
+                   border-radius: 99px; padding: 2px 10px; margin: 10px 0 4px 8px; }
+  .menu .m-dia { margin-left: 0; }
   .menu .m-pendiente { display: block; padding: 6px 10px; font-size: .82rem; color: var(--gris); }
-  .menu .m-sub { margin: 2px 0 8px 22px; border-left: 2px solid var(--borde); padding-left: 6px; }
-  .menu .m-sub a { padding: 6px 8px; font-size: .86rem; }
-  .menu .m-sub a.activo { color: var(--verde); font-weight: 700; }
-  .menu .m-sub .m-bloques { margin: 0 0 4px 14px; }
-  .menu .m-sub .m-bloques a { font-size: .8rem; color: var(--gris); padding: 4px 8px; }
-  #btnMenu { font-size: 1.1rem; }
-  #velo { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 25; }
+  .menu .m-sub { margin: 2px 0 8px 25px; border-left: 2px solid var(--verde-borde); padding-left: 8px; }
+  .menu .m-sub a { padding: 6px 8px; font-size: .86rem; font-weight: 600; }
+  .menu .m-sub a.activo { color: var(--verde-txt); font-weight: 800; background: var(--verde-suave); }
+  .menu .m-sub .m-bloques { margin: 0 0 4px 10px; }
+  .menu .m-sub .m-bloques a { font-size: .8rem; color: var(--gris); padding: 4px 8px; font-weight: 500; align-items: baseline; gap: 6px; }
+  .menu .m-num { flex: none; font-size: .7rem; font-weight: 800; color: var(--verde-txt); }
+  #btnMenu { font-size: 1.05rem; }
+  #velo { display: none; position: fixed; inset: 0; background: rgba(8,20,14,.45); z-index: 25; }
   #velo.visible { display: block; }
   .apunte { scroll-margin-top: calc(var(--alto-header, 110px) + 12px); }
-  @media (max-width: 420px) { .txt-vel { display: none; } }
   @media (max-width: 899px) {
     /* Celular: el menú se abre con ☰ por encima del contenido */
-    .menu { position: fixed; top: 0; left: 0; bottom: 0; width: 84%; max-width: 330px; z-index: 30;
-            transform: translateX(-105%); transition: transform .25s; box-shadow: 4px 0 20px rgba(0,0,0,.25);
-            padding-top: calc(16px + env(safe-area-inset-top)); }
+    .menu { position: fixed; top: 0; left: 0; bottom: 0; width: 86%; max-width: 340px; z-index: 30;
+            transform: translateX(-105%); transition: transform .28s ease; box-shadow: 4px 0 24px rgba(0,0,0,.2);
+            padding-top: calc(16px + env(safe-area-inset-top)); border-radius: 0 22px 22px 0; }
     .menu.abierto { transform: none; }
   }
-  @media (min-width: 900px) {
-    #btnMenu { display: none; }
-    .pestanas { display: none; }   /* en computadora, las partes de la lección ya están en el menú lateral */
-    .layout { display: flex; align-items: flex-start; }
-    .menu { position: sticky; top: var(--alto-header, 110px); height: calc(100vh - var(--alto-header, 110px)); width: 300px; flex: none; }
-    .layout > main { flex: 1; min-width: 0; }
-  }
 
-  /* Computadora: aprovechar el ancho de la pantalla */
+  /* ---------- computadora ---------- */
   @media (min-width: 900px) {
-    main { max-width: none; padding: 24px 40px 60px; }                  /* usa todo el ancho de la pantalla */
-    header { padding-left: 40px; padding-right: 40px; }
-    .grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    body { padding-left: var(--riel); }
+    .riel {
+      display: flex; flex-direction: column; align-items: center; gap: 4px; position: fixed; left: 0; top: 0; bottom: 0; z-index: 15;
+      width: var(--riel); background: var(--tarjeta); border-right: 1px solid var(--borde); padding: 16px 8px; overflow-y: auto;
+    }
+    .riel-logo { margin-bottom: 18px; }
+    .riel-item { width: 100%; padding: 10px 2px; }
+    .riel-abajo { margin-top: auto; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+    .abajo { display: none; }
+    #btnMenu { display: none; }
+    .marca-logo { display: none; }
+    header { padding: 12px 32px; background: color-mix(in srgb, var(--tarjeta) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .barra-top { flex-wrap: nowrap; }
+    header h1 { font-size: .98rem; font-weight: 700; }
+    .progreso { order: 0; flex-basis: auto; margin: 0 8px 0 0; width: 260px; }
+    .layout { display: flex; align-items: flex-start; }
+    .menu { position: sticky; top: var(--alto-header, 60px); height: calc(100vh - var(--alto-header, 60px)); width: 300px; flex: none; }
+    .menu .m-top { display: none; }
+    .layout > main { flex: 1; min-width: 0; }
+    main { max-width: none; margin: 0; padding: 28px 40px 60px; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
     .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
     .lista.dialogo { display: flex; }                                    /* los diálogos se leen en orden */
-    .angosto { max-width: 1000px; margin: 0 auto; }                      /* tarjetas, quiz y práctica */
+    .angosto { max-width: 860px; margin: 0 auto; }                       /* tarjetas, quiz y práctica */
     /* Teoría: bloques uno al lado del otro, en orden de izquierda a derecha */
     .teoria { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 16px; align-items: start; }
-    .teoria .apunte { margin-bottom: 0; padding: 18px 22px; }
+    .teoria .apunte { margin-bottom: 0; padding: 22px 24px; }
     .teoria .apunte .lista { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
     /* Tarjetas apiladas en columnas (sin huecos): cada una va a la columna más corta, en orden */
     .teoria.apilado, .lista.apilado { display: flex; flex-direction: row; gap: 16px; align-items: flex-start; }
     .apilado > .col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
     .lista.apilado, .lista.apilado > .col { gap: 12px; }
+    .cabeza h2 { font-size: 2.3rem; }
+  }
+  @media (min-width: 1280px) {
+    .panel {
+      display: block; flex: none; width: 340px; position: sticky; top: var(--alto-header, 60px); align-self: flex-start;
+      max-height: calc(100vh - var(--alto-header, 60px)); overflow-y: auto; padding: 28px 28px 28px 0;
+    }
+    main { padding-right: 28px; }
+  }
+
+  /* ---------- movimiento ---------- */
+  @keyframes subir { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  #app.entrando > * { animation: subir .4s ease both; }
+  #app.entrando > *:nth-child(2) { animation-delay: .04s; }
+  #app.entrando > *:nth-child(3) { animation-delay: .08s; }
+  #app.entrando > *:nth-child(4) { animation-delay: .12s; }
+  #app.entrando > *:nth-child(5) { animation-delay: .16s; }
+  #app.entrando > *:nth-child(n+6) { animation-delay: .2s; }
+  .panel.entrando > * { animation: subir .45s ease both; }
+  .panel.entrando > *:nth-child(2) { animation-delay: .08s; }
+  .panel.entrando > *:nth-child(3) { animation-delay: .16s; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
 </head>
 <body>
+<nav class="riel" aria-label="Secciones">
+  <a class="riel-logo" href="#/" aria-label="Inicio">P</a>
+  <a class="riel-item" data-r="inicio" href="#/"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11.5h13V9"/><path d="M10 20.5v-6h4v6"/></svg><span>Inicio</span></a>
+  <a class="riel-item" data-r="curso" href="#/curso"><svg viewBox="0 0 24 24"><path d="M2 8.5 12 4l10 4.5L12 13z"/><path d="M6 10.5v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5"/><path d="M22 8.5v5"/></svg><span>Curso</span></a>
+  <a class="riel-item" data-r="practica" href="#/practica"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg><span>Practicar</span></a>
+  <a class="riel-item" data-r="glosario" href="#/glosario"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="m2.5 12.5 9.5 5 9.5-5"/><path d="m2.5 16.5 9.5 5 9.5-5"/></svg><span>Palabras</span></a>
+  <a class="riel-item" data-r="progreso" href="#/progreso"><svg viewBox="0 0 24 24"><path d="M4 20V11"/><path d="M10 20V5"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg><span>Progreso</span></a>
+  <div class="riel-abajo">
+    <a class="riel-item" data-r="audio" href="#/audio"><svg viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5l4.5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Audio</span></a>
+  </div>
+</nav>
 <header>
   <div class="barra-top">
     <button class="btn-icono" id="btnMenu" onclick="abrirMenu()" aria-label="Abrir menú">☰</button>
-    <h1>🇧🇷 Aprende Portugués</h1>
+    <h1><span class="marca-logo">P</span>🇧🇷 Aprende Portugués</h1>
+    <div class="progreso">
+      <span id="txtProgreso"></span>
+      <div class="barra"><div id="barraProgreso" style="width:0"></div></div>
+    </div>
     <button class="btn-icono" id="btnVelocidad" onclick="cambiarVelocidad()">🐇 Normal</button>
     <button class="btn-icono" id="btnTema" onclick="cambiarTema()" aria-label="Cambiar tema">🌙</button>
-  </div>
-  <div class="progreso">
-    <span id="txtProgreso"></span>
-    <div class="barra"><div id="barraProgreso" style="width:0"></div></div>
   </div>
 </header>
 <div class="layout">
   <nav id="menu" class="menu" aria-label="Contenido"></nav>
   <main id="app"></main>
+  <aside id="panel" class="panel" aria-label="Resumen"></aside>
 </div>
+<nav class="abajo" aria-label="Secciones">
+  <a data-r="inicio" href="#/"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11.5h13V9"/><path d="M10 20.5v-6h4v6"/></svg>Inicio</a>
+  <a data-r="curso" href="#/curso"><svg viewBox="0 0 24 24"><path d="M2 8.5 12 4l10 4.5L12 13z"/><path d="M6 10.5v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5"/><path d="M22 8.5v5"/></svg>Curso</a>
+  <a data-r="practica" href="#/practica"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>Practicar</a>
+  <a data-r="glosario" href="#/glosario"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="m2.5 12.5 9.5 5 9.5-5"/><path d="m2.5 16.5 9.5 5 9.5-5"/></svg>Palabras</a>
+  <a data-r="progreso" href="#/progreso"><svg viewBox="0 0 24 24"><path d="M4 20V11"/><path d="M10 20V5"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg>Progreso</a>
+</nav>
 <div id="velo" onclick="cerrarMenu()"></div>
 <div id="hoja" role="dialog" aria-label="Palabra de gramática"></div>
 
@@ -10341,9 +10670,7 @@ window.addEventListener("hashchange", cerrarTermino);
 function pintarGlosario() {
   const lista = GLOSARIO.slice().sort((a, b) => a.t.localeCompare(b.t, "es"));
   $app.innerHTML = `<div class="angosto glosario">
-    <button class="volver" onclick="location.hash='#/'">← Inicio</button>
-    <h2 style="margin:6px 0 0">📖 Palabras de gramática</h2>
-    <div class="intro">Las palabras «técnicas» que aparecen en la teoría, explicadas en palabras simples. En la teoría las verás <span class="termino">subrayadas así</span>: tócalas y aparece su explicación.</div>
+    ${htmlCabeza("📖", "Palabras de gramática", `Las palabras «técnicas» que aparecen en la teoría, explicadas en palabras simples. En la teoría las verás <span class="termino">subrayadas así</span>: tócalas y aparece su explicación.`)}
     <input class="glosario-buscar" placeholder="🔍 Buscar (ej.: consonante)" oninput="filtrarGlosario(this.value)" autocomplete="off">
     ${lista.map(g => `<div class="apunte" data-busca="${esc(sinTildes(sinMd(g.t + " " + g.d).toLowerCase()))}">
       <h3>${esc(g.t)}</h3><p>${md(g.d)}</p>${g.ej ? `<div class="facil">👉 ${md(g.ej)}</div>` : ""}</div>`).join("")}
@@ -10408,7 +10735,7 @@ function cambiarTema() {
 function pintarTema() {
   const oscuro = document.documentElement.dataset.tema === "oscuro";
   document.getElementById("btnTema").textContent = oscuro ? "☀️" : "🌙";
-  document.querySelector('meta[name="theme-color"]').content = oscuro ? "#0a5c2f" : "#0b7a3e";
+  document.querySelector('meta[name="theme-color"]').content = oscuro ? "#121a16" : "#ffffff";
 }
 
 // ---------- progreso ----------
@@ -10419,18 +10746,120 @@ function guardarNota(id, pct) {
   }
   pintarProgreso();
 }
+const leccionesHechas = () => LECCIONES.filter(l => (progreso[l.id] || 0) >= APROBADO).length;
 function pintarProgreso() {
-  const hechas = LECCIONES.filter(l => (progreso[l.id] || 0) >= APROBADO).length;
-  document.getElementById("txtProgreso").textContent = `Lecciones completadas: ${hechas} de ${LECCIONES.length}`;
+  const hechas = leccionesHechas();
+  document.getElementById("txtProgreso").textContent = `✓ ${hechas} de ${LECCIONES.length} lecciones`;
   document.getElementById("barraProgreso").style.width = (hechas / LECCIONES.length * 100) + "%";
   pintarMenu();   // actualiza las ✓ de lecciones completadas
+  pintarPanel();
 }
 
+// ---------- racha: días en los que respondiste algo ----------
+const DIAS_CLAVE = "pt-dias", RECIENTES_CLAVE = "pt-recientes";
+const fechaLocal = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const diasActivos = () => { try { return JSON.parse(localStorage.getItem(DIAS_CLAVE) || "[]"); } catch (e) { return []; } };
+function marcarDia() {
+  const hoy = fechaLocal(new Date()), d = diasActivos();
+  if (!d.includes(hoy)) { d.push(hoy); localStorage.setItem(DIAS_CLAVE, JSON.stringify(d.slice(-400))); }
+}
+function racha() {
+  const d = new Set(diasActivos()), f = new Date();
+  if (!d.has(fechaLocal(f))) f.setDate(f.getDate() - 1);   // si hoy aún no practicaste, la racha sigue desde ayer
+  let n = 0;
+  while (d.has(fechaLocal(f))) { n++; f.setDate(f.getDate() - 1); }
+  return n;
+}
+// Lecciones abiertas hace poco (la primera es la última que abriste)
+const recientes = () => { try { return JSON.parse(localStorage.getItem(RECIENTES_CLAVE) || "[]"); } catch (e) { return []; } };
+function guardarReciente(id, p) {
+  const lista = recientes().filter(x => x.id !== id);
+  lista.unshift({ id, p });
+  localStorage.setItem(RECIENTES_CLAVE, JSON.stringify(lista.slice(0, 6)));
+}
+// Orden de las lecciones: como en el curso (Básico 1 → 4, por días) y luego la práctica extra
+function ordenLecciones() {
+  const ids = [];
+  clasesDelCurso().forEach(c => c.lecciones.forEach(l => { if (!ids.includes(l.id)) ids.push(l.id); }));
+  LECCIONES.filter(l => l.grupo !== "curso").forEach(l => ids.push(l.id));
+  return ids;
+}
+const diasDe = id => CLASES.filter(c => c.lecciones.includes(id)).map(c => `${c.nivel} · Día ${c.dia}`);
+// Minutos de lectura aproximados de la teoría de una lección
+const MIN_LECTURA = {};
+function minutosDe(l) {
+  if (MIN_LECTURA[l.id] !== undefined) return MIN_LECTURA[l.id];
+  const textos = [];
+  (l.apuntes || []).forEach(a => {
+    textos.push(a.p, a.porque, a.ojo, a.facil || FACIL[a.t]);
+    (a.lista || []).concat(a.consejos || []).forEach(x => textos.push(x));
+    if (a.tabla) a.tabla.filas.forEach(f => textos.push(f.join(" ")));
+    (a.ej || []).forEach(e => textos.push(e[0], e[1]));
+    (a.dialogo || []).forEach(e => textos.push(e[1], e[2]));
+  });
+  const palabras = textos.filter(Boolean).join(" ").split(/\s+/).length;
+  return (MIN_LECTURA[l.id] = Math.max(3, Math.round(palabras / 160)));
+}
+// Palabra del día: cambia cada día, igual para todo el día
+function palabraDelDia() {
+  const fuera = ["alfabeto", "contracoes", "contrespanol", "articulos", "acentuacao"];   // letras y contracciones sueltas no sirven como «palabra del día»
+  const todas = LECCIONES.filter(l => l.grupo === "curso" && !fuera.includes(l.id)).flatMap(l => l.items || [])
+    .filter(it => it.pt && it.es && it.pt.length >= 4 && it.pt.length < 30 && !/[_…+=→/()]/.test(it.pt));
+  if (!todas.length) return null;
+  const hoy = new Date(), n = Math.floor(new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) / 864e5);
+  return todas[(n * 7919) % todas.length];
+}
+// Anillo de progreso (se llena con animación)
+function anillo(pct, tam = 112, clase = "") {
+  const r = 42, c = 2 * Math.PI * r;
+  return `<svg class="anillo ${clase}" viewBox="0 0 100 100" width="${tam}" height="${tam}" aria-hidden="true">
+    <circle class="fondo-anillo" cx="50" cy="50" r="${r}"/>
+    <circle class="valor" cx="50" cy="50" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${c.toFixed(1)}" data-off="${(c * (1 - pct / 100)).toFixed(1)}"/>
+    <text x="50" y="51">${pct}%</text></svg>`;
+}
+// Llena anillos y barras un instante después de dibujarlos (así se ve cómo crecen)
+function animarBarras(raiz = document) {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    raiz.querySelectorAll("[data-off]").forEach(e => { e.style.strokeDashoffset = e.dataset.off; });
+    raiz.querySelectorAll("[data-w]").forEach(e => { e.style.width = e.dataset.w + "%"; });
+  }));
+}
+// Encabezado de cada pantalla: ícono, título y una frase
+const htmlCabeza = (icono, titulo, sub) => `
+  <div class="cabeza">
+    <div class="cabeza-ico">${icono}</div>
+    <div><h2>${titulo}</h2>${sub ? `<p class="cabeza-sub">${sub}</p>` : ""}</div>
+  </div>`;
+
 // ---------- navegación ----------
-// Rutas: #/  ·  #/l/<lección>  ·  #/l/<lección>/<pestaña>
+// Rutas: #/  ·  #/curso  ·  #/progreso  ·  #/l/<lección>  ·  #/l/<lección>/<pestaña>
 function ruta() {
+  rutaBase();
+  marcarRiel();
+  pintarPanel(true);
+  animarEntrada();
+  if (leccion && leccion.id !== "repaso") guardarReciente(leccion.id, pestana);
+}
+// Marca en la barra de íconos dónde estás
+function marcarRiel() {
+  const h = location.hash;
+  const r = h.startsWith("#/practica") ? "practica" : h === "#/glosario" ? "glosario" : h === "#/progreso" ? "progreso"
+          : h === "#/audio" ? "audio" : (h === "#/curso" || leccion) ? "curso" : "inicio";
+  document.querySelectorAll(".riel [data-r], .abajo [data-r]").forEach(a => a.classList.toggle("activo", a.dataset.r === r));
+}
+// Las tarjetas de la pantalla nueva entran deslizándose
+function animarEntrada() {
+  $app.classList.remove("entrando");
+  void $app.offsetWidth;
+  $app.classList.add("entrando");
+  clearTimeout(animarEntrada.t);
+  animarEntrada.t = setTimeout(() => $app.classList.remove("entrando"), 900);
+}
+function rutaBase() {
   if (location.hash === "#/audio") { leccion = null; pintarAudio(); return; }
   if (location.hash === "#/glosario") { leccion = null; pintarGlosario(); window.scrollTo(0, 0); return; }
+  if (location.hash === "#/progreso") { leccion = null; pintarProgresoPagina(); window.scrollTo(0, 0); return; }
+  if (location.hash === "#/curso") { leccion = null; pintarInicio(true); window.scrollTo(0, 0); return; }
   const mp = location.hash.match(/^#\/practica(?:\/(\w+))?/);
   if (mp) {
     leccion = null;
@@ -10466,7 +10895,7 @@ function pintarMenu() {
   if (!menu) return;
   const enPractica = location.hash.startsWith("#/practica");
   const enGlosario = location.hash === "#/glosario";
-  const enInicio = !leccion && !enPractica && !enGlosario;
+  const enInicio = !leccion && ["", "#", "#/"].includes(location.hash);
   const item = l => {
     const activa = leccion && leccion.id === l.id;
     const hecha = (progreso[l.id] || 0) >= APROBADO;
@@ -10478,18 +10907,21 @@ function pintarMenu() {
         let sub = `<a class="${pestana === p.id ? "activo" : ""}" href="#/l/${l.id}/${p.id}">${p.ico} ${p.txt}</a>`;
         if (p.id === "apuntes" && pestana === "apuntes") {
           const titulos = l.apuntes.map(a => a.t).concat(l.resolver ? ["🧩 Cómo resolver los ejercicios"] : []);
-          sub += `<div class="m-bloques">${titulos.map((t, i) => `<a onclick="irBloque(${i})">${esc(t)}</a>`).join("")}</div>`;
+          sub += `<div class="m-bloques">${titulos.map((t, i) => `<a onclick="irBloque(${i})"><span class="m-num">${String(i + 1).padStart(2, "0")}</span><span>${esc(t)}</span></a>`).join("")}</div>`;
         }
         return sub;
       }).join("") + `</div>`;
     }
     return html;
   };
+  const hechas = leccionesHechas();
   menu.innerHTML = `
-    <a class="m-item ${enInicio ? "activo" : ""}" href="#/"><span class="m-ico">🏠</span><span class="m-txt">Inicio</span></a>
-    <a class="m-item ${enPractica ? "activo" : ""}" href="#/practica"><span class="m-ico">🚌</span><span class="m-txt">Práctica sin fin</span></a>
-    <a class="m-item ${enGlosario ? "activo" : ""}" href="#/glosario"><span class="m-ico">📖</span><span class="m-txt">Palabras de gramática</span></a>
-    <div class="m-titulo">📘 Mi curso</div>
+    <a class="m-item m-top ${enInicio ? "activo" : ""}" href="#/"><span class="m-ico">🏠</span><span class="m-txt">Inicio</span></a>
+    <a class="m-item m-top ${enPractica ? "activo" : ""}" href="#/practica"><span class="m-ico">🚌</span><span class="m-txt">Práctica sin fin</span></a>
+    <a class="m-item m-top ${enGlosario ? "activo" : ""}" href="#/glosario"><span class="m-ico">📖</span><span class="m-txt">Palabras de gramática</span></a>
+    <a class="m-item m-top ${location.hash === "#/progreso" ? "activo" : ""}" href="#/progreso"><span class="m-ico">📈</span><span class="m-txt">Tu progreso</span></a>
+    <div class="m-cab"><h2>Mi curso</h2><small>${hechas} de ${LECCIONES.length} lecciones completadas</small>
+      <div class="barra-nivel"><div style="width:${hechas / LECCIONES.length * 100}%"></div></div></div>
     ${pintarCurso(n => `<div class="m-nivel">${esc(n)}</div>`,
       c => c.dia ? `<div class="m-clase">${esc(c.dia)}</div><div class="m-dia">${c.lecciones.map(item).join("") || `<span class="m-pendiente">⏳ En preparación</span>`}</div>`
                  : c.lecciones.map(item).join(""))}
@@ -10540,7 +10972,14 @@ function cambiarPestana(p) {
   prepararPestana();
   pintarLeccion();
   pintarMenu();
+  if (leccion.id !== "repaso") guardarReciente(leccion.id, p);
+  animarEntrada();
   window.scrollTo(0, 0);
+}
+// Desde el índice del panel: abre la teoría y baja al bloque
+function irATeoria(i) {
+  if (pestana !== "apuntes") cambiarPestana("apuntes");
+  setTimeout(() => irBloque(i), 80);
 }
 
 // ---------- pantallas ----------
@@ -10549,49 +10988,98 @@ function tarjetaLeccion(l) {
   const notaEj = progreso["ej-" + l.id];
   const hecha = nota >= APROBADO;
   return `
-    <div class="tarjeta-leccion ${hecha ? "hecha" : ""}" onclick="location.hash='#/l/${l.id}'">
-      ${nota ? `<span class="insignia">${hecha ? "✓ " : ""}${nota}%</span>` : ""}
-      <div class="ico">${l.icono}</div>
+    <a class="tarjeta-leccion ${hecha ? "hecha" : ""}" href="#/l/${l.id}">
+      <div class="tl-top"><span class="tl-ico">${l.icono}</span>${nota ? `<span class="insignia ${hecha ? "" : "gris"}">${hecha ? "✓ " : ""}${nota}%</span>` : ""}</div>
       <h3>${esc(l.titulo)}</h3>
       <small>${l.items.length} palabras · ${(l.ejercicios || []).length + cuantosExtra(l)} ejercicios${ENTRENAR[l.id] ? " + 🎯 entrenar" : ""}</small>
       ${notaEj !== undefined ? `<small>✏️ Ejercicios: ${notaEj}%</small>` : ""}
+      <div class="tl-barra"><div data-w="${nota}"></div></div>
+    </a>`;
+}
+// Mi curso: Básico 1 → Día 1, Día 2…, con un botón por nivel para ver solo ese nivel
+let nivelFiltro = localStorage.getItem("pt-nivel") || "todos";
+function filtrarNivel(n) {
+  nivelFiltro = n;
+  localStorage.setItem("pt-nivel", n);
+  const y = window.scrollY;
+  pintarInicio(location.hash === "#/curso");
+  window.scrollTo(0, y);
+}
+function htmlCurso() {
+  const grupos = clasesDelCurso();
+  const niveles = [...new Set(grupos.map(c => c.nivel))];
+  if (nivelFiltro !== "todos" && !niveles.includes(nivelFiltro)) nivelFiltro = "todos";
+  const idsDe = n => [...new Set(grupos.filter(c => c.nivel === n).flatMap(c => c.lecciones.map(l => l.id)))];
+  const chips = [["todos", "Todos"]].concat(niveles.map(n => [n, n]))
+    .map(([id, t]) => `<button class="chip ${nivelFiltro === id ? "activa" : ""}" onclick="filtrarNivel('${esc(id)}')">${esc(t)}</button>`).join("");
+  return `<div class="chips">${chips}</div>` + niveles.filter(n => nivelFiltro === "todos" || n === nivelFiltro).map(n => {
+    const ids = idsDe(n), h = ids.filter(id => (progreso[id] || 0) >= APROBADO).length;
+    return `
+      <div class="nivel-cab"><h3>${esc(n)}</h3><span class="cuenta">${h} de ${ids.length} ✓</span>
+        <div class="barra-nivel"><div data-w="${ids.length ? Math.round(h / ids.length * 100) : 0}"></div></div></div>` +
+      grupos.filter(c => c.nivel === n).map(c => `
+        ${c.dia || c.temas ? `<div class="dia-cab">${c.dia ? `<span class="dia-eti">${esc(c.dia)}</span>` : ""}${c.temas ? `<p class="temas-clase">En la plataforma: ${c.temas.map(esc).join(" · ")}</p>` : ""}</div>` : ""}
+        ${c.lecciones.length ? `<div class="grid">${c.lecciones.map(tarjetaLeccion).join("")}</div>` : `<p class="temas-clase">⏳ Lecciones en preparación.</p>`}`).join("");
+  }).join("");
+}
+function htmlPalabraDia() {
+  const pd = palabraDelDia();
+  if (!pd) return "";
+  return `
+    <div class="palabra-dia">
+      <button class="altavoz" data-pt="${esc(pd.pt)}" onclick="hablar(this.dataset.pt)" aria-label="Escuchar">🔊</button>
+      <div><div class="pd-eti">Palabra del día</div><div class="pd-pt">${esc(pd.pt)}</div>
+        <div class="pron">🗣️ ${esc(pd.pr || pron(pd.pt))}</div><div class="pd-es">${esc(pd.es)}</div></div>
     </div>`;
 }
-function pintarInicio() {
+const enlaceReiniciar = `<a href="#" onclick="if(confirm('¿Borrar todo tu progreso?')){localStorage.removeItem(CLAVE);progreso={};pintarProgreso();ruta();}return false;">Reiniciar progreso</a>`;
+function pintarInicio(soloCurso) {
   const notaRepaso = progreso.repaso || 0;
-  $app.innerHTML = `
-    <div class="practica-card" onclick="location.hash='#/practica'">
-      <div class="ico">🚌</div>
-      <div>
-        <h3>Práctica sin fin</h3>
-        <small>Preguntas infinitas, una por una. Ideal para el transporte.${errores().length ? ` · 🔁 ${errores().length} errores por repasar` : ""}</small>
+  const total = LECCIONES.length, hechas = leccionesHechas(), r = racha(), nErr = errores().length;
+  const hora = new Date().getHours();
+  const saludo = hora < 12 ? ["Bom dia", "buenos días"] : hora < 19 ? ["Boa tarde", "buenas tardes"] : ["Boa noite", "buenas noches"];
+  const ult = recientes().find(x => LECCIONES.some(l => l.id === x.id));
+  const lecUlt = ult && LECCIONES.find(l => l.id === ult.id);
+  const primera = LECCIONES.find(l => l.id === ordenLecciones()[0]);
+  const portada = `
+    <section class="hero">
+      <div class="hero-txt">
+        <span class="hero-eti">🇧🇷 Português do Brasil · Básico 1 a 4</span>
+        <h2>${saludo[0]}! 👋 <small>(${saludo[1]})</small></h2>
+        <p>${hechas ? `Llevas <strong>${hechas} de ${total}</strong> lecciones completadas.` : "Empieza por el Básico 1, Día 1, o entra a la lección que viste hoy en clase."}${r ? ` 🔥 Racha de <strong>${r} ${r === 1 ? "día" : "días"}</strong>.` : " Responde un ejercicio hoy y empieza tu racha 🔥."}</p>
+        <div class="hero-btns">
+          ${lecUlt ? `<a class="btn blanco" href="#/l/${lecUlt.id}${ult.p ? "/" + ult.p : ""}">▶ Continuar: ${esc(lecUlt.titulo)}</a>`
+                   : primera ? `<a class="btn blanco" href="#/l/${primera.id}">▶ Empezar: ${esc(primera.titulo)}</a>` : ""}
+          <a class="btn vidrio" href="#/practica">🚌 Práctica sin fin</a>
+        </div>
       </div>
-    </div>
-    <div class="practica-card glosario-card" onclick="location.hash='#/glosario'">
-      <div class="ico">📖</div>
-      <div>
-        <h3>Palabras de gramática</h3>
-        <small>¿Qué es una consonante, una sílaba, un verbo o un artículo? Explicado en palabras simples.</small>
-      </div>
-    </div>
-    <h2 class="seccion">📘 Mi curso</h2>
-    ${pintarCurso(n => `<h3 class="seccion nivel">${esc(n)}</h3>`, c => `
-      ${c.dia ? `<h4 class="seccion clase">${esc(c.dia)}</h4>` : ""}
-      ${c.temas ? `<p class="temas-clase">En la plataforma: ${c.temas.map(esc).join(" · ")}</p>` : ""}
-      ${c.lecciones.length ? `<div class="grid">${c.lecciones.map(tarjetaLeccion).join("")}</div>` : `<p class="temas-clase">⏳ Lecciones en preparación.</p>`}`)}
-    <h2 class="seccion">➕ Práctica extra</h2>
+      <div class="hero-lado">${anillo(Math.round(hechas / total * 100))}<span>completado</span></div>
+    </section>
+    <div class="accesos">
+      <a class="acceso" href="#/practica"><span class="a-ico">🚌</span><div><h3>Práctica sin fin</h3>
+        <small>Preguntas infinitas, una por una. Ideal para el transporte.${nErr ? ` · 🔁 ${nErr} errores por repasar` : ""}</small></div><span class="flecha">→</span></a>
+      <a class="acceso" href="#/glosario"><span class="a-ico">📖</span><div><h3>Palabras de gramática</h3>
+        <small>¿Qué es una consonante, una sílaba, un verbo o un artículo? Explicado en palabras simples.</small></div><span class="flecha">→</span></a>
+      <a class="acceso" href="#/progreso"><span class="a-ico">📈</span><div><h3>Tu progreso</h3>
+        <small>Racha de días, lecciones completadas y errores por repasar.</small></div><span class="flecha">→</span></a>
+      ${htmlPalabraDia()}
+    </div>`;
+  const curso = `
+    ${soloCurso ? htmlCabeza("📘", "Mi curso", "Básico 1 a 4, dividido por días (clases). Toca una lección para abrirla.")
+                : `<div class="seccion-cab" id="mi-curso"><h2>📘 Mi curso</h2><small>Básico 1 a 4, dividido por días (clases)</small></div>`}
+    ${htmlCurso()}
+    <div class="seccion-cab"><h2>➕ Práctica extra</h2><small>Temas de práctica adicional</small></div>
     <div class="grid">
       ${LECCIONES.filter(l => l.grupo !== "curso").map(tarjetaLeccion).join("")}
-      <div class="tarjeta-leccion repaso" onclick="location.hash='#/l/repaso'">
-        ${notaRepaso ? `<span class="insignia">${notaRepaso}%</span>` : ""}
-        <div class="ico">🏆</div>
+      <a class="tarjeta-leccion repaso" href="#/l/repaso">
+        <div class="tl-top"><span class="tl-ico">🏆</span>${notaRepaso ? `<span class="insignia">${notaRepaso}%</span>` : ""}</div>
         <h3>Repaso general</h3>
         <small>Mezcla de todo</small>
-      </div>
+      </a>
     </div>
-    <footer>Tu progreso se guarda en este navegador.<br>
-      <a href="#" onclick="if(confirm('¿Borrar todo tu progreso?')){localStorage.removeItem(CLAVE);progreso={};pintarProgreso();pintarInicio();}return false;">Reiniciar progreso</a>
-    </footer>`;
+    <footer>Tu progreso se guarda en este navegador.<br>${enlaceReiniciar}</footer>`;
+  $app.innerHTML = soloCurso ? curso : portada + curso;
+  animarBarras($app);
 }
 
 function pintarLeccion() {
@@ -10605,13 +11093,171 @@ function pintarLeccion() {
     apuntes: htmlApuntes, aprender: htmlAprender, tarjetas: htmlTarjetas,
     ejercicios: htmlEjercicios, entrenar: htmlEntrenar, quiz: htmlQuiz
   }[pestana]();
+  const esRepaso = leccion.id === "repaso";
+  const dias = esRepaso ? [] : diasDe(leccion.id);
+  const nota = progreso[leccion.id] || 0;
+  const nAp = (leccion.apuntes || []).length, nIt = (leccion.items || []).length;
+  const nEj = (leccion.ejercicios || []).length + (esRepaso ? 0 : cuantosExtra(leccion));
+  const chips = [
+    dias.length ? `📅 ${dias.join(", ")}` : "",
+    nAp ? `📝 ${nAp} bloques de teoría · ≈ ${minutosDe(leccion)} min` : "",
+    nIt ? `📖 ${nIt} palabras` : "",
+    nEj ? `✏️ ${nEj} ejercicios` : "",
+    ENTRENAR[leccion.id] ? "🎯 100 para entrenar" : ""
+  ].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("") + (nota >= APROBADO ? `<span class="ok">✓ Completada · ${nota}%</span>` : "");
   $app.innerHTML = `
-    <button class="volver" onclick="location.hash='#/'">← Lecciones</button>
-    <h2 style="margin:6px 0 0">${leccion.icono} ${esc(leccion.titulo)}</h2>
-    <div class="intro">${esc(leccion.intro)}</div>
+    <div class="migas"><a href="#/curso">Mi curso</a><span class="sep">/</span><span>${esc(esRepaso ? "Repaso general" : dias[0] || "Práctica extra")}</span></div>
+    ${htmlCabeza(leccion.icono, esc(leccion.titulo), esc(leccion.intro))}
+    <div class="meta-chips">${chips}</div>
     ${barra}
-    ${["tarjetas", "quiz", "entrenar"].includes(pestana) ? `<div class="angosto">${cuerpo}</div>` : cuerpo}`;
+    ${["tarjetas", "quiz", "entrenar"].includes(pestana) ? `<div class="angosto">${cuerpo}</div>` : cuerpo}
+    ${htmlNavLec()}`;
   apilarTodo();
+}
+// Botones a la lección anterior y a la siguiente (en el orden del curso)
+function htmlNavLec() {
+  if (!leccion || leccion.id === "repaso") return "";
+  const ids = ordenLecciones(), i = ids.indexOf(leccion.id);
+  const ant = i > 0 ? LECCIONES.find(l => l.id === ids[i - 1]) : null;
+  const sig = i >= 0 && i < ids.length - 1 ? LECCIONES.find(l => l.id === ids[i + 1]) : null;
+  if (!ant && !sig) return "";
+  return `<div class="nav-lec">
+    ${ant ? `<a href="#/l/${ant.id}"><small>← Anterior</small><strong>${ant.icono} ${esc(ant.titulo)}</strong></a>` : ""}
+    ${sig ? `<a class="sig" href="#/l/${sig.id}"><small>Siguiente →</small><strong>${sig.icono} ${esc(sig.titulo)}</strong></a>` : ""}
+  </div>`;
+}
+
+// ---------- panel de la derecha (pantallas anchas) ----------
+function panelSemana() {
+  const d = new Set(diasActivos()), hoy = new Date(), r = racha();
+  const lunes = new Date(hoy);
+  lunes.setDate(hoy.getDate() - ((hoy.getDay() + 6) % 7));
+  const celdas = ["L", "M", "M", "J", "V", "S", "D"].map((letra, k) => {
+    const f = new Date(lunes);
+    f.setDate(lunes.getDate() + k);
+    const c = fechaLocal(f);
+    return `<div>${letra}<div class="cal ${d.has(c) ? "on" : ""} ${c === fechaLocal(hoy) ? "hoy" : ""} ${f > hoy ? "fut" : ""}"></div></div>`;
+  }).join("");
+  return `<div class="p-card"><div class="p-cuerpo">
+    <div class="p-titulo">🔥 ${r ? `Racha de ${r} ${r === 1 ? "día" : "días"}` : "Empieza tu racha"}<small>Esta semana</small></div>
+    <div class="semana">${celdas}</div>
+    <div class="p-filas" style="padding:8px 0 0">
+      <div class="p-fila"><span>Lecciones</span><strong>${leccionesHechas()} de ${LECCIONES.length} completadas</strong></div>
+      <div class="p-fila"><span>Errores por repasar</span><strong>${errores().length}</strong></div>
+    </div></div></div>`;
+}
+function panelContinuar() {
+  const actual = leccion && leccion.id;
+  const x = recientes().find(r => r.id !== actual && LECCIONES.some(l => l.id === r.id));
+  if (!x) return "";
+  const l = LECCIONES.find(l => l.id === x.id), p = PESTANAS.find(p => p.id === x.p);
+  return `<div class="p-card"><div class="p-cuerpo">
+    <div class="p-eti">Continúa donde te quedaste</div>
+    <div class="p-titulo">${l.icono} ${esc(l.titulo)}${p ? `<small>${p.ico} ${p.txt}</small>` : ""}</div>
+    <a class="btn contorno" href="#/l/${l.id}${p ? "/" + p.id : ""}">▶ Retomarla ahora</a>
+  </div></div>`;
+}
+function panelPalabra() {
+  const pd = palabraDelDia();
+  if (!pd) return "";
+  return `<div class="p-card"><div class="p-cuerpo">
+    <div class="p-eti">Palabra del día</div>
+    <div class="p-titulo" style="align-items:center">${esc(pd.pt)}<button class="altavoz" data-pt="${esc(pd.pt)}" onclick="hablar(this.dataset.pt)" aria-label="Escuchar">🔊</button></div>
+    <div class="pron">🗣️ ${esc(pd.pr || pron(pd.pt))}</div><div style="color:var(--gris)">${esc(pd.es)}</div>
+  </div></div>`;
+}
+function pintarPanel(nuevo) {
+  const panel = document.getElementById("panel");
+  if (!panel) return;
+  let html = "";
+  if (leccion) {
+    const l = leccion, items = l.items || [], n = items.length;
+    const muestra = n ? [...new Set([0, Math.floor(n / 3), Math.floor(2 * n / 3), n - 1])].map(i => items[i]) : [];
+    const dias = l.id === "repaso" ? [] : diasDe(l.id);
+    const nota = progreso[l.id], notaEj = progreso["ej-" + l.id], notaEnt = progreso["ent-" + l.id];
+    const notas = [nota !== undefined ? `Quiz ${nota}%` : "", notaEj !== undefined ? `Ejercicios ${notaEj}%` : "",
+                   notaEnt !== undefined ? `Entrenar ${notaEnt}%` : ""].filter(Boolean).join(" · ");
+    const extra = l.id === "repaso" ? 0 : cuantosExtra(l);
+    const filas = [
+      ["Clase", dias.length ? dias.join(", ") : l.id === "repaso" ? "Todas las lecciones" : "Práctica extra"],
+      (l.apuntes || []).length ? ["Teoría", `${l.apuntes.length} bloques · ≈ ${minutosDe(l)} min`] : null,
+      n ? ["Vocabulario", `${n} palabras con audio`] : null,
+      (l.ejercicios || []).length ? ["Ejercicios", `${l.ejercicios.length} del curso${extra ? ` + ${extra} nuevos` : ""}`] : null,
+      ENTRENAR[l.id] ? ["Entrenar", "100 preguntas por ronda"] : null,
+      ["Tu nota", notas || "Aún sin nota: haz el quiz ✅"]
+    ].filter(Boolean);
+    html += `<div class="p-card">
+      ${muestra.length ? `<div class="p-hero">${muestra.map((it, k) => `<span class="p-pill ${k === 1 ? "llena" : k === 2 ? "blanca" : ""}">${esc(it.pt)}</span>`).join("")}</div>` : ""}
+      <div class="p-filas">${filas.map(([a, b]) => `<div class="p-fila"><span>${a}</span><strong>${esc(b)}</strong></div>`).join("")}</div>
+    </div>`;
+    const titulos = (l.apuntes || []).map(a => a.t).concat(l.resolver ? ["🧩 Cómo resolver los ejercicios"] : []);
+    if (titulos.length) html += `<div class="p-card"><div class="p-cuerpo"><div class="p-eti">En esta lección</div>
+      <div class="p-indice" style="margin-top:8px">${titulos.map((t, i) => `<a onclick="irATeoria(${i})"><span class="num">${String(i + 1).padStart(2, "0")}</span><span>${esc(t || "Bloque " + (i + 1))}</span></a>`).join("")}</div>
+    </div></div>`;
+  } else {
+    html += panelSemana();
+    if (location.hash.startsWith("#/practica")) html += `<div class="p-card"><div class="p-cuerpo"><div class="p-eti">Tu práctica sin fin</div>
+      <div class="p-filas" style="padding:6px 0 0">
+        <div class="p-fila"><span>Respuestas</span><strong>${statsPr.total}</strong></div>
+        <div class="p-fila"><span>Correctas</span><strong>${statsPr.total ? Math.round(statsPr.bien / statsPr.total * 100) : 0}%</strong></div>
+        <div class="p-fila"><span>Mejor racha de aciertos</span><strong>🏆 ${statsPr.record}</strong></div>
+      </div></div></div>`;
+    if (!["", "#", "#/"].includes(location.hash)) html += panelPalabra();   // en la portada ya está
+  }
+  html += panelContinuar();
+  panel.innerHTML = html;
+  if (nuevo) { panel.classList.remove("entrando"); void panel.offsetWidth; panel.classList.add("entrando"); }
+}
+
+// ---------- tu progreso ----------
+function pintarProgresoPagina() {
+  const total = LECCIONES.length, hechas = leccionesHechas(), r = racha(), dias = new Set(diasActivos()), nErr = errores().length;
+  const pctBien = statsPr.total ? Math.round(statsPr.bien / statsPr.total * 100) : 0;
+  // Calendario de 5 semanas (de lunes a domingo) que termina en esta semana
+  const hoy = new Date(), cHoy = fechaLocal(hoy);
+  const inicio = new Date(hoy);
+  inicio.setDate(hoy.getDate() - ((hoy.getDay() + 6) % 7) - 28);
+  let cal = ["L", "M", "M", "J", "V", "S", "D"].map(x => `<div class="cal-dia">${x}</div>`).join("");
+  for (let k = 0; k < 35; k++) {
+    const f = new Date(inicio);
+    f.setDate(inicio.getDate() + k);
+    const c = fechaLocal(f);
+    cal += `<div class="cal ${dias.has(c) ? "on" : ""} ${c === cHoy ? "hoy" : ""} ${f > hoy && c !== cHoy ? "fut" : ""}" title="${esc(f.toLocaleDateString("es-PE", { weekday: "long", day: "numeric", month: "long" }))}"></div>`;
+  }
+  const grupos = clasesDelCurso();
+  const niveles = [...new Set(grupos.map(c => c.nivel))];
+  const mini = l => {
+    const n = progreso[l.id];
+    return `<a class="mini ${(n || 0) >= APROBADO ? "hecha" : ""}" href="#/l/${l.id}">${l.icono} ${esc(l.titulo)}${n !== undefined ? ` · ${n}%` : ""}</a>`;
+  };
+  const porNivel = niveles.map(n => {
+    const gs = grupos.filter(c => c.nivel === n);
+    const ids = [...new Set(gs.flatMap(c => c.lecciones.map(l => l.id)))];
+    const h = ids.filter(id => (progreso[id] || 0) >= APROBADO).length;
+    return `<div class="caja">
+      <div class="nivel-cab" style="margin:0 0 6px"><h3>${esc(n)}</h3><span class="cuenta">${h} de ${ids.length} ✓</span>
+        <div class="barra-nivel"><div data-w="${ids.length ? Math.round(h / ids.length * 100) : 0}"></div></div></div>
+      ${gs.map(c => `<div class="fila-dia">${c.dia ? `<span class="dia-eti">${esc(c.dia)}</span>` : ""}<div class="minis">${c.lecciones.map(mini).join("")}</div></div>`).join("")}
+    </div>`;
+  }).join("");
+  const extras = LECCIONES.filter(l => l.grupo !== "curso");
+  $app.innerHTML = `
+    ${htmlCabeza("📈", "Tu progreso", "Todo se guarda en este navegador. Una lección queda ✓ completada cuando sacas 70% o más en su quiz.")}
+    <div class="tiles">
+      <div class="tile"><span class="t-ico">🔥</span><strong>${r}</strong><small>${r === 1 ? "día" : "días"} de racha${r ? "" : " · responde algo hoy para empezar"}</small></div>
+      <div class="tile"><span class="t-ico">✅</span><strong>${hechas}/${total}</strong><small>lecciones completadas</small></div>
+      <div class="tile"><span class="t-ico">🎯</span><strong>${statsPr.total}</strong><small>${statsPr.total === 1 ? "respuesta" : "respuestas"} en práctica sin fin · ${pctBien}% bien</small></div>
+      <div class="tile"><span class="t-ico">🏆</span><strong>${statsPr.record}</strong><small>aciertos seguidos (tu récord)</small></div>
+      <div class="tile"><span class="t-ico">🔁</span><strong>${nErr}</strong><small>errores por repasar</small>${nErr ? `<a href="#/practica/errores">Repasarlos →</a>` : ""}</div>
+    </div>
+    <div class="caja"><h3>📅 Tus días de práctica</h3>
+      <div class="calendario">${cal}</div>
+      <p style="color:var(--gris);font-size:.85rem;margin:10px 0 0">Cada cuadrito verde es un día en que respondiste ejercicios, el quiz, el entrenamiento o la práctica sin fin.</p>
+    </div>
+    ${porNivel}
+    ${extras.length ? `<div class="caja"><div class="nivel-cab" style="margin:0 0 10px"><h3>Práctica extra</h3></div><div class="minis">${extras.map(mini).join("")}</div></div>` : ""}
+    <footer>${enlaceReiniciar}</footer>`;
+  animarBarras($app);
 }
 
 // Computadora: reparte las tarjetas en columnas; cada una va a la columna más corta, en orden (así no quedan huecos)
@@ -10644,8 +11290,7 @@ function pintarAudio() {
   const elegida = hay ? vozPortugues() : null;
   const desdeInicio = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
   $app.innerHTML = `
-    <button class="volver" onclick="location.hash='#/'">← Inicio</button>
-    <h2 style="margin:6px 0 10px">🔊 Probar el audio</h2>
+    ${htmlCabeza("🔊", "Probar el audio", "Si no escuchas la voz en portugués, aquí ves por qué y cómo arreglarlo.")}
     <div class="apunte">
       <p>Toca un botón y escucha:</p>
       <div class="controles izq">
@@ -10713,7 +11358,7 @@ function htmlApuntes() {
     const facil = a.facil || FACIL[a.t];
     return `
     <div class="apunte" data-i="${bi}" ${a.id ? `id="${a.id}"` : ""}>
-      ${a.t ? `<h3>${esc(a.t)}${a.extra ? `<span class="etiqueta-extra">➕ Extra</span>` : ""}</h3>` : ""}
+      ${a.t ? `<h3><span class="num">${String(bi + 1).padStart(2, "0")}</span><span class="h-txt">${esc(a.t)}</span>${a.extra ? `<span class="etiqueta-extra">➕ Extra</span>` : ""}</h3>` : ""}
       ${facil ? `<div class="facil">🧒 <strong>En palabras simples:</strong> ${mdT(facil)}</div>` : ""}
       ${a.p ? `<p>${mdT(a.p)}</p>` : ""}
       ${a.tabla ? tabla(a.tabla) : ""}
@@ -10897,6 +11542,7 @@ function marcar(i, k) {
 }
 function terminarEjercicio(i, ok) {
   ejRes[i] = ok;
+  marcarDia();
   document.getElementById("ejMarcador").innerHTML = textoMarcador();
   if (ejRes.every(r => r !== null)) {
     guardarNota("ej-" + leccion.id, Math.round(ejRes.filter(Boolean).length / ejRes.length * 100));
@@ -10969,6 +11615,7 @@ function responder(k) {
   if (quiz.elegida !== null) return;
   const p = quiz.preguntas[quiz.i];
   quiz.elegida = k;
+  marcarDia();
   if (p.opciones[k] === p.correcta) quiz.aciertos++;
   hablar(p.it.pt);
   pintarLeccion();
@@ -16812,6 +17459,7 @@ function entComprobar() {
 function entRegistrar() {
   const q = ent.lista[ent.i];
   ent.respondida = true;
+  marcarDia();
   if (ent.ok) ent.bien++;
   else { ent.mal++; guardarError(q); }
   if (ent.i + 1 >= ent.lista.length) guardarNota("ent-" + leccion.id, Math.round(ent.bien / ent.lista.length * 100));
@@ -16893,7 +17541,9 @@ function registrarRespuesta() {
     guardarError(q);
   }
   localStorage.setItem(STATS_CLAVE, JSON.stringify(statsPr));
+  marcarDia();
   pintarPractica();
+  pintarPanel();
   const texto = q.oir || q.escucha;
   if (texto) hablar(texto);
 }
@@ -16934,8 +17584,7 @@ function pintarPractica() {
     }
   }
   $app.innerHTML = `<div class="angosto">
-    <button class="volver" onclick="location.hash='#/'">← Inicio</button>
-    <h2 style="margin:6px 0 0">🚌 Práctica sin fin</h2>
+    ${htmlCabeza("🚌", "Práctica sin fin", "Preguntas infinitas, una por una. Elige un tema o mézclalos todos.")}
     <div class="chips">${chips}</div>
     <div class="modo">
       <button class="chip ${modoEscribir ? "" : "activa"}" onclick="cambiarModo(false)">👆 Elegir</button>
