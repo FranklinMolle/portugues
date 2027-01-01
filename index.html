@@ -5689,7 +5689,8 @@ const LECCIONES = [
         tabla: { cab: ["→ Perfeito", "→ Imperfeito"], filas: [
           ["ontem (ayer)", "antigamente (antiguamente)"], ["anteontem (anteayer)", "quando eu era criança (cuando era niño)"],
           ["na semana passada (la semana pasada)", "todos os dias (todos los días)"], ["no ano passado (el año pasado)", "sempre (siempre)"],
-          ["uma vez, duas vezes (una vez, dos veces)", "geralmente (generalmente)"], ["de repente (de repente)", "enquanto (mientras)"]] },
+          ["uma vez, duas vezes (una vez, dos veces)", "geralmente (generalmente)"], ["de repente (de repente)", "enquanto (mientras)"],
+          ["em 2012 (en 2012)", "raramente (rara vez)"], ["já, nunca (ya, nunca)", "costumava + verbo (solía)"]] },
         ojo: "Son **pistas**, no reglas fijas. *sempre* puede ir con los dos (*sempre fui feliz*), y *ontem* también va con imperfeito cuando describes o algo estaba pasando: mira el bloque siguiente." },
       { t: "¡Ojo! «Ontem» también va con imperfeito",
         facil: "Palabras como *ontem* solo dicen **cuándo** pasó. Lo que decide el tiempo es **qué tipo de acción** es: si es una **foto** (pasó y terminó) → perfeito. Si es el **fondo** (cómo estaba todo, qué estaba pasando, un plan que no salió) → imperfeito, aunque diga *ontem*.",
@@ -5716,7 +5717,28 @@ const LECCIONES = [
         ej: [["Era sábado e fazia sol.", "Era sábado y hacía sol."], ["Eu estava na praia com meus amigos.", "Estaba en la playa con mis amigos."],
              ["De repente, começou a chover.", "De repente, empezó a llover."], ["Nós corremos para o carro.", "Corrimos al auto."],
              ["Quando chegamos em casa, todos estavam molhados.", "Cuando llegamos a casa, todos estaban mojados."]],
-        p: "El **imperfeito** pinta la escena (*era, fazia, estava*) y el **perfeito** cuenta lo que pasó (*começou, corremos, chegamos*)." }
+        p: "El **imperfeito** pinta la escena (*era, fazia, estava*) y el **perfeito** cuenta lo que pasó (*começou, corremos, chegamos*)." },
+      { t: "Já y nunca: el «he comido» del español va en perfeito",
+        facil: "En el Perú decimos «¿ya comiste?» y también «nunca **he** ido». En portugués, **las dos** se dicen con el **perfeito**: *Você já comeu?* · *Eu nunca fui*. El portugués casi no usa el «he + participio».",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["Eu nunca estive no Rio de Janeiro.", "Nunca he estado (nunca estuve) en Río de Janeiro."], ["Você já foi ao Brasil?", "¿Ya fuiste (has ido) a Brasil?"],
+          ["Eu já assisti muitos filmes brasileiros.", "Ya he visto muchas películas brasileñas."], ["Ainda não almocei.", "Todavía no he almorzado."],
+          ["Eu estudei na Ciunac por dois meses.", "Estudié en Ciunac por dos meses."], ["Semana passada eu fiz uma aula de imersão.", "La semana pasada hice una clase de inmersión."]] },
+        porque: "*já* (ya), *nunca* (nunca), *ainda não* (todavía no) y *em 2012* van con **perfeito**, como «ya comí» o «nunca fui». Si en español te sale «he + -ado / -ido», en portugués usa el perfeito.",
+        ojo: "***Tenho estudado*** no es «he estudiado»: significa «**vengo** estudiando» (algo que se repite hasta hoy): *Tenho estudado muito este mês* = Vengo estudiando mucho este mes. Para «ya he estudiado» di ***Já estudei***." },
+      { t: "Enquanto, costumava y la acción que interrumpe",
+        facil: "Cuatro fórmulas de tu clase para contar el pasado. En las cuatro aparece el **imperfeito**:",
+        tabla: { cab: ["Fórmula", "Exemplo", "Español"], filas: [
+          ["**enquanto** + imperfeito (dos cosas a la vez)", "Enquanto eu lia, ele cozinhava o jantar.", "Mientras yo leía, él cocinaba la cena."],
+          ["**estava + -ndo** + **quando** + perfeito (una corta a la otra)", "Eu estava lendo quando acabou a luz.", "Estaba leyendo cuando se fue la luz."],
+          ["**costumava** + verbo (solía)", "João costumava ser mais alegre.", "João solía ser más alegre."],
+          ["**antigamente / raramente** + imperfeito (costumbre)", "Antigamente, eu nadava todos os dias.", "Antes nadaba todos los días."]] },
+        ej: [["O que você estava fazendo na hora em que eu cheguei?", "¿Qué estabas haciendo cuando llegué?"],
+             ["Nós estávamos almoçando quando o carteiro chegou.", "Estábamos almorzando cuando llegó el cartero."],
+             ["Eu sempre lia os livros do Paulo Coelho.", "Siempre leía los libros de Paulo Coelho."],
+             ["Ele comprava roupas demais; hoje é viciado em compras.", "Él compraba demasiada ropa; hoy es adicto a las compras."]],
+        porque: "*acabou a luz* = «se fue la luz» (literalmente, «se acabó la luz»). *na hora em que* = en el momento en que. *costumava* es el imperfeito de *costumar* (soler): **costumava** = solía.",
+        ojo: "*raramente* también puede ir con perfeito (*Este ano raramente saí*). Las palabras son pistas, no reglas: decide con tu español. ¿«salía» o «salí»?" }
     ],
     resolver: {
       p: "En los ejercicios eliges **perfeito o imperfeito** y conjugas. Tres pasos:",
@@ -5801,7 +5823,18 @@ const LECCIONES = [
         explica: "Algo que **estaba pasando** a esa hora → *estar* en imperfeito + gerundio: nós → **estávamos**.", espanol: "«Ayer a las ocho **estábamos** cenando.»" },
       { tipo: "marcar", frase: "*Ontem o dia estava ótimo*: ¿por qué va imperfeito si dice *ontem*?", opciones: ["Porque describe cómo estaba el día", "Porque es una acción que interrumpe", "Es un error: debería ser perfeito"], resp: 0,
         oir: "Ontem o dia estava ótimo.", explica: "*ontem* solo dice cuándo. Aquí se **describe** cómo estaba el día (el fondo) → **imperfeito**.",
-        espanol: "«Ayer el día **estaba** buenísimo», igual que en español." }
+        espanol: "«Ayer el día **estaba** buenísimo», igual que en español." },
+      { tipo: "completar", frase: "Eu nunca ___ no Rio de Janeiro.", resp: ["estive"], pista: "estar",
+        explica: "«nunca **he estado** / nunca **estuve**» → en portugués, perfeito: eu → **estive**.", espanol: "«Nunca **he estado** en Río de Janeiro.»" },
+      { tipo: "completar", frase: "Você já ___ ao Brasil?", resp: ["foi"], pista: "ir",
+        explica: "«¿ya **fuiste** / **has ido**?» → perfeito de *ir*: você → **foi**.", espanol: "«¿Ya **fuiste** a Brasil?»" },
+      { tipo: "completar", frase: "Enquanto eu ___, ele cozinhava o jantar.", resp: ["lia"], pista: "ler",
+        explica: "*enquanto* + dos cosas a la vez → imperfeito: *ler*, eu → **lia**.", espanol: "«Mientras yo **leía**, él cocinaba la cena.»" },
+      { tipo: "completar", frase: "João ___ ser mais alegre. Agora está sério.", resp: ["costumava"], pista: "costumar",
+        explica: "«**solía** ser» → imperfeito de *costumar*: **costumava**.", espanol: "«João **solía** ser más alegre. Ahora está serio.»" },
+      { tipo: "marcar", frase: "«Todavía no he almorzado» se dice:", opciones: ["Ainda não almocei.", "Ainda não tenho almoçado.", "Ainda não almoçava."], resp: 0,
+        oir: "Ainda não almocei.", explica: "«he almorzado» → en portugués, **perfeito**: *almocei*. *Tenho almoçado* sería «vengo almorzando».",
+        espanol: "«Todavía no he almorzado.» → *Ainda não almocei.*" }
     ]
   },
 
@@ -6562,7 +6595,16 @@ const LECCIONES = [
           ["Está chovendo.", "Está lloviendo."], ["Estou sentindo dor.", "Me duele algo (siento dolor)."]] },
         ej: [["Você tem que ir ao médico. — Estou indo agora.", "Tienes que ir al médico. — Ya voy (estoy yendo) ahora."], ["Calma, estou chegando!", "¡Calma, ya llego!"]],
         porque: "*ir* → **indo** (quita la -r: i-**ndo**). En español «yendo» casi no se usa, pero en portugués *estou indo* es de todos los días.",
-        ojo: "En **Portugal** dicen *estou a falar* (estar + a + infinitivo). En **Brasil**, siempre gerúndio: *estou falando*." }
+        ojo: "En **Portugal** dicen *estou a falar* (estar + a + infinitivo). En **Brasil**, siempre gerúndio: *estou falando*." },
+      { t: "Más gerúndio: con haver, con el futuro y «prestar atenção»",
+        facil: "En el Básico 4 el gerúndio aparece junto a otros verbos. La regla no cambia: **-ndo** se queda igual y solo se conjuga el verbo de adelante.",
+        ej: [["Os alunos estavam prestando atenção na exposição.", "Los alumnos estaban poniendo atención a la exposición."],
+             ["Há sempre alguém estudando português no Brasil.", "Siempre hay alguien estudiando portugués en Brasil."],
+             ["O que está havendo?", "¿Qué está pasando?"], ["Estarei trabalhando daqui a cinco anos?", "¿Estaré trabajando dentro de cinco años?"],
+             ["Meu irmão está brincando e minha irmã está estudando.", "Mi hermano está jugando y mi hermana está estudiando."],
+             ["Meus pais estão fora, estão jantando com amigos.", "Mis papás no están, están cenando con unos amigos."]],
+        porque: "**prestar atenção em** = poner atención a (¡con *em*!: *na exposição*). **estarei + -ndo** = «estaré + -ndo», igual que en español. **brincar** = jugar (los niños, por diversión); **jogar** = jugar un juego con reglas (fútbol, cartas).",
+        ojo: "En tu material dice *aprendendo Português*: los idiomas van con **minúscula** en portugués (*português, inglês*), igual que en español." }
     ],
     resolver: {
       p: "Los ejercicios de gerúndio se resuelven con tres preguntas:",
@@ -6631,7 +6673,14 @@ const LECCIONES = [
       { tipo: "marcar", frase: "*Fui juntando os papéis* significa:", opciones: ["Fui juntando los papeles (poco a poco).", "Junté los papeles de golpe.", "Voy a juntar los papeles."], resp: 0,
         oir: "Fui juntando os papéis.", explica: "**ir + gerúndio** = poco a poco, igual que en español.", espanol: "«Fui juntando los papeles.»" },
       { tipo: "marcar", frase: "En Brasil, «estoy hablando» se dice:", opciones: ["Estou falando.", "Estou a falar."], resp: 0, oir: "Estou falando.",
-        explica: "En Brasil: **estou falando** (gerúndio). *Estou a falar* es de Portugal.", espanol: "«Estoy hablando» → *Estou falando*." }
+        explica: "En Brasil: **estou falando** (gerúndio). *Estou a falar* es de Portugal.", espanol: "«Estoy hablando» → *Estou falando*." },
+      { tipo: "completar", frase: "Os alunos estavam prestando atenção ___ exposição.", resp: ["na"], pista: "em + a",
+        explica: "**prestar atenção em** + *a exposição* → em + a = **na**.", espanol: "«Los alumnos estaban poniendo atención **a la** exposición.»" },
+      { tipo: "completar", frase: "Daqui a cinco anos, eu ___ trabalhando no Brasil?", resp: ["estarei"], pista: "estar, futuro",
+        explica: "«**estaré** trabajando» → futuro de *estar* + gerúndio: **estarei** trabalhando.", espanol: "«Dentro de cinco años, ¿**estaré** trabajando en Brasil?»" },
+      { tipo: "marcar", frase: "«Los niños están jugando en el patio» se dice:", opciones: ["As crianças estão brincando no quintal.", "As crianças estão jugando no quintal.", "As crianças são brincando no quintal."], resp: 0,
+        oir: "As crianças estão brincando no quintal.", explica: "Los niños que juegan por diversión → **brincar**. *jogar* es para juegos con reglas (*jogar futebol*).",
+        espanol: "«Los niños están jugando en el patio.» → *As crianças estão brincando no quintal.*" }
     ]
   },
   {
@@ -7450,6 +7499,23 @@ const LECCIONES = [
           ["no ano que vem", "el próximo año"], ["em 15 dias", "en 15 días"], ["daqui a 50 anos", "dentro de 50 años"], ["em breve", "pronto"], ["mais tarde", "más tarde"]] },
         porque: "**daqui a** = dentro de (futuro) y **há** = hace (pasado): *daqui a dois dias* (dentro de dos días) · *há dois dias* (hace dos días).",
         ojo: "**na próxima terça**: *terça-feira* es femenina → **na próxima**. *O ano* es masculino → **no próximo ano** (o *no ano que vem*)." },
+      { t: "Meu futuro: preguntas y promesas",
+        facil: "De los textos «Meu futuro» salen fórmulas muy útiles para hablar de tus planes. Fíjate en la columna de la derecha:",
+        tabla: { cab: ["Português", "Español", "Qué aprender"], filas: [
+          ["Onde estarei daqui a cinco anos?", "¿Dónde estaré dentro de cinco años?", "**daqui a** = dentro de"],
+          ["Estarei trabalhando?", "¿Estaré trabajando?", "futuro de *estar* + gerúndio"],
+          ["Como andará a minha família?", "¿Cómo le irá a mi familia?", "**andar** = estar, ir (*Como anda você?* = ¿Cómo estás?)"],
+          ["O mundo terá resolvido seus problemas?", "¿El mundo habrá resuelto sus problemas?", "**terá** + participio = habrá + participio"],
+          ["Vou me especializar?", "¿Me voy a especializar?", "el *me* va entre *vou* y el verbo"],
+          ["Daqui pra frente, vou ser diferente.", "De ahora en adelante, voy a ser diferente.", "**daqui pra frente** = de ahora en adelante"],
+          ["Não vou mais responder mal.", "Ya no voy a contestar mal.", "**não... mais** = ya no"],
+          ["Não vou deixar de fazer as tarefas.", "No voy a dejar de hacer las tareas.", "**deixar de** = dejar de"],
+          ["Não faltarei às aulas de inglês.", "No faltaré a las clases de inglés.", "**faltar a** (a + as = **às**)"]] },
+        ej: [["Daqui a cinco anos, estarei morando no Brasil.", "Dentro de cinco años, estaré viviendo en Brasil."],
+             ["Quando você voltar, eu já terei terminado o curso.", "Cuando vuelvas, ya habré terminado el curso."],
+             ["Não moro mais em Lima.", "Ya no vivo en Lima."], ["Daqui pra frente, vou estudar mais.", "De ahora en adelante, voy a estudiar más."]],
+        porque: "El **futuro composto** (*terei feito, terá resolvido*) es el «habré hecho» del español: algo que **ya estará terminado** en el futuro. Se forma con *ter* en futuro + participio: *terei terminado* = habré terminado.",
+        ojo: "«Ya no» es ***não... mais***, con *mais* al final: *Não moro mais aqui* = Ya no vivo aquí. *Já não* también existe, pero al hablar, en Brasil se dice mucho más *não... mais*." },
       { t: "Como será o futuro?", extra: true,
         facil: "Frases como las de tu actividad «Corrida Tecnológica», para imaginar el futuro:",
         ej: [["Acredito que não existirá mais dinheiro de papel.", "Creo que ya no existirá el dinero de papel."], ["Haverá carros sem motorista.", "Habrá autos sin chofer."],
@@ -7519,7 +7585,17 @@ const LECCIONES = [
       { tipo: "marcar", frase: "Vocês ___ a resposta amanhã. (saber)", opciones: ["saberão", "sabrão", "souberam"], resp: 0, oir: "Vocês saberão a resposta amanhã.",
         explica: "*saber* es regular en futuro: **saberão**. *Souberam* es pasado.", espanol: "«Ustedes **sabrán** la respuesta mañana.»" },
       { tipo: "marcar", frase: "¿Cuántos verbos son irregulares en futuro?", opciones: ["tres: fazer, trazer y dizer", "muchos, como en español", "ninguno"], resp: 0, oir: "farei, trarei, direi",
-        explica: "Solo **fazer, trazer, dizer** (farei, trarei, direi). Todos los demás: verbo entero + terminación.", espanol: "*farei, trarei, direi* = «haré, traeré, diré»" }
+        explica: "Solo **fazer, trazer, dizer** (farei, trarei, direi). Todos los demás: verbo entero + terminación.", espanol: "*farei, trarei, direi* = «haré, traeré, diré»" },
+      { tipo: "completar", frase: "Quando você voltar, eu já ___ terminado o curso.", resp: ["terei"], pista: "ter, futuro",
+        explica: "«**habré** terminado» → futuro composto: *ter* en futuro + participio → **terei** terminado.", espanol: "«Cuando vuelvas, ya **habré** terminado el curso.»" },
+      { tipo: "completar", frase: "Não moro ___ em Lima: agora moro em Cusco.", resp: ["mais"], pista: "ya no",
+        explica: "«ya no» = **não... mais**, con *mais* después del verbo.", espanol: "«**Ya no** vivo en Lima: ahora vivo en Cusco.»" },
+      { tipo: "completar", frase: "Daqui a cinco anos, ___ estarei?", resp: ["onde"], pista: "dónde",
+        explica: "«¿**dónde** estaré?» → *onde* + futuro de *estar*: **onde** estarei.", espanol: "«Dentro de cinco años, ¿**dónde** estaré?»" },
+      { tipo: "marcar", frase: "*Daqui pra frente* significa:", opciones: ["de ahora en adelante", "desde aquí hacia el frente (un lugar)", "hace poco"], resp: 0,
+        oir: "Daqui pra frente, vou estudar mais.", explica: "**daqui pra frente** = de ahora en adelante (hablando del tiempo).", espanol: "«De ahora en adelante, voy a estudiar más.»" },
+      { tipo: "marcar", frase: "*Como anda a sua família?* significa:", opciones: ["¿Cómo está tu familia?", "¿Por dónde camina tu familia?", "¿Cómo se mueve tu familia?"], resp: 0,
+        oir: "Como anda a sua família?", explica: "**andar** también es «estar, ir»: *Como anda você?* = ¿Cómo estás?", espanol: "«¿Cómo está tu familia?» → *Como anda a sua família?*" }
     ]
   },
   {
@@ -7651,6 +7727,303 @@ const LECCIONES = [
         explica: "**Vamos lá!** = ¡vamos!, ¡ánimo!", espanol: "«¡Vamos, tú puedes!» → *Vamos lá, você consegue!*" },
       { tipo: "marcar", frase: "«poner la mesa» se dice:", opciones: ["pôr a mesa", "fazer a mesa", "botar o jantar"], resp: 0, oir: "pôr a mesa",
         explica: "poner la mesa = **pôr a mesa** (o *arrumar a mesa*).", espanol: "«poner la mesa» → *pôr a mesa*" }
+    ]
+  },
+
+  // ---------------------------- Básico 4 · Día 2 ----------------------------
+  {
+    id: "haver", grupo: "curso", icono: "👥", titulo: "Verbo haver: há, havia, houve, haverá (y tem al hablar)",
+    intro: "Haver es el «haber» del español y casi siempre lo vas a ver como há = hay. Tiene dos usos: decir que algo existe (há cinco pessoas = hay cinco personas) y contar el tiempo (há dois anos = hace dos años). Al hablar, los brasileños lo cambian mucho por tem.",
+    apuntes: [
+      { t: "Há = hay",
+        facil: "Cuando en español dices **hay**, en portugués escribes **há** (con tilde). Sirve igual para **una** cosa que para **muchas**: *há uma pessoa* · *há cinco pessoas*.",
+        ej: [["Há uma pessoa nesta sala.", "Hay una persona en esta sala."], ["Há cinco pessoas no bar.", "Hay cinco personas en el bar."],
+             ["Há cinquenta mil pessoas no show.", "Hay cincuenta mil personas en el concierto."], ["Há um documento na gaveta do diretor.", "Hay un documento en el cajón del director."],
+             ["Há sempre atividades no Rio de Janeiro.", "Siempre hay actividades en Río de Janeiro."],
+             ["Há sempre alguém estudando português no Brasil.", "Siempre hay alguien estudiando portugués en Brasil."]],
+        porque: "Piensa en español: «hay» viene de *haber*, y **há** viene de *haver*. Es el mismo verbo: *haber* → **haver**, *hay* → **há**, *había* → **havia**, *hubo* → **houve**.",
+        ojo: "**há** lleva tilde. Sin tilde, **a** es otra palabra: *Há uma festa* (hay una fiesta) · *Vou a uma festa* (voy a una fiesta)." },
+      { t: "Siempre en singular: há, havia, houve, haverá",
+        facil: "Cuando *haver* significa «existir», **no tiene sujeto**. Por eso **no cambia** aunque haya mil cosas: siempre va en singular. Así se ve en cada tiempo:",
+        tabla: { cab: ["Tempo", "Português", "Español"], filas: [
+          ["presente", "**Há** problemas aqui.", "**Hay** problemas aquí."], ["imperfeito", "**Havia** problemas aqui.", "**Había** problemas aquí."],
+          ["perfeito", "**Houve** problemas aqui.", "**Hubo** problemas aquí."], ["futuro", "**Haverá** problemas aqui.", "**Habrá** problemas aquí."],
+          ["futuro do pretérito", "**Haveria** problemas aqui.", "**Habría** problemas aquí."], ["presente do subjuntivo", "Que **haja** problemas aqui.", "Que **haya** problemas aquí."],
+          ["imperfeito do subjuntivo", "Se **houvesse** problemas aqui...", "Si **hubiera** problemas aquí..."], ["futuro do subjuntivo", "Quando **houver** problemas aqui...", "Cuando **haya** problemas aquí..."]] },
+        porque: "Es un verbo **impersonal**, igual que «haber» en español. En buen español se dice «**hubo** problemas» y «**había** muchas personas», no «hubieron» ni «habían». ¡Si lo dices bien en español, lo dices bien en portugués!",
+        ojo: "Están **mal** en plural: ✗ *Haviam problemas* · ✗ *Houveram problemas* · ✗ *Haverão problemas* · ✗ *Haveriam problemas* · ✗ *Se houvessem problemas*. En el Perú también se oye «hubieron» o «habían muchos», y es el mismo error." },
+      { t: "Vai haver, pode haver, tem havido: el otro verbo también en singular",
+        facil: "Cuando *haver* va con otro verbo (*ir, poder, dever, ter, estar*), ese otro verbo **también se queda en singular**: «**va a** haber muchas fiestas», no «van a haber».",
+        ej: [["Vai haver muitos eventos durante o carnaval.", "Va a haber muchos eventos durante el carnaval."], ["Pode haver um erro no documento.", "Puede haber un error en el documento."],
+             ["Deve haver uma farmácia por aqui.", "Debe haber una farmacia por aquí."], ["Tem havido muita chuva recentemente.", "Ha habido mucha lluvia últimamente."],
+             ["O que está havendo com ela?", "¿Qué le está pasando a ella?"]],
+        porque: "En español es igual: «**va a** haber», «**puede** haber», «**ha** habido». El verbo que acompaña no va en plural porque *haver* no tiene sujeto.",
+        ojo: "Tu ejercicio 2 pide ordenar *Vão – haver – eventos – carnaval...*, pero ***Vão haver muitos eventos* está mal**: lo correcto es ***Vai haver** muitos eventos durante o carnaval*. Y la tabla de tu clase conjuga *eu vou haver, nós vamos haver*: con el sentido de «existir» solo se usa **vai haver**." },
+      { t: "Tem en lugar de há (al hablar)",
+        facil: "En la conversación, los brasileños casi siempre dicen **tem** en vez de **há**: *Tem sete alunos na foto!* Es nuestro «hay», pero con el verbo *ter*. En un texto formal (un examen, un e-mail al jefe) usa **há**.",
+        tabla: { cab: ["Escrito o formal", "Hablado"], pron: [0, 1], filas: [
+          ["Há uma pessoa nesta sala.", "Tem uma pessoa nesta sala."], ["Há cinco pessoas no bar.", "Tem cinco pessoas no bar."],
+          ["Havia muita gente na festa.", "Tinha muita gente na festa."], ["Houve um show ontem.", "Teve um show ontem."], ["Haverá aula amanhã?", "Vai ter aula amanhã?"]] },
+        porque: "**tem** = hay · **tinha** = había · **teve** = hubo · **vai ter** = va a haber. Todos en **singular**, igual que *há*.",
+        ojo: "No pongas el plural de *ter*: ***Tem** cinco pessoas* (no *têm*). Y guarda *tem* para la conversación: en un documento formal queda muy informal." },
+      { t: "Haver y existir: parecidos, pero no iguales",
+        facil: "*existir* significa lo mismo que *haver*, pero **sí cambia** en plural, porque lo que existe es su **sujeto**: *existe uma onça* · *existem duas onças*.",
+        tabla: { cab: ["", "Singular", "Plural"], filas: [
+          ["haver", "Há uma onça no zoo.", "Há duas onças no zoo."], ["haver (pasado)", "Havia / Houve uma onça no zoo.", "Havia / Houve duas onças no zoo."],
+          ["existir", "Existe uma onça no zoo.", "Existem duas onças no zoo."], ["existir (pasado)", "Existia / Existiu uma onça no zoo.", "Existiam / Existiram duas onças no zoo."]] },
+        ej: [["Existem vários problemas aqui.", "Existen varios problemas aquí."], ["Existirá um problema se você não pagar.", "Existirá un problema si no pagas."]],
+        porque: "En español es igual: «**hay** dos jaguares» (siempre singular), pero «**existen** dos jaguares» (plural). *haver* nunca cambia; *existir* concuerda con lo que existe.",
+        ojo: "**a onça** = el jaguar, nuestro **otorongo**. Y *zoo* es *zoológico*." },
+      { t: "Há = hace (el tiempo que pasó)",
+        facil: "El segundo uso: **há + tiempo** = **hace** + tiempo. *Há dois anos* = hace dos años. También sirve para algo que **todavía sigue**: *Moro aqui há cinco anos* = llevo cinco años viviendo aquí.",
+        ej: [["Eu a conheci há dois meses.", "La conocí hace dos meses."], ["Moro em Lima há cinco anos.", "Vivo en Lima desde hace cinco años."],
+             ["Há quanto tempo você estuda português?", "¿Desde hace cuánto estudias portugués?"], ["Vou viajar daqui a dois dias.", "Voy a viajar dentro de dos días."]],
+        porque: "**há** mira hacia atrás (pasado) y **daqui a** mira hacia adelante (futuro). Y **a**, sin tilde, es para distancias: *fica a dois quilômetros* (queda a dos kilómetros).",
+        ojo: "No digas *há dois anos **atrás***: *há* ya significa «hace», así que *atrás* sobra. Di *há dois anos* o *dois anos atrás*." },
+      { t: "La tabla completa de HAVER (para reconocerla)", extra: true,
+        facil: "Tu clase trae la conjugación completa. Con persona (*eu hei, nós havemos, eles hão*) casi no se usa al hablar: la verás en libros y en frases hechas. Lo importante: cuando *haver* es **auxiliar** (como en «habían salido»), **sí** cambia con la persona.",
+        tabla: { cab: ["Pessoa", "Presente", "Perfeito", "Imperfeito", "Futuro"], filas: [
+          ["eu", "hei", "houve", "havia", "haverei"], ["ele", "há", "houve", "havia", "haverá"], ["nós", "havemos", "houvemos", "havíamos", "haveremos"],
+          ["eles", "hão", "houveram", "haviam", "haverão"]] },
+        ej: [["Eles já haviam saído quando eu cheguei.", "Ellos ya habían salido cuando llegué."], ["Eu hei de vencer!", "¡He de vencer! (¡Voy a ganar!)"]],
+        porque: "*Eles **haviam** saído* está bien porque aquí *haver* es **auxiliar** (habían salido), no «existir». Al hablar, los brasileños prefieren *ter*: *Eles **tinham** saído*.",
+        ojo: "Resumen: «existir» → siempre singular (*havia problemas*) · auxiliar → cambia con la persona (*eles haviam saído*)." },
+      { t: "Frases con haver que vas a oír", extra: true,
+        facil: "Algunas frases con *haver* son de todos los días:",
+        ej: [["Não há de quê!", "¡No hay de qué! (de nada)"], ["O que houve?", "¿Qué pasó?"], ["Haja paciência!", "¡Qué paciencia hay que tener!"],
+             ["Talvez haja uma solução nova.", "Quizás haya una solución nueva."], ["Quando houver outra chance, me avise.", "Cuando haya otra oportunidad, avísame."],
+             ["Haveria problema em cancelar a reunião?", "¿Habría problema en cancelar la reunión?"], ["Infelizmente, não havia ninguém em casa.", "Lamentablemente, no había nadie en casa."]],
+        porque: "**haja** (haya) y **houver** (haya, hablando del futuro) son formas del **subjuntivo**. Todavía no tienes que conjugarlas: basta con reconocerlas." }
+    ],
+    resolver: {
+      p: "Los ejercicios de *haver* se resuelven con tres preguntas:",
+      pasos: ["**Paso 1: ¿en español dirías «hay / había / hubo / habrá»?** Entonces va *haver* en **singular**: **há · havia · houve · haverá**. ¡Nunca en plural!",
+              "**Paso 2: ¿va con otro verbo?** (*vai, pode, deve, tem*) → ese verbo también en singular: **vai haver**, **pode haver**, **tem havido**.",
+              "**Paso 3: ¿es *existir* o una conversación?** *existir* sí cambia: **existe / existem**. Hablando con amigos, cambia *há* por **tem** (*tinha, teve*), también en singular."],
+      resueltos: [
+        { f: "Ontem ___ um acidente na avenida. (haver)", r: "houve", x: "Paso 1: «ayer **hubo** un accidente» → perfeito de *haver*: **houve**.", es: "«Ayer **hubo** un accidente en la avenida.»" },
+        { f: "Antigamente ___ mais árvores nesta rua. (haver)", r: "havia",
+          x: "Paso 1: «antes **había** más árboles» → imperfeito, en **singular** aunque sean muchos árboles: **havia** (no *haviam*).", es: "«Antes **había** más árboles en esta calle.»" },
+        { f: "___ muitos eventos durante o carnaval. (ir + haver)", r: "Vai haver",
+          x: "Paso 2: *ir* acompaña a *haver* → también en singular: **Vai haver** (no *vão haver*).", es: "«**Va a haber** muchos eventos durante el carnaval.»" },
+        { f: "___ duas onças no zoológico. (existir)", r: "Existem", x: "Paso 3: *existir* sí concuerda: *duas onças* → **Existem**.", es: "«**Existen** dos jaguares en el zoológico.»" },
+        { f: "Moro em Arequipa ___ dez anos.", r: "há", x: "Tiempo que pasó y sigue → **há** (hace), con tilde.", es: "«Vivo en Arequipa **desde hace** diez años.»" }],
+      consejos: ["**El truco final:** si en español dirías «hay / había / hubo / habrá», pon *haver* en singular. Si dirías «existen», pon *existem*.",
+                 "**Resumen:** há = hay · havia = había · houve = hubo · haverá = habrá · vai haver = va a haber · tem = hay (hablado) · há dois anos = hace dos años."]
+    },
+    items: [
+      { pt: "há", es: "hay" }, { pt: "havia", es: "había" }, { pt: "houve", es: "hubo" }, { pt: "haverá", es: "habrá" }, { pt: "haveria", es: "habría" },
+      { pt: "vai haver", es: "va a haber" }, { pt: "pode haver", es: "puede haber" }, { pt: "tem havido", es: "ha habido" },
+      { pt: "O que está havendo?", es: "¿Qué está pasando?" }, { pt: "O que houve?", es: "¿Qué pasó?" }, { pt: "Não há de quê!", es: "¡No hay de qué!" },
+      { pt: "Há quanto tempo?", es: "¿Desde hace cuánto?" }, { pt: "há dois anos", es: "hace dos años" }, { pt: "daqui a dois dias", es: "dentro de dos días" },
+      { pt: "existir", es: "existir" }, { pt: "existem", es: "existen" }, { pt: "a onça", es: "el jaguar (otorongo)" }, { pt: "a gaveta", es: "el cajón" },
+      { pt: "a barata", es: "la cucaracha" }, { pt: "a passeata", es: "la marcha (de protesta)" }, { pt: "o rolê", es: "la salida, el paseo (jerga)" },
+      { pt: "os jogos de tabuleiro", es: "los juegos de mesa" }, { pt: "a entrevista de emprego", es: "la entrevista de trabajo" }, { pt: "assinar", es: "firmar" },
+      { pt: "infelizmente", es: "lamentablemente" }, { pt: "talvez", es: "quizás" }, { pt: "a chance", es: "la oportunidad" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "Ontem ___ um acidente na avenida.", resp: ["houve"], pista: "haver, pasado",
+        explica: "«**hubo**» → perfeito de *haver*: **houve**.", espanol: "«Ayer **hubo** un accidente en la avenida.»" },
+      { tipo: "completar", frase: "Antigamente ___ mais árvores nesta rua.", resp: ["havia"], pista: "haver",
+        explica: "«**había**» → **havia**, en singular aunque sean muchos árboles.", espanol: "«Antes **había** más árboles en esta calle.»" },
+      { tipo: "completar", frase: "Amanhã ___ uma reunião às nove.", resp: [["haverá", "vai haver"]], pista: "haver, futuro",
+        explica: "«**habrá**» → **haverá** (o, al hablar, *vai haver*).", espanol: "«Mañana **habrá** una reunión a las nueve.»" },
+      { tipo: "completar", frase: "___ cinco pessoas esperando a entrevista de emprego.", resp: [["Há", "Tem"]], pista: "haver, presente",
+        explica: "«**Hay** cinco personas» → **Há**, en singular aunque sean cinco (al hablar, *Tem*).", espanol: "«**Hay** cinco personas esperando la entrevista de trabajo.»" },
+      { tipo: "completar", frase: "___ duas onças no zoológico.", resp: ["Existem"], pista: "existir",
+        explica: "*existir* sí concuerda con lo que existe: *duas onças* → **Existem**.", espanol: "«**Existen** dos jaguares en el zoológico.»" },
+      { tipo: "completar", frase: "Moro em Arequipa ___ dez anos.", resp: ["há"], pista: "hace",
+        explica: "«desde hace diez años» → **há** dez anos, con tilde.", espanol: "«Vivo en Arequipa **desde hace** diez años.»" },
+      { tipo: "completar", frase: "Vai ___ muitos eventos durante o carnaval.", resp: ["haver"], pista: "haver",
+        explica: "Después de *vai* va el verbo entero: **haver**. Y *vai* en singular, no *vão*.", espanol: "«Va a **haber** muchos eventos durante el carnaval.»" },
+      { tipo: "completar", frase: "O que está ___ com ela?", resp: ["havendo"], pista: "haver, gerúndio",
+        explica: "Gerúndio: quita la **-r** y pon **-ndo** → **havendo**. *O que está havendo?* = ¿Qué está pasando?", espanol: "«¿Qué le está **pasando** a ella?»" },
+      { tipo: "completar", frase: "Infelizmente, não ___ ninguém em casa.", resp: ["havia"], pista: "haver, imperfeito",
+        explica: "«no **había** nadie» → imperfeito: **havia**.", espanol: "«Lamentablemente, no **había** nadie en casa.»" },
+      { tipo: "completar", frase: "Tem ___ muita chuva recentemente.", resp: ["havido"], pista: "haver, participio",
+        explica: "*ter* + participio de *haver*: **tem havido** (ha habido).", espanol: "«Ha **habido** mucha lluvia últimamente.»" },
+      { tipo: "completar", frase: "Eles já ___ saído quando eu cheguei.", resp: [["haviam", "tinham"]], pista: "haver, auxiliar",
+        explica: "Aquí *haver* es **auxiliar** («habían salido»), no «existir» → cambia con *eles*: **haviam** (al hablar, *tinham*).", espanol: "«Ellos ya **habían** salido cuando llegué.»" },
+      { tipo: "completar", frase: "Quando ___ outra chance, me avise.", resp: ["houver"], pista: "haver, futuro do subjuntivo",
+        explica: "*quando* + algo del futuro → **houver** (cuando haya).", espanol: "«Cuando **haya** otra oportunidad, avísame.»" },
+      { tipo: "marcar", frase: "«Hubo muchos problemas» se dice:", opciones: ["Houve muitos problemas.", "Houveram muitos problemas.", "Haviam muitos problemas."], resp: 0,
+        oir: "Houve muitos problemas.", explica: "«hubo» = **houve**, siempre en singular.", espanol: "«Hubo muchos problemas.» → *Houve muitos problemas.*" },
+      { tipo: "marcar", frase: "«Va a haber una fiesta» se dice:", opciones: ["Vai haver uma festa.", "Vão haver uma festa.", "Vai a haver uma festa."], resp: 0,
+        oir: "Vai haver uma festa.", explica: "**vai haver**: en singular y sin *a*.", espanol: "«Va a haber una fiesta.» → *Vai haver uma festa.*" },
+      { tipo: "marcar", frase: "*Vão haver muitos eventos* es:", opciones: ["incorrecto: se dice *Vai haver*", "correcto", "incorrecto: se dice *Vão haverem*"], resp: 0,
+        oir: "Vai haver muitos eventos.", explica: "Con *haver* = existir, el verbo que acompaña también va en **singular**: **Vai haver** muitos eventos.", espanol: "«Va a haber muchos eventos» → *Vai haver muitos eventos.*" },
+      { tipo: "marcar", frase: "Con amigos, *Há sete alunos na foto* se dice:", opciones: ["Tem sete alunos na foto!", "Têm sete alunos na foto!", "Existe sete alunos na foto!"], resp: 0,
+        oir: "Tem sete alunos na foto!", explica: "Al hablar, «hay» = **tem**, en singular (no *têm*).", espanol: "«¡Hay siete alumnos en la foto!» → *Tem sete alunos na foto!*" },
+      { tipo: "marcar", frase: "*há dois anos* significa:", opciones: ["hace dos años", "hay dos años", "dentro de dos años"], resp: 0, oir: "há dois anos",
+        explica: "**há** + tiempo = **hace** + tiempo. «Dentro de dos años» es *daqui a dois anos*.", espanol: "«hace dos años» → *há dois anos*" },
+      { tipo: "marcar", frase: "¿Cuál está bien?", opciones: ["Existem dois problemas aqui.", "Existe dois problemas aqui.", "Hão dois problemas aqui."], resp: 0,
+        oir: "Existem dois problemas aqui.", explica: "*existir* concuerda: *dois problemas* → **existem**. (Con *haver* sería *Há dois problemas*.)", espanol: "«Existen dos problemas aquí.»" },
+      { tipo: "marcar", frase: "*a onça* es:", opciones: ["el jaguar (otorongo)", "la onza", "el número once"], resp: 0, oir: "a onça",
+        explica: "**onça** = jaguar. *Once* (11) es *onze*.", espanol: "«el jaguar» → *a onça*" },
+      { tipo: "marcar", frase: "*Não há de quê!* se responde cuando alguien dice:", opciones: ["Obrigado!", "Bom dia!", "Tchau!"], resp: 0, oir: "Não há de quê!",
+        explica: "**Não há de quê** = no hay de qué, de nada → se responde a *Obrigado!*", espanol: "«¡No hay de qué!» → *Não há de quê!*" },
+      { tipo: "marcar", frase: "*O que houve?* significa:", opciones: ["¿Qué pasó?", "¿Qué hay de comer?", "¿Qué habrá?"], resp: 0, oir: "O que houve?",
+        explica: "**houve** = hubo → *O que houve?* = ¿qué hubo?, ¿qué pasó?", espanol: "«¿Qué pasó?» → *O que houve?*" }
+    ]
+  },
+
+  {
+    id: "acentuacao", grupo: "curso", icono: "✒️", titulo: "Acentuação: ¿cuándo lleva tilde? (y palabras con otra sílaba fuerte)",
+    intro: "En portugués, como en español, la tilde depende de dónde está la sílaba fuerte y de cómo termina la palabra. Muchas reglas se parecen, pero otras confunden: Peru va sin tilde e história con tilde. Además, hay palabras casi iguales que se pronuncian con la fuerza en otra sílaba: los heterotônicos.",
+    apuntes: [
+      { t: "Oxítona, paroxítona, proparoxítona",
+        facil: "Primero encuentra la **sílaba fuerte**: di la palabra como si llamaras a alguien de lejos. Según dónde está, la palabra tiene un nombre. Son los mismos del colegio, con otro nombre:",
+        tabla: { cab: ["Português", "En el colegio", "Ejemplos"], filas: [
+          ["**oxítona**: fuerte la última", "aguda", "ca-**fé**, Pe-**ru**, jan-**tar**"], ["**paroxítona**: fuerte la penúltima", "grave o llana", "**ca**-sa, **fá**-cil, **jo**-vem"],
+          ["**proparoxítona**: fuerte la antepenúltima", "esdrújula", "**mé**-di-co, **ô**-ni-bus, **lâm**-pa-da"]] },
+        porque: "La mayoría de palabras del portugués (y del español) son **paroxítonas**: *casa, livro, amigo*. Por eso casi nunca llevan tilde.",
+        ojo: "Qué tilde poner (´ o ^) lo viste en el **alfabeto**: ´ = vocal abierta (*café*) y ^ = vocal cerrada (*você*). Aquí vemos **cuándo** se escribe." },
+      { t: "Proparoxítonas: todas llevan tilde",
+        facil: "Igual que las esdrújulas del español: **todas** llevan tilde. ¡La regla más fácil!",
+        tabla: { cab: ["Português", "Español"], filas: [
+          ["pe-**núl**-ti-mo", "penúltimo"], ["pla-**tô**-ni-co", "platónico"], ["so-**nâm**-bu-lo", "sonámbulo"], ["**cô**-mi-co", "cómico"],
+          ["**mé**-di-co", "médico"], ["**ô**-ni-bus", "ómnibus, bus"], ["**lâm**-pa-da", "foco, bombilla"], ["**mú**-si-ca", "música"]] },
+        porque: "La única duda es **qué tilde**: antes de **m** o **n**, en Brasil la vocal fuerte suena **cerrada** → **^**: *cômico, ônibus, sonâmbulo, fenômeno*. En español siempre es ´ (*cómico*).",
+        ojo: "En Portugal escriben *cómico, fenómeno* (con ´). En Brasil: **cômico, fenômeno**." },
+      { t: "Oxítonas: tilde en -a, -e, -o y -em",
+        facil: "Las oxítonas llevan tilde si terminan en **-a, -e, -o** (con o sin *s*) o en **-em, -ens**. ¡Pero **no** si terminan en -i o en -u! Aquí el portugués y el español son distintos:",
+        tabla: { cab: ["Llevan tilde", "No llevan tilde"], filas: [
+          ["xa-**rá**, so-**fá**, ma-ra-cu-**já**", "a-**qui**, ca-**qui**, a-ba-ca-**xi**"], ["pi-co-**lé**, ca-**fé**, vo-**cê**", "Pe-**ru**, ta-**tu**, u-ru-**bu**"],
+          ["me-**trô**, a-**vó**, a-**vô**", "jan-**tar**, a-**zul**, fe-**liz**"], ["pa-ra-**béns**, nin-**guém**, tam-**bém**", "Bra-**sil**, a-**mor**, ra-**paz**"]] },
+        porque: "Piensa en español: *Perú, aquí, menú* llevan tilde. En portugués, las oxítonas en **-i** y **-u** **no**: ***Peru, aqui, menu***. La fuerza sigue en la última; solo que no se escribe.",
+        ojo: "¡Cuidado al escribir tu país! En portugués es ***Peru***, sin tilde, y *peruano*. Y **o peru** con minúscula es el pavo 🦃." },
+      { t: "Paroxítonas: la regla al revés",
+        facil: "Las paroxítonas **no** llevan tilde si terminan en **-a, -e, -o** (con o sin *s*), **-em, -ens** o **-am**: *casa, alfinete, bonito, jovem, compraram*. Con **cualquier otro final**, sí llevan tilde:",
+        tabla: { cab: ["Termina en", "Português", "Español"], filas: [
+          ["-l, -r, -x, -n, -ps", "fácil, açúcar, tórax, hífen, bíceps", "fácil, azúcar, tórax, guion, bíceps"],
+          ["-i, -is", "táxi, júri, lápis, grátis", "taxi, jurado, lápiz, gratis"], ["-us", "vírus, bônus, Vênus", "virus, bono, Venus"],
+          ["-um, -uns", "álbum, álbuns", "álbum, álbumes"], ["-ã, -ão", "órfã, órgão, bênção", "huérfana, órgano, bendición"],
+          ["-ei, -eis", "jóquei, fáceis, difíceis", "yóquey, fáciles, difíciles"]] },
+        porque: "Se parece al español (*fácil, azúcar* llevan tilde en los dos), pero mira: ***vírus, táxi, grátis*** llevan tilde en portugués y en español no (*virus, taxi, gratis*). La regla: paroxítona en **-i, -is, -us** → tilde.",
+        ojo: "**jovem** va sin tilde, pero **hífen** la lleva (termina en *-n*, no en *-em*). Y su plural, **hifens**, va sin tilde (termina en *-ens*)." },
+      { t: "-ia, -io, -ua: en portugués SÍ llevan tilde",
+        facil: "Esta es la diferencia más grande con el español. Las palabras que terminan en **-ia, -ie, -io, -ua, -uo, -ea, -eo** con la fuerza **antes** llevan tilde en portugués: ***his-tó-ria, á-gua, sé-rie***. En español no: *historia, agua, serie*.",
+        tabla: { cab: ["Português", "Español"], filas: [
+          ["his-**tó**-ria", "historia"], ["**á**-gua", "agua"], ["**sé**-rie", "serie"], ["**rá**-dio", "radio"], ["co-**mé**-dia", "comedia"],
+          ["**lín**-gua", "lengua"], ["**ó**-leo", "óleo"], ["**má**-goa", "pena, resentimiento"], ["**tê**-nue", "tenue"], ["I-**tá**-lia", "Italia"]] },
+        porque: "El portugués cuenta estas palabras como **paroxítonas terminadas en diptongo** (*his-tó-**ria***), y esas siempre llevan tilde.",
+        ojo: "Si la fuerza cae en la **i** y la *a* suena aparte, no hay tilde: *a-ca-de-**mi**-a, a-ler-**gi**-a, fi-lo-so-**fi**-a*. Compara: *far-**má**-cia* (con tilde) y *a-ler-**gi**-a* (sin tilde)." },
+      { t: "Monosílabos: chá, pé, só, mês, nós",
+        facil: "Las palabras de **una sola sílaba** que suenan fuertes llevan tilde si terminan en **-a, -e, -o** (con o sin *s*):",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["chá, lá, já, pá", "té, allá, ya, pala"], ["pé, fé, mês, três", "pie, fe, mes, tres"], ["só, pó, nós, pôs", "solo, polvo, nosotros, puso"]] },
+        porque: "Compara con el español: *mes, tres, pie* van sin tilde; en portugués ***mês, três, pé*** la llevan. Y al revés: *tú* lleva tilde en español, pero en portugués ***tu*** no (termina en *-u*).",
+        ojo: "***nós*** (nosotros) lleva tilde; **nos**, sin tilde, es el pronombre: *Ele **nos** ajuda* (él nos ayuda)." },
+      { t: "Hiatos: í y ú que suenan solas",
+        facil: "Cuando la **i** o la **u** suenan fuertes y **solas** (separadas de la vocal de al lado), llevan tilde: *sa-**ú**-de, pa-**ís**, ba-**ú***. Como en español: *país, baúl*.",
+        tabla: { cab: ["Con tilde", "Sin tilde (y por qué)"], filas: [
+          ["sa-**ú**-de, ba-**ú**, e-go-**ís**-ta", "ra-**i**-nha, mo-**i**-nho (antes de **nh**)"],
+          ["pa-**ís**, sa-**í**-da, he-ro-**í**-na", "ca-**ir**, ju-**iz**, Ra-**ul** (van con otra letra que no es *s*)"]] },
+        porque: "**país** (con tilde) = país · **pais** (sin tilde) = padres (papá y mamá). ¡La tilde lo cambia todo!",
+        ojo: "*saí* (salí) lleva tilde; *sai* (sale) no. *caí* (caí) sí; *cair* (caer) no, porque ahí la *i* va con la *r*." },
+      { t: "Éi, éu, ói: diptongos abiertos",
+        facil: "Los diptongos **éi, éu, ói** (que suenan abiertos) llevan tilde solo al **final** de la palabra:",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["papéis, anéis, hotéis", "papeles, anillos, hoteles"], ["lençóis, espanhóis, faróis", "sábanas, españoles, faros"], ["herói, dói", "héroe, duele"],
+          ["chapéu, céu, réu", "sombrero, cielo, acusado"]] },
+        porque: "Sirve para los plurales en **-el** y **-ol**: *papel → pap**éis***, *anel → an**éis***, *lençol → lenç**óis***, *espanhol → espanh**óis***.",
+        ojo: "Desde la reforma de **2009**, en el **medio** de la palabra ya no llevan tilde: ***ideia, assembleia, heroico, jiboia***. Si ves *idéia* o *heróico*, es un libro anterior a 2009." },
+      { t: "Tildes que cambian el significado",
+        facil: "Algunas palabras son iguales y solo la tilde las separa. ¡Son muy comunes!",
+        tabla: { cab: ["Con tilde", "Sin tilde"], filas: [
+          ["**pôr** = poner", "**por** = por"], ["**pôde** = pudo", "**pode** = puede"], ["**têm** = ellos tienen", "**tem** = él tiene"],
+          ["**vêm** = ellos vienen", "**vem** = él viene"], ["**é** = es", "**e** = y"], ["**está** = está", "**esta** = esta"], ["**país** = país", "**pais** = padres"]] },
+        porque: "*têm* y *vêm* (plural) suenan casi igual que *tem* y *vem*: el **^** solo se ve al escribir. Y *avó* y *avô* se distinguen por el tipo de tilde: ´ abierta (abuela), ^ cerrada (abuelo).",
+        ojo: "**à**, con acento grave, es **a + a**: *Vou **à** praia* (voy a la playa). Es la **crase**, que viste en contrações." },
+      { t: "Heterotônicos: la fuerza en otra sílaba",
+        facil: "Son palabras que se escriben **casi igual** en portugués y en español, pero la sílaba fuerte **cambia de lugar**. Si las dices como en español, se nota el acento. Las **MAYÚSCULAS** marcan la sílaba fuerte:",
+        tabla: { cab: ["Português", "Español"], filas: [
+          ["a-ca-de-MI-a", "a-ca-DE-mia"], ["a-ler-GI-a", "a-LER-gia"], ["bu-ro-cra-CI-a", "bu-ro-CRA-cia"], ["di-plo-ma-CI-a", "di-plo-MA-cia"],
+          ["e-pi-de-MI-a", "e-pi-DE-mia"], ["eu-fo-RI-a", "eu-FO-ria"], ["fo-BI-a", "FO-bia"], ["he-mor-ra-GI-a", "he-mo-RRA-gia"], ["ma-GI-a", "MA-gia"],
+          ["nos-tal-GI-a", "nos-TAL-gia"], ["or-to-pe-DI-a", "or-to-PE-dia"], ["pe-ri-fe-RI-a", "pe-ri-FE-ria"], ["pa-ra-li-SI-a", "pa-RÁ-li-sis"]] },
+        porque: "Casi todas las palabras en **-ia** que vienen del griego (*academia, alergia, magia...*) llevan la fuerza en la **i** en portugués. Por eso no llevan tilde: son paroxítonas terminadas en *-a* (*a-ler-**gi**-a*).",
+        ojo: "Pero *farmácia, polícia, família* llevan la fuerza antes, y por eso tienen tilde. Cuando hay tilde, ¡ella te dice dónde va la fuerza!" },
+      { t: "Más heterotônicos",
+        facil: "Otras palabras que cambian la sílaba fuerte. Fíjate en la tilde: cuando la hay, marca la sílaba fuerte.",
+        tabla: { cab: ["Português", "Español"], filas: [
+          ["ÁL-co-ol", "al-co-HOL"], ["al-GUÉM", "AL-guien"], ["at-mos-FE-ra", "at-MÓS-fe-ra"], ["CÉ-re-bro", "ce-RE-bro"], ["e-lo-GI-o", "e-LO-gio"],
+          ["ga-Ú-cho", "GAU-cho"], ["he-RÓI", "HÉ-ro-e"], ["Í-mã", "i-MÁN"], ["im-be-CIL", "im-BÉ-cil"], ["li-MI-te", "LÍ-mi-te"], ["MÍ-o-pe", "mi-O-pe"],
+          ["NÍ-vel", "ni-VEL"], ["o-xi-GÊ-nio", "o-XÍ-ge-no"], ["PÂN-ta-no", "pan-TA-no"], ["pa-ra-SI-ta", "pa-RÁ-si-to"], ["po-LÍ-cia", "po-li-CÍ-a"],
+          ["pro-TÓ-ti-po", "pro-to-TI-po"], ["psi-co-PA-ta", "psi-CÓ-pa-ta"], ["ru-BRI-ca", "RÚ-bri-ca"], ["sa-RAM-po", "sa-ram-PIÓN"], ["sin-TO-ma", "SÍN-to-ma"],
+          ["te-le-FO-ne", "te-LÉ-fo-no"]] },
+        porque: "Las más traicioneras son las que **no** tienen tilde en portugués: *limite* (li-**MI**-te), *rubrica* (ru-**BRI**-ca), *sintoma* (sin-**TO**-ma), *telefone* (te-le-**FO**-ne), *imbecil* (im-be-**CIL**). Sin tilde, aplica la regla: si terminan en vocal, la fuerza va en la **penúltima**; si terminan en *-l*, en la **última**.",
+        ojo: "En tu lista aparece *Gaúcha ↔ Gaucho*: una es femenina y la otra masculina. La pareja es ***gaúcho** ↔ gaucho* (o *gaúcha ↔ gaucha*). Los **gaúchos** son los de Rio Grande do Sul." }
+    ],
+    resolver: {
+      p: "Para saber si una palabra lleva tilde, tres pasos:",
+      pasos: ["**Paso 1: separa en sílabas y encuentra la fuerte.** Di la palabra como si llamaras a alguien: *his-**TÓ**-ria*, *Pe-**RU***.",
+              "**Paso 2: ¿es proparoxítona (antepenúltima)?** → **siempre** tilde (*médico, ônibus*). ¿Es **oxítona** (última)? → tilde solo en **-a, -e, -o, -em, -ens** (*café, também*); **nunca** en -i, -u, -r, -l, -z (*Peru, aqui, jantar*).",
+              "**Paso 3: ¿es paroxítona (penúltima)?** → **sin** tilde si termina en **-a, -e, -o, -em, -ens, -am** (*casa, jovem*). Con **cualquier otro final**, tilde (*fácil, vírus, táxi, história*)."],
+      resueltos: [
+        { f: "___ (ca-fe)", r: "café", x: "Paso 1: la fuerte es la **última** (ca-**FÉ**) → oxítona. Paso 2: termina en **-e** → tilde: **café**.", es: "«café»" },
+        { f: "___ (Pe-ru)", r: "Peru", x: "Paso 1: fuerte la **última** → oxítona. Paso 2: termina en **-u** → **sin tilde**: **Peru** (¡en español sí: Perú!).", es: "«Perú» → *Peru*" },
+        { f: "___ (vi-rus)", r: "vírus", x: "Paso 1: fuerte la **penúltima** (**VÍ**-rus) → paroxítona. Paso 3: termina en **-us** → tilde: **vírus**.", es: "«virus» → *vírus*" },
+        { f: "___ (his-to-ria)", r: "história", x: "Paso 1: fuerte **TÓ** → paroxítona terminada en diptongo (*-ria*). Paso 3: → tilde: **história**.", es: "«historia» → *história*" },
+        { f: "___ (jo-vem)", r: "jovem", x: "Paso 1: fuerte **JO** → paroxítona. Paso 3: termina en **-em** → **sin tilde**: **jovem**.", es: "«joven» → *jovem*" },
+        { f: "___ (o-ni-bus)", r: "ônibus", x: "Paso 1: fuerte la **antepenúltima** (**Ô**-ni-bus) → proparoxítona → **siempre** tilde; *o* cerrada antes de *n* → **^**: **ônibus**.", es: "«bus» → *ônibus*" }],
+      consejos: ["**El truco final:** si la fuerza va en la penúltima y la palabra termina en vocal, *-em* o *-am*, **no** lleva tilde. Lo que rompe esa regla, la lleva.",
+                 "**Piensa en español y desconfía:** *Perú → Peru* (sin tilde), *historia → história*, *virus → vírus*, *tú → tu*, *mes → mês*."]
+    },
+    items: [
+      { pt: "a oxítona", es: "la palabra aguda" }, { pt: "a paroxítona", es: "la palabra grave (llana)" }, { pt: "a proparoxítona", es: "la palabra esdrújula" },
+      { pt: "a sílaba tônica", es: "la sílaba fuerte" }, { pt: "o acento agudo", es: "la tilde (´)" }, { pt: "o acento circunflexo", es: "el circunflejo (^)" },
+      { pt: "o hiato", es: "el hiato" }, { pt: "o ditongo", es: "el diptongo" }, { pt: "a história", es: "la historia" }, { pt: "a água", es: "el agua" },
+      { pt: "o vírus", es: "el virus" }, { pt: "o lápis", es: "el lápiz" }, { pt: "o táxi", es: "el taxi" }, { pt: "o ônibus", es: "el bus (ómnibus)" },
+      { pt: "o país", es: "el país" }, { pt: "os pais", es: "los padres" }, { pt: "os papéis", es: "los papeles" }, { pt: "o herói", es: "el héroe" },
+      { pt: "a ideia", es: "la idea" }, { pt: "a polícia", es: "la policía" }, { pt: "o telefone", es: "el teléfono" }, { pt: "o nível", es: "el nivel" },
+      { pt: "alguém", es: "alguien" }, { pt: "o álcool", es: "el alcohol" }, { pt: "o limite", es: "el límite" }, { pt: "o sintoma", es: "el síntoma" },
+      { pt: "a alergia", es: "la alergia" }, { pt: "o cérebro", es: "el cerebro" }, { pt: "o oxigênio", es: "el oxígeno" }, { pt: "a saúde", es: "la salud" }
+    ],
+    ejercicios: [
+      { tipo: "marcar", frase: "«Perú» se escribe en portugués:", opciones: ["Peru", "Perú", "Péru"], resp: 0, oir: "Peru",
+        explica: "Oxítona terminada en **-u** → **sin tilde**: *Peru*. En español sí lleva: *Perú*.", espanol: "«Perú» → *Peru*" },
+      { tipo: "marcar", frase: "«historia» se escribe:", opciones: ["história", "historia", "histôria"], resp: 0, oir: "história",
+        explica: "Paroxítona terminada en diptongo (*-ria*) → tilde: **história**. La *o* es abierta → ´.", espanol: "«historia» → *história*" },
+      { tipo: "marcar", frase: "«virus» se escribe:", opciones: ["vírus", "virus", "virús"], resp: 0, oir: "vírus",
+        explica: "Paroxítona terminada en **-us** → tilde: **vírus**.", espanol: "«virus» → *vírus*" },
+      { tipo: "marcar", frase: "«joven» se escribe:", opciones: ["jovem", "jóvem", "jovém"], resp: 0, oir: "jovem",
+        explica: "Paroxítona terminada en **-em** → **sin tilde**: *jovem*.", espanol: "«joven» → *jovem*" },
+      { tipo: "marcar", frase: "«bus (ómnibus)» se escribe:", opciones: ["ônibus", "onibus", "ónibus"], resp: 0, oir: "ônibus",
+        explica: "Proparoxítona → **siempre** tilde; *o* cerrada antes de *n* → **^**: *ônibus*.", espanol: "«bus» → *ônibus*" },
+      { tipo: "marcar", frase: "«idea» se escribe hoy:", opciones: ["ideia", "idéia", "ídeia"], resp: 0, oir: "ideia",
+        explica: "Desde 2009, el diptongo *ei* en el medio de la palabra va **sin tilde**: *ideia*. *idéia* es la ortografía antigua.", espanol: "«idea» → *ideia*" },
+      { tipo: "marcar", frase: "«papeles» se escribe:", opciones: ["papéis", "papeis", "papels"], resp: 0, oir: "papéis",
+        explica: "Plural de *papel*: **-el → -éis**, con tilde (diptongo abierto al final).", espanol: "«papeles» → *papéis*" },
+      { tipo: "marcar", frase: "«aquí» se escribe:", opciones: ["aqui", "aquí", "áqui"], resp: 0, oir: "aqui",
+        explica: "Oxítona en **-i** → **sin tilde**: *aqui*.", espanol: "«aquí» → *aqui*" },
+      { tipo: "marcar", frase: "«lápiz» se escribe:", opciones: ["lápis", "lapis", "lápiz"], resp: 0, oir: "lápis",
+        explica: "Paroxítona en **-is** → tilde: *lápis* (con *s*, no con *z*).", espanol: "«lápiz» → *lápis*" },
+      { tipo: "marcar", frase: "«reina» se escribe:", opciones: ["rainha", "raínha", "rainhá"], resp: 0, oir: "rainha",
+        explica: "La *i* suena sola, pero **antes de nh** no lleva tilde: *rainha*.", espanol: "«reina» → *rainha*" },
+      { tipo: "marcar", frase: "«tú» se escribe:", opciones: ["tu", "tú", "tû"], resp: 0, oir: "tu",
+        explica: "Monosílabo en **-u** → **sin tilde**: *tu*. En español sí: *tú*.", espanol: "«tú» → *tu*" },
+      { tipo: "marcar", frase: "«mes» se escribe:", opciones: ["mês", "mes", "més"], resp: 0, oir: "mês",
+        explica: "Monosílabo en **-es** → tilde; la *e* es cerrada → **^**: *mês*.", espanol: "«mes» → *mês*" },
+      { tipo: "marcar", frase: "*polícia* se pronuncia:", opciones: ["po-LÍ-cia", "po-li-CI-a", "PO-li-cia"], resp: 0, oir: "polícia",
+        explica: "La tilde marca la fuerte: po-**LÍ**-cia. En español es po-li-**CÍ**-a.", espanol: "«policía» → *polícia*" },
+      { tipo: "marcar", frase: "*telefone* se pronuncia:", opciones: ["te-le-FO-ne", "te-LE-fo-ne", "TE-le-fo-ne"], resp: 0, oir: "telefone",
+        explica: "Sin tilde y termina en vocal → fuerza en la **penúltima**: te-le-**FO**-ne. En español: te-**LÉ**-fo-no.", espanol: "«teléfono» → *telefone*" },
+      { tipo: "marcar", frase: "*alergia* se pronuncia:", opciones: ["a-ler-GI-a", "a-LER-gi-a", "A-ler-gi-a"], resp: 0, oir: "alergia",
+        explica: "Como casi todas las *-ia* griegas, la fuerza va en la **i**: a-ler-**GI**-a (en español, a-**LER**-gia).", espanol: "«alergia» → *alergia*" },
+      { tipo: "marcar", frase: "*país* y *pais* significan:", opciones: ["país = país · pais = padres", "lo mismo", "país = padres · pais = país"], resp: 0, oir: "país",
+        explica: "**país** (pa-ís, con tilde) = nación · **pais** (una sílaba) = papá y mamá.", espanol: "«el país» → *o país* · «los padres» → *os pais*" },
+      { tipo: "marcar", frase: "*fácil* lleva tilde porque:", opciones: ["es paroxítona terminada en -l", "es oxítona terminada en -l", "todas las palabras con *a* llevan tilde"], resp: 0,
+        oir: "fácil", explica: "**FÁ**-cil: fuerte la penúltima y termina en **-l** → tilde.", espanol: "«fácil» → *fácil*" },
+      { tipo: "completar", frase: "Eles ___ dois filhos.", resp: ["têm"], pista: "ter, ellos",
+        explica: "*eles* → **têm**, con ^. Sin el ^ (*tem*) sería «él tiene».", espanol: "«Ellos **tienen** dos hijos.»" },
+      { tipo: "completar", frase: "Ontem ele não ___ vir.", resp: ["pôde"], pista: "poder, pasado",
+        explica: "«**pudo**» = **pôde**, con ^. *pode* (sin tilde) = puede.", espanol: "«Ayer él no **pudo** venir.»" },
+      { tipo: "completar", frase: "Vou ___ o livro na mesa.", resp: ["pôr"], pista: "poner",
+        explica: "«poner» = **pôr**, con ^. *por* (sin tilde) = por.", espanol: "«Voy a **poner** el libro en la mesa.»" },
+      { tipo: "completar", frase: "Um hotel, dois ___.", resp: ["hotéis"], pista: "plural de hotel",
+        explica: "**-el → -éis**: *hotel → hotéis*, con tilde.", espanol: "«un hotel, dos **hoteles**»" },
+      { tipo: "completar", frase: "Um espanhol, dois ___.", resp: ["espanhóis"], pista: "plural de espanhol",
+        explica: "**-ol → -óis**: *espanhol → espanhóis*, con tilde.", espanol: "«un español, dos **españoles**»" }
     ]
   },
 
@@ -7917,7 +8290,10 @@ const CLASES = [
     lecciones: ["restaurante", "supermercado", "perfeito", "escritorio"] },
   { nivel: "Básico 4", dia: 1,
     temas: ["Moeda brasileira", "Futuro do Presente", "Atividade com o futuro do presente", "Desafio", "Estudo de verbos"],
-    lecciones: ["moeda", "futuro", "trazerlevar", "serestar"] }
+    lecciones: ["moeda", "futuro", "trazerlevar", "serestar"] },
+  { nivel: "Básico 4", dia: 2,
+    temas: ["Gerúndio", "Verbo haver", "Pretérito perfeito e imperfeito do indicativo", "Meu futuro", "Coisas de escritório", "Cultura", "Exame parcial"],
+    lecciones: ["gerundio", "haver", "perfimperf", "futuro", "acentuacao", "escritorio"] }
 ];
 function clasesDelCurso() {
   const curso = LECCIONES.filter(l => l.grupo === "curso");
@@ -8561,6 +8937,15 @@ const pron = texto => sinMd(texto).replace(/[A-Za-zÀ-ÿ]+/g, pronPalabra);
 // ---------- palabras de gramática (se pueden tocar en la teoría) ----------
 // f = formas que se buscan en el texto. El orden importa: las más específicas van primero.
 const GLOSARIO = [
+  { id: "oxitona", t: "Oxítona, paroxítona y proparoxítona", f: "(?:pro)?parox[ií]tonas?|ox[ií]tonas?",
+    d: "Son los nombres portugueses de lo que en el colegio llamamos palabras **agudas** (oxítona: la fuerza en la última sílaba), **graves o llanas** (paroxítona: en la penúltima) y **esdrújulas** (proparoxítona: en la antepenúltima).",
+    ej: "ca-**fé** (oxítona) · **ca**-sa (paroxítona) · **mé**-di-co (proparoxítona)" },
+  { id: "hiato", t: "Hiato", f: "hiatos?",
+    d: "Dos vocales juntas que se dicen en **sílabas distintas**: *sa-ú-de*, *pa-ís*. Lo contrario es el diptongo, donde las dos van en una sola sílaba (*pais*).",
+    ej: "pa-**ís** (hiato: dos sílabas) · **pais** (diptongo: una sílaba)" },
+  { id: "heterotonico", t: "Heterotônico", f: "heterot[oôó]nicos?",
+    d: "Palabra que se escribe casi igual en portugués y en español, pero con la **sílaba fuerte en otro lugar**.",
+    ej: "po-**LÍ**-cia (portugués) · po-li-**CÍ**-a (español)" },
   { id: "tonica", t: "Sílaba tónica (sílaba fuerte)", f: "sílabas? (?:tónicas?|fuertes?)|tónicas?|tónicos?",
     d: "Es la sílaba que **suena más fuerte** en una palabra, la que «golpeas» con la voz. Para encontrarla, di la palabra como si llamaras a alguien de lejos: *¡ca-MI-sa!* La tilde (á, é, ô...) la marca cuando hace falta.",
     ej: "ca-**MI**-sa · ca-**FÉ** · **LI**-vro" },
@@ -10371,6 +10756,10 @@ const CATEGORIAS = [
                                                          () => genVocab(["futuro"]), () => genCurso(["futuro"])] },
   { id: "trazer", t: "🎒 Trazer, levar, fazer, vir", g: [() => genTrazerLevar(), () => genTrazerLevar(), () => genTrazerLevar(), () => genBanco(BANCO_TRAZER),
                                                         () => genVocab(["trazerlevar"]), () => genCurso(["trazerlevar"])] },
+  { id: "haver", t: "👥 Haver (há, havia, houve, tem)", g: [() => genHaver(), () => genHaver(), () => genHaver(), () => genBanco(BANCO_HAVER),
+                                                          () => genVocab(["haver"]), () => genCurso(["haver"])] },
+  { id: "acentos", t: "✒️ Acentos y sílaba fuerte", g: [() => genAcento(), () => genAcento(), () => genAcento(), () => genBanco(BANCO_ACENTO),
+                                                      () => genCurso(["acentuacao"])] },
   { id: "errores", t: "🔁 Mis errores", g: [genError] }
 ];
 CATEGORIAS[0].g = CATEGORIAS.slice(1, -1).flatMap(c => c.g).concat([() => genCurso(null), genError]);
@@ -10385,7 +10774,7 @@ const CATEGORIA_DE_LECCION = {
   conjuncoes: "conectores", tudotodo: "tudotodo", modais: "modais",
   profissoes: "profissoes", perfcontar: "pasado", colores: "cores", frutas: "frutas",
   moeda: "dinheiro", futuro: "futuro", trazerlevar: "trazer", verbostu: "verbos", interrogativas: "preguntas",
-  padaria: "padaria", familia: "familia", redes: "perfil", datas: "datas"
+  padaria: "padaria", familia: "familia", redes: "perfil", datas: "datas", haver: "haver", acentuacao: "acentos"
 };
 
 // =====================================================================
@@ -10599,7 +10988,15 @@ gostas=te gusta (tu)|típico=típico|enteados=hijastros|única=única|ficaram=se
 velha=vieja, mayor|chácara=chacra, casa de campo|único=único|vovô=abuelito|melhore=mejore|casar=casarse|torço=hincho, soy hincha (torcer)|seleção=selección|
 noites=noches|curti=me gustó, le di like (curtir)|seguidores=seguidores|mineração=minería|séries=series|ação=acción|torce=hinchas, es hincha (torcer)|
 trabalhas=trabajas (tu)|assistes=ves (tu, assistir)|és=eres (tu)|jogas=juegas (tu)|consigo=puedo, consigo|tens=tienes (tu)|jogam=juegan|costumas=sueles (tu)|
-errada=equivocada, mal|inteiro=entero|parabéns=felicidades|data=fecha|especial=especial|casamento=boda, matrimonio|panetone=panetón|reúne=reúne`;
+errada=equivocada, mal|inteiro=entero|parabéns=felicidades|data=fecha|especial=especial|casamento=boda, matrimonio|panetone=panetón|reúne=reúne|
+bar=bar|eventos=eventos|haver=haber|havendo=habiendo, pasando|vários=varios|haviam=habían (auxiliar)|saído=salido|hei=he (de)|vencer=vencer, ganar|haja=haya|
+solução=solución|houver=haya (futuro)|avise=avise, avísame|ninguém=nadie|avenida=avenida|esperando=esperando|onças=jaguares|zoológico=zoológico|
+houvesse=hubiera|faria=haría|eleições=elecciones|farmácias=farmacias|poucos=pocos|existe=existe|sistema=sistema|reuniões=reuniones|existiam=existían|
+chegado=llegado|cinemas=cines|estrada=carretera|rainha=reina|fácil=fácil|espanhóis=españoles|diplomacia=diplomacia|fobia=fobia|rubrica=rúbrica, firma|
+gaúcho=gaucho (de Rio Grande do Sul)|elogio=elogio|hemorragia=hemorragia|atmosfera=atmósfera|parasita=parásito|burocracia=burocracia|epidemia=epidemia|
+periferia=periferia|imbecil=imbécil|ortopedia=ortopedia|lâmpada=foco, bombilla|euforia=euforia|pântano=pantano|nostalgia=nostalgia|protótipo=prototipo|
+cômico=cómico|magia=magia|sarampo=sarampión|série=serie|míope=miope|psicopata=psicópata|paralisia=parálisis|prestando=prestando (prestar atenção = poner atención)|
+atenção=atención|exposição=exposición|estarei=estaré|viciado=adicto|costumava=solía|alegre=alegre|sério=serio|terminado=terminado|frente=frente`;
 let DICC = null;
 function dicc() {
   if (DICC) return DICC;
@@ -11093,7 +11490,8 @@ const FALSOS = [
 ];
 function genFalso() {
   const [pt, real, trampa, ptTrampa, frase, fraseEs] = azar(FALSOS);
-  const otros = mezclar(FALSOS.filter(x => x[0] !== pt));
+  // sin la pareja (copo ↔ vaso, firma ↔ assinatura), que repetiría una opción
+  const otros = mezclar(FALSOS.filter(x => x[0] !== pt && x[0] !== ptTrampa && x[1] !== real && x[1] !== trampa));
   const parece = trampa.split(" (")[0];
   const x = `*${pt}* parece «${parece}», pero significa **${real}**.${ptTrampa ? ` «${parece}» se dice *${ptTrampa}*.` : ""}`;
   const opciones = lista => { const o = mezclar([...new Set(lista)].slice(0, 3)); return { opciones: o, resp: o.indexOf(lista[0]) }; };
@@ -14205,6 +14603,171 @@ const BANCO_DATAS = [
   { f: "*A minha formatura foi em dezembro* significa:", o: ["Mi graduación fue en diciembre.", "Mi formación fue en diciembre.", "Mi fiesta de disfraces fue en diciembre."], r: 0, x: "**formatura** = graduación.", es: "«Mi graduación fue en diciembre» → *A minha formatura foi em dezembro.*" }
 ];
 
+// ---------- Básico 4 · Día 2 ----------
+// Haver = existir: [frase, forma correcta, español, forma en español, forma de un tiempo que choca con la pista]
+const HAVER_TIEMPOS = [
+  ["Ontem ___ um acidente na avenida.", "houve", "Ayer hubo un accidente en la avenida.", "hubo", "haverá"],
+  ["Na semana passada ___ muitos problemas no escritório.", "houve", "La semana pasada hubo muchos problemas en la oficina.", "hubo", "haverá"],
+  ["No sábado passado ___ uma festa na casa do Pedro.", "houve", "El sábado pasado hubo una fiesta en la casa de Pedro.", "hubo", "haverá"],
+  ["Antigamente ___ mais árvores nesta rua.", "havia", "Antes había más árboles en esta calle.", "había", "haverá"],
+  ["Quando eu era criança, não ___ celulares.", "havia", "Cuando era niño, no había celulares.", "había", "haverá"],
+  ["Naquela época ___ poucos carros em Lima.", "havia", "En esa época había pocos autos en Lima.", "había", "haverá"],
+  ["Amanhã ___ uma reunião às nove.", "haverá", "Mañana habrá una reunión a las nueve.", "habrá", "houve"],
+  ["No ano que vem ___ eleições no Peru.", "haverá", "El próximo año habrá elecciones en el Perú.", "habrá", "houve"],
+  ["Daqui a dez anos ___ carros sem motorista.", "haverá", "Dentro de diez años habrá autos sin chofer.", "habrá", "havia"],
+  ["Agora ___ cinco pessoas na sala.", "há", "Ahora hay cinco personas en la sala.", "hay", null],
+  ["Neste momento ___ cinquenta mil pessoas no show.", "há", "En este momento hay cincuenta mil personas en el concierto.", "hay", null],
+  ["Aqui perto ___ duas farmácias.", "há", "Aquí cerca hay dos farmacias.", "hay", null]
+];
+// Haver, existir, ter y há = hace: [frase, correcta, distractores, español, explicación]
+const HAVER_USOS = [
+  ["___ duas onças no zoológico. (existir)", "Existem", ["Existe", "Existim", "Existen"], "Existen dos jaguares en el zoológico.", "*existir* sí concuerda: *duas onças* → **existem**."],
+  ["___ um problema no sistema. (existir)", "Existe", ["Existem", "Existi", "Existen"], "Existe un problema en el sistema.", "*um problema* (singular) → **existe**."],
+  ["Antes ___ muitas lojas nesta rua. (existir)", "existiam", ["existia", "existíamos", "existían"], "Antes existían muchas tiendas en esta calle.", "*existir* concuerda con *muitas lojas* → **existiam**."],
+  ["(hablando) ___ sete alunos na foto!", "Tem", ["Têm", "Estão", "Hão"], "¡Hay siete alumnos en la foto!", "Al hablar, «hay» = **tem**, en singular (no *têm*)."],
+  ["(hablando) Na festa ___ muita gente.", "tinha", ["tinham", "haviam", "tenía"], "En la fiesta había mucha gente.", "Al hablar, «había» = **tinha**, en singular."],
+  ["(hablando) Ontem ___ um show na praça.", "teve", ["tiveram", "houveram", "tuvo"], "Ayer hubo un concierto en la plaza.", "Al hablar, «hubo» = **teve**, en singular."],
+  ["___ muitos eventos durante o carnaval.", "Vai haver", ["Vão haver", "Vai a haver", "Van a haber"], "Va a haber muchos eventos durante el carnaval.",
+   "*ir* + *haver*: los dos en singular → **Vai haver** (y sin *a*)."],
+  ["Pode ___ um erro no documento.", "haver", ["haverem", "hay", "houve"], "Puede haber un error en el documento.", "Después de *pode* va el verbo entero: **haver**."],
+  ["Deve ___ uma farmácia por aqui.", "haver", ["haverem", "hay", "há"], "Debe haber una farmacia por aquí.", "Después de *deve* va el verbo entero: **haver**."],
+  ["Tem ___ muita chuva recentemente.", "havido", ["havidos", "habido", "haver"], "Ha habido mucha lluvia últimamente.", "*ter* + participio: **tem havido** (ha habido), en singular."],
+  ["O que está ___ com ela?", "havendo", ["haviendo", "habiendo", "havido"], "¿Qué le está pasando a ella?", "Gerúndio de *haver*: quita la *-r* y pon *-ndo* → **havendo**."],
+  ["Talvez ___ uma solução nova.", "haja", ["haya", "hajam", "haje"], "Quizás haya una solución nueva.", "Después de *talvez* va el subjuntivo: **haja** (haya)."],
+  ["Quando ___ outra chance, me avise.", "houver", ["haya", "houverem", "haver"], "Cuando haya otra oportunidad, avísame.", "*quando* + algo del futuro → **houver** (cuando haya)."],
+  ["Se ___ mais tempo, eu faria o curso.", "houvesse", ["hubiera", "houvessem", "haveria"], "Si hubiera más tiempo, haría el curso.", "*se* + «hubiera» = **houvesse**, en singular."],
+  ["Moro em Lima ___ dez anos.", "há", ["a", "hay", "hace"], "Vivo en Lima desde hace diez años.", "Tiempo que pasó = **há** (hace), con tilde."],
+  ["Eu a conheci ___ dois meses.", "há", ["a", "hay", "à"], "La conocí hace dos meses.", "«hace dos meses» = **há** dois meses."],
+  ["Vou viajar daqui ___ dois dias.", "a", ["há", "hace", "à"], "Voy a viajar dentro de dos días.", "Futuro: **daqui a** (dentro de), sin tilde."],
+  ["Eles já ___ saído quando eu cheguei. (haver)", "haviam", ["havia", "houveram", "habían"], "Ellos ya habían salido cuando llegué.",
+   "Aquí *haver* es **auxiliar** («habían salido») → cambia con *eles*: **haviam**."],
+  ["Não ___ de quê!", "há", ["hay", "a", "hão"], "¡No hay de qué!", "**Não há de quê** = de nada. *há* con tilde."]
+];
+// Piensa en español: [español, portugués, distractores, explicación]
+const HAVER_TRADUCIR = [
+  ["Hubo muchos problemas.", "Houve muitos problemas.", ["Houveram muitos problemas.", "Haviam muitos problemas.", "Hubo muitos problemas."], "«hubo» = **houve**, siempre en singular."],
+  ["Había muchas personas en la fiesta.", "Havia muitas pessoas na festa.", ["Haviam muitas pessoas na festa.", "Tinham muitas pessoas na festa.", "Habia muitas pessoas na festa."],
+   "«había» = **havia**, en singular (al hablar, *tinha*, también en singular)."],
+  ["Habrá dos reuniones mañana.", "Haverá duas reuniões amanhã.", ["Haverão duas reuniões amanhã.", "Habrá duas reuniões amanhã.", "Haverá dois reuniões amanhã."], "«habrá» = **haverá**, en singular."],
+  ["Va a haber una fiesta.", "Vai haver uma festa.", ["Vão haver uma festa.", "Vai a haver uma festa.", "Vai haverá uma festa."], "«va a haber» = **vai haver**: sin *a* y en singular."],
+  ["Existen dos problemas.", "Existem dois problemas.", ["Existe dois problemas.", "Existen dois problemas.", "Há existem dois problemas."], "*existir* concuerda: *dois problemas* → **existem**."],
+  ["Hay cinco personas en el bar.", "Há cinco pessoas no bar.", ["Hão cinco pessoas no bar.", "Hay cinco pessoas no bar.", "A cinco pessoas no bar."], "«hay» = **há**, con tilde y en singular."],
+  ["La conocí hace dos años.", "Eu a conheci há dois anos.", ["Eu a conheci a dois anos.", "Eu a conheci hace dois anos.", "Eu a conheci há dois anos atrás."],
+   "«hace dos años» = **há dois anos** (sin *atrás*: ya lo dice *há*)."],
+  ["¿Qué pasó?", "O que houve?", ["O que houveram?", "O que hubo?", "O que haverá?"], "«¿Qué pasó?» = **O que houve?** (o *O que aconteceu?*)."],
+  ["Ha habido mucha lluvia.", "Tem havido muita chuva.", ["Têm havido muita chuva.", "Há habido muita chuva.", "Tem havida muita chuva."], "«ha habido» = **tem havido**, en singular."],
+  ["Quizás haya otra solución.", "Talvez haja outra solução.", ["Talvez haya outra solução.", "Talvez hajam outra solução.", "Talvez haje outra solução."], "«quizás haya» = **talvez haja**."]
+];
+function genHaver() {
+  const r = Math.random();
+  if (r < 0.35) {
+    const [frase, bien, es, esForma, otroTiempo] = azar(HAVER_TIEMPOS);
+    const plural = { houve: "houveram", havia: "haviam", haverá: "haverão", há: "hão" }[bien];
+    const tiempo = { houve: "perfeito: pasó y terminó", havia: "imperfeito: cómo era antes", haverá: "futuro", há: "presente" }[bien];
+    return { clave: `havt-${frase}`, sub: "Haver = existir (siempre singular)", pregunta: frase, ...armar(bien, [plural, esForma, otroTiempo || "a"]),
+             oir: rellenar(frase, bien), escribible: true,
+             explica: `«${esForma}» → **${bien}** (${tiempo}). *haver* = existir → siempre en **singular**: nunca *${plural}*.`, espanol: `«${es}»` };
+  }
+  if (r < 0.75) {
+    const [frase, bien, malos, es, x] = azar(HAVER_USOS);
+    return { clave: `havu-${frase}`, sub: "Haver, existir y ter", pregunta: frase, ...armar(bien, malos), oir: sinParentesis(rellenar(frase, bien)).trim(),
+             escribible: !bien.includes(" "), explica: x, espanol: `«${es}»` };
+  }
+  const [es, bien, malos, x] = azar(HAVER_TRADUCIR);
+  return { clave: `havtr-${es}`, sub: "Piensa en español", pregunta: `«${es}»`, ...armar(bien, malos), oir: bien, explica: x, espanol: `«${es}» → *${bien}*` };
+}
+const BANCO_HAVER = [
+  { f: "Ontem ___ uma festa na casa do Pedro.", o: ["houve", "houveram", "hubo"], r: 0, x: "«hubo» = **houve**, en singular.", es: "«Ayer **hubo** una fiesta en la casa de Pedro.»" },
+  { f: "Antigamente ___ muitos cinemas no centro de Lima.", o: ["havia", "haviam", "había"], r: 0, x: "«había» = **havia**, en singular aunque sean muchos cines.", es: "«Antes **había** muchos cines en el centro de Lima.»" },
+  { f: "___ dois problemas no sistema. (existir)", o: ["Existem", "Existe", "Existen"], r: 0, x: "*existir* concuerda: *dois problemas* → **Existem**.", es: "«**Existen** dos problemas en el sistema.»" },
+  { f: "Amanhã ___ aula? — Não, é feriado. (hablando)", o: ["tem", "têm", "hay"], r: 0, x: "Al hablar, «hay» = **tem**, en singular.", es: "«¿Mañana **hay** clase? — No, es feriado.»" },
+  { f: "___ muitos eventos durante o carnaval.", o: ["Vai haver", "Vão haver", "Van a haber"], r: 0, x: "**Vai haver**: el verbo que acompaña a *haver* también va en singular.", es: "«**Va a haber** muchos eventos durante el carnaval.»" },
+  { f: "Moro aqui ___ três anos.", o: ["há", "a", "à"], r: 0, x: "«desde hace tres años» = **há** três anos, con tilde.", es: "«Vivo aquí **desde hace** tres años.»" },
+  { f: "*Não há de quê!* se responde cuando alguien dice:", o: ["Obrigado!", "Bom dia!", "Tchau!"], r: 0, x: "**Não há de quê** = de nada.", es: "«¡No hay de qué!» → *Não há de quê!*" },
+  { f: "*a onça* es:", o: ["el jaguar (otorongo)", "la onza", "el número once"], r: 0, x: "**onça** = jaguar · *onze* = once.", es: "«el jaguar» → *a onça*" },
+  { f: "Se ___ mais tempo, eu faria o curso. (haver)", o: ["houvesse", "houvessem", "hubiera"], r: 0, x: "«si hubiera» = **se houvesse**, en singular.", es: "«Si **hubiera** más tiempo, haría el curso.»" },
+  { f: "Tem ___ muitos acidentes nesta estrada.", o: ["havido", "havidos", "habido"], r: 0, x: "«ha habido» = **tem havido**: el participio no cambia.", es: "«**Ha habido** muchos accidentes en esta carretera.»" },
+  { f: "*O que está havendo?* significa:", o: ["¿Qué está pasando?", "¿Qué estás haciendo?", "¿Qué va a haber?"], r: 0, x: "**havendo** = gerúndio de *haver*: «¿qué está pasando?».", es: "«¿Qué está pasando?» → *O que está havendo?*" },
+  { f: "Eles ___ chegado antes de nós. (haver, auxiliar)", o: ["haviam", "havia", "houve"], r: 0, x: "Como auxiliar («habían llegado»), *haver* cambia con la persona: **haviam**.", es: "«Ellos **habían** llegado antes que nosotros.»" }
+];
+
+// Acentuação: [palabra bien escrita, mal escritas, regla, español]
+const ACENTO_PALAVRAS = [
+  ["café", ["cafe", "cafê"], "Oxítona en **-e** → tilde (e abierta → ´).", "café"], ["você", ["voce", "vocé"], "Oxítona en **-e**, e cerrada → **^**.", "tú, usted"],
+  ["Peru", ["Perú", "Péru"], "Oxítona en **-u** → **sin** tilde (¡en español sí: *Perú*!).", "Perú"], ["aqui", ["aquí", "áqui"], "Oxítona en **-i** → **sin** tilde.", "aquí"],
+  ["abacaxi", ["abacaxí", "abácaxi"], "Oxítona en **-i** → **sin** tilde.", "piña"], ["também", ["tambem", "tâmbem"], "Oxítona en **-em** → tilde.", "también"],
+  ["parabéns", ["parabens", "parábens"], "Oxítona en **-ens** → tilde.", "felicidades"], ["Brasil", ["Brásil", "Brasíl"], "Oxítona en **-l** → **sin** tilde.", "Brasil"],
+  ["português", ["portugues", "portuguès"], "Oxítona en **-es** → tilde (e cerrada → ^).", "portugués"], ["jovem", ["jóvem", "jovém"], "Paroxítona en **-em** → **sin** tilde.", "joven"],
+  ["jovens", ["jóvens", "jovéns"], "Paroxítona en **-ens** → **sin** tilde.", "jóvenes"], ["vírus", ["virus", "virús"], "Paroxítona en **-us** → tilde.", "virus"],
+  ["lápis", ["lapis", "lápiz"], "Paroxítona en **-is** → tilde.", "lápiz"], ["táxi", ["taxi", "taxí"], "Paroxítona en **-i** → tilde.", "taxi"],
+  ["grátis", ["gratis", "gratís"], "Paroxítona en **-is** → tilde.", "gratis"], ["fácil", ["facil", "facíl"], "Paroxítona en **-l** → tilde.", "fácil"],
+  ["açúcar", ["açucar", "açucár"], "Paroxítona en **-r** → tilde.", "azúcar"], ["história", ["historia", "histôria"], "Paroxítona en diptongo (**-ria**) → tilde.", "historia"],
+  ["água", ["agua", "agúa"], "Paroxítona en diptongo (**-ua**) → tilde.", "agua"], ["série", ["serie", "serié"], "Paroxítona en diptongo (**-ie**) → tilde.", "serie"],
+  ["rádio", ["radio", "radío"], "Paroxítona en diptongo (**-io**) → tilde.", "radio"],
+  ["ônibus", ["onibus", "ónibus"], "Proparoxítona → **siempre** tilde; *o* cerrada antes de *n* → **^**.", "bus (ómnibus)"],
+  ["médico", ["medíco", "mêdico"], "Proparoxítona → **siempre** tilde (e abierta → ´).", "médico"],
+  ["cômico", ["comico", "comíco"], "Proparoxítona; *o* cerrada antes de *m* → **^** (en español, ´).", "cómico"],
+  ["lâmpada", ["lampada", "lámpada"], "Proparoxítona; *a* antes de *m* → **^**.", "foco (bombilla)"], ["música", ["musica", "musíca"], "Proparoxítona → **siempre** tilde.", "música"],
+  ["saúde", ["saude", "saudé"], "Hiato: la *u* suena sola y fuerte → tilde.", "salud"], ["país", ["pais", "páis"], "Hiato: la *i* suena sola → **país**. (*pais*, sin tilde, = padres.)", "país"],
+  ["rainha", ["raínha", "rainhá"], "Antes de **nh**, la *i* del hiato **no** lleva tilde.", "reina"], ["juiz", ["juíz", "júiz"], "La *i* va con la *z* en la misma sílaba (ju-iz) → **sin** tilde.", "juez"],
+  ["papéis", ["papeis", "pápeis"], "Oxítona con **éi** abierto → tilde.", "papeles"], ["herói", ["heroi", "héroi"], "Oxítona con **ói** abierto → tilde.", "héroe"],
+  ["chapéu", ["chapeu", "chápeu"], "Oxítona con **éu** abierto → tilde.", "sombrero"], ["ideia", ["idéia", "ídeia"], "*ei* en el medio de la palabra: desde 2009, **sin** tilde (antes, *idéia*).", "idea"],
+  ["três", ["tres", "trés"], "Monosílabo en **-es** → tilde (e cerrada → ^).", "tres"], ["mês", ["mes", "més"], "Monosílabo en **-es** → tilde (e cerrada → ^).", "mes"],
+  ["pé", ["pe", "pié"], "Monosílabo en **-e** → tilde.", "pie"], ["tu", ["tú", "tû"], "Monosílabo en **-u** → **sin** tilde (en español *tú* sí).", "tú"],
+  ["nós", ["nos", "nôs"], "Monosílabo en **-os** que suena fuerte → tilde. (*nos*, sin tilde, es el pronombre «nos».)", "nosotros"]
+];
+// Heterotônicos: [portugués, sílabas, sílaba fuerte en pt, sílaba fuerte en es (contando las sílabas del pt), español, español en sílabas]
+const HETEROTONICOS = [
+  ["academia", ["a", "ca", "de", "mi", "a"], 3, 2, "academia", "a-ca-DE-mia"], ["alergia", ["a", "ler", "gi", "a"], 2, 1, "alergia", "a-LER-gia"],
+  ["burocracia", ["bu", "ro", "cra", "ci", "a"], 3, 2, "burocracia", "bu-ro-CRA-cia"], ["diplomacia", ["di", "plo", "ma", "ci", "a"], 3, 2, "diplomacia", "di-plo-MA-cia"],
+  ["epidemia", ["e", "pi", "de", "mi", "a"], 3, 2, "epidemia", "e-pi-DE-mia"], ["euforia", ["eu", "fo", "ri", "a"], 2, 1, "euforia", "eu-FO-ria"],
+  ["fobia", ["fo", "bi", "a"], 1, 0, "fobia", "FO-bia"], ["hemorragia", ["he", "mor", "ra", "gi", "a"], 3, 2, "hemorragia", "he-mo-RRA-gia"],
+  ["magia", ["ma", "gi", "a"], 1, 0, "magia", "MA-gia"], ["nostalgia", ["nos", "tal", "gi", "a"], 2, 1, "nostalgia", "nos-TAL-gia"],
+  ["ortopedia", ["or", "to", "pe", "di", "a"], 3, 2, "ortopedia", "or-to-PE-dia"], ["periferia", ["pe", "ri", "fe", "ri", "a"], 3, 2, "periferia", "pe-ri-FE-ria"],
+  ["paralisia", ["pa", "ra", "li", "si", "a"], 3, 1, "parálisis", "pa-RÁ-li-sis"], ["álcool", ["ál", "co", "ol"], 0, 2, "alcohol", "al-co-HOL"],
+  ["atmosfera", ["at", "mos", "fe", "ra"], 2, 1, "atmósfera", "at-MÓS-fe-ra"], ["cérebro", ["cé", "re", "bro"], 0, 1, "cerebro", "ce-RE-bro"],
+  ["elogio", ["e", "lo", "gi", "o"], 2, 1, "elogio", "e-LO-gio"], ["gaúcho", ["ga", "ú", "cho"], 1, 0, "gaucho", "GAU-cho"],
+  ["imbecil", ["im", "be", "cil"], 2, 1, "imbécil", "im-BÉ-cil"], ["limite", ["li", "mi", "te"], 1, 0, "límite", "LÍ-mi-te"],
+  ["míope", ["mí", "o", "pe"], 0, 1, "miope", "mi-O-pe"], ["oxigênio", ["o", "xi", "gê", "nio"], 2, 1, "oxígeno", "o-XÍ-ge-no"],
+  ["pântano", ["pân", "ta", "no"], 0, 1, "pantano", "pan-TA-no"], ["parasita", ["pa", "ra", "si", "ta"], 2, 1, "parásito", "pa-RÁ-si-to"],
+  ["polícia", ["po", "lí", "cia"], 1, 2, "policía", "po-li-CÍ-a"], ["protótipo", ["pro", "tó", "ti", "po"], 1, 2, "prototipo", "pro-to-TI-po"],
+  ["psicopata", ["psi", "co", "pa", "ta"], 2, 1, "psicópata", "psi-CÓ-pa-ta"], ["rubrica", ["ru", "bri", "ca"], 1, 0, "rúbrica", "RÚ-bri-ca"],
+  ["sarampo", ["sa", "ram", "po"], 1, 2, "sarampión", "sa-ram-PIÓN"], ["sintoma", ["sin", "to", "ma"], 1, 0, "síntoma", "SÍN-to-ma"],
+  ["telefone", ["te", "le", "fo", "ne"], 2, 1, "teléfono", "te-LÉ-fo-no"]
+];
+function genAcento() {
+  if (Math.random() < 0.55) {
+    const [bien, malos, regla, es] = azar(ACENTO_PALAVRAS);
+    return { clave: `acen-${bien}`, sub: "¿Lleva tilde?", pregunta: `«${es}» se escribe:`, ...armar(bien, malos), oir: bien, explica: regla, espanol: `«${es}» → *${bien}*` };
+  }
+  const [pt, sil, t, tEs, es, esSil] = azar(HETEROTONICOS);
+  const marca = i => sil.map((s, j) => j === i ? s.toUpperCase() : s).join("-");
+  const otras = mezclar(sil.map((_, i) => i).filter(i => i !== t && i !== tEs)).slice(0, 2);
+  const sinTilde = !/[áéíóúâêôãõ]/.test(pt);
+  const nota = !sinTilde ? " La **tilde** te dice dónde va la fuerza."
+             : /[aeo]s?$/.test(pt) ? " No tiene tilde y termina en vocal → la fuerza va en la **penúltima** sílaba."
+             : " No tiene tilde y termina en *-l* → la fuerza va en la **última** sílaba.";
+  return { clave: `het-${pt}`, sub: "Heterotônicos: ¿dónde va la fuerza?", pregunta: `¿Cómo se pronuncia *${pt}*? (en MAYÚSCULA, la sílaba fuerte)`,
+           ...armar(marca(t), [marca(tEs), ...otras.map(marca)]), oir: pt,
+           explica: `En portugués: **${marca(t)}**. En español (*${es}*): **${esSil}**: ¡la fuerza cambia de lugar!${nota}`, espanol: `«${es}» → *${pt}* (${marca(t)})` };
+}
+const BANCO_ACENTO = [
+  { f: "Eles ___ dois carros. (ter)", o: ["têm", "tem", "teem"], r: 0, x: "*eles* → **têm**, con ^. *tem* (sin tilde) = él tiene.", es: "«Ellos **tienen** dos autos.»" },
+  { f: "Ontem ele não ___ vir. (poder)", o: ["pôde", "pode", "podê"], r: 0, x: "«pudo» = **pôde** · «puede» = *pode*.", es: "«Ayer él no **pudo** venir.»" },
+  { f: "Vou ___ o livro na mesa. (poner)", o: ["pôr", "por", "pór"], r: 0, x: "«poner» = **pôr**, con ^. *por* = por.", es: "«Voy a **poner** el libro en la mesa.»" },
+  { f: "El plural de *papel* es:", o: ["papéis", "papels", "papeles"], r: 0, x: "**-el → -éis**: *papéis*.", es: "«los papeles» → *os papéis*" },
+  { f: "El plural de *espanhol* es:", o: ["espanhóis", "espanhols", "espanholes"], r: 0, x: "**-ol → -óis**: *espanhóis*.", es: "«los españoles» → *os espanhóis*" },
+  { f: "*os pais* (sin tilde) significa:", o: ["los padres (papá y mamá)", "los países", "la paz"], r: 0, x: "*pais* = padres · *países* = países.", es: "«los padres» → *os pais*" },
+  { f: "En portugués, las oxítonas en **-i** y **-u** (*aqui, Peru*):", o: ["no llevan tilde", "siempre llevan tilde", "llevan ^"], r: 0,
+    x: "Oxítonas en -i y -u → **sin tilde**: *aqui, Peru, menu*.", es: "«aquí, Perú» → *aqui, Peru*" },
+  { f: "Una *proparoxítona* es lo que en el colegio llamamos:", o: ["esdrújula", "aguda", "llana"], r: 0, x: "**proparoxítona** = esdrújula → siempre con tilde.", es: "«esdrújula» → *proparoxítona*" },
+  { f: "*idéia*, con tilde, es:", o: ["la ortografía antigua: hoy es *ideia*", "la forma correcta de hoy", "la forma de Portugal"], r: 0,
+    x: "Desde 2009: **ideia**, sin tilde.", es: "«idea» → *ideia*" },
+  { f: "Esta casa ___ limpa.", o: ["está", "esta", "ésta"], r: 0, x: "**está** (verbo) lleva tilde; *esta* (esta casa) no.", es: "«Esta casa **está** limpia.»" },
+  { f: "*rubrica* se pronuncia:", o: ["ru-BRI-ca", "RU-bri-ca", "ru-bri-CA"], r: 0, x: "Sin tilde y termina en vocal → fuerza en la **penúltima**: ru-**BRI**-ca (en español, *rúbrica*).", es: "«rúbrica» → *rubrica*" },
+  { f: "¿Cuál NO lleva tilde?", o: ["jovem", "vírus", "fácil"], r: 0, x: "Paroxítona en **-em** → sin tilde: *jovem*. *vírus* (-us) y *fácil* (-l) sí llevan.", es: "«joven» → *jovem*" }
+];
+
 
 // Qué generadores usa cada tema (cada ronda: 100 preguntas distintas)
 const enCurso = (...ids) => Object.assign(() => genCurso(ids, true), { curso: true });   // repite los ejercicios del curso
@@ -14273,6 +14836,8 @@ const ENTRENAR = {
                enVocab("escritorio"), enFrases("escritorio")],
   moeda: [enCurso("moeda"), genMoeda, genMoeda, genMoeda, () => genBanco(BANCO_MOEDA), () => genBanco(BANCO_MOEDA), enVocab("moeda"), enFrases("moeda")],
   futuro: [enCurso("futuro"), genFuturo, genFuturo, genFuturo, () => genBanco(BANCO_FUTURO), () => genBanco(BANCO_FUTURO), enVocab("futuro"), enFrases("futuro")],
+  haver: [enCurso("haver"), genHaver, genHaver, genHaver, () => genBanco(BANCO_HAVER), () => genBanco(BANCO_HAVER), enVocab("haver"), enFrases("haver")],
+  acentuacao: [enCurso("acentuacao"), genAcento, genAcento, genAcento, () => genBanco(BANCO_ACENTO), () => genBanco(BANCO_ACENTO), enVocab("acentuacao")],
   trazerlevar: [enCurso("trazerlevar"), genTrazerLevar, genTrazerLevar, genTrazerLevar, () => genBanco(BANCO_TRAZER), () => genBanco(BANCO_TRAZER),
                 enVocab("trazerlevar"), enFrases("trazerlevar")],
   numeros: [enCurso("numeros"), genNumero, genNumero, genNumeroGrande, genNumeroGrande, genNumeroGrande, () => genBanco(BANCO_NUMEROS), () => genBanco(BANCO_NUMEROS),
