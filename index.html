@@ -4042,6 +4042,17 @@ const LECCIONES = [
              ["Eu trabalho das nove às seis.", "Trabajo de nueve a seis."]],
         porque: "Pregunta con hora → respuesta con **às**, como «a las» del español. **das ... às** = «de ... a»: *das nove às cinco*.",
         ojo: "**Que horas são?** pregunta qué hora es **ahora**. **A que horas...?** pregunta **cuándo** pasa algo." },
+      { t: "A minha rotina: A que horas você almoça?",
+        facil: "Para hablar de tu día usa **A que horas você...?** y responde con una frase completa: **Eu** + verbo + **às** + la hora. También puedes decir la hora «larga», como en la radio: *São dez **horas** e doze **minutos***.",
+        tabla: { cab: ["Pergunta", "Resposta"], pron: [0, 1], filas: [
+          ["A que horas você se levanta?", "Eu me levanto às seis e meia."], ["A que horas você toma o café da manhã?", "Eu tomo o café da manhã às sete."],
+          ["A que horas você sai de casa?", "Eu saio de casa às sete e quinze."], ["A que horas você entra no trabalho?", "Eu entro no trabalho às oito."],
+          ["A que horas você almoça?", "Eu almoço ao meio-dia."], ["A que horas você sai do trabalho?", "Eu saio do trabalho às cinco da tarde."],
+          ["A que horas você janta?", "Eu janto às oito da noite."], ["A que horas você se deita?", "Eu me deito às onze."]] },
+        ej: [["São dez horas e doze minutos.", "Son las diez y doce."], ["São vinte para as dez.", "Son veinte para las diez."],
+             ["São quinze para as onze.", "Son quince para las once."], ["São sete e quinze da noite.", "Son las siete y cuarto de la noche."]],
+        porque: "**se levantar** (levantarse) y **se deitar** (acostarse) son reflexivos: *eu **me** levanto*, *eu **me** deito*. **entrar no trabalho** = entrar a trabajar; **sair do trabalho** = salir del trabajo.",
+        ojo: "**tomar o café da manhã** = tomar desayuno. *almoçar* = almorzar, *jantar* = cenar." },
       { t: "Expresiones con la hora",
         facil: "Frases muy usadas para hablar de la hora y la puntualidad.",
         tabla: { cab: ["Português", "Español"], pron: [0], filas: [
@@ -4074,7 +4085,8 @@ const LECCIONES = [
       { pt: "em ponto", es: "en punto" }, { pt: "da manhã", es: "de la mañana" }, { pt: "da tarde", es: "de la tarde" }, { pt: "da noite", es: "de la noche" },
       { pt: "da madrugada", es: "de la madrugada" }, { pt: "às oito", es: "a las ocho" }, { pt: "A que horas?", es: "¿A qué hora?" }, { pt: "o horário", es: "el horario" },
       { pt: "atrasado", es: "atrasado" }, { pt: "adiantado", es: "adelantado" }, { pt: "o relógio", es: "el reloj" }, { pt: "o fuso horário", es: "el huso horario" },
-      { pt: "enquanto", es: "mientras" }
+      { pt: "enquanto", es: "mientras" }, { pt: "se levantar", es: "levantarse" }, { pt: "se deitar", es: "acostarse" },
+      { pt: "entrar no trabalho", es: "entrar a trabajar" }, { pt: "o café da manhã", es: "el desayuno" }
     ],
     ejercicios: [
       { tipo: "completar", frase: "Que horas ___?", resp: ["são"], pista: "¿qué hora es?",
@@ -4116,7 +4128,13 @@ const LECCIONES = [
       { tipo: "marcar", frase: "Cuando en Brasília es mediodía, en Lima son:", opciones: ["las diez de la mañana", "las dos de la tarde", "las doce"], resp: 0,
         oir: "dez da manhã", explica: "Lima tiene **2 horas menos** que Brasília.", espanol: "«las diez de la mañana» → *dez da manhã*." },
       { tipo: "marcar", frase: "*Estou atrasado* significa:", opciones: ["Llego tarde.", "Estoy adelantado.", "Estoy cansado."], resp: 0, oir: "Estou atrasado.",
-        explica: "**atrasado** = tarde, con retraso. Lo contrario: *adiantado*.", espanol: "«Llego tarde» → *Estou atrasado*." }
+        explica: "**atrasado** = tarde, con retraso. Lo contrario: *adiantado*.", espanol: "«Llego tarde» → *Estou atrasado*." },
+      { tipo: "completar", frase: "A que horas você ___? — Eu almoço ao meio-dia.", resp: ["almoça"], pista: "almorzar",
+        explica: "Con *você* → **almoça** (como *ele*).", espanol: "«¿A qué hora **almuerzas**? — Almuerzo al mediodía.»" },
+      { tipo: "completar", frase: "Eu me ___ às onze da noite.", resp: ["deito"], pista: "acostarse",
+        explica: "«acostarse» = **se deitar** → *eu me **deito***.", espanol: "«Me **acuesto** a las once de la noche.»" },
+      { tipo: "marcar", frase: "09:40 también se dice:", opciones: ["São vinte para as dez.", "São vinte para as nove.", "São dez menos vinte."], resp: 0, oir: "São vinte para as dez.",
+        explica: "Faltan 20 para las **10** → *vinte para as **dez***. «menos» no se usa.", espanol: "«Son veinte para las diez.»" }
     ]
   },
   {
@@ -6941,7 +6959,7 @@ const LECCIONES = [
   },
   {
     id: "supermercado", grupo: "curso", icono: "🛒", titulo: "No supermercado: embalagens e preços (Quanto custa?)",
-    intro: "Para hacer compras en Brasil: los envases (garrafa, lata, pacote...), las cantidades, cómo se dicen los precios en reales y los productos del súper, con sus falsos amigos.",
+    intro: "Para hacer compras en Brasil: los envases (garrafa, lata, pacote...), las cantidades, cómo se dicen los precios en reales, los productos del súper con sus falsos amigos, las secciones (laticínios, frios, enlatados), por mayor y por menor (atacado e varejo) y comprar / vender en pasado.",
     apuntes: [
       { t: "As embalagens (los envases)",
         facil: "Al comprar dices el **envase** + **de** + el producto: *uma **garrafa de** Coca-Cola*, *uma **lata de** atum*. Igual que en español: «una botella de...».",
@@ -7000,6 +7018,38 @@ const LECCIONES = [
         ej: [["Me vê duzentos gramas de presunto fatiado.", "Deme doscientos gramos de jamón en tajadas."], ["Comprei azeite de oliva e óleo de soja.", "Compré aceite de oliva y aceite de soya."],
              ["O polvo está fresquinho hoje.", "El pulpo está fresquito hoy."]],
         ojo: "Una excepción famosa: **azeite de dendê** es el aceite de palma de la comida bahiana (el del acarajé)." },
+      { t: "As seções do supermercado (¿en qué pasillo está?)",
+        facil: "En el súper las cosas están por **seções** (secciones). Si no encuentras algo, pregunta: *Onde fica o leite?* — *Na seção de laticínios.*",
+        tabla: { cab: ["Seção", "Español", "Qué encuentras"], filas: [
+          ["Bebidas", "Bebidas", "vinho tinto, refrigerante, suco, cerveja"], ["Carnes e aves", "Carnes y aves", "carne, frango, linguiça"],
+          ["Peixes", "Pescados", "peixe, camarão"], ["Frios", "Embutidos y fiambres", "presunto, queijo, mortadela, salame"],
+          ["Laticínios", "Lácteos", "leite, iogurte, manteiga, requeijão"], ["Cereais", "Cereales", "flocos de milho, aveia, arroz"],
+          ["Enlatados", "Conservas, enlatados", "lata de ervilha, atum, milho"], ["Hortifrúti (verduras e frutas)", "Frutas y verduras", "alface, tomate, banana, maçã"],
+          ["Limpeza", "Limpieza", "detergente, sabão em pó, água sanitária"], ["Higiene", "Higiene personal", "sabonete, xampu, condicionador, pasta de dente"]] },
+        ej: [["Onde fica o leite? — Na seção de laticínios.", "¿Dónde está la leche? — En la sección de lácteos."], ["O presunto está nos frios.", "El jamón está en los embutidos."],
+             ["Comprei flocos de milho e uma lata de ervilha.", "Compré hojuelas de maíz y una lata de arvejas."], ["O detergente está no corredor da limpeza.", "El lavavajillas está en el pasillo de limpieza."]],
+        porque: "**frios** (fríos) son los embutidos y quesos que se venden en tajadas. **laticínios** son los lácteos (de *leite*). **hortifrúti** junta *horta* (huerta) y *fruti* (frutas).",
+        ojo: "**detergente** en Brasil es el **lavavajillas** (para platos). El detergente para ropa es **sabão em pó** (o *sabão líquido*). Y **água sanitária** es la lejía." },
+      { t: "Atacado e varejo: por mayor y por menor",
+        facil: "**atacado** = venta **por mayor** (en gran cantidad, a empresas y revendedores, más barato). **varejo** = venta **por menor** (de a poquito, al consumidor final, más caro). Tiendas, librerías, farmacias y supermercados son **varejo**.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["o atacado · no atacado", "la venta al por mayor · por mayor"], ["o varejo · no varejo", "la venta al por menor · por menor"],
+          ["o atacadista", "el mayorista"], ["o varejista", "el minorista"], ["revender", "revender"], ["o consumidor final", "el consumidor final"],
+          ["a pessoa física", "la persona natural"], ["a pessoa jurídica", "la persona jurídica (la empresa)"]] },
+        ej: [["No atacado, os preços são até cinquenta por cento menores.", "Por mayor, los precios son hasta cincuenta por ciento más bajos."],
+             ["Compro no atacado e revendo no varejo.", "Compro por mayor y revendo por menor."], ["A farmácia e a livraria são lojas de varejo.", "La farmacia y la librería son tiendas minoristas."]],
+        porque: "La **Rua 25 de Março**, en São Paulo, es como nuestro **Gamarra** o **Mesa Redonda**: miles de tiendas, muchísima gente y precios bajos, por mayor y por menor.",
+        ojo: "En Brasil también existe el **atacarejo** (*atacado + varejo*): supermercados grandes que venden por mayor, pero también a cualquier persona." },
+      { t: "Comprar e vender no passado: comprei o comprava?",
+        facil: "Tu clase repasa **comprar** y **vender** en los dos pasados. **Perfeito** (*comprei*) = una compra que pasó y terminó. **Imperfeito** (*comprava*) = lo que hacías siempre, como costumbre.",
+        tabla: { cab: ["Pessoa", "comprar (perfeito · imperfeito)", "vender (perfeito · imperfeito)"], filas: [
+          ["eu", "comprei · comprava", "vendi · vendia"], ["você / ele / ela", "comprou · comprava", "vendeu · vendia"],
+          ["nós", "compramos · comprávamos", "vendemos · vendíamos"], ["vocês / eles / elas", "compraram · compravam", "venderam · vendiam"],
+          ["tu", "compraste · compravas", "vendeste · vendias"]] },
+        ej: [["Ontem comprei um monte de coisas.", "Ayer compré un montón de cosas."], ["Antes eu comprava tudo no mercado.", "Antes compraba todo en el mercado."],
+             ["Ela vendeu o carro na semana passada.", "Ella vendió el auto la semana pasada."], ["Meu avô vendia frutas na feira.", "Mi abuelo vendía frutas en la feria."]],
+        porque: "*nós compramos* y *nós vendemos* son iguales en presente y en perfeito: la palabra de tiempo (*ontem*, *todo dia*) te dice cuál es. El imperfeito sí cambia: *comprávamos*, *vendíamos* (con tilde).",
+        ojo: "En el material aparece también *vós* (*vendestes*, *vendíeis*). En Brasil ya no se usa: basta con reconocerlo." },
       { t: "La mesa del brasileño hoy", extra: true,
         facil: "El texto de tu clase cuenta que el brasileño come **menos arroz con frijoles** y más galletas y gaseosa. Estas expresiones te sirven para hablar de comida.",
         tabla: { cab: ["Português", "Español"], filas: [
@@ -7028,7 +7078,11 @@ const LECCIONES = [
       { pt: "meio quilo", es: "medio kilo" }, { pt: "dois reais", es: "dos reales" }, { pt: "à vista", es: "al contado" }, { pt: "o cartão", es: "la tarjeta" },
       { pt: "o presunto", es: "el jamón" }, { pt: "o azeite", es: "el aceite de oliva" }, { pt: "o óleo", es: "el aceite (de cocinar)" }, { pt: "o requeijão", es: "el queso crema" },
       { pt: "o macarrão", es: "los fideos" }, { pt: "a bolacha", es: "la galleta" }, { pt: "o sabonete", es: "el jabón de tocador" }, { pt: "a sacola", es: "la bolsa del súper" },
-      { pt: "Quanto custa?", es: "¿Cuánto cuesta?" }, { pt: "Quanto é tudo?", es: "¿Cuánto es todo?" }
+      { pt: "Quanto custa?", es: "¿Cuánto cuesta?" }, { pt: "Quanto é tudo?", es: "¿Cuánto es todo?" },
+      { pt: "os laticínios", es: "los lácteos" }, { pt: "os frios", es: "los embutidos" }, { pt: "os enlatados", es: "las conservas" },
+      { pt: "o detergente", es: "el lavavajillas" }, { pt: "o sabão em pó", es: "el detergente (para ropa)" }, { pt: "a ervilha", es: "la arveja" },
+      { pt: "o atacado", es: "la venta por mayor" }, { pt: "o varejo", es: "la venta por menor" }, { pt: "o atacadista", es: "el mayorista" },
+      { pt: "o varejista", es: "el minorista" }
     ],
     ejercicios: [
       { tipo: "completar", frase: "Uma ___ de vinho.", resp: ["garrafa"], pista: "botella",
@@ -7070,7 +7124,19 @@ const LECCIONES = [
       { tipo: "marcar", frase: "La bolsa de plástico del supermercado es:", opciones: ["a sacola", "a sala", "a saia"], resp: 0, oir: "a sacola",
         explica: "**sacola** = la bolsa de las compras.", espanol: "«la bolsa» → *a sacola*." },
       { tipo: "marcar", frase: "*o requeijão* es:", opciones: ["el queso crema (para untar)", "la mantequilla", "el yogur"], resp: 0, oir: "o requeijão",
-        explica: "**requeijão** = queso crema para untar, muy brasileño.", espanol: "«queso crema» → *requeijão*." }
+        explica: "**requeijão** = queso crema para untar, muy brasileño.", espanol: "«queso crema» → *requeijão*." },
+      { tipo: "completar", frase: "Onde fica o leite? — Na seção de ___.", resp: ["laticínios"], pista: "lácteos",
+        explica: "«lácteos» = **laticínios** (de *leite*).", espanol: "«¿Dónde está la leche? — En la sección de **lácteos**.»" },
+      { tipo: "completar", frase: "O presunto e o queijo fatiado estão nos ___.", resp: ["frios"], pista: "embutidos",
+        explica: "Embutidos y quesos en tajadas = **frios**.", espanol: "«El jamón y el queso en tajadas están en los **embutidos**.»" },
+      { tipo: "completar", frase: "Compro no ___ porque é mais barato.", resp: ["atacado"], pista: "por mayor",
+        explica: "«por mayor» = **no atacado**.", espanol: "«Compro **por mayor** porque es más barato.»" },
+      { tipo: "marcar", frase: "*o varejo* es:", opciones: ["la venta por menor (al consumidor)", "la venta por mayor", "el almacén de la tienda"], resp: 0, oir: "o varejo",
+        explica: "**varejo** = por menor. *atacado* = por mayor.", espanol: "«por menor» → *no varejo*." },
+      { tipo: "marcar", frase: "En Brasil, *o detergente* es:", opciones: ["el lavavajillas (para platos)", "el detergente para ropa", "el jabón de tocador"], resp: 0, oir: "o detergente",
+        explica: "**detergente** = para lavar platos. Para la ropa: *sabão em pó*.", espanol: "«el lavavajillas» → *o detergente*." },
+      { tipo: "marcar", frase: "Quando eu era criança, ___ doces na padaria todo dia.", opciones: ["comprava", "comprei", "compro"], resp: 0, oir: "Quando eu era criança, comprava doces na padaria todo dia.",
+        explica: "Costumbre en el pasado (*todo dia*, *quando eu era criança*) → imperfeito: **comprava**.", espanol: "«Cuando era niño, **compraba** dulces en la panadería todos los días.»" }
     ]
   },
   {
@@ -7213,6 +7279,16 @@ const LECCIONES = [
              ["Os documentos estão na pasta vermelha.", "Los documentos están en el fólder rojo."]],
         porque: "**o lápis** es igual en singular y en plural: *um lápis, dois lápis*. Y **a tesoura** va en singular (en español a veces decimos «las tijeras»).",
         ojo: "**a borracha** = el borrador (para borrar). La «borracha» del español (la que tomó mucho) en portugués es **bêbada**." },
+      { t: "Material escolar: a lista da escola",
+        facil: "Al empezar el año, la escuela pide una **lista de material escolar**. Casi todo está en la tabla de arriba; estas son las cosas que faltan, con sus nombres del Perú.",
+        tabla: { cab: ["Português", "En el Perú"], pron: [0], filas: [
+          ["o estojo", "la cartuchera"], ["a mochila", "la mochila"], ["o lápis de cor", "el color (lápiz de color)"], ["o livro", "el libro"],
+          ["o caderno de desenho", "el cuaderno de dibujo"], ["o marca-texto", "el resaltador"], ["o corretivo", "el corrector"], ["a cartolina", "la cartulina"]] },
+        ej: [["A escola pediu lápis, canetas, cadernos, livros, estojo, apontador, borracha e tesoura.", "El colegio pidió lápices, lapiceros, cuadernos, libros, cartuchera, tajador, borrador y tijera."],
+             ["Guarde o lápis, a caneta e a borracha no estojo.", "Guarda el lápiz, el lapicero y el borrador en la cartuchera."],
+             ["O apontador fez uma ponta fina no lápis.", "El tajador le sacó una punta fina al lápiz."], ["Quero uma borracha para apagar a letra errada.", "Quiero un borrador para borrar la letra equivocada."]],
+        porque: "**fazer a ponta** = sacar punta (por eso el tajador es *apontador*). **apagar** = borrar (y también apagar la luz).",
+        ojo: "La **escola** en Brasil es el colegio (primaria y secundaria). *Colégio* también existe, pero suele ser el nombre de escuelas privadas." },
       { t: "Móveis e aparelhos (muebles y aparatos)",
         facil: "Los muebles y aparatos de la oficina. Ojo: el **escritorio** (el mueble) en portugués es **a mesa** (o *a escrivaninha*).",
         tabla: { cab: ["Português", "Español"], pron: [0], filas: [
@@ -7269,7 +7345,9 @@ const LECCIONES = [
       { pt: "a cola", es: "la goma" }, { pt: "a fita adesiva", es: "la cinta adhesiva" }, { pt: "a pasta", es: "el fólder" }, { pt: "a gaveta", es: "el cajón" },
       { pt: "a cadeira", es: "la silla" }, { pt: "a impressora", es: "la impresora" }, { pt: "o computador", es: "la computadora" }, { pt: "a lixeira", es: "el tacho de basura" },
       { pt: "o escritório", es: "la oficina" }, { pt: "a oficina", es: "el taller" }, { pt: "em cima de", es: "encima de" }, { pt: "embaixo de", es: "debajo de" },
-      { pt: "dentro de", es: "dentro de" }, { pt: "Cadê...?", es: "¿Dónde está...?" }, { pt: "emprestar", es: "prestar" }
+      { pt: "dentro de", es: "dentro de" }, { pt: "Cadê...?", es: "¿Dónde está...?" }, { pt: "emprestar", es: "prestar" },
+      { pt: "o estojo", es: "la cartuchera" }, { pt: "a mochila", es: "la mochila" }, { pt: "o lápis de cor", es: "el color (lápiz de color)" },
+      { pt: "o marca-texto", es: "el resaltador" }, { pt: "fazer a ponta", es: "sacar punta" }
     ],
     ejercicios: [
       { tipo: "completar", frase: "Para escrever, uso a ___.", resp: ["caneta"], pista: "lapicero",
@@ -7311,7 +7389,13 @@ const LECCIONES = [
       { tipo: "marcar", frase: "*Cadê a tesoura?* significa:", opciones: ["¿Dónde está la tijera?", "¿Qué es la tijera?", "¿De quién es la tijera?"], resp: 0, oir: "Cadê a tesoura?",
         explica: "**Cadê...?** = ¿Dónde está...?", espanol: "«¿Dónde está la tijera?» → *Cadê a tesoura?*" },
       { tipo: "marcar", frase: "*o apontador* es:", opciones: ["el tajador", "el puntero", "el apuntador"], resp: 0, oir: "o apontador",
-        explica: "**apontador** = tajador (de *apontar*, sacar punta).", espanol: "«el tajador» → *o apontador*." }
+        explica: "**apontador** = tajador (de *apontar*, sacar punta).", espanol: "«el tajador» → *o apontador*." },
+      { tipo: "completar", frase: "Guarde o lápis e a borracha no ___.", resp: ["estojo"], pista: "cartuchera",
+        explica: "«cartuchera» = **estojo**.", espanol: "«Guarda el lápiz y el borrador en la **cartuchera**.»" },
+      { tipo: "completar", frase: "Quero uma borracha para ___ a letra errada.", resp: ["apagar"], pista: "borrar",
+        explica: "«borrar» = **apagar**.", espanol: "«Quiero un borrador para **borrar** la letra equivocada.»" },
+      { tipo: "marcar", frase: "*O apontador fez uma ponta fina no lápis* significa:", opciones: ["El tajador le sacó una punta fina al lápiz.", "El lápiz apuntó al tajador.", "El tajador rompió el lápiz."], resp: 0,
+        oir: "O apontador fez uma ponta fina no lápis.", explica: "**fazer a ponta** = sacar punta.", espanol: "«El tajador le sacó punta al lápiz.»" }
     ]
   },
 
@@ -8027,6 +8111,477 @@ const LECCIONES = [
     ]
   },
 
+  // ---------------------------- Básico 4 · Día 3 ----------------------------
+  {
+    id: "subjuntivo", grupo: "curso", icono: "🌠", titulo: "Presente do subjuntivo: que eu fale, que você faça, tomara que seja",
+    intro: "El subjuntivo es la forma del verbo para lo que todavía no es real: deseos, pedidos, dudas y sentimientos. Buena noticia: el español lo tiene igual («quiero que estudies»), así que casi siempre va en los mismos lugares. Se forma desde el «eu» del presente, y hay 7 verbos especiales.",
+    apuntes: [
+      { t: "¿Qué es el subjuntivo? (piensa en español)",
+        facil: "Compara: «Tú **estudias** mucho» (es un hecho) y «Quiero que **estudies** mucho» (es un deseo: todavía no pasa). Esa segunda forma, *estudies*, es el **subjuntivo**. El portugués hace lo mismo: *Você **estuda** muito* (hecho) → *Quero que você **estude** muito* (deseo).",
+        tabla: { cab: ["Hecho (indicativo)", "Deseo o duda (subjuntivo)"], filas: [
+          ["Você **estuda** muito.", "Quero que você **estude** muito."], ["Ele **vem** amanhã.", "Talvez ele **venha** amanhã."],
+          ["Ela **está** bem.", "Espero que ela **esteja** bem."], ["Vocês **fazem** silêncio.", "O professor pede que vocês **façam** silêncio."]] },
+        ej: [["Quero que você estude mais.", "Quiero que estudies más."], ["Espero que ela esteja bem.", "Espero que ella esté bien."],
+             ["Talvez ele venha amanhã.", "Quizás él venga mañana."], ["Tomara que não chova!", "¡Ojalá que no llueva!"]],
+        porque: "Los tiempos del subjuntivo sirven para lo que **no pasó** o **no es seguro**: ideas, consejos, órdenes, prohibiciones, dudas y sentimientos. Si en español dices «que + estudie / venga / esté», en portugués también va subjuntivo.",
+        ojo: "Casi siempre va después de **que** (*quero **que**, espero **que***). La excepción más usada es **talvez** (quizás): *Talvez ele venha*." },
+      { t: "Cómo se forma: el «eu» del presente y la vocal cruzada",
+        facil: "Tres pasos: **1)** di el verbo con *eu* en presente (*eu falo*, *eu vendo*, *eu abro*); **2)** quítale la **-o** final (*fal-*, *vend-*, *abr-*); **3)** pon la vocal «cruzada»: los de **-AR** llevan **-e**, y los de **-ER / -IR** llevan **-a**. ¡Como en español: *hablar → hable*, *comer → coma*!",
+        tabla: { cab: ["Persona", "FALAR (-ar)", "VENDER (-er)", "ABRIR (-ir)"], filas: [
+          ["que eu", "fale", "venda", "abra"], ["que você / ele / a gente", "fale", "venda", "abra"], ["que nós", "falemos", "vendamos", "abramos"],
+          ["que vocês / eles", "falem", "vendam", "abram"], ["que tu", "fales", "vendas", "abras"]] },
+        ej: [["Quero que você more perto de mim.", "Quiero que vivas cerca de mí."], ["Espero que ele venda o carro.", "Espero que él venda el auto."],
+             ["Peço que vocês abram o livro.", "Les pido que abran el libro."], ["Espero que vocês gostem do presente.", "Espero que les guste el regalo."]],
+        porque: "Por eso se llama «vocal cruzada»: los verbos con **a** (-ar) se ponen **e**; los verbos con **e / i** (-er, -ir) se ponen **a**. La persona se marca como siempre: nada (eu, ele), **-mos** (nós), **-m** (eles).",
+        ojo: "*que eu* y *que ele* son iguales: *que eu fale*, *que ele fale*. Igual que en español: «que yo hable», «que él hable»." },
+      { t: "Los «irregulares» que salen solos del «eu»",
+        facil: "Aquí está la magia: muchos verbos raros **siguen la misma regla**, porque ya son raros en el *eu*. *Eu **faço*** → quita la -o → *faç-* + **a** → **que eu faça**. No tienes que memorizar nada nuevo: solo saber bien el *eu* del presente.",
+        tabla: { cab: ["Verbo", "eu (presente)", "que eu (subjuntivo)"], filas: [
+          ["morar", "eu moro", "que eu more"], ["vender", "eu vendo", "que eu venda"], ["abrir", "eu abro", "que eu abra"],
+          ["dizer", "eu digo", "que eu diga"], ["fazer", "eu faço", "que eu faça"], ["ver", "eu vejo", "que eu veja"], ["vir", "eu venho", "que eu venha"],
+          ["ter", "eu tenho", "que eu tenha"], ["trazer", "eu trago", "que eu traga"], ["poder", "eu posso", "que eu possa"], ["ler", "eu leio", "que eu leia"],
+          ["pôr", "eu ponho", "que eu ponha"], ["pedir", "eu peço", "que eu peça"], ["ouvir", "eu ouço", "que eu ouça"], ["sentir", "eu sinto", "que eu sinta"],
+          ["preferir", "eu prefiro", "que eu prefira"], ["servir", "eu sirvo", "que eu sirva"], ["subir", "eu subo", "que eu suba"],
+          ["dormir", "eu durmo", "que eu durma"], ["perder", "eu perco", "que eu perca"], ["conhecer", "eu conheço", "que eu conheça"], ["sair", "eu saio", "que eu saia"]] },
+        ej: [["Espero que você tenha muitos amigos.", "Espero que tengas muchos amigos."], ["Os professores exigem que nós façamos silêncio.", "Los profesores exigen que hagamos silencio."],
+             ["Talvez ela venha no fim de semana.", "Quizás ella venga el fin de semana."], ["Peço que você diga a verdade.", "Te pido que digas la verdad."],
+             ["Tomara que eu possa viajar em julho.", "Ojalá pueda viajar en julio."]],
+        porque: "En español pasa exactamente lo mismo: *yo **hago** → que **haga***, *yo **tengo** → que **tenga***, *yo **digo** → que **diga***. ¡Es el mismo truco!",
+        ojo: "Con *nós* también se parte del *eu*: *façamos*, *tenhamos*, *digamos*, *possamos* (¡no *podamos* como en español!)." },
+      { t: "Los 7 especiales: seja, esteja, vá, dê, queira, saiba, haja",
+        facil: "Siete verbos no siguen la regla (su *eu* termina distinto: *sou, estou, vou, dou, quero, sei, há*). Hay que aprenderlos de memoria, pero tranquilo: **se parecen muchísimo al español** (*sea, esté, vaya, dé, quiera, sepa, haya*).",
+        tabla: { cab: ["Verbo", "que eu / ele", "que nós", "que eles", "Español"], filas: [
+          ["ser", "seja", "sejamos", "sejam", "sea"], ["estar", "esteja", "estejamos", "estejam", "esté"], ["ir", "vá", "vamos", "vão", "vaya"],
+          ["dar", "dê", "demos", "deem", "dé"], ["querer", "queira", "queiramos", "queiram", "quiera"], ["saber", "saiba", "saibamos", "saibam", "sepa"],
+          ["haver", "haja", "—", "—", "haya"]] },
+        ej: [["Eu vou com você onde quer que você vá.", "Voy contigo dondequiera que vayas."], ["Ele quer que nós estejamos felizes.", "Él quiere que estemos felices."],
+             ["Saiba disso: você é capaz.", "Que lo sepas: eres capaz."], ["Meus pais querem que eu vá estudar no Brasil.", "Mis papás quieren que vaya a estudiar a Brasil."],
+             ["Tomara que seja verdade!", "¡Ojalá que sea verdad!"], ["Espero que haja lugar para todos.", "Espero que haya lugar para todos."]],
+        porque: "Compara columna por columna: *seja* = sea, *esteja* = esté, *vá* = vaya, *dê* = dé, *queira* = quiera, *saiba* = sepa, *haja* = haya. Con el español como guía casi no te equivocas.",
+        ojo: "**deem** va sin tilde desde la reforma de 2009 (antes: *dêem*). Y *que nós **vamos*** y *que eles **vão*** son iguales que el presente normal." },
+      { t: "Cambios de letra: chegue, fique, comece",
+        facil: "Algunos verbos cambian una letra para **no cambiar el sonido**. Si *chegar* se escribiera *chege*, la *g* sonaría suave, como en *gente*. Por eso se agrega una **u**: *chegue*. El español hace lo mismo: *llegar → llegue*, *tocar → toque*, *empezar → empiece*.",
+        tabla: { cab: ["Termina en", "Cambia a", "Ejemplos"], filas: [
+          ["-car", "-que", "ficar → fique · tocar → toque · explicar → explique"], ["-gar", "-gue", "chegar → chegue · pagar → pague · entregar → entregue"],
+          ["-çar", "-ce", "começar → comece · almoçar → almoce · dançar → dance"], ["-ger / -gir", "-ja", "proteger → proteja · dirigir → dirija"],
+          ["-cer", "-ça", "conhecer → conheça · esquecer → esqueça"]] },
+        ej: [["Espero que eles cheguem a tempo no hospital.", "Espero que lleguen a tiempo al hospital."], ["Quero que você fique em casa hoje.", "Quiero que te quedes en casa hoy."],
+             ["A loja quer que você pague à vista.", "La tienda quiere que pagues al contado."], ["Você quer que nós entreguemos as compras em sua casa?", "¿Quiere que le entreguemos las compras en su casa?"],
+             ["Tomara que a aula comece no horário.", "Ojalá que la clase empiece a la hora."]],
+        porque: "La **ç** nunca va antes de *e* ni de *i*: por eso *começar → comece* (sin ç). Y la **g** antes de *e* suena suave (como en *gente*): para que suene fuerte se escribe **gu**: *chegue*.",
+        ojo: "*-ger / -gir* y *-cer* ya cambian en el *eu* (*eu protejo*, *eu conheço*): la regla del *eu* te da la respuesta sola." },
+      { t: "Cuándo se usa (1): deseos y órdenes — quero que, espero que, tomara que",
+        facil: "Cuando **alguien quiere, pide, prohíbe o espera** que **otra persona** haga algo: *quero **que** você...*, *peço **que** vocês...*. Después del *que* va subjuntivo, como en español.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["Quero que...", "Quiero que..."], ["Desejo que...", "Deseo que..."], ["Espero que...", "Espero que..."], ["Prefiro que...", "Prefiero que..."],
+          ["Peço que...", "Pido que..."], ["Exijo que...", "Exijo que..."], ["Proíbo que...", "Prohíbo que..."], ["Tomara que...", "Ojalá que..."],
+          ["É importante que...", "Es importante que..."], ["É melhor que...", "Es mejor que..."], ["É preciso que...", "Es necesario que..."]] },
+        ej: [["O diretor proíbe que os alunos bebam álcool na escola.", "El director prohíbe que los alumnos tomen alcohol en el colegio."],
+             ["Prefiro que você me ligue amanhã.", "Prefiero que me llames mañana."], ["Tomara que eles venham cedo.", "Ojalá que vengan temprano."],
+             ["É importante que vocês durmam bem antes da prova.", "Es importante que duerman bien antes del examen."]],
+        porque: "¿Dos personas distintas? → **que + subjuntivo**: *Quero que **você** estude* (yo quiero, tú estudias). ¿La misma persona? → **verbo entero**: *Quero estudar* (yo quiero, yo estudio). Igual que en español: «quiero estudiar» / «quiero que estudies».",
+        ojo: "**tomara que** = ojalá que. También se oye **Deus queira que...** (Dios quiera que...)." },
+      { t: "Cuándo se usa (2): dudas — talvez, duvido que, não acho que",
+        facil: "Si **no estás seguro**, va subjuntivo. Si **estás seguro**, va el presente normal. Fíjate cómo cambia con el *não*: *Acho que ele **vem*** (lo creo) → *Não acho que ele **venha*** (no lo creo). ¡En español es idéntico: «creo que viene» / «no creo que venga»!",
+        tabla: { cab: ["Seguro → presente normal", "Dudoso → subjuntivo"], filas: [
+          ["Acho que ele **vem**.", "Não acho que ele **venha**."], ["Acredito que **é** verdade.", "Não acredito que **seja** verdade."],
+          ["Tenho certeza de que ela **sabe**.", "Não tenho certeza de que ela **saiba**."], ["Sei que eles **querem** sair.", "Duvido que eles **queiram** sair."],
+          ["Ele **vem** sozinho.", "Talvez ele **venha** sozinho."]] },
+        ej: [["Não acho que eles queiram sair do Brasil.", "No creo que quieran irse de Brasil."], ["Duvido que ela saiba a resposta.", "Dudo que ella sepa la respuesta."],
+             ["Talvez eu viaje em julho.", "Quizás viaje en julio."], ["Pode ser que chova hoje.", "Puede que llueva hoy."], ["Quem sabe a gente se veja no sábado.", "Quizás nos veamos el sábado."]],
+        porque: "Palabras de duda: **talvez** (quizás), **duvido que** (dudo que), **não acho / não penso / não acredito que** (no creo que), **não tenho certeza de que** (no estoy seguro de que), **pode ser que** (puede que), **é possível que** (es posible que), **quem sabe** (a lo mejor).",
+        ojo: "En tu material, un ejemplo dice *Não acho que eles **querem** sair do Brasil*. Con *não acho que* va subjuntivo: ***queiram***. Y *talvez* pide subjuntivo cuando va **antes** del verbo (*Talvez ele venha*); si va al final, no: *Ele vem, talvez*." },
+      { t: "Cuándo se usa (3): sentimientos — que pena que, estou feliz que",
+        facil: "Cuando **sientes algo** sobre lo que hace otra persona (alegría, tristeza, miedo, pena), lo que sigue va en subjuntivo: *Estou feliz que você **esteja** aqui*. En español: «Me alegra que **estés** aquí».",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["Estou contente / feliz que...", "Me alegra que..."], ["Estou triste que...", "Me entristece que..."], ["Que pena que... · É pena que...", "Qué pena que... · Es una pena que..."],
+          ["Tenho medo de que...", "Tengo miedo de que..."], ["Receio que...", "Temo que..."], ["Lamento que... · Sinto muito que...", "Lamento que... · Siento mucho que..."]] },
+        ej: [["Estou feliz que você esteja aqui.", "Me alegra que estés aquí."], ["Que pena que você não possa vir!", "¡Qué pena que no puedas venir!"],
+             ["É pena que ele traga más notícias.", "Es una pena que traiga malas noticias."], ["Tenho medo de que o ônibus atrase.", "Tengo miedo de que el bus se atrase."],
+             ["Receio que não dê tempo.", "Temo que no nos alcance el tiempo."]],
+        porque: "Ojo con **sentir que**: con subjuntivo es «lamentar» (*Sinto muito que você não possa vir* = Siento mucho que no puedas venir). Con el presente normal es «percibir» (*Sinto que ele está triste* = Siento que está triste).",
+        ojo: "Al escribir se pone **de**: *tenho medo **de** que*, *tenho certeza **de** que*. Al hablar, muchos brasileños se lo comen: *tenho medo que*." },
+      { t: "El imperativo con você: Fale! Acorde! Saiba!",
+        facil: "Cuando das una orden o un consejo a *você*, en Brasil se usa **la misma forma del subjuntivo**: *que você fale* → ***Fale** mais alto!* Es como el «usted» del español: «¡**Hable** más alto!», «¡**Venga** acá!».",
+        tabla: { cab: ["Subjuntivo", "Orden (você)", "Español"], filas: [
+          ["que você fale", "Fale mais alto!", "¡Habla más alto!"], ["que você acorde", "Acorde, Paulo!", "¡Despierta, Paulo!"], ["que você separe", "Separe os verdes.", "Separa los verdes."],
+          ["que você saiba", "Saiba que eu te amo.", "Que sepas que te amo."], ["que você venha", "Venha cá!", "¡Ven acá!"], ["que você se preocupe", "Não se preocupe.", "No te preocupes."]] },
+        ej: [["Acorde, Paulo! São sete e quinze.", "¡Despierta, Paulo! Son las siete y cuarto."], ["Levante, rapaz! Estamos atrasados.", "¡Levántate, muchacho! Estamos atrasados."],
+             ["Não se preocupe, vai dar tudo certo.", "No te preocupes, todo va a salir bien."], ["Fique à vontade!", "¡Siéntete como en casa!"]],
+        porque: "Por eso en los carteles y en las recetas ves *Aperte o botão*, *Misture bem*, *Volte sempre*: son órdenes con *você*, con la forma del subjuntivo.",
+        ojo: "Entre amigos, muchos brasileños usan otra forma, igual a la de *ele*: *Fala mais alto!*, *Acorda!*, *Vem cá!*. Las dos se oyen; con *você*, la del subjuntivo es la más correcta." },
+      { t: "¡Cuidado! «Cuando llegues» NO es «quando chegue»",
+        facil: "Después de **cuando** (hablando del futuro), el español usa el subjuntivo: «cuando **llegues**». El portugués ahí usa **otro** tiempo, el *futuro do subjuntivo*: ***quando você chegar***. Lo mismo con **se** (si): «si **quieres**» → ***se você quiser***. Por ahora apréndelo como fórmulas.",
+        tabla: { cab: ["Español", "Português ✓", "✗ No digas"], filas: [
+          ["cuando llegues", "quando você chegar", "quando você chegue"], ["cuando tenga tiempo", "quando eu tiver tempo", "quando eu tenha tempo"],
+          ["cuando puedas", "quando você puder", "quando você possa"], ["si quieres", "se você quiser", "se você queira"], ["cuando sea grande", "quando eu for grande", "quando eu seja grande"]] },
+        ej: [["Me liga quando você chegar.", "Llámame cuando llegues."], ["Quando eu tiver tempo, vou visitar vocês.", "Cuando tenga tiempo, los voy a visitar."],
+             ["Se você quiser, eu te ajudo.", "Si quieres, te ayudo."]],
+        porque: "La regla corta: **que / talvez** + presente do subjuntivo (*que eu tenha*). **quando / se**, hablando del futuro, + futuro do subjuntivo (*quando eu tiver*).",
+        ojo: "*para que*, *embora* (aunque), *antes que*, *caso* (en caso de que) y *sem que* sí van con el presente do subjuntivo: *Vou explicar de novo para que você **entenda***." },
+      { t: "Más frases con subjuntivo: para que, embora, caso", extra: true,
+        facil: "Estas palabras **siempre** piden subjuntivo, igual que en español.",
+        tabla: { cab: ["Português", "Español", "Ejemplo"], filas: [
+          ["para que", "para que", "Falo devagar para que você entenda."], ["embora", "aunque", "Embora esteja cansado, vou sair."],
+          ["caso", "en caso de que", "Caso chova, a festa é em casa."], ["antes que", "antes de que", "Vamos sair antes que escureça."],
+          ["até que", "hasta que", "Espere aqui até que eu volte."], ["sem que", "sin que", "Ele sempre sai sem que ninguém veja."],
+          ["onde quer que", "dondequiera que", "Vou com você onde quer que você vá."], ["seja como for", "sea como sea", "Seja como for, amanhã a gente conversa."]] },
+        ej: [["Falo devagar para que você entenda.", "Hablo despacio para que entiendas."], ["Embora esteja cansado, vou sair.", "Aunque estoy cansado, voy a salir."],
+             ["Caso chova, a festa é em casa.", "En caso de que llueva, la fiesta es en casa."]],
+        porque: "**embora** = aunque, pero en portugués va **siempre** con subjuntivo, aunque sea un hecho: *Embora **esteja** cansado* = «Aunque **estoy** cansado». No lo confundas con el *embora* de *ir embora* (irse).",
+        ojo: "*Espere aqui até que eu volte* = Espera aquí hasta que vuelva. También se dice más corto: *até eu voltar*." }
+    ],
+    resolver: {
+      p: "Para completar con el presente do subjuntivo:",
+      pasos: ["**Paso 1: ¿va subjuntivo?** Mira lo que hay antes: deseo, pedido, duda o sentimiento + **que** (*quero que, espero que, duvido que, que pena que*), o **talvez / tomara que** → **sí**. Si hay certeza (*acho que, sei que*) → **no**: presente normal.",
+              "**Paso 2: ¿es uno de los 7 especiales?** ser → *seja* · estar → *esteja* · ir → *vá* · dar → *dê* · querer → *queira* · saber → *saiba* · haver → *haja*.",
+              "**Paso 3: si no, usa el «eu».** Di el verbo con *eu* en presente y quita la **-o**: *faço → faç-*. Después, la vocal cruzada: **-ar → e** · **-er / -ir → a**.",
+              "**Paso 4: la persona.** eu / ele / você → nada · nós → **-mos** · eles / vocês → **-m**: *faça, façamos, façam*."],
+      resueltos: [
+        { f: "Quero que você ___ mais. (estudar)", r: "estude", x: "Paso 1: *quero que* → subjuntivo. Paso 3: *eu estudo* → *estud-* + **e** (es -ar) → **estude**.", es: "«Quiero que **estudies** más.»" },
+        { f: "Os professores exigem que nós ___ silêncio. (fazer)", r: "façamos", x: "Paso 3: *eu faço* → *faç-* + **a**. Paso 4: *nós* → **façamos**.", es: "«Los profesores exigen que **hagamos** silencio.»" },
+        { f: "Talvez ela ___ no fim de semana. (vir)", r: "venha", x: "Paso 1: *talvez* → subjuntivo. Paso 3: *eu venho* → *venh-* + **a** → **venha**.", es: "«Quizás ella **venga** el fin de semana.»" },
+        { f: "Espero que vocês ___ bem. (estar)", r: "estejam", x: "Paso 2: *estar* es especial → *esteja*. Paso 4: *vocês* → **estejam**.", es: "«Espero que **estén** bien.»" },
+        { f: "Tomara que não ___ nada grave. (ser)", r: "seja", x: "Paso 2: *ser* es especial → **seja** (sea).", es: "«Ojalá que no **sea** nada grave.»" },
+        { f: "Espero que eles ___ a tempo. (chegar)", r: "cheguem", x: "Paso 3: *eu chego* → *cheg-* + **e**, y se agrega **u** para que la *g* suene fuerte → *chegue*. Paso 4: *eles* → **cheguem**.", es: "«Espero que **lleguen** a tiempo.»" }],
+      consejos: ["**El truco final:** si en español dirías «que **estudies** / **hagas** / **vengas**», en portugués también va subjuntivo. Y casi siempre se parece: *haga → faça*, *venga → venha*, *sea → seja*.",
+                 "**Resumen:** eu falo → que eu **fale** · eu vendo → que eu **venda** · eu faço → que eu **faça** · seja · esteja · vá · dê · queira · saiba · haja · Não acho que + subjuntivo · Acho que + presente."]
+    },
+    items: [
+      { pt: "que eu fale", es: "que yo hable" }, { pt: "que eu venda", es: "que yo venda" }, { pt: "que eu abra", es: "que yo abra" },
+      { pt: "que eu faça", es: "que yo haga" }, { pt: "que eu tenha", es: "que yo tenga" }, { pt: "que eu diga", es: "que yo diga" },
+      { pt: "que eu venha", es: "que yo venga" }, { pt: "que eu traga", es: "que yo traiga" }, { pt: "que eu possa", es: "que yo pueda" },
+      { pt: "que eu veja", es: "que yo vea" }, { pt: "que eu ponha", es: "que yo ponga" }, { pt: "que eu peça", es: "que yo pida" },
+      { pt: "que eu seja", es: "que yo sea" }, { pt: "que eu esteja", es: "que yo esté" }, { pt: "que eu vá", es: "que yo vaya" },
+      { pt: "que eu dê", es: "que yo dé" }, { pt: "que eu queira", es: "que yo quiera" }, { pt: "que eu saiba", es: "que yo sepa" },
+      { pt: "que haja", es: "que haya" }, { pt: "que eu chegue", es: "que yo llegue" }, { pt: "tomara que", es: "ojalá que" },
+      { pt: "talvez", es: "quizás" }, { pt: "duvido que", es: "dudo que" }, { pt: "não acho que", es: "no creo que" },
+      { pt: "que pena que", es: "qué pena que" }, { pt: "tenho medo de que", es: "tengo miedo de que" }, { pt: "embora", es: "aunque (+ subjuntivo)" },
+      { pt: "para que", es: "para que" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "Quero que você ___ mais. (estudar)", resp: ["estude"], pista: "-ar → e",
+        explica: "*quero que* → subjuntivo. *eu estudo* → *estud-* + **e** → **estude**.", espanol: "«Quiero que **estudies** más.»" },
+      { tipo: "completar", frase: "Espero que você ___ do presente. (gostar)", resp: ["goste"], pista: "-ar → e",
+        explica: "*eu gosto* → *gost-* + **e** → **goste**.", espanol: "«Espero que te **guste** el regalo.»" },
+      { tipo: "completar", frase: "O diretor proíbe que os alunos ___ álcool na escola. (beber)", resp: ["bebam"], pista: "-er → a, eles",
+        explica: "*eu bebo* → *beb-* + **a** + **m** (*os alunos* = eles) → **bebam**.", espanol: "«El director prohíbe que los alumnos **tomen** alcohol en el colegio.»" },
+      { tipo: "completar", frase: "Peço que vocês ___ o livro na página dez. (abrir)", resp: ["abram"], pista: "-ir → a, vocês",
+        explica: "*eu abro* → *abr-* + **a** + **m** → **abram**.", espanol: "«Les pido que **abran** el libro en la página diez.»" },
+      { tipo: "completar", frase: "Os professores exigem que nós ___ silêncio. (fazer)", resp: ["façamos"], pista: "eu faço",
+        explica: "*eu faço* → *faç-* + **a** + **mos** → **façamos**.", espanol: "«Los profesores exigen que **hagamos** silencio.»" },
+      { tipo: "completar", frase: "Espero que você ___ muitos amigos no Brasil. (ter)", resp: ["tenha"], pista: "eu tenho",
+        explica: "*eu tenho* → *tenh-* + **a** → **tenha**.", espanol: "«Espero que **tengas** muchos amigos en Brasil.»" },
+      { tipo: "completar", frase: "Talvez ela ___ no fim de semana. (vir)", resp: ["venha"], pista: "eu venho",
+        explica: "*talvez* → subjuntivo. *eu venho* → **venha**.", espanol: "«Quizás ella **venga** el fin de semana.»" },
+      { tipo: "completar", frase: "Quero que você me ___ a verdade. (dizer)", resp: ["diga"], pista: "eu digo",
+        explica: "*eu digo* → *dig-* + **a** → **diga**.", espanol: "«Quiero que me **digas** la verdad.»" },
+      { tipo: "completar", frase: "É pena que ele ___ más notícias. (trazer)", resp: ["traga"], pista: "eu trago",
+        explica: "Sentimiento (*é pena que*) → subjuntivo. *eu trago* → **traga**.", espanol: "«Es una pena que **traiga** malas noticias.»" },
+      { tipo: "completar", frase: "Que pena que você não ___ vir! (poder)", resp: ["possa"], pista: "eu posso",
+        explica: "*eu posso* → *poss-* + **a** → **possa**.", espanol: "«¡Qué pena que no **puedas** venir!»" },
+      { tipo: "completar", frase: "Estou feliz que você ___ aqui. (estar)", resp: ["esteja"], pista: "especial",
+        explica: "*estar* es uno de los 7 especiales → **esteja** (esté).", espanol: "«Me alegra que **estés** aquí.»" },
+      { tipo: "completar", frase: "Tomara que não ___ nada grave. (ser)", resp: ["seja"], pista: "especial",
+        explica: "*ser* es especial → **seja** (sea).", espanol: "«Ojalá que no **sea** nada grave.»" },
+      { tipo: "completar", frase: "Meus pais querem que eu ___ estudar no Brasil. (ir)", resp: ["vá"], pista: "especial, con tilde",
+        explica: "*ir* es especial → **vá** (vaya), con tilde.", espanol: "«Mis papás quieren que **vaya** a estudiar a Brasil.»" },
+      { tipo: "completar", frase: "Duvido que ela ___ a resposta. (saber)", resp: ["saiba"], pista: "especial",
+        explica: "Duda (*duvido que*) → subjuntivo. *saber* es especial → **saiba** (sepa).", espanol: "«Dudo que ella **sepa** la respuesta.»" },
+      { tipo: "completar", frase: "Espero que eles ___ a tempo no hospital. (chegar)", resp: ["cheguem"], pista: "g → gu",
+        explica: "*cheg-* + **e** → se agrega **u**: *chegue* → con *eles*: **cheguem**.", espanol: "«Espero que **lleguen** a tiempo al hospital.»" },
+      { tipo: "completar", frase: "Tomara que a aula ___ no horário. (começar)", resp: ["comece"], pista: "ç → c",
+        explica: "Antes de *e*, la *ç* se vuelve **c**: **comece**.", espanol: "«Ojalá que la clase **empiece** a la hora.»" },
+      { tipo: "completar", frase: "Não acho que eles ___ sair do Brasil. (querer)", resp: ["queiram"], pista: "especial, eles",
+        explica: "*não acho que* = duda → subjuntivo. *querer* es especial: *queira* → con *eles*: **queiram**.", espanol: "«No creo que **quieran** irse de Brasil.»" },
+      { tipo: "marcar", frase: "Acho que ele ___ amanhã.", opciones: ["vem", "venha", "venga"], resp: 0, oir: "Acho que ele vem amanhã.",
+        explica: "*acho que* = lo creo, estás seguro → **presente normal**: *vem*. Con *não acho que* sería *venha*.", espanol: "«Creo que **viene** mañana.»" },
+      { tipo: "marcar", frase: "Não acho que ele ___ amanhã.", opciones: ["venha", "vem", "venga"], resp: 0, oir: "Não acho que ele venha amanhã.",
+        explica: "*não acho que* = no lo crees → **subjuntivo**: *venha*.", espanol: "«No creo que **venga** mañana.»" },
+      { tipo: "marcar", frase: "«Cuando llegues, llámame» se dice:", opciones: ["Quando você chegar, me liga.", "Quando você chegue, me liga.", "Quando você chega, me liga."], resp: 0,
+        oir: "Quando você chegar, me liga.", explica: "Después de **quando**, hablando del futuro, va el *futuro do subjuntivo*: **chegar**, no *chegue*.", espanol: "«Cuando llegues, llámame.» → *Quando você chegar, me liga.*" },
+      { tipo: "marcar", frase: "«Quiero estudiar» (yo quiero y yo estudio) se dice:", opciones: ["Quero estudar.", "Quero que eu estude.", "Quero que estudo."], resp: 0, oir: "Quero estudar.",
+        explica: "La misma persona → **verbo entero**, sin *que*: *Quero estudar*.", espanol: "«Quiero estudiar.» → *Quero estudar.*" },
+      { tipo: "marcar", frase: "El subjuntivo de *dar* (que ele...) es:", opciones: ["dê", "dá", "dé"], resp: 0, oir: "que ele dê",
+        explica: "*dar* es especial: **dê**, con ^ (en español, *dé*).", espanol: "«que él dé» → *que ele dê*" },
+      { tipo: "marcar", frase: "«¡Ojalá que no llueva!» se dice:", opciones: ["Tomara que não chova!", "Tomara que não chove!", "Ojalá que não chova!"], resp: 0,
+        oir: "Tomara que não chova!", explica: "«ojalá que» = **tomara que** + subjuntivo: *chover → chova*.", espanol: "«¡Ojalá que no llueva!» → *Tomara que não chova!*" },
+      { tipo: "marcar", frase: "*Fique à vontade!* es:", opciones: ["una orden amable: «¡Siéntete como en casa!»", "una pregunta: «¿Te quedas?»", "un pasado: «Se quedó tranquilo»"], resp: 0,
+        oir: "Fique à vontade!", explica: "**Fique** es la forma del subjuntivo usada como orden con *você*.", espanol: "«¡Siéntete como en casa!» → *Fique à vontade!*" }
+    ]
+  },
+  {
+    id: "intensidade", grupo: "curso", icono: "🔊", titulo: "Advérbios de intensidade: muito, demais, bastante, tão, quase, mal",
+    intro: "Las palabras que suben o bajan el volumen: muito bom, bom demais, bastante interessante, tão bonito, quase nada, mal me lembro. Con la gran trampa del español: muito es «muy» y también «mucho».",
+    apuntes: [
+      { t: "Muito: «muy» y «mucho» en una sola palabra",
+        facil: "El español tiene dos palabras: **muy** (*muy bonito*) y **mucho** (*mucho dinero*). El portugués usa **una sola: muito**. Pregúntate: ¿va con una **cosa** (sustantivo)? Entonces cambia como la cosa: *muito, muita, muitos, muitas*. ¿Va con un adjetivo, un verbo o un adverbio? Entonces es **muito** y **nunca cambia**.",
+        tabla: { cab: ["Con...", "Português", "Español"], filas: [
+          ["adjetivo", "muito bonito · muito bonita · muito bonitas", "muy bonito · muy bonita · muy bonitas"],
+          ["verbo", "Ela trabalha muito.", "Ella trabaja mucho."], ["adverbio", "muito bem · muito longe", "muy bien · muy lejos"],
+          ["sustantivo", "muito dinheiro · muita gente", "mucho dinero · mucha gente"], ["sustantivo plural", "muitos amigos · muitas coisas", "muchos amigos · muchas cosas"]] },
+        ej: [["O filme Central do Brasil é muito bom.", "La película Central do Brasil es muy buena."], ["Esse homem é muito inteligente.", "Ese hombre es muy inteligente."],
+             ["As meninas estão muito cansadas.", "Las chicas están muy cansadas."], ["Tem muita gente na praia hoje.", "Hay mucha gente en la playa hoy."],
+             ["Eu tenho muitos amigos em Lima.", "Tengo muchos amigos en Lima."]],
+        porque: "Con adjetivo, verbo o adverbio, **muito** es un **adverbio**, y los adverbios nunca cambian, como *hoje* o *bem*. Por eso *muito cansad**as*** (no *muitas cansadas*).",
+        ojo: "Tu clase pone *muito, muitos* en la lista. *muitos* no es adverbio: es el *muito* que acompaña a una **cosa** (*muitos amigos*). Los adverbios nunca tienen plural." },
+      { t: "Demais: demasiado (y también «buenazo»)",
+        facil: "**demais** = **demasiado**, más de lo que debería ser: *Ela fala **demais*** (habla demasiado). Pero en Brasil también se usa para elogiar, como nuestro «buenazo»: *Esse show foi bom **demais**!* = ¡Ese concierto estuvo buenazo!",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["Ela fala demais.", "Ella habla demasiado."], ["Comi demais.", "Comí demasiado."], ["Está quente demais.", "Hace demasiado calor."],
+          ["Esse filme é bom demais!", "¡Esa película está buenaza!"], ["Você é legal demais!", "¡Eres súper chévere!"], ["Demais!", "¡Buenazo! ¡Qué bacán!"]] },
+        ej: [["Não gosto dessa mulher. Ela fala demais.", "No me gusta esa mujer. Habla demasiado."], ["Esse pastel está bom demais!", "¡Esa empanada está buenaza!"],
+             ["O café está quente demais, espere um pouco.", "El café está demasiado caliente, espera un poco."]],
+        porque: "Ojo al **lugar**: *muito* va **antes** del adjetivo (*muito bom*), pero *demais* va **después** (*bom demais*). Nunca *bom muito* ni *demais bom*.",
+        ojo: "En el Perú también decimos «está **demasiado** rico» para elogiar: ¡es el mismo uso que *bom demais*!" },
+      { t: "Bastante, mais y menos",
+        facil: "**bastante** es casi igual que en español: *bastante interessante* = bastante interesante. **mais** = más y **menos** = menos. Con una cosa en plural, *bastante* pasa a **bastantes** (*bastantes livros*). *menos* nunca cambia (no existe *menas*).",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["O livro do Paulo Coelho é bastante interessante.", "El libro de Paulo Coelho es bastante interesante."], ["Ela estudou bastante.", "Ella estudió bastante (mucho)."],
+          ["Vocês têm mais trabalho essa semana?", "¿Tienen más trabajo esta semana?"], ["Quero menos açúcar, por favor.", "Quiero menos azúcar, por favor."],
+          ["Hoje tem menos gente.", "Hoy hay menos gente."]] },
+        ej: [["A prova foi bastante difícil.", "El examen fue bastante difícil."], ["Fale menos e escute mais.", "Habla menos y escucha más."],
+             ["Preciso de mais tempo.", "Necesito más tiempo."]],
+        porque: "En Brasil **bastante** muchas veces significa «**mucho**»: *Choveu bastante* = llovió mucho.",
+        ojo: "**mais** (más) ≠ **mas** (pero). *Quero **mais** café, **mas** sem açúcar.*" },
+      { t: "Tão y tanto: «tan» y «tanto»",
+        facil: "**tão** = tan: va con un adjetivo o un adverbio (*tão bonito*, *tão rápido*). **tanto** = tanto: va con un verbo (*estudou tanto*) o con una cosa, y entonces cambia como ella (*tanto dinheiro, tanta gente, tantos livros, tantas coisas*). Sirven también para exclamar.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["Ele é tão bonito!", "¡Es tan guapo!"], ["Você fala tão rápido!", "¡Hablas tan rápido!"], ["Comi tanto!", "¡Comí tanto!"],
+          ["Nunca vi tanta gente.", "Nunca vi tanta gente."], ["Tenho tantos livros para ler!", "¡Tengo tantos libros para leer!"]] },
+        ej: [["Ela canta tão bem!", "¡Canta tan bien!"], ["Por que você trabalha tanto?", "¿Por qué trabajas tanto?"], ["Nunca vi tantas estrelas.", "Nunca vi tantas estrellas."]],
+        porque: "Es lo mismo que en el comparativo (*tão alto quanto*, *tanto quanto*): **tão** con adjetivo o adverbio, **tanto** con verbo o sustantivo.",
+        ojo: "**tão** lleva *~* (*tão*, no *tan*). Suena parecido al español, pero se escribe distinto." },
+      { t: "Pouco, quase, mal y meio",
+        facil: "Para **bajar** el volumen: **pouco** (poco), **um pouco** (un poco), **quase** (casi), **mal** (apenas) y **meio** (medio, algo). ¡Cuidado con *mal*! Antes de un verbo no es «mal» sino **«apenas»**: *Eu **mal** me lembro* = **Apenas** me acuerdo.",
+        tabla: { cab: ["Português", "Español"], pron: [0], filas: [
+          ["Ele estuda pouco.", "Él estudia poco."], ["Estou um pouco cansado.", "Estoy un poco cansado."], ["Quase caí da escada.", "Casi me caigo de la escalera."],
+          ["Eu mal me lembro de regar as plantas.", "Apenas me acuerdo de regar las plantas."], ["Mal cheguei, começou a chover.", "Apenas llegué, empezó a llover."],
+          ["Ela está meio cansada.", "Ella está medio cansada."]] },
+        ej: [["Ela quase não dorme.", "Ella casi no duerme."], ["Eu mal consigo ler a sua letra.", "Apenas puedo leer tu letra."],
+             ["A sopa está meio fria.", "La sopa está medio fría."], ["Tem pouca gente aqui.", "Hay poca gente aquí."]],
+        porque: "**meio** antes de un adjetivo es adverbio: **no cambia**. *Ela está **meio** cansada* (no *meia cansada*). En español pasa igual: lo correcto es «medio cansada», aunque a veces oímos «media cansada».",
+        ojo: "**apenas** en portugués significa **solo, solamente**: *Tenho apenas dez reais* = Tengo solo diez reales. Para nuestro «apenas» (casi no) usa **mal**." },
+      { t: "Bem, super- y -íssimo: otras formas de decir «muy»", extra: true,
+        facil: "Al hablar, los brasileños tienen varias formas de decir «muy». Algunas son iguales a las nuestras.",
+        tabla: { cab: ["Português", "Español", "En el Perú"], filas: [
+          ["bem bonito", "muy bonito", "bien bonito"], ["superlegal", "súper chévere", "súper chévere, recontra chévere"],
+          ["lindíssimo", "lindísimo", "lindísimo"], ["bom pra caramba", "buenísimo", "bien bueno, buenazo"], ["extremamente caro", "extremadamente caro", "carísimo"],
+          ["nada fácil", "nada fácil", "nada fácil"]] },
+        ej: [["A comida está bem gostosa.", "La comida está bien rica."], ["O show foi superlegal!", "¡El concierto estuvo súper chévere!"],
+             ["Não é nada fácil aprender outra língua.", "No es nada fácil aprender otro idioma."]],
+        porque: "**bem** + adjetivo = muy, como nuestro «**bien** rico»: *bem gostoso* = bien rico. Y **super-** se escribe pegado: *superlegal*, *superbom*.",
+        ojo: "*pra caramba* es muy informal: úsalo con amigos, no en un examen." }
+    ],
+    resolver: {
+      p: "Para elegir la palabra de intensidad:",
+      pasos: ["**Paso 1: piensa en español.** ¿«muy» o «mucho»? Los dos son **muito**. ¿«demasiado»? → **demais** (después). ¿«tan»? → **tão**. ¿«tanto»? → **tanto**. ¿«casi»? → **quase**. ¿«apenas»? → **mal**. ¿«medio»? → **meio**.",
+              "**Paso 2: ¿va con una cosa?** Con un sustantivo, *muito* y *tanto* cambian como la cosa: *muita gente*, *tantos livros*. Con adjetivo, verbo o adverbio, **no cambian nunca**: *muito cansadas*, *meio cansada*.",
+              "**Paso 3: el lugar.** *muito, tão, bem, meio, quase, mal* van **antes** (*muito bom*, *mal me lembro*); **demais** va **después** (*bom demais*, *fala demais*)."],
+      resueltos: [
+        { f: "Ela é ___ inteligente. (muy)", r: "muito", x: "Paso 2: con adjetivo (*inteligente*) → **muito**, sin cambiar, aunque sea *ela*.", es: "«Ella es **muy** inteligente.»" },
+        { f: "Tem ___ gente na rua. (mucha)", r: "muita", x: "Paso 2: con una cosa (*gente*, femenino) → **muita**.", es: "«Hay **mucha** gente en la calle.»" },
+        { f: "Ela fala ___. (demasiado)", r: "demais", x: "Paso 1: «demasiado» → **demais**. Paso 3: va después del verbo.", es: "«Ella habla **demasiado**.»" },
+        { f: "Eu ___ me lembro dele. (apenas)", r: "mal", x: "Paso 1: «apenas» (casi no) → **mal**. *apenas* en portugués es «solo».", es: "«**Apenas** me acuerdo de él.»" },
+        { f: "Ela está ___ cansada. (medio)", r: "meio", x: "Paso 2: con adjetivo → **meio**, sin cambiar (no *meia*).", es: "«Ella está **medio** cansada.»" }],
+      consejos: ["**El truco final:** muito = muy **y** mucho · demais va al final · mal = apenas · apenas = solo · meio no cambia.",
+                 "**Resumen:** muito · muita · muitos · muitas · demais · bastante · mais · menos · tão · tanto · pouco · quase · mal · meio · bem."]
+    },
+    items: [
+      { pt: "muito", es: "muy; mucho" }, { pt: "muita", es: "mucha" }, { pt: "muitos", es: "muchos" }, { pt: "muitas", es: "muchas" },
+      { pt: "demais", es: "demasiado" }, { pt: "bastante", es: "bastante" }, { pt: "mais", es: "más" }, { pt: "menos", es: "menos" },
+      { pt: "tão", es: "tan" }, { pt: "tanto", es: "tanto" }, { pt: "tanta", es: "tanta" }, { pt: "pouco", es: "poco" },
+      { pt: "um pouco", es: "un poco" }, { pt: "quase", es: "casi" }, { pt: "mal", es: "apenas (casi no)" }, { pt: "meio", es: "medio, algo" },
+      { pt: "apenas", es: "solo, solamente" }, { pt: "bem bonito", es: "bien bonito (muy bonito)" }, { pt: "bom demais", es: "buenazo" },
+      { pt: "nada fácil", es: "nada fácil" }, { pt: "superlegal", es: "súper chévere" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "Esse homem é ___ inteligente.", resp: ["muito"], pista: "muy",
+        explica: "«muy» + adjetivo = **muito**.", espanol: "«Ese hombre es **muy** inteligente.»" },
+      { tipo: "completar", frase: "As meninas estão ___ cansadas.", resp: ["muito"], pista: "muy (¿cambia?)",
+        explica: "Con adjetivo, **muito** no cambia: *muito cansadas* (no *muitas*).", espanol: "«Las chicas están **muy** cansadas.»" },
+      { tipo: "completar", frase: "Tem ___ gente na praia hoje.", resp: ["muita"], pista: "mucha",
+        explica: "Con una cosa (*gente*, femenino) → **muita**.", espanol: "«Hay **mucha** gente en la playa hoy.»" },
+      { tipo: "completar", frase: "Eu tenho ___ amigos no Brasil.", resp: ["muitos"], pista: "muchos",
+        explica: "*amigos* (masculino plural) → **muitos**.", espanol: "«Tengo **muchos** amigos en Brasil.»" },
+      { tipo: "completar", frase: "Preciso fazer ___ coisas hoje.", resp: ["muitas"], pista: "muchas",
+        explica: "*coisas* (femenino plural) → **muitas**.", espanol: "«Necesito hacer **muchas** cosas hoy.»" },
+      { tipo: "completar", frase: "Não gosto dessa mulher. Ela fala ___.", resp: ["demais"], pista: "demasiado",
+        explica: "«demasiado» = **demais**, después del verbo.", espanol: "«No me gusta esa mujer. Habla **demasiado**.»" },
+      { tipo: "completar", frase: "O livro é ___ interessante.", resp: ["bastante"], pista: "bastante",
+        explica: "**bastante** + adjetivo, igual que en español.", espanol: "«El libro es **bastante** interesante.»" },
+      { tipo: "completar", frase: "Vocês têm ___ trabalho essa semana?", resp: ["mais"], pista: "más",
+        explica: "«más» = **mais** (con *i*). *mas* es «pero».", espanol: "«¿Tienen **más** trabajo esta semana?»" },
+      { tipo: "completar", frase: "Quero ___ açúcar, por favor.", resp: ["menos"], pista: "menos",
+        explica: "**menos**, igual que en español, y nunca cambia.", espanol: "«Quiero **menos** azúcar, por favor.»" },
+      { tipo: "completar", frase: "Ele é ___ bonito!", resp: ["tão"], pista: "tan",
+        explica: "«tan» + adjetivo = **tão**, con ~.", espanol: "«¡Es **tan** guapo!»" },
+      { tipo: "completar", frase: "Por que você trabalha ___?", resp: ["tanto"], pista: "tanto",
+        explica: "Con un verbo → **tanto**.", espanol: "«¿Por qué trabajas **tanto**?»" },
+      { tipo: "completar", frase: "Nunca vi ___ gente.", resp: ["tanta"], pista: "tanta",
+        explica: "Con *gente* (femenino) → **tanta**.", espanol: "«Nunca vi **tanta** gente.»" },
+      { tipo: "completar", frase: "Eu ___ me lembro de regar as plantas.", resp: ["mal"], pista: "apenas",
+        explica: "«apenas» (casi no) = **mal**, antes del verbo.", espanol: "«**Apenas** me acuerdo de regar las plantas.»" },
+      { tipo: "completar", frase: "Ela ___ caiu da escada.", resp: ["quase"], pista: "casi",
+        explica: "«casi» = **quase**.", espanol: "«Ella **casi** se cae de la escalera.»" },
+      { tipo: "completar", frase: "Ela está ___ cansada.", resp: ["meio"], pista: "medio",
+        explica: "«medio» + adjetivo = **meio**, que no cambia (no *meia*).", espanol: "«Ella está **medio** cansada.»" },
+      { tipo: "marcar", frase: "«Ese concierto estuvo buenazo» se dice:", opciones: ["Esse show foi bom demais!", "Esse show foi demais bom!", "Esse show foi bom muito!"], resp: 0,
+        oir: "Esse show foi bom demais!", explica: "**demais** va **después** del adjetivo: *bom demais*.", espanol: "«¡Ese concierto estuvo buenazo!» → *Esse show foi bom demais!*" },
+      { tipo: "marcar", frase: "*apenas* en portugués significa:", opciones: ["solo, solamente", "casi no", "después"], resp: 0, oir: "apenas",
+        explica: "**apenas** = solo: *Tenho apenas dez reais* = Tengo solo diez reales. ¡Falso amigo!", espanol: "«solo» → *apenas*" },
+      { tipo: "marcar", frase: "*muito* en portugués significa:", opciones: ["«muy» y «mucho»", "solo «mucho»", "solo «muy»"], resp: 0, oir: "muito",
+        explica: "Una sola palabra para las dos: *muito bom* (muy bueno), *muito dinheiro* (mucho dinero).", espanol: "«muy / mucho» → *muito*" },
+      { tipo: "marcar", frase: "«La sopa está medio fría» se dice:", opciones: ["A sopa está meio fria.", "A sopa está meia fria.", "A sopa está média fria."], resp: 0,
+        oir: "A sopa está meio fria.", explica: "**meio** + adjetivo no cambia: *meio fria*.", espanol: "«La sopa está medio fría.» → *A sopa está meio fria.*" },
+      { tipo: "marcar", frase: "¿Cuál está bien?", opciones: ["Elas são muito simpáticas.", "Elas são muitas simpáticas.", "Elas são muitos simpáticas."], resp: 0,
+        oir: "Elas são muito simpáticas.", explica: "Con adjetivo, **muito** no cambia aunque sean *elas*.", espanol: "«Ellas son **muy** simpáticas.»" }
+    ]
+  },
+  {
+    id: "expressoes", grupo: "curso", icono: "💬", titulo: "Expressões idiomáticas e jeito de falar: cara de pau, né?, tá?, com licença",
+    intro: "Lo que no sale en el diccionario: expresiones con otro sentido (pagar o pato, segurar vela), las muletillas del habla (né?, tá?, viu?, sabe?) y las cortesías brasileñas (com licença, tá cedo, volte sempre, que saudade!).",
+    apuntes: [
+      { t: "¿Qué es una expresión idiomática?",
+        facil: "Es una frase cuyo significado **no es la suma de sus palabras**. En español decimos «estar en las nubes» y nadie piensa en nubes de verdad. El portugués tiene las suyas, y algunas son **iguales** a las nuestras: ¡esas son un regalo!",
+        tabla: { cab: ["Português", "Español (igual o casi igual)"], filas: [
+          ["andar nas nuvens", "estar en las nubes"], ["lavar as mãos", "lavarse las manos"], ["pagar o pato", "pagar el pato (los platos rotos)"],
+          ["falar pelos cotovelos", "hablar hasta por los codos"], ["arregaçar as mangas", "arremangarse, poner manos a la obra"],
+          ["pendurar as chuteiras", "colgar los chimpunes (jubilarse, dejar algo)"]] },
+        ej: [["Hoje você está andando nas nuvens, hein?", "Hoy estás en las nubes, ¿eh?"], ["Eu avisei. Agora eu lavo as minhas mãos.", "Yo avisé. Ahora me lavo las manos."],
+             ["Meu irmão quebrou o vaso e eu paguei o pato.", "Mi hermano rompió el florero y yo pagué el pato."], ["A minha vizinha fala pelos cotovelos.", "Mi vecina habla hasta por los codos."],
+             ["Chega de conversa: vamos arregaçar as mangas!", "¡Basta de conversa: manos a la obra!"], ["Depois de trinta anos de trabalho, meu pai pendurou as chuteiras.", "Después de treinta años de trabajo, mi papá colgó los chimpunes."]],
+        porque: "**chuteiras** = chimpunes (los zapatos de fútbol). Colgarlos es dejar de jugar: jubilarse o abandonar algo.",
+        ojo: "Las expresiones **no se traducen palabra por palabra**. Si oyes una frase rara con animales o partes del cuerpo, probablemente es una expresión." },
+      { t: "Expresiones que no se parecen al español",
+        facil: "Estas hay que aprenderlas con su significado. Al lado tienes lo que diríamos en el Perú.",
+        tabla: { cab: ["Expressão", "Quiere decir", "En el Perú"], filas: [
+          ["amigo da onça", "amigo interesado, traidor", "un falso, un traicionero"], ["cara de pau", "descarado, sinvergüenza", "conchudo, caradura"],
+          ["boca de siri", "guardar un secreto", "punto en boca"], ["bater na mesma tecla", "insistir demasiado en lo mismo", "dale con lo mismo"],
+          ["entrar pelo cano", "salir perjudicado", "fregarse"], ["meia-boca", "de calidad regular, tirando a mala", "más o menos nomás"],
+          ["quebrar o galho", "resolver algo con lo que hay", "salvar, hacer un parche"], ["rodar a baiana", "armar un escándalo", "hacer su show"],
+          ["segurar vela", "ser el único solo con una pareja", "tocar violín"], ["soltar a franga", "desinhibirse", "soltarse"],
+          ["trocar as bolas", "confundirse", "enredarse, confundirse"], ["trocar os pés pelas mãos", "hacer algo mal por apurarse", "meter la pata"],
+          ["pensar na morte da bezerra", "distraerse, estar en otra", "estar en la luna, volar"], ["dor de cotovelo", "celos, pena de amor", "despecho (estar ardido)"]] },
+        ej: [["Ele furou a fila e ainda reclamou. Que cara de pau!", "Se metió a la cola y encima reclamó. ¡Qué conchudo!"],
+             ["É uma festa surpresa: boca de siri, hein?", "Es una fiesta sorpresa: punto en boca, ¿eh?"],
+             ["Comprei um celular pela internet e entrei pelo cano: nunca chegou.", "Compré un celular por internet y me fregué: nunca llegó."],
+             ["Não vou ao cinema com vocês: não quero segurar vela.", "No voy al cine con ustedes: no quiero tocar violín."],
+             ["Não tenho chave de fenda, mas esta faca quebra o galho.", "No tengo desarmador, pero este cuchillo me salva."],
+             ["Desculpa, troquei as bolas: a reunião é amanhã.", "Perdón, me confundí: la reunión es mañana."],
+             ["Ele viu a ex com outro e ficou com dor de cotovelo.", "Vio a su ex con otro y se quedó con despecho."]],
+        porque: "Las palabras sueltas: *onça* = otorongo (jaguar) · *pau* = palo · *siri* = un cangrejo · *tecla* = tecla · *cano* = tubo · *galho* = rama · *baiana* = mujer de Bahía · *vela* = vela · *franga* = pollita · *bezerra* = ternera · *cotovelo* = codo.",
+        ojo: "*cara de pau* sirve para hombre y mujer: *Ela é uma cara de pau*. Y *meia-boca* se escribe con guion." },
+      { t: "Marcas da oralidade: né?, tá?, viu?, sabe?, hein?",
+        facil: "Al **hablar** (no al escribir), los brasileños llenan las frases de palabritas que piden que el otro esté de acuerdo o preste atención. Son como nuestro «¿no?», «¿ya?» o el «pe». Se llaman **marcas da oralidade**.",
+        tabla: { cab: ["Marca", "Viene de", "Como nuestro..."], filas: [
+          ["né?", "não é?", "¿no?, ¿cierto?"], ["tá?", "está? · está bem?", "¿ya?, ¿ok?"], ["viu?", "ouviu?", "¿oíste?, ¿ya?"],
+          ["sabe?", "você sabe?", "¿sabes?"], ["hein?", "—", "¿qué? (no oí) · ¿eh? (advertencia)"]] },
+        ej: [["Hoje está quente, né?", "Hoy hace calor, ¿no?"], ["Me liga amanhã, tá?", "Llámame mañana, ¿ya?"], ["Se cuida, viu?", "Cuídate, ¿ya?"],
+             ["Eu estava cansado, sabe?", "Estaba cansado, ¿sabes?"], ["Hein? Não ouvi.", "¿Qué? No escuché."], ["Não esquece, hein!", "No te olvides, ¿eh?"]],
+        porque: "La **oralidad** es el idioma hablado: rápido, espontáneo y menos cuidadoso que el **escrito**, que sigue la norma culta. Por eso *né*, *tá* y *viu* casi nunca se escriben, salvo en chats.",
+        ojo: "En un examen escrito o en un correo formal, **no** uses *né*, *tá* ni *viu*." },
+      { t: "Más palabras del habla: tipo, aí, pois é, nossa!, ué, cara",
+        facil: "Otras palabras que vas a oír todo el tiempo en Brasil, en series, canciones y conversaciones.",
+        tabla: { cab: ["Português", "Significa", "Ejemplo"], filas: [
+          ["tipo", "como, o sea", "*Ele é tipo meu irmão.*"], ["aí", "entonces (al contar algo)", "*Aí ele falou que não vinha.*"],
+          ["pois é", "así es, claro pues", "*— Que calor! — Pois é!*"], ["nossa!", "¡asu!, ¡uy!", "*Nossa, que lindo!*"],
+          ["ué", "¿y eso?, ¡qué raro!", "*Ué, cadê todo mundo?*"], ["cara", "pata, causa, oye (a un amigo)", "*Cara, que legal!*"],
+          ["olha", "mira", "*Olha, eu não sei.*"], ["então", "entonces, bueno", "*Então, vamos?*"]] },
+        ej: [["Nossa, que lindo!", "¡Asu, qué lindo!"], ["Ué, cadê todo mundo?", "¿Y eso? ¿Dónde están todos?"], ["Cara, que legal!", "¡Pata, qué chévere!"],
+             ["Aí ele falou que não vinha.", "Entonces él dijo que no venía."], ["Olha, eu não sei.", "Mira, no sé."]],
+        porque: "**nossa!** viene de *Nossa Senhora!* (¡Virgen santa!): expresa sorpresa, buena o mala. Es nuestro «¡asu!» o «¡asu mare!».",
+        ojo: "**cara** (como «pata» o «causa») es muy informal y se usa con hombres y mujeres: *Cara, você viu isso?*" },
+      { t: "Así se habla, así se escribe: tô, tá, pra, cê",
+        facil: "Al hablar rápido, algunas palabras se acortan. Tienes que **entenderlas** cuando las oyes, pero **escribir** la forma completa.",
+        tabla: { cab: ["Se escribe", "Se dice", "Español"], filas: [
+          ["estou", "tô", "estoy"], ["está", "tá", "está"], ["estava", "tava", "estaba"], ["para", "pra", "para"], ["para o", "pro", "para el"],
+          ["você", "cê", "tú"], ["não é?", "né?", "¿no?"]] },
+        ej: [["Tô cansado.", "Estoy cansado."], ["Cê vai pra festa?", "¿Vas a la fiesta?"], ["Tá bom!", "¡Ya, está bien!"]],
+        porque: "Es como cuando en el Perú decimos «pa'» en vez de «para»: todos lo entienden, pero no se escribe así.",
+        ojo: "*Tá bom* o *Tá* = «ya», «ok», «está bien»: es la respuesta más común en Brasil." },
+      { t: "Cortesias brasileiras: com licença, tá cedo, que saudade!",
+        facil: "Cada pueblo tiene su manera de ser amable. Estas son las frases de cortesía que un brasileño espera oír en cada situación.",
+        tabla: { cab: ["Situación", "Se dice", "Español"], filas: [
+          ["entras a un lugar con gente · pasas delante de alguien · te vas de un grupo", "Com licença.", "Con permiso."],
+          ["molestaste o incomodaste a alguien", "Desculpe! · Desculpe-me!", "¡Disculpe! ¡Perdón!"], ["recibes una visita", "Fique à vontade! · Aceita um cafezinho?", "¡Siéntete como en casa! · ¿Un cafecito?"],
+          ["la visita dice que ya se va", "Já vai? Tá cedo! · Volte sempre!", "¿Ya te vas? ¡Es temprano! · ¡Vuelve cuando quieras!"],
+          ["es el cumpleaños de alguien", "Parabéns! · Felicidades!", "¡Feliz cumpleaños! ¡Felicidades!"], ["ves a alguien después de mucho tiempo", "Que saudade!", "¡Cuánto tiempo! ¡Te extrañé!"],
+          ["alguien estornuda · brindas", "Saúde!", "¡Salud!"], ["antes de comer con otros", "Bom apetite!", "¡Buen provecho!"]] },
+        ej: [["Com licença, posso entrar?", "Con permiso, ¿puedo pasar?"], ["Já vai? Tá cedo! Volte sempre!", "¿Ya te vas? ¡Es temprano! ¡Vuelve cuando quieras!"],
+             ["Nossa, que saudade! Quanto tempo!", "¡Asu, te extrañé! ¡Cuánto tiempo!"], ["Fique à vontade, a casa é sua.", "Siéntete como en casa."],
+             ["Parabéns pelo seu aniversário!", "¡Feliz cumpleaños!"]],
+        porque: "En Brasil casi siempre se ofrece **café** a la visita, de día o de noche, con frío o con calor. Y al saludar se dan la mano, se abrazan o se dan un beso en la mejilla (en algunas ciudades, **dos**).",
+        ojo: "**Com licença** es para **antes** de molestar (pedir permiso). **Desculpe** es para **después** (pedir perdón)." }
+    ],
+    resolver: {
+      p: "Para entender una expresión o una muletilla:",
+      pasos: ["**Paso 1: no traduzcas palabra por palabra.** *Segurar vela* no tiene nada que ver con velas: piensa en la **situación** en que se usa.",
+              "**Paso 2: busca si el español tiene una igual.** *pagar o pato* = pagar el pato · *lavar as mãos* = lavarse las manos · *falar pelos cotovelos* = hablar hasta por los codos.",
+              "**Paso 3: ¿hablado o escrito?** *né, tá, viu, tô, pra, cê* son del habla. En un texto formal escribe *não é, está, estou, para, você*."],
+      resueltos: [
+        { f: "Ele furou a fila e ainda reclamou. Que cara de ___!", r: "pau", x: "Paso 1: una persona descarada es **cara de pau** (conchudo).", es: "«Se metió a la cola y encima reclamó. ¡Qué **conchudo**!»" },
+        { f: "É surpresa: boca de ___!", r: "siri", x: "Guardar un secreto = **boca de siri** (punto en boca).", es: "«Es sorpresa: ¡**punto en boca**!»" },
+        { f: "A minha vizinha fala pelos ___.", r: "cotovelos", x: "Paso 2: igual que en español: «hablar hasta por los **codos**» = *falar pelos **cotovelos***.", es: "«Mi vecina habla hasta por los **codos**.»" },
+        { f: "Hoje está quente, ___?", r: "né", x: "Paso 3: para pedir que el otro esté de acuerdo → **né?** (= não é?).", es: "«Hoy hace calor, **¿no?**»" },
+        { f: "Com ___, posso entrar?", r: "licença", x: "Para pedir permiso antes de entrar → **Com licença**.", es: "«**Con permiso**, ¿puedo pasar?»" }],
+      consejos: ["**El truco final:** las expresiones se aprenden enteras, con un ejemplo. Repite la frase completa: *Que cara de pau!*",
+                 "**Resumen:** cara de pau = conchudo · boca de siri = punto en boca · segurar vela = tocar violín · pagar o pato · né? = ¿no? · tá? = ¿ya? · com licença = con permiso · que saudade!"]
+    },
+    items: [
+      { pt: "cara de pau", es: "conchudo, caradura" }, { pt: "amigo da onça", es: "falso amigo" }, { pt: "boca de siri", es: "punto en boca" },
+      { pt: "pagar o pato", es: "pagar el pato" }, { pt: "segurar vela", es: "tocar violín" }, { pt: "quebrar o galho", es: "salvar de un apuro" },
+      { pt: "entrar pelo cano", es: "fregarse, salir perjudicado" }, { pt: "meia-boca", es: "más o menos, regular" }, { pt: "trocar as bolas", es: "confundirse" },
+      { pt: "lavar as mãos", es: "lavarse las manos" }, { pt: "andar nas nuvens", es: "estar en las nubes" }, { pt: "falar pelos cotovelos", es: "hablar hasta por los codos" },
+      { pt: "rodar a baiana", es: "armar un escándalo" }, { pt: "dor de cotovelo", es: "despecho, celos" }, { pt: "pendurar as chuteiras", es: "colgar los chimpunes" },
+      { pt: "né?", es: "¿no?" }, { pt: "tá?", es: "¿ya?, ¿ok?" }, { pt: "viu?", es: "¿oíste?, ¿ya?" }, { pt: "nossa!", es: "¡asu!, ¡uy!" },
+      { pt: "com licença", es: "con permiso" }, { pt: "Volte sempre!", es: "¡Vuelve cuando quieras!" }, { pt: "Que saudade!", es: "¡Te extrañé! ¡Cuánto tiempo!" },
+      { pt: "Fique à vontade!", es: "¡Siéntete como en casa!" }, { pt: "Saúde!", es: "¡Salud!" }
+    ],
+    ejercicios: [
+      { tipo: "completar", frase: "Ele comeu o meu lanche sem pedir. Que cara de ___!", resp: ["pau"], pista: "conchudo",
+        explica: "Descarado = **cara de pau**.", espanol: "«Se comió mi lonche sin pedir. ¡Qué **conchudo**!»" },
+      { tipo: "completar", frase: "Meu irmão quebrou o vaso e eu paguei o ___.", resp: ["pato"], pista: "pagar el...",
+        explica: "Igual que en español: **pagar o pato** = cargar con la culpa de otro.", espanol: "«Mi hermano rompió el florero y yo pagué el **pato**.»" },
+      { tipo: "completar", frase: "É uma festa surpresa: boca de ___, hein?", resp: ["siri"], pista: "punto en boca",
+        explica: "Guardar un secreto = **boca de siri**.", espanol: "«Es una fiesta sorpresa: **punto en boca**, ¿eh?»" },
+      { tipo: "completar", frase: "Não vou com vocês. Não quero segurar ___.", resp: ["vela"], pista: "tocar violín",
+        explica: "Ser el único solo con una pareja = **segurar vela** (tocar violín).", espanol: "«No voy con ustedes. No quiero **tocar violín**.»" },
+      { tipo: "completar", frase: "A minha vizinha fala pelos ___.", resp: ["cotovelos"], pista: "codos",
+        explica: "«hablar hasta por los codos» = **falar pelos cotovelos**.", espanol: "«Mi vecina habla hasta por los **codos**.»" },
+      { tipo: "completar", frase: "Eu avisei. Agora eu lavo as ___.", resp: ["mãos"], pista: "manos",
+        explica: "Igual que en español: **lavar as mãos** = no meterse más.", espanol: "«Yo avisé. Ahora me lavo las **manos**.»" },
+      { tipo: "completar", frase: "Depois de trinta anos, ele pendurou as ___.", resp: ["chuteiras"], pista: "chimpunes",
+        explica: "**pendurar as chuteiras** = colgar los chimpunes: jubilarse o dejar algo.", espanol: "«Después de treinta años, colgó los **chimpunes**.»" },
+      { tipo: "completar", frase: "Hoje está quente, ___?", resp: ["né"], pista: "¿no?",
+        explica: "«¿no?» al final = **né?** (de *não é?*).", espanol: "«Hoy hace calor, **¿no?**»" },
+      { tipo: "completar", frase: "Com ___, posso entrar?", resp: ["licença"], pista: "con permiso",
+        explica: "«con permiso» = **com licença**.", espanol: "«**Con permiso**, ¿puedo pasar?»" },
+      { tipo: "completar", frase: "Nossa, que ___! Quanto tempo!", resp: ["saudade"], pista: "te extrañé",
+        explica: "Al reencontrar a alguien → **Que saudade!**", espanol: "«¡Asu, **te extrañé**! ¡Cuánto tiempo!»" },
+      { tipo: "marcar", frase: "*amigo da onça* es:", opciones: ["un falso amigo, un traicionero", "un amigo valiente", "un amigo de la selva"], resp: 0, oir: "amigo da onça",
+        explica: "**amigo da onça** = amigo interesado y traidor.", espanol: "«un falso» → *um amigo da onça*" },
+      { tipo: "marcar", frase: "*O filme foi meia-boca* significa:", opciones: ["La película fue más o menos nomás.", "La película fue buenaza.", "La película fue muy corta."], resp: 0,
+        oir: "O filme foi meia-boca.", explica: "**meia-boca** = de calidad regular, tirando a mala.", espanol: "«La película fue más o menos nomás.» → *O filme foi meia-boca.*" },
+      { tipo: "marcar", frase: "*Entrei pelo cano* significa:", opciones: ["Me fregué, salí perjudicado.", "Entré por el tubo.", "Llegué tarde."], resp: 0,
+        oir: "Entrei pelo cano.", explica: "**entrar pelo cano** = darse mal, salir perjudicado.", espanol: "«Me fregué.» → *Entrei pelo cano.*" },
+      { tipo: "marcar", frase: "*Troquei as bolas* significa:", opciones: ["Me confundí.", "Cambié las pelotas.", "Gané el partido."], resp: 0,
+        oir: "Troquei as bolas.", explica: "**trocar as bolas** = confundirse.", espanol: "«Me confundí.» → *Troquei as bolas.*" },
+      { tipo: "marcar", frase: "*Esta faca quebra o galho* significa:", opciones: ["Este cuchillo me saca del apuro.", "Este cuchillo rompe ramas.", "Este cuchillo está roto."], resp: 0,
+        oir: "Esta faca quebra o galho.", explica: "**quebrar o galho** = resolver con lo que hay.", espanol: "«Este cuchillo me salva.» → *Esta faca quebra o galho.*" },
+      { tipo: "marcar", frase: "*né?* viene de:", opciones: ["não é?", "nenhum?", "nem?"], resp: 0, oir: "né?",
+        explica: "**né** = *não é*, acortado al hablar. Es nuestro «¿no?».", espanol: "«¿no?» → *né?*" },
+      { tipo: "marcar", frase: "*Se cuida, viu?* significa:", opciones: ["Cuídate, ¿ya?", "Cuídate, ¿lo viste?", "¿Te cuidaste?"], resp: 0, oir: "Se cuida, viu?",
+        explica: "**viu?** (de *ouviu?*) pide atención, como nuestro «¿ya?» u «¿oíste?».", espanol: "«Cuídate, ¿ya?» → *Se cuida, viu?*" },
+      { tipo: "marcar", frase: "Tu visita dice que ya se va. Le dices:", opciones: ["Já vai? Tá cedo! Volte sempre!", "Parabéns! Felicidades!", "Com licença!"], resp: 0,
+        oir: "Já vai? Tá cedo! Volte sempre!", explica: "Cuando la visita se va: **Tá cedo!** (¡es temprano!) y **Volte sempre!** (¡vuelve cuando quieras!).", espanol: "«¿Ya te vas? ¡Es temprano! ¡Vuelve cuando quieras!»" },
+      { tipo: "marcar", frase: "Pisaste a alguien sin querer. Le dices:", opciones: ["Desculpe!", "Com licença!", "Saúde!"], resp: 0, oir: "Desculpe!",
+        explica: "Después de molestar → **Desculpe!** *Com licença* es **antes** (pedir permiso).", espanol: "«¡Disculpe!» → *Desculpe!*" },
+      { tipo: "marcar", frase: "*Tô cansado*, escrito en forma completa, es:", opciones: ["Estou cansado.", "Tou cansado.", "Esto cansado."], resp: 0, oir: "Estou cansado.",
+        explica: "**tô** es la forma hablada de **estou**. Al escribir: *Estou cansado*.", espanol: "«Estoy cansado.» → *Estou cansado.*" }
+    ]
+  },
+
   // ============================ PRÁCTICA EXTRA ============================
   {
     id: "colores", grupo: "curso", icono: "🎨", titulo: "As cores: vermelho, roxo, cinza, dourado...",
@@ -8293,7 +8848,10 @@ const CLASES = [
     lecciones: ["moeda", "futuro", "trazerlevar", "serestar"] },
   { nivel: "Básico 4", dia: 2,
     temas: ["Gerúndio", "Verbo haver", "Pretérito perfeito e imperfeito do indicativo", "Meu futuro", "Coisas de escritório", "Cultura", "Exame parcial"],
-    lecciones: ["gerundio", "haver", "perfimperf", "futuro", "acentuacao", "escritorio"] }
+    lecciones: ["gerundio", "haver", "perfimperf", "futuro", "acentuacao", "escritorio"] },
+  { nivel: "Básico 4", dia: 3,
+    temas: ["Projeto B4 – Diálogo", "Presente do subjuntivo", "Advérbios de intensidade", "Compreensão textual / estudo de verbos"],
+    lecciones: ["subjuntivo", "intensidade", "expressoes", "supermercado", "escritorio", "horas"] }
 ];
 function clasesDelCurso() {
   const curso = LECCIONES.filter(l => l.grupo === "curso");
@@ -8937,6 +9495,18 @@ const pron = texto => sinMd(texto).replace(/[A-Za-zÀ-ÿ]+/g, pronPalabra);
 // ---------- palabras de gramática (se pueden tocar en la teoría) ----------
 // f = formas que se buscan en el texto. El orden importa: las más específicas van primero.
 const GLOSARIO = [
+  { id: "intensidad", t: "Adverbio de intensidad", f: "adverbios? de (?:intensidad|cantidad)|advérbios? de intensidade",
+    d: "Una palabra que **sube o baja el volumen** de otra: dice *cuánto*. En español: *muy, demasiado, bastante, tan, casi, poco*. En portugués: *muito, demais, bastante, tão, quase, pouco*. Como todo adverbio, **no cambia**: *muito cansadas*.",
+    ej: "*Ela é muito inteligente.* · *Ele fala demais.*" },
+  { id: "idiomatica", t: "Expresión idiomática", f: "expresi(?:ón|ones) idiomáticas?|expressões idiomáticas|expressão idiomática",
+    d: "Una frase cuyo significado **no sale de sus palabras**: hay que aprenderla entera. En español, «estar en las nubes» o «tocar violín»; en portugués, *andar nas nuvens* o *segurar vela*.",
+    ej: "*Que cara de pau!* = ¡Qué conchudo!" },
+  { id: "oralidad", t: "Oralidad (marcas da oralidade)", f: "marcas? da oralidade|oralidade|oralidad",
+    d: "El idioma **hablado**: más rápido y espontáneo que el escrito. Las **marcas da oralidade** son palabritas que casi solo se usan al hablar, como *né?*, *tá?*, *viu?* (nuestro «¿no?», «¿ya?»).",
+    ej: "*Me liga amanhã, tá?* = Llámame mañana, ¿ya?" },
+  { id: "imperativo", t: "Imperativo", f: "imperativos?",
+    d: "La forma del verbo para **dar órdenes, consejos o pedidos**: *¡Ven!*, *¡Habla más alto!*. En Brasil, con *você* se usa la misma forma del subjuntivo: *Fale mais alto!*, *Venha cá!*.",
+    ej: "*Fique à vontade!* = ¡Siéntete como en casa!" },
   { id: "oxitona", t: "Oxítona, paroxítona y proparoxítona", f: "(?:pro)?parox[ií]tonas?|ox[ií]tonas?",
     d: "Son los nombres portugueses de lo que en el colegio llamamos palabras **agudas** (oxítona: la fuerza en la última sílaba), **graves o llanas** (paroxítona: en la penúltima) y **esdrújulas** (proparoxítona: en la antepenúltima).",
     ej: "ca-**fé** (oxítona) · **ca**-sa (paroxítona) · **mé**-di-co (proparoxítona)" },
@@ -9095,7 +9665,7 @@ const GLOSARIO = [
     ej: "*Ela comprou tudo.* · *Eles compraram tudo.*" },
   { id: "subjuntivo", t: "Subjuntivo", f: "subjuntivo",
     d: "Una forma del verbo para lo que **no es seguro**: deseos, dudas, condiciones. En español: «ojalá **llueva**», «cuando **llegues**». El portugués tiene además un **futuro do subjuntivo** que el español casi no usa: *se eu **puder*** = si puedo.",
-    ej: "*Se chover, fico em casa.* · *Se você quiser, eu te ajudo.*" },
+    ej: "*Quero que você estude.* · *Tomara que não chova.* · *Se você quiser, eu te ajudo.*" },
   { id: "marcador", t: "Palabra (o marcador) de tiempo", f: "palabras? de tiempo|marcador(?:es)? de tiempo",
     d: "Una palabra que dice **cuándo** pasa algo: *ontem* (ayer), *todo dia* (todos los días), *amanhã* (mañana). Es la pista para elegir el tiempo del verbo, sobre todo con *nós*, que es igual en presente y en pasado.",
     ej: "*Ontem nós estudamos* (pasado) · *Todo dia nós estudamos* (presente)" },
@@ -10760,6 +11330,12 @@ const CATEGORIAS = [
                                                           () => genVocab(["haver"]), () => genCurso(["haver"])] },
   { id: "acentos", t: "✒️ Acentos y sílaba fuerte", g: [() => genAcento(), () => genAcento(), () => genAcento(), () => genBanco(BANCO_ACENTO),
                                                       () => genCurso(["acentuacao"])] },
+  { id: "subjuntivo", t: "🌠 Subjuntivo (que eu faça, tomara que)", g: [() => genSubjuntivo(), () => genSubjuntivo(), () => genSubjuntivo(), () => genBanco(BANCO_SUBJ),
+                                                                      () => genVocab(["subjuntivo"]), () => genCurso(["subjuntivo"])] },
+  { id: "intensidade", t: "🔊 Intensidad (muito, demais, tão)", g: [() => genIntensidade(), () => genIntensidade(), () => genIntensidade(), () => genBanco(BANCO_INTENS),
+                                                                   () => genVocab(["intensidade"]), () => genCurso(["intensidade"])] },
+  { id: "expressoes", t: "💬 Expresiones y habla (né?, cara de pau)", g: [() => genExpressao(), () => genExpressao(), () => genExpressao(), () => genBanco(BANCO_EXPR),
+                                                                        () => genVocab(["expressoes"]), () => genCurso(["expressoes"])] },
   { id: "errores", t: "🔁 Mis errores", g: [genError] }
 ];
 CATEGORIAS[0].g = CATEGORIAS.slice(1, -1).flatMap(c => c.g).concat([() => genCurso(null), genError]);
@@ -10774,7 +11350,8 @@ const CATEGORIA_DE_LECCION = {
   conjuncoes: "conectores", tudotodo: "tudotodo", modais: "modais",
   profissoes: "profissoes", perfcontar: "pasado", colores: "cores", frutas: "frutas",
   moeda: "dinheiro", futuro: "futuro", trazerlevar: "trazer", verbostu: "verbos", interrogativas: "preguntas",
-  padaria: "padaria", familia: "familia", redes: "perfil", datas: "datas", haver: "haver", acentuacao: "acentos"
+  padaria: "padaria", familia: "familia", redes: "perfil", datas: "datas", haver: "haver", acentuacao: "acentos",
+  subjuntivo: "subjuntivo", intensidade: "intensidade", expressoes: "expressoes"
 };
 
 // =====================================================================
@@ -10995,8 +11572,34 @@ houvesse=hubiera|faria=haría|eleições=elecciones|farmácias=farmacias|poucos=
 chegado=llegado|cinemas=cines|estrada=carretera|rainha=reina|fácil=fácil|espanhóis=españoles|diplomacia=diplomacia|fobia=fobia|rubrica=rúbrica, firma|
 gaúcho=gaucho (de Rio Grande do Sul)|elogio=elogio|hemorragia=hemorragia|atmosfera=atmósfera|parasita=parásito|burocracia=burocracia|epidemia=epidemia|
 periferia=periferia|imbecil=imbécil|ortopedia=ortopedia|lâmpada=foco, bombilla|euforia=euforia|pântano=pantano|nostalgia=nostalgia|protótipo=prototipo|
-cômico=cómico|magia=magia|sarampo=sarampión|série=serie|míope=miope|psicopata=psicópata|paralisia=parálisis|prestando=prestando (prestar atenção = poner atención)|
-atenção=atención|exposição=exposición|estarei=estaré|viciado=adicto|costumava=solía|alegre=alegre|sério=serio|terminado=terminado|frente=frente`;
+cômico=cómico|magia=magia|sarampo=sarampión|série=serie|míope=miope|psicopata=psicópata|paralisia=parálisis|prestando=prestando (prestar atenção: poner atención)|
+atenção=atención|exposição=exposición|estarei=estaré|viciado=adicto|costumava=solía|alegre=alegre|sério=serio|terminado=terminado|frente=frente|
+estude=estudie (subjuntivo de estudar)|espero=espero|esteja=esté (subjuntivo de estar)|chova=llueva (subjuntivo de chover)|more=viva (subjuntivo de morar)|
+venda=venda (subjuntivo de vender); venta|peço=pido|abram=abran|gostem=les guste (subjuntivo de gostar)|tenha=tenga|exigem=exigen|façamos=hagamos|diga=diga|
+estejamos=estemos|saiba=sepa|disso=de eso|capaz=capaz|seja=sea|cheguem=lleguen|fique=se quede (subjuntivo de ficar)|pague=pague|entreguemos=entreguemos|
+comece=empiece|proíbe=prohíbe|bebam=tomen (subjuntivo de beber)|ligue=llame (subjuntivo de ligar)|venham=vengan|durmam=duerman|queiram=quieran|viaje=viaje|
+veja=vea|possa=pueda|pena=pena|traga=traiga|más=malas|atrase=se atrase|receio=temo|dê=dé (subjuntivo de dar)|acorde=despierte (subjuntivo de acordar)|
+levante=levántese (subjuntivo de levantar)|atrasados=atrasados|certo=cierto, correcto|vontade=ganas|ajudo=ayudo|entenda=entienda|goste=le guste (subjuntivo de gostar)|
+página=página|grave=grave|estejam=estén|trabalhe=trabaje|estudem=estudien|compremos=compremos|passagens=pasajes|decidam=decidan|comam=coman|pede=pide|
+compre=compre|aprenda=aprenda|possível=posible|aprendam=aprendan|chefe=jefe|exige=exige|saiam=salgan|verduras=verduras|tragam=traigan|sejam=sean|
+pontuais=puntuales|explica=explica|explique=explique|almocem=almuercen|vejam=vean|saiamos=salgamos|conheça=conozca|ponhamos=pongamos|façam=hagan|
+escureça=oscurezca|abramos=abramos|entregue=entregue|coma=coma|parece=parece|leia=lea|lamento=lamento|tenham=tengan|digam=digan|paguem=paguen|falem=hablen|
+pagamos=pagamos|pontual=puntual|entreguem=entreguen|durma=duerma|deus=Dios|queira=quiera|decida=decida|cheguemos=lleguemos|expliquem=expliquen|diz=dice|
+saibam=sepan|possam=puedan|fiquem=se queden|faça=haga|conheçam=conozcan|escreva=escriba|almoce=almuerce|peçam=pidan|desculpas=disculpas|aprendamos=aprendamos|
+moremos=vivamos|morem=vivan|viajemos=viajemos|entregam=entregan|almoça=almuerza|ouça=escuche (subjuntivo de ouvir)|almocemos=almorcemos|abra=abra|espere=espere|
+volte=vuelva|deem=den (subjuntivo de dar)|leiam=lean|viajem=viajen|conselhos=consejos|trabalhem=trabajen|expliquemos=expliquemos|ouçamos=escuchemos|
+ouçam=escuchen|almoçam=almuerzan|beba=tome (subjuntivo de beber)|venhamos=vengamos|chegue=llegue|tenhamos=tengamos|queiramos=queramos|ponha=ponga|
+digamos=digamos|instruções=instrucciones|trabalhemos=trabajemos|comecem=empiecen|peça=pida|escrevam=escriban|conheçamos=conozcamos|explicam=explican|
+vendamos=vendamos|fiquemos=nos quedemos|tragamos=traigamos|paga=paga|comecemos=empecemos|comamos=comamos|dizemos=decimos|decidamos=decidamos|peçamos=pidamos|
+paguemos=paguemos|leiamos=leamos|veem=ven (verbo ver)|saibamos=sepamos|sejamos=seamos|vendam=vendan|pagam=pagan|comprem=compren|entrega=entrega|ponham=pongan|
+estudemos=estudiemos|possamos=podamos|põem=ponen|escrevamos=escribamos|bebamos=tomemos|pedem=piden|pedimos=pedimos|explicamos=explicamos|durmamos=durmamos|
+falemos=hablemos|vejamos=veamos|razão=razón|cansadas=cansadas|escute=escuche|tantas=tantas|estrelas=estrellas|letra=letra|pouca=poca|gostosa=rica, sabrosa|
+língua=lengua, idioma|regar=regar|escada=escalera|bonitas=bonitas|ganha=gana|cheio=lleno|caras=caras|interessantes=interesantes|nuvens=nubes|hein=¿eh?, ¿qué?|
+avisei=avisé|cotovelos=codos|conversa=conversa, charla|arregaçar=arremangar|mangas=mangas|pendurou=colgó|chuteiras=chimpunes|furou=perforó; se metió (furar a fila)|
+reclamou=reclamó|surpresa=sorpresa|fenda=ranura (chave de fenda: desarmador)|quebra=rompe|galho=rama|troquei=cambié, confundí|bolas=pelotas|ex=ex|
+ouvi=oí, escuché|ué=¿y eso?, ¡qué raro!|cê=tú (forma corta de você)|pensar=pensar|morte=muerte|bezerra=ternera|bater=golpear|mesma=misma|tecla=tecla|
+apetite=apetito|trocar=cambiar|pés=pies|soltar=soltar|franga=pollita|seção=sección|flocos=hojuelas|corredor=pasillo|limpeza=limpieza|menores=menores|
+revendo=revendo|livraria=librería|monte=montón|cadernos=cuadernos|guarde=guarde|ponta=punta|fina=fina|pomos=ponemos (verbo pôr)|entregamos=entregamos`;
 let DICC = null;
 function dicc() {
   if (DICC) return DICC;
@@ -14768,6 +15371,379 @@ const BANCO_ACENTO = [
   { f: "¿Cuál NO lleva tilde?", o: ["jovem", "vírus", "fácil"], r: 0, x: "Paroxítona en **-em** → sin tilde: *jovem*. *vírus* (-us) y *fácil* (-l) sí llevan.", es: "«joven» → *jovem*" }
 ];
 
+// ---------- Básico 4 · Día 3 ----------
+// Presente do subjuntivo. tipo: reg (regular), eu (irregular que sale del «eu»), orto (cambia una letra), esp (uno de los 7 especiales)
+// ind = presente normal [eu, ele, nós, eles] · es = subjuntivo en español [él/yo, nosotros, ellos, tú] · esInd = presente en español [él, nosotros, ellos]
+// falsa = error típico · comps = [pt, es, pt en plural, es en plural]
+const SUBJ_VERBOS = [
+  { inf: "estudar", tipo: "reg", raiz: "estud", v: "e", ind: ["estudo", "estuda", "estudamos", "estudam"], es: ["estudie", "estudiemos", "estudien", "estudies"],
+    esInd: ["estudia", "estudiamos", "estudian"], falsa: "estudie", comps: [["mais", "más"], ["para a prova", "para el examen"]] },
+  { inf: "falar", tipo: "reg", raiz: "fal", v: "e", ind: ["falo", "fala", "falamos", "falam"], es: ["hable", "hablemos", "hablen", "hables"],
+    esInd: ["habla", "hablamos", "hablan"], falsa: "hable", comps: [["mais devagar", "más despacio"], ["a verdade", "la verdad"]] },
+  { inf: "morar", tipo: "reg", raiz: "mor", v: "e", ind: ["moro", "mora", "moramos", "moram"], es: ["viva", "vivamos", "vivan", "vivas"],
+    esInd: ["vive", "vivimos", "viven"], comps: [["perto daqui", "cerca de aquí"], ["com a família", "con la familia"]] },
+  { inf: "trabalhar", tipo: "reg", raiz: "trabalh", v: "e", ind: ["trabalho", "trabalha", "trabalhamos", "trabalham"], es: ["trabaje", "trabajemos", "trabajen", "trabajes"],
+    esInd: ["trabaja", "trabajamos", "trabajan"], falsa: "trabaje", comps: [["menos", "menos"], ["em casa", "en casa"]] },
+  { inf: "comprar", tipo: "reg", raiz: "compr", v: "e", ind: ["compro", "compra", "compramos", "compram"], es: ["compre", "compremos", "compren", "compres"],
+    esInd: ["compra", "compramos", "compran"], comps: [["um carro novo", "un auto nuevo"], ["as passagens", "los pasajes"]] },
+  { inf: "viajar", tipo: "reg", raiz: "viaj", v: "e", ind: ["viajo", "viaja", "viajamos", "viajam"], es: ["viaje", "viajemos", "viajen", "viajes"],
+    esInd: ["viaja", "viajamos", "viajan"], comps: [["para Cusco", "a Cusco"], ["de avião", "en avión"]] },
+  { inf: "vender", tipo: "reg", raiz: "vend", v: "a", ind: ["vendo", "vende", "vendemos", "vendem"], es: ["venda", "vendamos", "vendan", "vendas"],
+    esInd: ["vende", "vendemos", "venden"], comps: [["o carro", "el auto"], ["a casa", "la casa"]] },
+  { inf: "comer", tipo: "reg", raiz: "com", v: "a", ind: ["como", "come", "comemos", "comem"], es: ["coma", "comamos", "coman", "comas"],
+    esInd: ["come", "comemos", "comen"], comps: [["mais verduras", "más verduras"], ["bem", "bien"]] },
+  { inf: "beber", tipo: "reg", raiz: "beb", v: "a", ind: ["bebo", "bebe", "bebemos", "bebem"], es: ["tome", "tomemos", "tomen", "tomes"],
+    esInd: ["toma", "tomamos", "toman"], comps: [["mais água", "más agua"]] },
+  { inf: "aprender", tipo: "reg", raiz: "aprend", v: "a", ind: ["aprendo", "aprende", "aprendemos", "aprendem"], es: ["aprenda", "aprendamos", "aprendan", "aprendas"],
+    esInd: ["aprende", "aprendemos", "aprenden"], comps: [["português", "portugués"], ["rápido", "rápido"]] },
+  { inf: "abrir", tipo: "reg", raiz: "abr", v: "a", ind: ["abro", "abre", "abrimos", "abrem"], es: ["abra", "abramos", "abran", "abras"],
+    esInd: ["abre", "abrimos", "abren"], comps: [["a janela", "la ventana"], ["a loja cedo", "la tienda temprano"]] },
+  { inf: "escrever", tipo: "reg", raiz: "escrev", v: "a", ind: ["escrevo", "escreve", "escrevemos", "escrevem"], es: ["escriba", "escribamos", "escriban", "escribas"],
+    esInd: ["escribe", "escribimos", "escriben"], falsa: "escriba", comps: [["uma carta", "una carta"], ["o relatório", "el informe"]] },
+  { inf: "decidir", tipo: "reg", raiz: "decid", v: "a", ind: ["decido", "decide", "decidimos", "decidem"], es: ["decida", "decidamos", "decidan", "decidas"],
+    esInd: ["decide", "decidimos", "deciden"], comps: [["logo", "pronto"]] },
+  { inf: "fazer", tipo: "eu", raiz: "faç", v: "a", ind: ["faço", "faz", "fazemos", "fazem"], es: ["haga", "hagamos", "hagan", "hagas"],
+    esInd: ["hace", "hacemos", "hacen"], falsa: "faza", comps: [["silêncio", "silencio"], ["o jantar", "la cena"]] },
+  { inf: "ter", tipo: "eu", raiz: "tenh", v: "a", ind: ["tenho", "tem", "temos", "têm"], es: ["tenga", "tengamos", "tengan", "tengas"],
+    esInd: ["tiene", "tenemos", "tienen"], falsa: "tenga", comps: [["paciência", "paciencia"], ["tempo para descansar", "tiempo para descansar"]] },
+  { inf: "dizer", tipo: "eu", raiz: "dig", v: "a", ind: ["digo", "diz", "dizemos", "dizem"], es: ["diga", "digamos", "digan", "digas"],
+    esInd: ["dice", "decimos", "dicen"], falsa: "diza", comps: [["a verdade", "la verdad"]] },
+  { inf: "vir", tipo: "eu", raiz: "venh", v: "a", ind: ["venho", "vem", "vimos", "vêm"], es: ["venga", "vengamos", "vengan", "vengas"],
+    esInd: ["viene", "venimos", "vienen"], falsa: "venga", comps: [["cedo", "temprano"], ["à festa", "a la fiesta"]] },
+  { inf: "trazer", tipo: "eu", raiz: "trag", v: "a", ind: ["trago", "traz", "trazemos", "trazem"], es: ["traiga", "traigamos", "traigan", "traigas"],
+    esInd: ["trae", "traemos", "traen"], falsa: "traiga", comps: [["o bolo", "la torta"], ["boas notícias", "buenas noticias"]] },
+  { inf: "poder", tipo: "eu", raiz: "poss", v: "a", ind: ["posso", "pode", "podemos", "podem"], es: ["pueda", "podamos", "puedan", "puedas"],
+    esInd: ["puede", "podemos", "pueden"], falsa: "poda", comps: [["vir amanhã", "venir mañana"], ["descansar", "descansar"]] },
+  { inf: "ver", tipo: "eu", raiz: "vej", v: "a", ind: ["vejo", "vê", "vemos", "veem"], es: ["vea", "veamos", "vean", "veas"],
+    esInd: ["ve", "vemos", "ven"], falsa: "vea", comps: [["o filme", "la película"], ["o mar", "el mar"]] },
+  { inf: "ler", tipo: "eu", raiz: "lei", v: "a", ind: ["leio", "lê", "lemos", "leem"], es: ["lea", "leamos", "lean", "leas"],
+    esInd: ["lee", "leemos", "leen"], falsa: "lea", comps: [["o livro", "el libro"], ["as instruções", "las instrucciones"]] },
+  { inf: "pôr", tipo: "eu", raiz: "ponh", v: "a", ind: ["ponho", "põe", "pomos", "põem"], es: ["ponga", "pongamos", "pongan", "pongas"],
+    esInd: ["pone", "ponemos", "ponen"], falsa: "ponga", comps: [["a mesa", "la mesa"]] },
+  { inf: "pedir", tipo: "eu", raiz: "peç", v: "a", ind: ["peço", "pede", "pedimos", "pedem"], es: ["pida", "pidamos", "pidan", "pidas"],
+    esInd: ["pide", "pedimos", "piden"], falsa: "pida", comps: [["ajuda", "ayuda"], ["desculpas", "disculpas"]] },
+  { inf: "ouvir", tipo: "eu", raiz: "ouç", v: "a", ind: ["ouço", "ouve", "ouvimos", "ouvem"], es: ["escuche", "escuchemos", "escuchen", "escuches"],
+    esInd: ["escucha", "escuchamos", "escuchan"], falsa: "ouva", comps: [["esta música", "esta música"], ["os conselhos da mãe", "los consejos de la mamá"]] },
+  { inf: "dormir", tipo: "eu", raiz: "durm", v: "a", ind: ["durmo", "dorme", "dormimos", "dormem"], es: ["duerma", "durmamos", "duerman", "duermas"],
+    esInd: ["duerme", "dormimos", "duermen"], falsa: "dorma", comps: [["bem", "bien"], ["cedo", "temprano"]] },
+  { inf: "conhecer", tipo: "eu", raiz: "conheç", v: "a", ind: ["conheço", "conhece", "conhecemos", "conhecem"], es: ["conozca", "conozcamos", "conozcan", "conozcas"],
+    esInd: ["conoce", "conocemos", "conocen"], falsa: "conheca", comps: [["o Brasil", "Brasil"], ["a minha família", "a mi familia"]] },
+  { inf: "sair", tipo: "eu", raiz: "sai", v: "a", ind: ["saio", "sai", "saímos", "saem"], es: ["salga", "salgamos", "salgan", "salgas"],
+    esInd: ["sale", "salimos", "salen"], falsa: "salga", comps: [["mais cedo", "más temprano"]] },
+  { inf: "chegar", tipo: "orto", raiz: "chegu", v: "e", ind: ["chego", "chega", "chegamos", "chegam"], es: ["llegue", "lleguemos", "lleguen", "llegues"],
+    esInd: ["llega", "llegamos", "llegan"], falsa: "chege", nota: "para que la *g* siga sonando fuerte, antes de *e* se escribe **gu** (como en español *llegue*)",
+    comps: [["a tempo", "a tiempo"], ["cedo", "temprano"]] },
+  { inf: "pagar", tipo: "orto", raiz: "pagu", v: "e", ind: ["pago", "paga", "pagamos", "pagam"], es: ["pague", "paguemos", "paguen", "pagues"],
+    esInd: ["paga", "pagamos", "pagan"], falsa: "page", nota: "antes de *e* se escribe **gu**, para que la *g* siga sonando fuerte",
+    comps: [["à vista", "al contado"], ["a conta", "la cuenta"]] },
+  { inf: "entregar", tipo: "orto", raiz: "entregu", v: "e", ind: ["entrego", "entrega", "entregamos", "entregam"], es: ["entregue", "entreguemos", "entreguen", "entregues"],
+    esInd: ["entrega", "entregamos", "entregan"], falsa: "entrege", nota: "antes de *e* se escribe **gu**, para que la *g* siga sonando fuerte",
+    comps: [["o trabalho hoje", "el trabajo hoy"], ["as compras em casa", "las compras en casa"]] },
+  { inf: "ficar", tipo: "orto", raiz: "fiqu", v: "e", ind: ["fico", "fica", "ficamos", "ficam"], es: ["se quede", "nos quedemos", "se queden", "te quedes"],
+    esInd: ["se queda", "nos quedamos", "se quedan"], falsa: "fice", nota: "antes de *e*, la *c* pasa a **qu** (como en español *toque*)",
+    comps: [["em casa", "en casa"], ["mais um dia", "un día más"]] },
+  { inf: "explicar", tipo: "orto", raiz: "expliqu", v: "e", ind: ["explico", "explica", "explicamos", "explicam"], es: ["explique", "expliquemos", "expliquen", "expliques"],
+    esInd: ["explica", "explicamos", "explican"], falsa: "explice", nota: "antes de *e*, la *c* pasa a **qu** (como en español *explique*)",
+    comps: [["de novo", "de nuevo"]] },
+  { inf: "começar", tipo: "orto", raiz: "comec", v: "e", ind: ["começo", "começa", "começamos", "começam"], es: ["empiece", "empecemos", "empiecen", "empieces"],
+    esInd: ["empieza", "empezamos", "empiezan"], falsa: "começe", nota: "la *ç* nunca va antes de *e*: pasa a **c**",
+    comps: [["hoje", "hoy"], ["a trabalhar", "a trabajar"]] },
+  { inf: "almoçar", tipo: "orto", raiz: "almoc", v: "e", ind: ["almoço", "almoça", "almoçamos", "almoçam"], es: ["almuerce", "almorcemos", "almuercen", "almuerces"],
+    esInd: ["almuerza", "almorzamos", "almuerzan"], falsa: "almoçe", nota: "la *ç* nunca va antes de *e*: pasa a **c**",
+    comps: [["mais cedo", "más temprano"], ["no restaurante", "en el restaurante"]] },
+  { inf: "ser", tipo: "esp", formas: ["seja", "seja", "sejamos", "sejam"], ind: ["sou", "é", "somos", "são"], es: ["sea", "seamos", "sean", "seas"],
+    esInd: ["es", "somos", "son"], falsa: "sea", comps: [["feliz", "feliz", "felizes", "felices"], ["pontual", "puntual", "pontuais", "puntuales"]] },
+  { inf: "estar", tipo: "esp", formas: ["esteja", "esteja", "estejamos", "estejam"], ind: ["estou", "está", "estamos", "estão"], es: ["esté", "estemos", "estén", "estés"],
+    esInd: ["está", "estamos", "están"], falsa: "esté", comps: [["bem", "bien"], ["em casa às oito", "en casa a las ocho"]] },
+  { inf: "ir", tipo: "esp", formas: ["vá", "vá", "vamos", "vão"], ind: ["vou", "vai", "vamos", "vão"], es: ["vaya", "vayamos", "vayan", "vayas"],
+    esInd: ["va", "vamos", "van"], falsa: "vaya", comps: [["ao médico", "al médico"], ["à festa", "a la fiesta"]] },
+  { inf: "dar", tipo: "esp", formas: ["dê", "dê", "demos", "deem"], ind: ["dou", "dá", "damos", "dão"], es: ["dé", "demos", "den", "des"],
+    esInd: ["da", "damos", "dan"], falsa: "dé", comps: [["uma chance", "una oportunidad"], ["um presente para a avó", "un regalo a la abuela"]] },
+  { inf: "querer", tipo: "esp", formas: ["queira", "queira", "queiramos", "queiram"], ind: ["quero", "quer", "queremos", "querem"], es: ["quiera", "queramos", "quieran", "quieras"],
+    esInd: ["quiere", "queremos", "quieren"], falsa: "quera", comps: [["vir", "venir"], ["ajudar", "ayudar"]] },
+  { inf: "saber", tipo: "esp", formas: ["saiba", "saiba", "saibamos", "saibam"], ind: ["sei", "sabe", "sabemos", "sabem"], es: ["sepa", "sepamos", "sepan", "sepas"],
+    esInd: ["sabe", "sabemos", "saben"], falsa: "sepa", comps: [["a resposta", "la respuesta"], ["a verdade", "la verdad"]] }
+];
+// [português, español, ¿el que siente o pide es «eu»?]
+const SUBJ_GATILHOS = [
+  ["Quero que", "Quiero que", true], ["Espero que", "Espero que", true], ["Tomara que", "Ojalá que", false], ["Prefiro que", "Prefiero que", true],
+  ["Minha mãe quer que", "Mi mamá quiere que", false], ["O professor pede que", "El profesor pide que", false], ["O chefe exige que", "El jefe exige que", false],
+  ["É importante que", "Es importante que", false], ["É melhor que", "Es mejor que", false], ["Talvez", "Quizás", false], ["Duvido que", "Dudo que", true],
+  ["Não acho que", "No creo que", true], ["É possível que", "Es posible que", false], ["Pode ser que", "Puede que", false]
+];
+const SUBJ_CERTEZA = [["Acho que", "Creo que"], ["Tenho certeza de que", "Estoy seguro de que"], ["Eu sei que", "Sé que"], ["É verdade que", "Es verdad que"], ["Parece que", "Parece que"]];
+const SUBJ_DUVIDA = [["Não acho que", "No creo que"], ["Duvido que", "Dudo que"], ["Talvez", "Quizás"], ["É possível que", "Es posible que"],
+                     ["Não acredito que", "No creo que"], ["Espero que", "Espero que"], ["Tomara que", "Ojalá que"]];
+// [sujeto, persona (0 eu, 1 ele, 2 nós, 3 eles), sujeto en español, columna del español (0 él/yo, 1 nosotros, 2 ellos, 3 tú)]
+const SUJ_SUBJ = [["eu", 0, "yo", 0], ["você", 1, "tú", 3], ["ele", 1, "él", 0], ["ela", 1, "ella", 0], ["a gente", 1, "nosotros", 1],
+                  ["nós", 2, "nosotros", 1], ["vocês", 3, "ustedes", 2], ["eles", 3, "ellos", 2], ["elas", 3, "ellas", 2]];
+const subjFormas = v => v.formas || [v.raiz + v.v, v.raiz + v.v, v.raiz + v.v + "mos", v.raiz + v.v + "m"];
+const subjFalsa = (v, p) => !v.falsa || (v.tipo === "esp" && p >= 2) ? null : v.falsa + (p === 2 ? "mos" : p === 3 ? "m" : "");
+function subjComp(v, p, pEs) {
+  const c = azar(v.comps);
+  return [p >= 2 && c[2] ? c[2] : c[0], (pEs === 1 || pEs === 2) && c[3] ? c[3] : c[1]];
+}
+function explicaSubj(v, p, bien) {
+  const persona = p === 2 ? " + **-mos** (nós)" : p === 3 ? " + **-m** (eles, vocês)" : "";
+  if (v.tipo === "esp") return `*${v.inf}* es uno de los **7 especiales**: no sale del *eu* (*${v.ind[0]}*). Se parece al español *${v.es[0]}* → **${bien}**.`;
+  const vocal = v.v === "e" ? "los de **-ar** llevan **-e**" : "los de **-er / -ir** llevan **-a**";
+  const base = `*eu ${v.ind[0]}* → quita la **-o** → *${v.ind[0].slice(0, -1)}-* → ${vocal}`;
+  if (v.tipo === "orto") return `${base}; y ${v.nota}${persona} → **${bien}**.`;
+  return `${base}${persona} → **${bien}**.${v.tipo === "eu" ? " ¡El *eu* irregular ya te da la respuesta!" : ""}`;
+}
+// Frases con sentimientos, conectores y trampas: [frase, correcta, distractores, español, explicación]
+const SUBJ_FRASES = [
+  ["Que pena que você não ___ vir! (poder)", "possa", ["pode", "pueda", "poda"], "¡Qué pena que no puedas venir!", "Sentimiento (*que pena que*) → subjuntivo: *eu posso* → **possa**."],
+  ["Estou feliz que vocês ___ aqui. (estar)", "estejam", ["estão", "estén", "estejem"], "Me alegra que estén aquí.", "Sentimiento → subjuntivo. *estar* es especial: **estejam**."],
+  ["Tenho medo de que o ônibus ___. (atrasar)", "atrase", ["atrasa", "atrasse", "atrasará"], "Tengo miedo de que el bus se atrase.", "*tenho medo de que* → subjuntivo: *eu atraso* → **atrase**."],
+  ["Lamento que vocês ___ problemas. (ter)", "tenham", ["têm", "tengan", "tenhem"], "Lamento que tengan problemas.", "*lamento que* → subjuntivo: *eu tenho* → *tenh-* + a + m → **tenham**."],
+  ["Falo devagar para que você ___. (entender)", "entenda", ["entende", "entienda", "entendes"], "Hablo despacio para que entiendas.", "**para que** siempre pide subjuntivo: *eu entendo* → **entenda**."],
+  ["Embora ___ cansado, vou sair. (estar)", "esteja", ["estou", "está", "esté"], "Aunque estoy cansado, voy a salir.", "**embora** (aunque) va **siempre** con subjuntivo: **esteja**."],
+  ["Caso ___, a festa é em casa. (chover)", "chova", ["chove", "chover", "llueva"], "En caso de que llueva, la fiesta es en casa.", "**caso** (en caso de que) → subjuntivo: *chover* → **chova**."],
+  ["Vamos sair antes que ___. (escurecer)", "escureça", ["escurece", "escurecer", "oscurezca"], "Vamos a salir antes de que oscurezca.", "**antes que** → subjuntivo. *-cer* → **-ça**: **escureça**."],
+  ["Espere aqui até que eu ___. (voltar)", "volte", ["volto", "vuelva", "voltar"], "Espera aquí hasta que vuelva.", "**até que** → subjuntivo: *eu volto* → **volte**."],
+  ["Quando você ___, me liga. (chegar)", "chegar", ["chegue", "chega", "llegues"], "Cuando llegues, llámame.", "¡Trampa! Después de **quando** (futuro) va el futuro do subjuntivo: **chegar**, no *chegue*."],
+  ["Se você ___, eu te ajudo. (querer)", "quiser", ["queira", "quere", "quieres"], "Si quieres, te ayudo.", "Después de **se** (futuro) va el futuro do subjuntivo: **quiser**. Apréndelo como fórmula."],
+  ["Deus queira que tudo ___ certo. (dar)", "dê", ["dá", "dé", "de"], "Dios quiera que todo salga bien.", "**Deus queira que** → subjuntivo. *dar* es especial: **dê**. (*dar certo* = salir bien.)"],
+  ["Tomara que ___ tempo. (haver)", "haja", ["há", "haya", "hajam"], "Ojalá que haya tiempo.", "*haver* es especial: **haja** (haya), siempre en singular."],
+  ["É importante que vocês ___ cedo. (dormir)", "durmam", ["dormem", "duerman", "dormam"], "Es importante que duerman temprano.", "*eu durmo* → *durm-* + a + m → **durmam** (¡no *dormam*!)."],
+  ["Não se ___! Vai dar tudo certo. (preocupar)", "preocupe", ["preocupar", "preocupes", "preocupas"], "¡No te preocupes! Todo va a salir bien.", "Orden con *você* → forma del subjuntivo: **Não se preocupe**."],
+  ["___ mais alto, por favor! (falar, a você)", "Fale", ["Falo", "Hable", "Falar"], "¡Habla más alto, por favor!", "Orden con *você* → subjuntivo: **Fale**."],
+  ["Receio que não ___ tempo. (dar)", "dê", ["dá", "dé", "dão"], "Temo que no alcance el tiempo.", "*receio que* (temo que) → subjuntivo: **dê**."],
+  ["Eu vou com você onde quer que você ___. (ir)", "vá", ["vai", "vaya", "va"], "Voy contigo dondequiera que vayas.", "**onde quer que** → subjuntivo. *ir* → **vá**."],
+  ["Não tenho certeza de que ele ___ o caminho. (saber)", "saiba", ["sabe", "sepa", "saba"], "No estoy seguro de que sepa el camino.", "Duda → subjuntivo. *saber* es especial: **saiba**."],
+  ["Tenho certeza de que ele ___ o caminho. (saber)", "sabe", ["saiba", "sepa", "saba"], "Estoy seguro de que sabe el camino.", "Certeza → presente normal: **sabe**. Con duda sería *saiba*."],
+  ["Espero que a reunião ___ rápida. (ser)", "seja", ["é", "sea", "esteja"], "Espero que la reunión sea rápida.", "*espero que* → subjuntivo. *ser* es especial: **seja**."]
+];
+function genSubjuntivo() {
+  const r = Math.random(), v = azar(SUBJ_VERBOS), formas = subjFormas(v);
+  if (r < 0.2) {
+    if (v.tipo === "esp") {
+      const otra = subjFormas(azar(SUBJ_VERBOS.filter(x => x.tipo === "esp" && x !== v)))[1];
+      return { clave: `subjesp-${v.inf}`, sub: "Los 7 especiales", pregunta: `Presente do subjuntivo de *${v.inf}*: que ele ___`,
+               ...armar(formas[1], [v.ind[1], v.falsa, otra].filter(Boolean)), oir: `que ele ${formas[1]}`, escribible: true,
+               explica: explicaSubj(v, 1, formas[1]), espanol: `«que él ${v.es[0]}» → *que ele ${formas[1]}*` };
+    }
+    return { clave: `subjeu-${v.inf}`, sub: "La regla del «eu»", pregunta: `*${v.inf}* → *eu ${v.ind[0]}* → que eu ___`,
+             ...armar(formas[0], [v.ind[1], v.falsa || v.raiz + (v.v === "e" ? "a" : "e"), v.inf, formas[3]]), oir: `que eu ${formas[0]}`, escribible: true,
+             explica: explicaSubj(v, 0, formas[0]), espanol: `«que yo ${v.es[0]}» → *que eu ${formas[0]}*` };
+  }
+  if (r < 0.45) {
+    const [suj, p, sujEs, pEs] = azar(SUJ_SUBJ.filter(s => !["eu", "você", "a gente"].includes(s[0])));
+    if (v.ind[p] !== formas[p]) {
+      const cierto = Math.random() < 0.45, [trig, trigEs] = azar(cierto ? SUBJ_CERTEZA : SUBJ_DUVIDA), [comp, compEs] = subjComp(v, p, pEs);
+      const bien = cierto ? v.ind[p] : formas[p], frase = `${trig} ${suj} ___ ${comp}.`;
+      return { clave: `subjmodo-${trig}-${suj}-${v.inf}-${comp}`, sub: "¿Presente normal o subjuntivo?", pregunta: `${frase} (${v.inf})`,
+               ...armar(bien, [cierto ? formas[p] : v.ind[p], subjFalsa(v, p) || v.inf]), oir: rellenar(frase, bien), escribible: true,
+               explica: cierto ? `*${trig}* = estás **seguro** → presente normal: **${bien}**. Con duda (*não acho que*, *duvido que*) sería *${formas[p]}*.`
+                               : `*${trig}* = deseo o duda → **subjuntivo**: **${bien}**. Con certeza (*acho que*) sería *${v.ind[p]}*.`,
+               espanol: `«${trigEs} ${sujEs} ${cierto ? v.esInd[pEs] : v.es[pEs]} ${compEs}.»` };
+    }
+  }
+  if (r < 0.8) {
+    let s, g;
+    do { s = azar(SUJ_SUBJ); g = azar(SUBJ_GATILHOS); } while (g[2] && s[0] === "eu");
+    const [suj, p, sujEs, pEs] = s, [trig, trigEs] = g, [comp, compEs] = subjComp(v, p, pEs), bien = formas[p];
+    const frase = `${trig} ${suj} ___ ${comp}.`, malos = [v.ind[p], subjFalsa(v, p), formas[p < 2 ? 3 : 1], v.inf].filter(Boolean);
+    const esFrase = `${trigEs} ${sujEs} ${v.es[pEs]} ${compEs}.`;
+    const nota = suj === "a gente" ? " Ojo: *a gente* va como *ele*." : "";
+    if (Math.random() < 0.3)
+      return { clave: `subjes-${trig}-${suj}-${v.inf}-${comp}`, sub: "Piensa en español", pregunta: `«${esFrase}» → *${frase}*`, ...armar(bien, malos),
+               oir: rellenar(frase, bien), explica: `En español, *${v.es[pEs]}*: también subjuntivo. ${explicaSubj(v, p, bien)}${nota}`, espanol: `«${esFrase}»` };
+    return { clave: `subj-${trig}-${suj}-${v.inf}-${comp}`, sub: `Subjuntivo de ${v.inf}`, pregunta: `${frase} (${v.inf})`, ...armar(bien, malos),
+             oir: rellenar(frase, bien), escribible: true, explica: `Después de *${trig}* va subjuntivo. ${explicaSubj(v, p, bien)}${nota}`, espanol: `«${esFrase}»` };
+  }
+  const [frase, bien, malos, es, x] = azar(SUBJ_FRASES);
+  return { clave: `subjfr-${frase}`, sub: "Subjuntivo en frases", pregunta: frase, ...armar(bien, malos), oir: sinParentesis(rellenar(frase, bien)).trim(),
+           escribible: !bien.includes(" "), explica: x, espanol: `«${es}»` };
+}
+const BANCO_SUBJ = [
+  { f: "Espero que você ___ do presente. (gostar)", o: ["goste", "gosta", "gustes"], r: 0, x: "*eu gosto* → *gost-* + **e** → **goste**.", es: "«Espero que te **guste** el regalo.»" },
+  { f: "Tomara que amanhã ___ sol. (fazer)", o: ["faça", "faz", "haga"], r: 0, x: "*eu faço* → **faça**.", es: "«Ojalá que mañana **haga** sol.»" },
+  { f: "Não acho que ele ___ razão. (ter)", o: ["tenha", "tem", "tenga"], r: 0, x: "*não acho que* = duda → subjuntivo: **tenha**.", es: "«No creo que **tenga** razón.»" },
+  { f: "Acho que ele ___ razão. (ter)", o: ["tem", "tenha", "tenga"], r: 0, x: "*acho que* = certeza → presente normal: **tem**.", es: "«Creo que **tiene** razón.»" },
+  { f: "O médico pede que eu ___ mais água. (beber)", o: ["beba", "bebo", "bebe"], r: 0, x: "*eu bebo* → *beb-* + **a** → **beba**.", es: "«El médico me pide que **tome** más agua.»" },
+  { f: "Talvez nós ___ ao cinema hoje. (ir)", o: ["vamos", "vayamos", "vamo"], r: 0, x: "*ir* es especial: *que nós **vamos*** (igual que el presente).", es: "«Quizás **vayamos** al cine hoy.»" },
+  { f: "Espero que vocês ___ uma boa viagem. (ter)", o: ["tenham", "têm", "tengan"], r: 0, x: "*eu tenho* → *tenh-* + a + m → **tenham**.", es: "«Espero que **tengan** un buen viaje.»" },
+  { f: "*deem* (que eles deem) viene del verbo:", o: ["dar", "dizer", "dever"], r: 0, x: "Subjuntivo de *dar*: dê, demos, **deem** (sin tilde desde 2009).", es: "«que den» → *que deem*" },
+  { f: "*que eu saiba* corresponde al español:", o: ["que yo sepa", "que yo sabía", "que yo supe"], r: 0, x: "**saiba** = sepa (subjuntivo de *saber*).", es: "«que yo sepa» → *que eu saiba*" },
+  { f: "«Cuando tenga tiempo» se dice:", o: ["Quando eu tiver tempo", "Quando eu tenha tempo", "Quando eu tener tempo"], r: 0,
+    x: "Con **quando** (futuro) va el futuro do subjuntivo: **tiver**.", es: "«Cuando tenga tiempo» → *Quando eu tiver tempo*" },
+  { f: "Peço que vocês ___ silêncio. (fazer)", o: ["façam", "fazem", "hagan"], r: 0, x: "*eu faço* → *faç-* + a + m → **façam**.", es: "«Les pido que **hagan** silencio.»" },
+  { f: "Duvido que eles ___ a verdade. (dizer)", o: ["digam", "dizem", "dizam"], r: 0, x: "*eu digo* → *dig-* + a + m → **digam**.", es: "«Dudo que **digan** la verdad.»" },
+  { f: "É melhor que você ___ cedo. (sair)", o: ["saia", "sai", "salga"], r: 0, x: "*eu saio* → *sai-* + **a** → **saia**.", es: "«Es mejor que **salgas** temprano.»" },
+  { f: "*Tomara que* significa:", o: ["ojalá que", "toma que", "tal vez que"], r: 0, x: "**tomara que** = ojalá que (+ subjuntivo).", es: "«ojalá que» → *tomara que*" }
+];
+
+// Intensidad. Muito con una cosa: [frase, cosa, género, número, español]
+const MUITO_COISAS = [
+  ["Tenho ___ amigos no Brasil.", "amigos", "m", "p", "Tengo muchos amigos en Brasil."], ["Tem ___ gente na praia.", "gente", "f", "s", "Hay mucha gente en la playa."],
+  ["Ele ganha ___ dinheiro.", "dinheiro", "m", "s", "Él gana mucho dinero."], ["Preciso fazer ___ coisas hoje.", "coisas", "f", "p", "Necesito hacer muchas cosas hoy."],
+  ["Estou com ___ fome.", "fome", "f", "s", "Tengo mucha hambre."], ["Faz ___ calor em Piura.", "calor", "m", "s", "Hace mucho calor en Piura."],
+  ["Vocês têm ___ perguntas?", "perguntas", "f", "p", "¿Tienen muchas preguntas?"], ["Li ___ livros nas férias.", "livros", "m", "p", "Leí muchos libros en las vacaciones."],
+  ["Bebo ___ água.", "água", "f", "s", "Tomo mucha agua."], ["Não tenho ___ tempo.", "tempo", "m", "s", "No tengo mucho tiempo."],
+  ["Tivemos ___ problemas com o carro.", "problemas", "m", "p", "Tuvimos muchos problemas con el auto."], ["Ela tem ___ paciência.", "paciência", "f", "s", "Ella tiene mucha paciencia."],
+  ["Há ___ pessoas na fila.", "pessoas", "f", "p", "Hay muchas personas en la cola."]
+];
+// Muito con adjetivo, verbo o adverbio (no cambia): [frase, español, con qué va]
+const MUITO_FIXO = [
+  ["Ela é ___ inteligente.", "Ella es muy inteligente.", "adjetivo (*inteligente*)"], ["As casas são ___ bonitas.", "Las casas son muy bonitas.", "adjetivo (*bonitas*)"],
+  ["Eles estão ___ cansados.", "Ellos están muy cansados.", "adjetivo (*cansados*)"], ["A comida está ___ boa.", "La comida está muy buena.", "adjetivo (*boa*)"],
+  ["Elas trabalham ___.", "Ellas trabajan mucho.", "verbo (*trabalham*)"], ["Vocês falam ___ rápido.", "Ustedes hablan muy rápido.", "adverbio (*rápido*)"],
+  ["As aulas são ___ interessantes.", "Las clases son muy interesantes.", "adjetivo (*interessantes*)"], ["Nós gostamos ___ de você.", "Te queremos mucho.", "verbo (*gostamos*)"],
+  ["A minha avó mora ___ longe.", "Mi abuela vive muy lejos.", "adverbio (*longe*)"], ["As meninas dançam ___ bem.", "Las chicas bailan muy bien.", "adverbio (*bem*)"],
+  ["Essas frutas são ___ caras.", "Esas frutas son muy caras.", "adjetivo (*caras*)"], ["Ela estudou ___ para a prova.", "Ella estudió mucho para el examen.", "verbo (*estudou*)"]
+];
+// Con pista en español: [frase, correcta, distractores, español, explicación]
+const INTENS_PISTAS = [
+  ["Ela fala ___. (demasiado)", "demais", ["demasiada", "tão", "mal"], "Ella habla demasiado.", "«demasiado» = **demais**, después del verbo."],
+  ["Esse filme é bom ___! (buenazo)", "demais", ["muito", "tanto", "mais"], "¡Esa película está buenaza!", "Para elogiar: adjetivo + **demais** (*bom demais*). *muito* iría antes: *muito bom*."],
+  ["Comi ___. Estou cheio. (demasiado)", "demais", ["demasiada", "tão", "quase"], "Comí demasiado. Estoy lleno.", "«demasiado» = **demais**."],
+  ["Eu ___ me lembro dele. (apenas)", "mal", ["apenas", "mau", "quase"], "Apenas me acuerdo de él.", "«apenas» (casi no) = **mal**. *apenas* en portugués es «solo»."],
+  ["___ cheguei, começou a chover. (apenas)", "Mal", ["Apenas", "Mau", "Menos"], "Apenas llegué, empezó a llover.", "«apenas llegué» = **mal cheguei**."],
+  ["Ele ___ caiu da escada. (casi)", "quase", ["mal", "meio", "quasi"], "Él casi se cae de la escalera.", "«casi» = **quase**."],
+  ["Ela ___ não dorme. (casi)", "quase", ["mal", "casi", "pouco"], "Ella casi no duerme.", "«casi no» = **quase não**."],
+  ["Ela está ___ cansada. (medio)", "meio", ["meia", "média", "metade"], "Ella está medio cansada.", "«medio» + adjetivo = **meio**, no cambia (no *meia*)."],
+  ["A sopa está ___ fria. (medio)", "meio", ["meia", "média", "metade"], "La sopa está medio fría.", "**meio** + adjetivo no cambia, aunque *sopa* sea femenino."],
+  ["O filme é ___ bom! (tan)", "tão", ["tan", "tanto", "tam"], "¡La película es tan buena!", "«tan» + adjetivo = **tão**, con ~."],
+  ["Você fala ___ bem português! (tan)", "tão", ["tan", "tanto", "tanta"], "¡Hablas tan bien portugués!", "«tan» + adverbio (*bem*) = **tão**."],
+  ["Comi ___! (tanto)", "tanto", ["tão", "tan", "tanta"], "¡Comí tanto!", "Con un verbo → **tanto**."],
+  ["Nunca vi ___ gente. (tanta)", "tanta", ["tão", "tanto", "tantas"], "Nunca vi tanta gente.", "Con *gente* (femenino singular) → **tanta**."],
+  ["Tenho ___ livros para ler! (tantos)", "tantos", ["tão", "tanto", "tantas"], "¡Tengo tantos libros para leer!", "Con *livros* (masculino plural) → **tantos**."],
+  ["Preciso de ___ tempo. (más)", "mais", ["mas", "más", "demais"], "Necesito más tiempo.", "«más» = **mais**, con *i*. *mas* = pero."],
+  ["Quero ___ açúcar, por favor. (menos)", "menos", ["menas", "mal", "pouca"], "Quiero menos azúcar, por favor.", "**menos** nunca cambia: no existe *menas*."],
+  ["O livro é ___ interessante. (bastante)", "bastante", ["bastantes", "bastanta", "bastando"], "El libro es bastante interesante.", "Con adjetivo, **bastante** no cambia."],
+  ["Ele é ___ alto. (muy)", "muito", ["muy", "muita", "tanto"], "Él es muy alto.", "«muy» = **muito**. *muy* no existe en portugués."],
+  ["A comida está ___ gostosa. (bien = muy)", "bem", ["bom", "boa", "bens"], "La comida está bien rica.", "**bem** + adjetivo = muy, como nuestro «bien rico»."],
+  ["Não é ___ fácil. (nada)", "nada", ["nenhum", "ninguém", "nem"], "No es nada fácil.", "«nada fácil» = **nada fácil**, igual que en español."],
+  ["Estou ___ cansado. (un poco)", "um pouco", ["um pouca", "uma pouco", "poco"], "Estoy un poco cansado.", "«un poco» = **um pouco**."],
+  ["Ele estuda ___. (poco)", "pouco", ["poco", "pouca", "um pouca"], "Él estudia poco.", "«poco» = **pouco** (con *ou*)."],
+  ["Tem ___ gente aqui. (poca)", "pouca", ["pouco", "poca", "poucas"], "Hay poca gente aquí.", "Con *gente* (femenino) → **pouca**."]
+];
+// Piensa en español: [español, portugués, distractores, explicación]
+const INTENS_TRADUCIR = [
+  ["Hay mucha gente.", "Tem muita gente.", ["Tem muito gente.", "Tem muy gente.", "Tem muitas gente."], "«mucha» + *gente* (femenino) = **muita**."],
+  ["Es muy bonita.", "É muito bonita.", ["É muita bonita.", "É muy bonita.", "É bonita muito."], "«muy» + adjetivo = **muito**, que no cambia."],
+  ["Están muy cansadas.", "Estão muito cansadas.", ["Estão muitas cansadas.", "Estão muy cansadas.", "Estão cansadas muitas."], "Con adjetivo, **muito** no cambia aunque sean ellas."],
+  ["Habla demasiado.", "Fala demais.", ["Fala demasiada.", "Demais fala.", "Fala tão."], "«demasiado» = **demais**, después del verbo."],
+  ["Apenas me acuerdo.", "Mal me lembro.", ["Apenas me lembro.", "Mau me lembro.", "Mal me acordo."], "«apenas» = **mal**. *Apenas me lembro* sería «**solo** me acuerdo», y *me acordo* = me despierto."],
+  ["Está medio cansada.", "Está meio cansada.", ["Está meia cansada.", "Está média cansada.", "Está metade cansada."], "**meio** + adjetivo no cambia."],
+  ["Casi me caigo.", "Quase caí.", ["Casi caí.", "Quasi caí.", "Mal caí."], "«casi» = **quase**."],
+  ["Tengo tantos libros.", "Tenho tantos livros.", ["Tenho tão livros.", "Tenho tanto livros.", "Tenho tantas livros."], "Con *livros* → **tantos**."],
+  ["¡Es tan guapo!", "Ele é tão bonito!", ["Ele é tanto bonito!", "Ele é tan bonito!", "Ele é tão bonita!"], "«tan» + adjetivo = **tão**."],
+  ["Necesito más tiempo.", "Preciso de mais tempo.", ["Preciso de mas tempo.", "Preciso de más tempo.", "Preciso de demais tempo."], "«más» = **mais** (*mas* = pero)."],
+  ["Hay menos gente hoy.", "Tem menos gente hoje.", ["Tem menas gente hoje.", "Tem menos gentes hoje.", "Tem pouca menos gente hoje."], "**menos** no cambia."],
+  ["¡Está buenazo!", "Está bom demais!", ["Está demais bom!", "Está bom muito!", "Está muito demais bom!"], "Para elogiar: **bom demais** (*demais* va después)."],
+  ["Tengo solo diez reales.", "Tenho apenas dez reais.", ["Tenho mal dez reais.", "Tenho quase dez reais.", "Tenho apenas dez real."], "«solo» = **apenas** (o *só*). ¡*apenas* no es nuestro «apenas»!"]
+];
+function genIntensidade() {
+  const r = Math.random();
+  if (r < 0.3) {
+    if (Math.random() < 0.55) {
+      const [frase, coisa, g, n, es] = azar(MUITO_COISAS), bien = { ms: "muito", fs: "muita", mp: "muitos", fp: "muitas" }[g + n];
+      return { clave: `muitoc-${frase}`, sub: "Muito con una cosa", pregunta: frase, ...armar(bien, ["muito", "muita", "muitos", "muitas"]), oir: rellenar(frase, bien), escribible: true,
+               explica: `Va con una **cosa** (*${coisa}*: ${g === "m" ? "masculino" : "femenino"} ${n === "s" ? "singular" : "plural"}) → cambia como ella: **${bien}**.`, espanol: `«${es}»` };
+    }
+    const [frase, es, con] = azar(MUITO_FIXO);
+    return { clave: `muitof-${frase}`, sub: "Muito con adjetivo o verbo", pregunta: frase, ...armar("muito", ["muita", "muitos", "muitas"]), oir: rellenar(frase, "muito"), escribible: true,
+             explica: `Va con un ${con} → **muito**, que **nunca cambia** (es adverbio).`, espanol: `«${es}»` };
+  }
+  if (r < 0.7) {
+    const [frase, bien, malos, es, x] = azar(INTENS_PISTAS);
+    return { clave: `intp-${frase}`, sub: "Palabras de intensidad", pregunta: frase, ...armar(bien, malos), oir: sinParentesis(rellenar(frase, bien)).trim(),
+             escribible: !bien.includes(" "), explica: x, espanol: `«${es}»` };
+  }
+  const [es, bien, malos, x] = azar(INTENS_TRADUCIR);
+  return { clave: `intt-${es}`, sub: "Piensa en español", pregunta: `«${es}»`, ...armar(bien, malos), oir: bien, explica: x, espanol: `«${es}» → *${bien}*` };
+}
+const BANCO_INTENS = [
+  { f: "As meninas estão ___ cansadas.", o: ["muito", "muitas", "muitos"], r: 0, x: "Con adjetivo, **muito** no cambia.", es: "«Las chicas están **muy** cansadas.»" },
+  { f: "Tem ___ gente no show.", o: ["muita", "muito", "muitas"], r: 0, x: "*gente* es femenino singular → **muita**.", es: "«Hay **mucha** gente en el concierto.»" },
+  { f: "Esse pastel está bom ___!", o: ["demais", "muito", "tanto"], r: 0, x: "Para elogiar: **bom demais** (*demais* va después).", es: "«¡Esa empanada está **buenaza**!»" },
+  { f: "*Eu mal me lembro* significa:", o: ["Apenas me acuerdo.", "Me acuerdo mal.", "Me acuerdo de lo malo."], r: 0, x: "**mal** antes del verbo = apenas, casi no.", es: "«Apenas me acuerdo» → *Eu mal me lembro*" },
+  { f: "*Tenho apenas dez reais* significa:", o: ["Tengo solo diez reales.", "No tengo ni diez reales.", "Tengo más de diez reales."], r: 0, x: "**apenas** = solo, solamente.", es: "«Tengo solo diez reales» → *Tenho apenas dez reais*" },
+  { f: "Ela está ___ cansada.", o: ["meio", "meia", "média"], r: 0, x: "**meio** + adjetivo no cambia.", es: "«Ella está **medio** cansada.»" },
+  { f: "Você fala ___ rápido!", o: ["tão", "tanto", "tan"], r: 0, x: "«tan» + adverbio = **tão**.", es: "«¡Hablas **tan** rápido!»" },
+  { f: "Por que você trabalha ___?", o: ["tanto", "tão", "tanta"], r: 0, x: "Con un verbo → **tanto**.", es: "«¿Por qué trabajas **tanto**?»" },
+  { f: "Quero ___ café, ___ sem açúcar.", o: ["mais … mas", "mas … mais", "mais … mais"], r: 0, x: "**mais** = más · **mas** = pero.", es: "«Quiero **más** café, **pero** sin azúcar.»" },
+  { f: "O livro do Paulo Coelho é ___ interessante.", o: ["bastante", "bastantes", "demais"], r: 0, x: "Con adjetivo, **bastante** no cambia. *demais* iría después.", es: "«El libro de Paulo Coelho es **bastante** interesante.»" },
+  { f: "¿Dónde va *demais*?", o: ["después: *bom demais*, *fala demais*", "antes: *demais bom*", "en cualquier lugar"], r: 0, x: "**demais** va **después** del adjetivo o del verbo.", es: "«buenazo» → *bom demais*" },
+  { f: "*A comida está bem gostosa* significa:", o: ["La comida está bien rica (muy rica).", "La comida está bien, normal.", "La comida es saludable."], r: 0, x: "**bem** + adjetivo = muy.", es: "«La comida está bien rica» → *A comida está bem gostosa*" },
+  { f: "Ele ___ caiu. (casi)", o: ["quase", "quasi", "casi"], r: 0, x: "«casi» = **quase**.", es: "«Él **casi** se cae.»" }
+];
+
+// Expresiones idiomáticas: [expresión, significado, palabra por palabra, ¿igual en español?]
+const EXPRESSOES = [
+  ["amigo da onça", "un falso amigo, un traicionero", "amigo del otorongo"], ["andar nas nuvens", "estar distraído, en las nubes", "andar en las nubes", true],
+  ["arregaçar as mangas", "ponerse manos a la obra", "arremangarse", true], ["bater na mesma tecla", "insistir demasiado en lo mismo", "golpear la misma tecla"],
+  ["boca de siri", "guardar un secreto (punto en boca)", "boca de cangrejo"], ["cara de pau", "conchudo, caradura", "cara de palo"],
+  ["entrar pelo cano", "fregarse, salir perjudicado", "entrar por el tubo"], ["lavar as mãos", "no meterse más, lavarse las manos", "lavarse las manos", true],
+  ["meia-boca", "más o menos, de calidad regular", "media boca"], ["pagar o pato", "cargar con la culpa de otro", "pagar el pato", true],
+  ["pendurar as chuteiras", "jubilarse, dejar algo (colgar los chimpunes)", "colgar los chimpunes", true], ["pensar na morte da bezerra", "estar en la luna, distraído", "pensar en la muerte de la ternera"],
+  ["quebrar o galho", "salvar de un apuro con lo que hay", "romper la rama"], ["rodar a baiana", "armar un escándalo", "hacer girar a la bahiana"],
+  ["segurar vela", "tocar violín (el único solo con una pareja)", "sostener la vela"], ["soltar a franga", "soltarse, desinhibirse", "soltar la pollita"],
+  ["trocar as bolas", "confundirse", "cambiar las pelotas"], ["trocar os pés pelas mãos", "meter la pata por apurarse", "cambiar los pies por las manos"],
+  ["dor de cotovelo", "despecho, celos de amor", "dolor de codo"], ["falar pelos cotovelos", "hablar hasta por los codos", "hablar por los codos", true]
+];
+// Marcas da oralidade: [marca, de dónde viene, como nuestro..., ejemplo, ejemplo en español]
+const ORALIDADE = [
+  ["né?", "não é?", "¿no?, ¿cierto?", "Hoje está quente, né?", "Hoy hace calor, ¿no?"], ["tá?", "está bem?", "¿ya?, ¿ok?", "Me liga amanhã, tá?", "Llámame mañana, ¿ya?"],
+  ["viu?", "ouviu?", "¿oíste?, ¿ya?", "Se cuida, viu?", "Cuídate, ¿ya?"], ["sabe?", "você sabe?", "¿sabes?", "Eu estava cansado, sabe?", "Estaba cansado, ¿sabes?"],
+  ["hein?", "—", "¿qué? (no oí)", "Hein? Não ouvi.", "¿Qué? No escuché."], ["nossa!", "Nossa Senhora!", "¡asu!, ¡uy!", "Nossa, que lindo!", "¡Asu, qué lindo!"],
+  ["ué", "—", "¿y eso?, ¡qué raro!", "Ué, cadê todo mundo?", "¿Y eso? ¿Dónde están todos?"], ["pois é", "—", "así es, claro pues", "Pois é, não deu certo.", "Así es, no salió bien."],
+  ["cara", "—", "pata, causa", "Cara, que legal!", "¡Pata, qué chévere!"], ["tipo", "—", "como, o sea", "Ele é tipo meu irmão.", "Él es como mi hermano."]
+];
+// Cortesías: [situación, lo que se dice, distractores, español]
+const CORTESIAS = [
+  ["Entras a una sala donde hay gente. Dices:", "Com licença.", ["Parabéns!", "Saúde!", "Volte sempre!"], "Con permiso."],
+  ["Tienes que pasar delante de alguien. Dices:", "Com licença.", ["Que saudade!", "Bom apetite!", "Tá cedo!"], "Con permiso."],
+  ["Pisaste a alguien sin querer. Dices:", "Desculpe!", ["Com licença!", "Parabéns!", "Volte sempre!"], "¡Disculpe!"],
+  ["Es el cumpleaños de tu amiga. Le dices:", "Parabéns!", ["Saúde!", "Com licença!", "Bom apetite!"], "¡Feliz cumpleaños!"],
+  ["Tu visita dice que ya se va. Le dices:", "Já vai? Tá cedo!", ["Parabéns!", "Com licença!", "Bom apetite!"], "¿Ya te vas? ¡Es temprano!"],
+  ["Tu visita se despide en la puerta. Le dices:", "Volte sempre!", ["Que saudade!", "Saúde!", "Com licença!"], "¡Vuelve cuando quieras!"],
+  ["Ves a una amiga después de dos años. Le dices:", "Que saudade!", ["Saúde!", "Tá cedo!", "Com licença!"], "¡Te extrañé! ¡Cuánto tiempo!"],
+  ["Alguien estornuda. Le dices:", "Saúde!", ["Parabéns!", "Que saudade!", "Desculpe!"], "¡Salud!"],
+  ["Llega una visita a tu casa. Le dices:", "Fique à vontade!", ["Volte sempre!", "Tá cedo!", "Saúde!"], "¡Siéntete como en casa!"],
+  ["Se sientan todos a comer. Dices:", "Bom apetite!", ["Parabéns!", "Com licença!", "Volte sempre!"], "¡Buen provecho!"]
+];
+function genExpressao() {
+  const r = Math.random();
+  if (r < 0.45) {
+    const [ex, sig, lit, igual] = azar(EXPRESSOES), otras = mezclar(EXPRESSOES.filter(e => e[0] !== ex));
+    if (Math.random() < 0.5)
+      return { clave: `expr-${ex}`, sub: "Expresiones idiomáticas", pregunta: `*${ex}* significa:`, ...armar(sig, igual ? otras.slice(0, 3).map(e => e[1]) : [...otras.slice(0, 2).map(e => e[1]), lit]),
+               oir: ex, explica: `**${ex}** = ${sig}.${igual ? " ¡Casi igual que en español!" : ` (Palabra por palabra sería «${lit}»: no se traduce así.)`}`, espanol: `«${sig}» → *${ex}*` };
+    return { clave: `exprinv-${ex}`, sub: "Expresiones idiomáticas", pregunta: `«${cap(sig)}» se dice:`, ...armar(ex, otras.slice(0, 3).map(e => e[0])), oir: ex,
+             explica: `**${ex}** = ${sig}.`, espanol: `«${sig}» → *${ex}*` };
+  }
+  if (r < 0.7) {
+    const [m, origen, como, ej, ejEs] = azar(ORALIDADE), otras = mezclar(ORALIDADE.filter(o => o[0] !== m));
+    if (origen !== "—" && Math.random() < 0.35)
+      return { clave: `oralo-${m}`, sub: "Marcas da oralidade", pregunta: `*${m}* viene de:`, ...armar(origen, otras.filter(o => o[1] !== "—").map(o => o[1])), oir: m,
+               explica: `**${m}** es *${origen}* acortado al hablar. Es como nuestro «${como}».`, espanol: `«${como}» → *${m}*` };
+    return { clave: `oral-${m}`, sub: "Marcas da oralidade", pregunta: `En *${ej}*, ¿qué quiere decir *${m.replace(/[?!]/g, "")}*?`, ...armar(como, otras.slice(0, 3).map(o => o[2])), oir: ej,
+             explica: `**${m}** ≈ «${como}». Es del **habla**: no lo uses en un texto formal.`, espanol: `«${ejEs}»` };
+  }
+  const [sit, bien, malos, es] = azar(CORTESIAS);
+  return { clave: `cort-${sit}`, sub: "Cortesias brasileiras", pregunta: sit, ...armar(bien, malos), oir: bien, explica: `En esa situación se dice **${bien}** (en español: «${es}»)`, espanol: `«${es}» → *${bien}*` };
+}
+const BANCO_EXPR = [
+  { f: "Ele furou a fila e ainda reclamou. Que ___!", o: ["cara de pau", "boca de siri", "meia-boca"], r: 0, x: "Descarado = **cara de pau** (conchudo).", es: "«Se metió a la cola y encima reclamó. ¡Qué **conchudo**!»" },
+  { f: "Não vou ao cinema com vocês: não quero ___.", o: ["segurar vela", "soltar a franga", "lavar as mãos"], r: 0, x: "Ser el único solo con una pareja = **segurar vela**.", es: "«No voy al cine con ustedes: no quiero **tocar violín**.»" },
+  { f: "Meu irmão quebrou o vaso e eu ___.", o: ["paguei o pato", "quebrei o galho", "troquei as bolas"], r: 0, x: "Cargar con la culpa de otro = **pagar o pato**.", es: "«Mi hermano rompió el florero y yo **pagué el pato**.»" },
+  { f: "É surpresa: ___, hein?", o: ["boca de siri", "cara de pau", "dor de cotovelo"], r: 0, x: "Guardar un secreto = **boca de siri**.", es: "«Es sorpresa: **punto en boca**, ¿eh?»" },
+  { f: "Desculpa, ___: a reunião é amanhã, não hoje.", o: ["troquei as bolas", "paguei o pato", "rodei a baiana"], r: 0, x: "Confundirse = **trocar as bolas**.", es: "«Perdón, **me confundí**: la reunión es mañana, no hoy.»" },
+  { f: "Depois de trinta anos de trabalho, ele ___.", o: ["pendurou as chuteiras", "arregaçou as mangas", "entrou pelo cano"], r: 0, x: "Jubilarse = **pendurar as chuteiras** (colgar los chimpunes).", es: "«Después de treinta años de trabajo, **colgó los chimpunes**.»" },
+  { f: "Comprei um celular pela internet e ___: nunca chegou.", o: ["entrei pelo cano", "quebrei o galho", "soltei a franga"], r: 0, x: "Salir perjudicado = **entrar pelo cano**.", es: "«Compré un celular por internet y **me fregué**: nunca llegó.»" },
+  { f: "*né?* al final de una frase es como nuestro:", o: ["¿no?", "nada", "¿nadie?"], r: 0, x: "**né?** = *não é?* = ¿no?", es: "«¿no?» → *né?*" },
+  { f: "*Com licença* se dice:", o: ["antes de molestar, para pedir permiso", "después de molestar, para pedir perdón", "al brindar"], r: 0, x: "**Com licença** = con permiso (antes). *Desculpe* = perdón (después).", es: "«Con permiso» → *Com licença*" },
+  { f: "*Que saudade!* se dice cuando:", o: ["ves a alguien después de mucho tiempo", "alguien estornuda", "alguien cumple años"], r: 0, x: "**Que saudade!** = ¡te extrañé!, ¡cuánto tiempo!", es: "«¡Te extrañé!» → *Que saudade!*" },
+  { f: "*Nossa!* expresa:", o: ["sorpresa (¡asu!, ¡uy!)", "que algo es nuestro", "tristeza por un amor"], r: 0, x: "**Nossa!** (de *Nossa Senhora!*) = ¡asu!", es: "«¡Asu!» → *Nossa!*" },
+  { f: "*Tô cansado*, escrito en forma completa, es:", o: ["Estou cansado.", "Tou cansado.", "Esto cansado."], r: 0, x: "**tô** = *estou*, al hablar.", es: "«Estoy cansado» → *Estou cansado*" },
+  { f: "*O show foi meia-boca* quiere decir que el concierto fue:", o: ["más o menos, regular", "a medias, no terminó", "muy bueno"], r: 0, x: "**meia-boca** = de calidad regular.", es: "«más o menos» → *meia-boca*" },
+  { f: "*dor de cotovelo* es:", o: ["despecho, celos de amor", "un golpe en el codo", "hablar demasiado"], r: 0, x: "**dor de cotovelo** = despecho (*estar ardido*).", es: "«despecho» → *dor de cotovelo*" }
+];
+
 
 // Qué generadores usa cada tema (cada ronda: 100 preguntas distintas)
 const enCurso = (...ids) => Object.assign(() => genCurso(ids, true), { curso: true });   // repite los ejercicios del curso
@@ -14838,6 +15814,12 @@ const ENTRENAR = {
   futuro: [enCurso("futuro"), genFuturo, genFuturo, genFuturo, () => genBanco(BANCO_FUTURO), () => genBanco(BANCO_FUTURO), enVocab("futuro"), enFrases("futuro")],
   haver: [enCurso("haver"), genHaver, genHaver, genHaver, () => genBanco(BANCO_HAVER), () => genBanco(BANCO_HAVER), enVocab("haver"), enFrases("haver")],
   acentuacao: [enCurso("acentuacao"), genAcento, genAcento, genAcento, () => genBanco(BANCO_ACENTO), () => genBanco(BANCO_ACENTO), enVocab("acentuacao")],
+  subjuntivo: [enCurso("subjuntivo"), genSubjuntivo, genSubjuntivo, genSubjuntivo, () => genBanco(BANCO_SUBJ), () => genBanco(BANCO_SUBJ),
+               enVocab("subjuntivo"), enFrases("subjuntivo")],
+  intensidade: [enCurso("intensidade"), genIntensidade, genIntensidade, genIntensidade, () => genBanco(BANCO_INTENS), () => genBanco(BANCO_INTENS),
+                enVocab("intensidade"), enFrases("intensidade")],
+  expressoes: [enCurso("expressoes"), genExpressao, genExpressao, genExpressao, () => genBanco(BANCO_EXPR), () => genBanco(BANCO_EXPR),
+               enVocab("expressoes"), enFrases("expressoes")],
   trazerlevar: [enCurso("trazerlevar"), genTrazerLevar, genTrazerLevar, genTrazerLevar, () => genBanco(BANCO_TRAZER), () => genBanco(BANCO_TRAZER),
                 enVocab("trazerlevar"), enFrases("trazerlevar")],
   numeros: [enCurso("numeros"), genNumero, genNumero, genNumeroGrande, genNumeroGrande, genNumeroGrande, () => genBanco(BANCO_NUMEROS), () => genBanco(BANCO_NUMEROS),
